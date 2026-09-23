@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import json
+import re
 import sys
 
 from pypdf import PdfReader
@@ -72,13 +73,29 @@ if "ad-slot" in app_text or "ad-space" in app_text:
     fail("la aplicación todavía contiene marcadores de publicidad")
 
 sitemap = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
-url_count = sitemap.count("<url>")
-if url_count < 55:
-    fail(f"sitemap incompleto: {url_count} URL")
-
 catalog = json.loads((PUBLIC / "catalogo.json").read_text(encoding="utf-8"))
 if catalog.get("schemaVersion") != "1.0.0" or len(catalog.get("items", [])) != 30:
     fail("catálogo sin versión 1.0.0 o sin las 30 fichas")
+
+# La cardinalidad se deriva de las rutas canónicas vigentes y del catálogo, en
+# vez de conservar un umbral histórico que incluía páginas ya retiradas.
+origin = "https://cobria-atlas.sectagpt.chatgpt.site"
+canonical_routes = [
+    "", "fundamentos", "capas", "patrones-diseno", "datos", "api-ux",
+    "seguridad", "calidad", "operaciones", "ia", "construir", "herramientas",
+    "engineering", "evidencia", "explorar", "mapa", "laboratorio", "recursos",
+    "core", "historia", "privacidad",
+]
+expected_urls = {f"{origin}/{route}" for route in canonical_routes}
+expected_urls.update(
+    f"{origin}/patrones/{item['slug']}" for item in catalog["items"]
+)
+actual_urls = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
+if actual_urls != expected_urls:
+    missing_urls = sorted(expected_urls - actual_urls)
+    extra_urls = sorted(actual_urls - expected_urls)
+    fail(f"sitemap incoherente; faltan={missing_urls}, sobran={extra_urls}")
+url_count = len(actual_urls)
 
 print(f"OK sitio: {url_count} URL, 30 fichas y {len(DOWNLOADS)} descargas canónicas")
 print("CIERRE AUTOMÁTICO 14-15: APROBADO")
