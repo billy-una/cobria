@@ -42,6 +42,14 @@ for (const [id, title, sourceRelative, targetName, authority] of artifacts) {
   if (info.size > 24 * 1024 * 1024) {
     const temporary = `${target}.optimizado.pdf`;
     await run("gs", ["-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.6", "-dPDFSETTINGS=/ebook", "-dNOPAUSE", "-dQUIET", "-dBATCH", `-sOutputFile=${temporary}`, source]);
+    // Ghostscript añade fechas de ejecución al PDF optimizado. Reescribir solo
+    // los metadatos elimina esa fuente de variación sin recomprimir páginas.
+    await run("python3", [
+      path.join(repositoryRoot, "replication", "scripts", "set_pdf_metadata.py"),
+      temporary,
+      "COBRIA: patrones, capas, datos y software verificable",
+      "Libro pedagógico de la propuesta independiente COBRIA",
+    ]);
     await rename(temporary, target);
   } else {
     await copyFile(source, target);
