@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   title: cobria.titles.site,
   description: "Manuales de fundamentos, capas, patrones, bases de datos, calidad, operaciones, analítica, IA y arquitectura NoSQL reconstruible.",
   keywords: ["COBRIA", "patrones de diseño", "arquitectura de software", "NoSQL", "manual de programación", "software verificable"],
-  alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "es_CR", title: cobria.titles.site, description: "Patrones, capas, datos, calidad y operaciones para construir software verificable.", url: "/", images: ["/og.png"] },
   twitter: { card: "summary_large_image", title: cobria.titles.site, description: "Guía abierta de patrones y software verificable.", images: ["/og.png"] },
   icons: {

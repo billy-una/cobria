@@ -22,6 +22,10 @@ Proyecto LaTeX del trabajo:
 - `IDENTIDAD-ECOSISTEMA-COBRIA.md`: definición, promesa, audiencias, nombres y versiones.
 - `ARCHIVO-Y-FUENTES-CANONICAS.md`: clasificación y autoridad de fuentes, derivados,
   evidencia, paquetes de revisión e históricos.
+- `LICENSE`, `LICENSE-CODE.txt`, `LICENSE-CONTENT.md`, `LICENSES.md`, `NOTICE` y
+  `PROVENANCE.md`: derechos, exclusiones y
+  procedencia verificable del código, textos, datos, ilustraciones y referencias.
+- `archivo/artefactos/`: construcciones antiguas conservadas fuera de las rutas canónicas.
 - `MAINTENANCE.md`, `CONTRIBUTING.md` y `SECURITY.md`: mantenimiento, colaboración y
   reporte responsable de vulnerabilidades.
 - `CHANGELOG.md`, `CITATION.cff` y `ROADMAP-1.X.md`: historia, cita y evolución pública.

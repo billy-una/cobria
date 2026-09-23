@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { evidenceR7 } from "../evidence-r7";
+
+const motorNombre = { mongodb: "MongoDB", couchdb: "CouchDB", opensearch: "OpenSearch" } as const;
+const numero = (valor: number, decimales = 3) =>
+  new Intl.NumberFormat("es-CR", { minimumFractionDigits: decimales, maximumFractionDigits: decimales }).format(valor);
 
 export const metadata = {
   title: "Evidencia y reproducibilidad · COBRIA",
@@ -12,10 +17,7 @@ export default function Evidencia() {
         <Link className="brand" href="/">
           COBRIA <span>guía de software</span>
         </Link>
-        <nav>
-          <Link href="/">Inicio</Link>
-          <a href="/recursos">Recursos</a>
-        </nav>
+        <nav aria-label="Navegación principal"><Link href="/">Inicio</Link><Link href="/fundamentos">Guía</Link><Link href="/explorar">Patrones</Link><Link href="/mapa">Mapa</Link><Link href="/laboratorio">Laboratorio</Link><Link href="/recursos">Recursos</Link></nav>
       </header>
       <div className="manual-shell">
         <aside>
@@ -43,13 +45,19 @@ export default function Evidencia() {
           <section id="estado">
             <h2>Estado de la evidencia</h2>
             <p>
-              El arnés comprueba autoridad, ámbito, revisión, idempotencia,
-              reconstrucción, publicación, procedencia y abstención. La
-              repetición Core 1.3 usa MongoDB y CouchDB; OpenSearch se informa
-              aparte cuando la plataforma no permite una ejecución comparable.
-              El inventario actual conserva cinco escenarios operacionales locales,
-              pero registra cero réplicas externas recibidas.
+              R7 reúne <strong>{evidenceR7.observations} observaciones confirmatorias
+              internas</strong> en tres motores y tres escalas. Las 90 observaciones
+              de cada motor cumplieron P1, P2, R1, S1 y A1. Es evidencia de un nodo
+              por motor, no una certificación ni una afirmación universal.
             </p>
+            <div className="concept-grid">
+              {evidenceR7.engines.map((motor) => (
+                <article key={motor.id}>
+                  <h3>{motorNombre[motor.id]}</h3>
+                  <p>Versión {motor.version} · {motor.architecture} · {motor.observations} observaciones.</p>
+                </article>
+              ))}
+            </div>
           </section>
           <section id="experimentos">
             <h2>P1, P2, R1, S1 y A1</h2>
@@ -64,11 +72,33 @@ export default function Evidencia() {
               </div>
               <pre>
                 <code>
-                  npm test{`\n`}npm run alternatives:core13{`\n`}npm run
-                  statistics:core13{`\n`}npm run traceability
+                  make verificar-r7{`\n`}npm run statistics:r7{`\n`}npm run
+                  traceability
                 </code>
               </pre>
             </div>
+            <h3>Comparación pareada de lectura</h3>
+            <div className="table-scroll" role="region" aria-label="Resultados pareados R7">
+              <table>
+                <thead><tr><th>Motor</th><th>N</th><th>Razón mediana</th><th>Diferencia media (ms)</th><th>d<sub>z</sub></th><th>p de Holm</th></tr></thead>
+                <tbody>
+                  {evidenceR7.comparisons.map((fila) => (
+                    <tr key={`${fila.motor}-${fila.n}`}>
+                      <td>{motorNombre[fila.motor]}</td><td>{fila.n}</td>
+                      <td>{numero(fila["razón_pareada_mediana"])}</td>
+                      <td>{numero(fila["diferencia_pareada_media_ms"])}</td>
+                      <td>{numero(fila["tamaño_efecto_dz"])}</td>
+                      <td>{numero(fila.p_holm, 4)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="callout">
+              <strong>Resultado no concluyente:</strong> OpenSearch con N=100 obtuvo
+              una diferencia media cercana a cero y p de Holm 0,993. Se publica como
+              resultado negativo; no se elimina ni se presenta como mejora.
+            </p>
           </section>
           <section id="trazabilidad">
             <h2>Matriz integral</h2>
@@ -86,11 +116,11 @@ export default function Evidencia() {
           <section id="limites">
             <h2>Qué todavía no demuestra</h2>
             <p>
-              Las pruebas locales no certifican seguridad exhaustiva,
-              productividad humana, rendimiento universal ni comportamiento de
-              servicios administrados. La repetición confirmatoria distribuida
-              todavía tiene celdas incompletas. La revisión independiente y el estudio
-              con participantes requieren otras personas y consentimiento.
+              Las pruebas internas no certifican seguridad exhaustiva,
+              productividad humana, rendimiento universal, topologías multinodo ni
+              servicios administrados. Continúan pendientes: {evidenceR7.humanPending.join(", ")}.
+              La microcomparación de {evidenceR7.alternatives.observations} observaciones
+              ocurre en un único proceso Node.js y no demuestra superioridad distribuida.
             </p>
           </section>
         </article>
@@ -98,6 +128,7 @@ export default function Evidencia() {
       <footer>
         <b>COBRIA</b>
         <span>Resultados con alcance y versión</span>
+        <nav aria-label="Enlaces editoriales"><Link href="/historia">Historia</Link><Link href="/privacidad">Privacidad y uso</Link></nav>
         <a href="/recursos">Descargas</a>
       </footer>
     </main>

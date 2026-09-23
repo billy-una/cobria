@@ -2,6 +2,7 @@
 """Valida la comparación de transferencia Engineering en tres proyectos."""
 import json, subprocess, tempfile, sys
 from pathlib import Path
+from frozen_project import frozen_project
 ROOT=Path(__file__).resolve().parents[2]; BASE=ROOT/'specification/phase-23'
 projects={'posguapiles':ROOT.parent/'POSGUAPILES-1','crmhotel':ROOT.parent/'CRMHOTEL_NUEVO','bshandball':ROOT.parent/'BSHandball'}
 errors=[]; expected={f'ENG-{i:03d}' for i in range(1,9)}
@@ -14,11 +15,14 @@ with tempfile.TemporaryDirectory() as directory:
   fresh=[]
   for name,repo in projects.items():
     manifest=BASE/f'adoption-manifest.{name}.json'; report=BASE/f'report.{name}.json'; target=Path(directory)/f'{name}.json'
-    if not repo.is_dir(): errors.append(f'checkout ausente: {name}'); continue
     data=json.loads(manifest.read_text())
     if len(data.get('project',{}).get('expectedCommit',''))!=40: errors.append(f'commit no congelado: {name}')
     if {item.get('id') for item in data.get('contracts',[])}!=expected: errors.append(f'manifiesto incompleto: {name}')
-    run=subprocess.run(['node','replication/scripts/assess-engineering-manifest.mjs','--project',str(repo),'--manifest',str(manifest),'--output',str(target)],cwd=ROOT,capture_output=True,text=True)
+    try:
+      with frozen_project(repo, data['project']['repository'], data['project']['expectedCommit']) as source:
+        run=subprocess.run(['node','replication/scripts/assess-engineering-manifest.mjs','--project',str(source),'--manifest',str(manifest),'--output',str(target)],cwd=ROOT,capture_output=True,text=True)
+    except RuntimeError as error:
+      errors.append(str(error)); continue
     if run.returncode: errors.append(run.stderr or run.stdout); continue
     regenerated=json.loads(target.read_text()); fresh.append(target)
     if regenerated!=json.loads(report.read_text()): errors.append(f'informe no reproducible: {name}')

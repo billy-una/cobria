@@ -1,4 +1,5 @@
 import { cobria } from "./cobria-canonical";
+import { SiteFrame } from "./site-frame";
 
 const modules = [
   ["01", "Fundamentos", "Entidades, objetos de valor, contratos y vocabulario común.", "/fundamentos"],
@@ -27,8 +28,7 @@ const patterns = [
 ];
 
 export default function Home() {
-  return <main id="contenido">
-    <header className="nav"><a className="brand" href="#home">COBRIA <span>guía de software</span></a><nav aria-label="Navegación principal"><a href="#path">Empezar</a><a href="#modules">Manuales</a><a href="/explorar">Buscar</a><a href="/mapa">Mapa</a><a href="/laboratorio">Laboratorio</a><a href="/evidencia">Evidencia</a><a href="/recursos">Recursos</a></nav></header>
+  return <SiteFrame>
     <section className="hero" id="home"><div className="hero-copy"><p className="eyebrow">De una idea a software mantenible</p><h1>Aprende a diseñar programas que puedan <em>entenderse, probarse y evolucionar.</em></h1><p className="lead">COBRIA reúne fundamentos, capas, patrones, bases de datos, calidad, operaciones e inteligencia artificial en una guía práctica. Core conserva el núcleo científico; el ecosistema enseña a construir alrededor de él.</p><div className="actions"><a className="primary" href="#path">Comenzar la ruta</a><a className="secondary" href="#build">Ver código ejecutable</a></div></div><div className="ecosystem" role="img" aria-label="Mapa de aprendizaje: fundamentos, datos y calidad sostienen capas, operación, inteligencia artificial y patrones"><div className="canopy">Patrones y decisiones</div><div className="bird" aria-hidden="true">✦</div><div className="trunk">Software<br/><b>verificable</b></div><div className="root r1">Fundamentos</div><div className="root r2">Datos</div><div className="root r3">Calidad</div><div className="projection p1">Capas</div><div className="projection p2">Operación</div><div className="projection p3">IA</div></div></section>
     <section className="learning" id="path"><div><p className="eyebrow">Ruta para principiantes</p><h2>No necesitas dominar arquitectura para empezar.</h2><p>Recorre {cobria.ecosystem.moduleCount} estaciones. En cada una encontrarás una explicación sencilla, una decisión concreta, código legible y una prueba que demuestra el resultado.</p></div><ol><li><b>1</b><span>Comprende el problema y nombra las responsabilidades.</span></li><li><b>2</b><span>Separa dominio, aplicación, infraestructura y presentación.</span></li><li><b>3</b><span>Elige patrones por necesidad, no por moda.</span></li><li><b>4</b><span>Construye, prueba, mide y conserva evidencia.</span></li></ol></section>
     <section className="modules" id="modules"><div className="section-head"><div><p className="eyebrow">Ecosistema COBRIA</p><h2>Un manual para cada decisión.</h2></div><span>{cobria.ecosystem.moduleCount} módulos conectados</span></div><div className="module-grid">{modules.map(([n,t,d,h])=><a className="module-card" href={h} key={n}><b>{n}</b><div><h3>{t}</h3><p>{d}</p></div><span aria-hidden="true">→</span></a>)}</div></section>
@@ -38,6 +38,5 @@ export default function Home() {
     <section className="ai" id="ai"><div><p className="eyebrow">IA y analítica responsables</p><h2>La respuesta importa. Su procedencia también.</h2><p>COBRIA separa el documento autoritativo de índices, vectores y conjuntos analíticos. Cada resultado declara origen, versión y ámbito; cuando la evidencia no basta, el sistema se abstiene.</p></div><ul><li>Particiones sin fuga</li><li>Conjuntos reproducibles</li><li>Recuperación autorizada</li><li>Auditoría narrativa</li></ul></section>
     <section className="build" id="build"><div><p className="eyebrow">COBRIA Build</p><h2>Una aplicación que puedes ejecutar y romper.</h2><p>El ejemplo de biodiversidad registra observaciones, evita duplicados, bloquea ámbitos no autorizados y reconstruye un resumen desde documentos canónicos.</p><div className="actions"><a className="primary" href="/construir">Estudiar el código</a><a className="secondary" href="/recursos">Descargar materiales</a></div></div><pre aria-label="Ejemplo de caso de uso"><code>{'const resultado = await registrar.ejecutar({\n  id: "obs-001",\n  ambito: "reserva-sur",\n  especie: "colibri",\n  cantidad: 3,\n  revision: 1\n}, contextoAutorizado);'}</code></pre></section>
     <section className="closing" id="operations"><p className="eyebrow">Una regla de salida</p><h2>Si otra persona no puede comprenderlo, probarlo y recuperarlo, todavía no está terminado.</h2><a className="primary" href="/fundamentos">Abrir los fundamentos</a></section>
-    <footer><b>COBRIA</b><span>{cobria.identity.author} · {cobria.identity.place} · {cobria.identity.year}</span><a href="/historia">Historia y autor</a></footer>
-  </main>;
+  </SiteFrame>;
 }

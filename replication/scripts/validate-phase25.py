@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 import json,subprocess,tempfile,sys
 from pathlib import Path
+from frozen_project import frozen_project
 ROOT=Path(__file__).resolve().parents[2]; BASE=ROOT/'specification/phase-25'; errors=[]
 projects={'posguapiles':ROOT.parent/'POSGUAPILES-1','crmhotel':ROOT.parent/'CRMHOTEL_NUEVO','bshandball':ROOT.parent/'BSHandball'}
+repositories={'posguapiles':'https://github.com/billy-una/posguapiles.git','crmhotel':'https://github.com/billy-una/CRMHOTEL.git','bshandball':'https://github.com/billy-una/BSHandball.git'}
 expected={'posguapiles':(3,'supported-structural'),'crmhotel':(2,'insufficient-structural'),'bshandball':(3,'supported-structural')}
 with tempfile.TemporaryDirectory() as directory:
   for name,repo in projects.items():
-    target=Path(directory)/f'{name}.json'; run=subprocess.run(['node','replication/scripts/assess-phase25-dimensions.mjs','--project',str(repo),'--profile',str(BASE/f'profile.{name}.json'),'--output',str(target)],cwd=ROOT,capture_output=True,text=True)
+    target=Path(directory)/f'{name}.json'; profile=BASE/f'profile.{name}.json'; profile_data=json.loads(profile.read_text())
+    try:
+      with frozen_project(repo,repositories[name],profile_data['project']['expectedCommit']) as source:
+        run=subprocess.run(['node','replication/scripts/assess-phase25-dimensions.mjs','--project',str(source),'--profile',str(profile),'--output',str(target)],cwd=ROOT,capture_output=True,text=True)
+    except RuntimeError as error:
+      errors.append(str(error)); continue
     if run.returncode: errors.append(run.stderr or run.stdout); continue
     result=json.loads(target.read_text()); saved=json.loads((BASE/f'result.{name}.json').read_text())
     if result!=saved: errors.append(f'resultado no reproducible: {name}')

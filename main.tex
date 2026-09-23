@@ -33,6 +33,7 @@
 \usepackage[backend=biber,style=apa,sorting=nyt,maxcitenames=2]{biblatex}
 \addbibresource{referencias.bib}
 \input{editorial/generated/identity.tex}
+\input{editorial/generated/evidence-r7.tex}
 
 \definecolor{cobriaBlue}{gray}{0}
 \definecolor{cobriaGreen}{gray}{0}
@@ -103,13 +104,15 @@ versión y mecanismo de reconstrucción. La investigación siguió ciencia del d
 examinó la propuesta en tres aplicaciones documentales anonimizadas. La evaluación
 comprende inspección de contratos, pruebas NoSQL, reconstrucción de proyecciones,
 aislamiento por ámbito, evolución de esquemas y recuperación autorizada para analítica e
-inteligencia artificial. El repositorio conserva 270 corridas históricas distribuidas
-sobre MongoDB, CouchDB y OpenSearch, además de una repetición preliminar del arnés
-corregido en MongoDB y CouchDB. Las corridas históricas no se presentan como
-certificación vigente porque una auditoría posterior fortaleció el oráculo. Las
-mediciones SQL permanecen segregadas y no sostienen afirmaciones de rendimiento NoSQL.
-Permanecen pendientes la repetición distribuida confirmatoria, la evaluación humana de
-transferencia y la revisión independiente.
+inteligencia artificial. La evaluación confirmatoria interna R7 contiene
+\COBRIARSevenObservations{} observaciones en MongoDB \COBRIARSevenMongoVersion,
+CouchDB \COBRIARSevenCouchVersion{} y OpenSearch \COBRIARSevenOpenSearchVersion,
+con tres escalas y \COBRIARSevenRunsPerCell{} corridas por celda. Todos los registros
+superaron P1, P2, R1, S1 y A1. La comparación pareada de lectura fue concluyente y
+favorable a la proyección en ocho de nueve celdas; OpenSearch con $n=100$ fue no
+concluyente. Las mediciones SQL permanecen segregadas y no sostienen afirmaciones NoSQL.
+Permanecen pendientes la réplica externa independiente, la evaluación humana de
+transferencia y el doble cribado bibliográfico.
 
 \noindent\textbf{Palabras clave:} NoSQL; datos canónicos; proyecciones reconstruibles;
 multiinquilinato; vistas materializadas; minería de datos; inteligencia artificial;
@@ -137,6 +140,7 @@ arquitectura dirigida por metadatos.
 
 \part{Evaluación experimental, análisis y validez}
 \input{partes/parte-vi-evaluacion-nosql}
+\input{partes/parte-r8-evidencia-confirmatoria}
 
 \part{Síntesis, adopción y conclusiones}
 \input{partes/parte-vii-sintesis-nosql}

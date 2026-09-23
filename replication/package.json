@@ -2,7 +2,17 @@
   "name": "cobria-replication",
   "version": "1.2.0",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
+  "files": [
+    "src/",
+    "templates/",
+    "README.md",
+    "LICENSE",
+    "DATA-LICENSE",
+    "CITATION.cff",
+    "SBOM.cdx.json"
+  ],
   "bin": {
     "cobria": "src/cli.mjs"
   },
@@ -33,7 +43,10 @@
     "editorial:check": "node scripts/sync-editorial.mjs --check",
     "release:phase18": "node scripts/build-phase18-package.mjs",
     "traceability": "node scripts/generate-traceability.mjs",
-    "statistics:core13": "python3 analysis/statistics_core13_confirmatory.py"
+    "statistics:core13": "python3 analysis/statistics_core13_confirmatory.py",
+    "confirmatory:r7": "node scripts/run-r7-confirmatory.mjs",
+    "environment:r7": "node scripts/capture-r7-environment.mjs",
+    "statistics:r7": "python3 analysis/statistics_r7.py"
   },
   "dependencies": {
     "lokijs": "1.5.12",
@@ -42,5 +55,8 @@
   },
   "overrides": {
     "uuid": "11.1.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
   }
 }

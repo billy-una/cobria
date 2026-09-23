@@ -1,8 +1,22 @@
-.PHONY: ayuda verificar inventario-cierre verificar-cierre-0-1 verificar-cierre-2-3 generar-catalogo-patrones verificar-cierre-4-5 verificar-fase-2 verificar-fase-3 verificar-fase-4 verificar-fase-5 verificar-fase-6 verificar-fase-7 verificar-fase-8 verificar-fase-9 verificar-fase-10 verificar-fase-11 verificar-fase-12 verificar-fase-13 verificar-fase-14 verificar-fase-15 verificar-fase-16 verificar-fase-17 verificar-fase-18 verificar-fase-19 verificar-fase-20 verificar-fase-21 verificar-fase-22 verificar-fase-23 verificar-fase-24 verificar-fase-25 verificar-fase-26 verificar-fase-27 verificar-fase-28 verificar-fase-29 verificar-fase-30 verificar-fase-31 medir-fase-15 generar-contexto-agente sincronizar-editorial preparar-paquete-fase-18 preparar-revision-fase-24 preparar-revision-fase-28 procesar-respuestas-fase-29 procesar-adjudicacion-fase-30 generar-plantilla-fase-31 generar-manifiestos generar-esquemas verificar-replica verificar-sitio sincronizar-descargas construir-sitio construir-maestro construir-articulo construir-articulo-ciego construir-editorial
+.PHONY: ayuda verificar verificar-publicacion verificar-publicacion-publica verificar-integridad-paquete inventario-cierre verificar-cierre-0-1 verificar-cierre-2-3 generar-catalogo-patrones verificar-cierre-4-5 verificar-fase-2 verificar-fase-3 verificar-fase-4 verificar-fase-5 verificar-fase-6 verificar-fase-7 verificar-fase-8 verificar-fase-9 verificar-fase-10 verificar-fase-11 verificar-fase-12 verificar-fase-13 verificar-fase-14 verificar-fase-15 verificar-fase-16 verificar-fase-17 verificar-fase-18 verificar-fase-19 verificar-fase-20 verificar-fase-21 verificar-fase-22 verificar-fase-23 verificar-fase-24 verificar-fase-25 verificar-fase-26 verificar-fase-27 verificar-fase-28 verificar-fase-29 verificar-fase-30 verificar-fase-31 medir-fase-15 generar-contexto-agente sincronizar-editorial preparar-paquete-fase-18 preparar-revision-fase-24 preparar-revision-fase-28 procesar-respuestas-fase-29 procesar-adjudicacion-fase-30 generar-plantilla-fase-31 generar-manifiestos generar-esquemas verificar-replica verificar-sitio sincronizar-descargas construir-sitio construir-maestro construir-articulo construir-articulo-ciego construir-editorial
+.PHONY: verificar-procedencia generar-especificacion construir-especificacion verificar-especificacion generar-ejemplos-r4 verificar-r4 verificar-r5 verificar-r6 analizar-r7 verificar-r7 verificar-r8 construir-rc2 verificar-r9 verificar-r9-publica
 
 ayuda:
 	@echo "COBRIA — comandos del monorepositorio"
 	@echo "  make verificar              Ejecuta las pruebas de réplica y del sitio"
+	@echo "  make verificar-publicacion Construye y verifica una candidata desde fuentes locales"
+	@echo "  make verificar-publicacion-publica Añade comprobaciones contra el sitio desplegado"
+	@echo "  make verificar-procedencia Valida licencias, archivo y procedencia de R2"
+	@echo "  make verificar-especificacion Construye y valida la especificación normativa R3"
+	@echo "  make verificar-r4           Ejecuta los ejemplos pedagógicos y valida su publicación"
+	@echo "  make verificar-r5           Valida la edición pedagógica, accesible y enlazada del libro"
+	@echo "  make verificar-r6           Valida el sitio unificado, seguro y verificable"
+	@echo "  make analizar-r7            Regenera tablas, estadística y gráfico confirmatorios"
+	@echo "  make verificar-r7           Valida protocolo, 270 observaciones y evidencia R7"
+	@echo "  make verificar-r8           Valida sincronización científica y editorial R8"
+	@echo "  make construir-rc2          Construye RC2 dos veces desde clones limpios"
+	@echo "  make verificar-r9           Valida el paquete local reproducible de RC2"
+	@echo "  make verificar-r9-publica   Compara RC2 con el sitio público desplegado"
 	@echo "  make inventario-cierre      Regenera la línea base del Ecosistema 1.0"
 	@echo "  make verificar-cierre-0-1   Valida inventario, fuentes e identidad"
 	@echo "  make verificar-cierre-2-3   Valida Fundamentos, rutas, Layers y ejemplo"
@@ -70,7 +84,68 @@ ayuda:
 	@echo "  make verificar-cierre-18   Valida publicación y retiene la etiqueta estable si faltan personas"
 	@echo "  make preparar-estable      Rechaza la promoción mientras existan puertas humanas pendientes"
 
-verificar: verificar-fase-2 verificar-fase-3 verificar-fase-4 verificar-fase-5 verificar-fase-6 verificar-fase-7 verificar-fase-8 verificar-fase-9 verificar-fase-10 verificar-fase-11 verificar-fase-12 verificar-fase-13 verificar-fase-14 verificar-fase-15 verificar-fase-16 verificar-fase-17 verificar-fase-18 verificar-fase-19 verificar-fase-20 verificar-fase-21 verificar-fase-22 verificar-fase-23 verificar-fase-24 verificar-fase-25 verificar-fase-26 verificar-fase-27 verificar-fase-28 verificar-fase-29 verificar-fase-30 verificar-fase-31 verificar-fase-32 verificar-fase-33 verificar-fase-34 verificar-fase-35 verificar-fase-36 verificar-replica verificar-sitio
+verificar: verificar-fase-2 verificar-fase-3 verificar-fase-4 verificar-fase-5 verificar-fase-6 verificar-fase-7 verificar-fase-8 verificar-fase-9 verificar-fase-10 verificar-fase-11 verificar-fase-12 verificar-fase-13 verificar-fase-14 verificar-fase-15 verificar-fase-16 verificar-fase-17 verificar-fase-18 verificar-fase-19 verificar-fase-20 verificar-fase-21 verificar-fase-22 verificar-fase-23 verificar-fase-24 verificar-fase-25 verificar-fase-26 verificar-fase-27 verificar-fase-28 verificar-fase-29 verificar-fase-30 verificar-fase-31 verificar-fase-32 verificar-fase-33 verificar-fase-34 verificar-fase-35 verificar-fase-36 verificar-r7 verificar-r8 verificar-replica verificar-sitio
+
+verificar-publicacion: verificar-procedencia sincronizar-editorial construir-editorial verificar-especificacion verificar-r4 verificar-r5 verificar-r6 verificar verificar-cierre-0-1 verificar-cierre-2-3 verificar-cierre-4-5 verificar-cierre-6-7 verificar-cierre-8-9 verificar-cierre-10-11 verificar-cierre-12-13 verificar-cierre-14-15 verificar-integridad-paquete
+
+verificar-publicacion-publica: verificar-publicacion verificar-cierre-16 verificar-cierre-17 verificar-cierre-18
+
+verificar-integridad-paquete:
+	python3 replication/scripts/build-release-manifest.py
+	python3 replication/scripts/validate-release-manifest.py
+
+verificar-procedencia:
+	python3 replication/scripts/validate-remediation-r2.py
+
+generar-especificacion:
+	node replication/scripts/generate-specification-r3.mjs
+
+construir-especificacion: generar-especificacion
+	mkdir -p build/especificacion output/pdf
+	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/especificacion specification/COBRIA-ECOSISTEMA-1.0.tex
+	cp build/especificacion/COBRIA-ECOSISTEMA-1.0.pdf output/pdf/COBRIA-especificacion-ecosistema-1.0.pdf
+	python3 replication/scripts/set_pdf_metadata.py output/pdf/COBRIA-especificacion-ecosistema-1.0.pdf "COBRIA Ecosistema 1.0: especificación normativa" "Requisitos, contratos y conformidad de la propuesta independiente COBRIA"
+
+verificar-especificacion: construir-especificacion
+	node replication/scripts/generate-specification-r3.mjs --check
+	python3 replication/scripts/validate-remediation-r3.py
+
+generar-ejemplos-r4:
+	node libro-cobria/generate-practical-examples.mjs
+	node replication/scripts/generate-pattern-catalog.mjs
+
+verificar-r4: generar-ejemplos-r4
+	npm test --prefix replication/examples/patterns-r4
+	python3 -m unittest discover -s replication/examples/patterns-r4/multilang/python -p 'test_*.py'
+	java_dir=$$(mktemp -d /tmp/cobria-r4-java.XXXXXX); test -n "$$java_dir"; javac -d "$$java_dir" replication/examples/patterns-r4/multilang/java/ProcesamientoIdempotente.java; java -cp "$$java_dir" ProcesamientoIdempotente
+	cd replication/examples/patterns-r4/multilang/go && go test ./...
+	python3 replication/scripts/validate-remediation-r4.py
+
+verificar-r5: construir-editorial
+	python3 replication/scripts/validate-remediation-r5.py
+
+verificar-r6: sincronizar-editorial verificar-sitio
+	cd sitio && npm audit --audit-level=high
+	python3 replication/scripts/validate-remediation-r6.py
+
+analizar-r7:
+	cd replication && npm run statistics:r7
+
+verificar-r7: analizar-r7
+	python3 replication/scripts/validate-remediation-r7.py
+
+verificar-r8: sincronizar-editorial
+	node replication/scripts/sync-editorial.mjs --check
+	python3 replication/scripts/validate-remediation-r8.py
+
+construir-rc2:
+	python3 replication/scripts/build-remediation-r9.py
+
+verificar-r9:
+	python3 replication/scripts/validate-remediation-r9.py
+
+verificar-r9-publica: verificar-r9
+	python3 replication/scripts/audit-public-r9.py
 
 inventario-cierre:
 	node replication/scripts/generate-release-baseline.mjs
@@ -273,11 +348,9 @@ construir-articulo:
 	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/articulo articulo-cobria.tex
 	cp build/articulo/articulo-cobria.pdf output/pdf/COBRIA-articulo-cientifico-actualizado.pdf
 
-construir-editorial: construir-maestro construir-articulo
-	cd libro-cobria && node build-book.mjs && node export-pdf.mjs
-	mkdir -p build/especificacion
-	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/especificacion specification/COBRIA-ECOSISTEMA-1.0.tex
-	cp build/especificacion/COBRIA-ECOSISTEMA-1.0.pdf output/pdf/COBRIA-especificacion-ecosistema-1.0.pdf
+construir-editorial: generar-ejemplos-r4 construir-maestro construir-articulo
+	cd libro-cobria && npm run all
+	$(MAKE) construir-especificacion
 	python3 replication/scripts/set_pdf_metadata.py output/pdf/COBRIA-ecosistema-manual-completo.pdf "COBRIA: patrones, capas, datos y software verificable" "Libro pedagógico de la propuesta independiente COBRIA"
 	python3 replication/scripts/set_pdf_metadata.py output/pdf/COBRIA-cuaderno-de-trabajo.pdf "COBRIA: cuaderno de trabajo" "Laboratorios y práctica guiada del Ecosistema COBRIA"
 	python3 replication/scripts/set_pdf_metadata.py output/pdf/COBRIA-anexo-tecnico.pdf "COBRIA: anexo técnico" "Trazabilidad del programa de investigación COBRIA"

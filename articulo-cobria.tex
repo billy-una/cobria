@@ -9,6 +9,7 @@
 \usepackage{amsmath,booktabs,tabularx,array,float,enumitem}
 \usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \input{editorial/generated/identity.tex}
+\input{editorial/generated/evidence-r7.tex}
 \usepackage{hyperref}\hypersetup{hidelinks,pdftitle={Contratos reconstruibles con ámbito explícito para sistemas NoSQL documentales},pdfauthor={\ifnum\blindreview=1 Autor anonimizado\else\COBRIAAutor\fi},pdfsubject={Artículo científico de la propuesta independiente COBRIA},pdfkeywords={COBRIA, NoSQL documental, ámbito, reconstrucción, procedencia}}
 \usepackage[backend=biber,style=apa,sorting=nyt,maxcitenames=2]{biblatex}
 \addbibresource{referencias.bib}
@@ -29,13 +30,16 @@ transformación versionada, ámbito obligatorio, criterio de equivalencia, polí
 frescura y procedimiento de reconstrucción. La propuesta se examina mediante ciencia
 del diseño en tres perfiles documentales anonimizados y un protocolo de pruebas para
 reconstrucción, idempotencia, evolución, recuperación autorizada y productos de datos.
-La evidencia incluye una réplica histórica de 270 corridas sobre MongoDB 8.0,
-CouchDB 3.4 y OpenSearch 2.19.3, además de una repetición preliminar del arnés corregido
-sobre MongoDB y CouchDB. Las 270 corridas se conservan como evidencia histórica porque
-emplearon un oráculo posteriormente fortalecido; no se presentan como certificación
-vigente. El resultado principal es una especificación neutral, un conjunto instalable
-de conformidad y una agenda empírica reproducible para decidir cuándo una proyección
-aporta valor sin convertirse en una segunda fuente de verdad.
+La evaluación confirmatoria interna R7 reúne \COBRIARSevenObservations{} observaciones
+en MongoDB \COBRIARSevenMongoVersion, CouchDB \COBRIARSevenCouchVersion{} y OpenSearch
+\COBRIARSevenOpenSearchVersion, con tres escalas y \COBRIARSevenRunsPerCell{} corridas
+por celda. Todos los registros superaron los contratos funcionales P1, P2, R1, S1 y A1.
+La comparación pareada de lectura fue concluyente y favorable a la proyección en ocho
+de nueve celdas; OpenSearch con $n=100$ fue no concluyente. También se publican
+\COBRIARSevenAlternatives{} observaciones de una microcomparación algorítmica de siete
+estrategias, que no representa rendimiento distribuido. El resultado principal es una
+especificación neutral, un conjunto instalable de conformidad y evidencia reproducible
+para decidir cuándo una proyección aporta valor sin convertirse en otra autoridad.
 \end{abstract}
 
 \noindent\textbf{Palabras clave:} NoSQL documental; datos canónicos; proyecciones
@@ -164,8 +168,9 @@ corrida completa es la unidad inferencial.
 
 Las hipótesis son: HN1, reconstrucción equivalente; HN2, cero cruces de ámbito; HN3,
 idempotencia y revisión; HN4, reproducción de productos analíticos; y HN5, beneficio de
-lectura suficiente para pagar mantenimiento. HN5 permanece abierta hasta ejecutar una
-réplica multiescala en motores documentales.
+lectura suficiente para pagar mantenimiento. R7 evalúa estas hipótesis en un nodo por
+motor; la transferencia a otros equipos, topologías y servicios administrados permanece
+abierta.
 
 \section{Protocolo experimental NoSQL}
 
@@ -193,15 +198,28 @@ Las pruebas disponibles verifican reglas de acceso, roles, aislamiento, ciclos d
 idempotencia y reconstrucción en rutas concretas. Una observación longitudinal también
 muestra reducción de accesos directos desde presentación hacia la capa documental.
 
-La réplica distribuida histórica conservó 270 corridas: tres motores, tres escalas y
-treinta repeticiones por celda. Incluyó MongoDB 8.0, CouchDB 3.4 y OpenSearch 2.19.3.
-Todas las celdas superaron P1, P2, R1, S1 y A1 bajo el oráculo utilizado entonces, sin
-recuperación cruzada de documentos entre ámbitos. Una auditoría posterior fortaleció
-el oráculo; por ello, esas corridas describen comportamiento histórico y no conformidad
-vigente. Una repetición preliminar con el arnés corregido completó casos pequeños en
-MongoDB y CouchDB. OpenSearch 3.2.0 alcanzó estado saludable, pero falló durante la carga
-bajo emulación; el incidente se conserva como incompatibilidad de plataforma y no como
-resultado de COBRIA.
+R7 completó \COBRIARSevenObservations{} observaciones confirmatorias internas: tres
+motores, tres escalas y \COBRIARSevenRunsPerCell{} repeticiones por celda. MongoDB
+\COBRIARSevenMongoVersion{} y CouchDB \COBRIARSevenCouchVersion{} se ejecutaron en
+contenedores amd64; OpenSearch \COBRIARSevenOpenSearchVersion{} se ejecutó de forma
+nativa en arm64. Las 90 observaciones de cada motor superaron P1, P2, R1, S1 y A1,
+incluidos equivalencia de reconstrucción, idempotencia, rechazo sin ámbito y cero
+documentos cruzados. Las huellas SHA-256 de los eventos crudos y los manifiestos de
+entorno se publican junto con el análisis. El conjunto histórico anterior permanece
+archivado, pero no sostiene las conclusiones actuales.
+
+\begin{table}[H]\centering\small
+\caption{Comparación pareada de lectura en R7. Una razón menor que uno favorece la
+proyección; la diferencia es proyección menos lectura canónica.}
+\begin{tabular}{lrrrrr}\toprule
+Motor & $n$ & razón mediana & diferencia media (ms) & $d_z$ & $p$ de Holm\\\midrule
+\COBRIARSevenTableRows
+\bottomrule\end{tabular}
+\end{table}
+
+En ocho celdas la proyección fue más rápida con ajuste de Holm. OpenSearch con $n=100$
+produjo una diferencia media de 0,020 ms, $d_z=0,002$ y $p_{Holm}=0,993$: el resultado
+es no concluyente y se conserva como resultado negativo, no como excepción editorial.
 
 Como comparación complementaria, un experimento algorítmico controlado contrasta siete
 estrategias: consulta del documento, índice nativo, vista materializada, CQRS,
@@ -349,9 +367,9 @@ incompleto, pérdida de equivalencia previa a la medición, interferencia extern
 o fallo del arnés. Los datos descartados se conservan fuera del conjunto inferencial.
 
 La revisión independiente examinará equivalencia de configuraciones, unidad inferencial,
-exclusiones y correspondencia entre evidencia y afirmaciones. Las cifras confirmatorias
-futuras se incorporarán solo después de repetir las celdas distribuidas con el arnés
-corregido y reproducir las salidas desde el depósito.
+exclusiones y correspondencia entre evidencia y afirmaciones. R7 ya reproduce sus tablas
+desde eventos crudos mediante un análisis congelado. Continúan pendientes una réplica
+externa independiente, un estudio de transferencia y el doble cribado bibliográfico.
 
 \section{Discusión}
 
@@ -380,12 +398,13 @@ autoridad rastreable, ámbito, versión, equivalencia y reconstrucción. Su apor
 inventar repositorios, eventos o proyecciones, sino integrarlos en una especificación
 verificable que alcanza productos analíticos y de inteligencia artificial.
 
-La evidencia actual permite afirmar aplicabilidad y comprobación de contratos en rutas
-concretas, junto con una réplica histórica distribuida claramente delimitada. La
-afirmación cuantitativa fuerte permanece abierta hasta repetir P1--A1 con el oráculo
-corregido, ejecutar OpenSearch 3.2.0 en una plataforma compatible y obtener réplica
-independiente. Esta delimitación transforma una intuición arquitectónica en un programa
-científico refutable.
+La evidencia actual permite afirmar que la implementación evaluada cumplió los contratos
+en \COBRIARSevenObservations{} observaciones internas y que la proyección redujo el tiempo
+de lectura en ocho de nueve celdas bajo las configuraciones registradas. No permite
+afirmar superioridad arquitectónica universal: OpenSearch con $n=100$ fue no concluyente,
+la microcomparación de alternativas ocurre en un único proceso y falta reproducción por
+un equipo externo. Esta delimitación transforma una intuición arquitectónica en un
+programa científico refutable sin ocultar costos ni resultados adversos.
 
 \printbibliography
 \end{document}

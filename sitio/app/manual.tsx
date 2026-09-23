@@ -448,11 +448,7 @@ export function ManualPage({ kind }: { kind: keyof typeof content }) {
         <Link className="brand" href="/">
           COBRIA <span>guía de software</span>
         </Link>
-        <nav aria-label="Navegación principal">
-          <Link href="/">Inicio</Link>
-          <a href="/patrones-diseno">Catálogo</a>
-          <a href="/recursos">Recursos</a>
-        </nav>
+        <nav aria-label="Navegación principal"><Link href="/">Inicio</Link><Link href="/fundamentos">Guía</Link><Link href="/explorar">Patrones</Link><Link href="/mapa">Mapa</Link><Link href="/laboratorio">Laboratorio</Link><Link href="/recursos">Recursos</Link></nav>
       </header>
       <div className="manual-shell">
         <aside aria-label="Índice del manual">
@@ -498,7 +494,7 @@ export function ManualPage({ kind }: { kind: keyof typeof content }) {
       <footer>
         <b>COBRIA</b>
         <span>Billy Jak Cordero Porras · Coto Brus, Costa Rica</span>
-        <a href="/recursos">Documentos</a>
+        <nav aria-label="Enlaces editoriales"><a href="/historia">Historia</a><a href="/privacidad">Privacidad y uso</a></nav>
       </footer>
     </main>
   );

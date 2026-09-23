@@ -12,12 +12,15 @@ PDF = ROOT / "output" / "pdf"
 PUBLIC = ROOT / "sitio" / "public"
 
 EXPECTED = {
-    "COBRIA-ecosistema-manual-completo.pdf": (180, 250, "COBRIA: patrones, capas, datos y software verificable"),
+    # R5 sustituyó seis páginas repetitivas por patrón por una secuencia de tres
+    # páginas y nueve aperturas de familia; la edición visualmente revisada tiene
+    # 162 páginas y debe permanecer dentro de este intervalo compacto.
+    "COBRIA-ecosistema-manual-completo.pdf": (150, 180, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),
     "COBRIA-documento-maestro-ecosistema.pdf": (150, 240, "COBRIA: diseño y evaluación"),
-    "COBRIA-especificacion-ecosistema-1.0.pdf": (2, 20, "COBRIA Ecosistema 1.0"),
+    "COBRIA-especificacion-ecosistema-1.0.pdf": (20, 60, "COBRIA Ecosistema 1.0"),
 }
 
 DOWNLOADS = {

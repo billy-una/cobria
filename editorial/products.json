@@ -1,7 +1,8 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.0-rc2",
+  "status": "candidate-non-stable",
   "products": [
-    {"id": "specification", "authority": "normative", "source": "specification/", "build": "make construir-editorial", "output": "output/pdf/COBRIA-especificacion-ecosistema-1.0.pdf"},
+    {"id": "specification", "authority": "normative", "source": "specification/", "build": "make construir-especificacion", "output": "output/pdf/COBRIA-especificacion-ecosistema-1.0.pdf"},
     {"id": "article", "authority": "scientific-summary", "source": "articulo-cobria.tex", "build": "make construir-articulo", "output": "output/pdf/COBRIA-articulo-cientifico-actualizado.pdf"},
     {"id": "master", "authority": "scientific-development", "source": "main.tex", "build": "make construir-maestro", "output": "output/pdf/COBRIA-documento-maestro-ecosistema.pdf"},
     {"id": "book", "authority": "pedagogical", "source": "libro-cobria/build-book.mjs", "build": "cd libro-cobria && node build-book.mjs", "output": "output/pdf/COBRIA-ecosistema-manual-completo.pdf"},

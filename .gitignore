@@ -7,6 +7,7 @@ output/release/**
 output/review/**
 libro-cobria/output/*.pdf
 replication/node_modules/
+libro-cobria/node_modules/
 sitio/node_modules/
 sitio/.next/
 sitio/.vinext/
@@ -14,6 +15,7 @@ sitio/.wrangler/
 sitio/dist/
 sitio/.env*
 replication/**/test.db
+replication/examples/patterns-r4/dist/
 .DS_Store
 *.aux
 *.bbl

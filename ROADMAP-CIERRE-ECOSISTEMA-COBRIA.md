@@ -6,6 +6,11 @@
 **Autor y responsable editorial:** Billy Jak Cordero Porras  
 **Repositorio canónico:** <https://github.com/billy-una/cobria>
 
+> **Plan operativo vigente:** los hallazgos de la auditoría de publicación y su orden de
+> remediación se gestionan en [`ROADMAP-REMEDIACION-PUBLICA-1.0.md`](ROADMAP-REMEDIACION-PUBLICA-1.0.md).
+> Este documento conserva la arquitectura objetivo del ecosistema; el plan operativo
+> determina qué debe cerrarse antes de publicar una candidata nueva o una versión estable.
+
 ## 1. Resultado final buscado
 
 COBRIA debe terminar como un **ecosistema abierto de patrones, manuales, contratos,

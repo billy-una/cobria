@@ -6,6 +6,8 @@ Copyright 2026 Billy Jak Cordero Porras.
 
 El código fuente propio de este repositorio se ofrece bajo la licencia Apache License 2.0:
 <https://www.apache.org/licenses/LICENSE-2.0> (`SPDX-License-Identifier: Apache-2.0`).
+El archivo raíz `LICENSE` actúa como mapa legible por plataformas para esta distribución
+multilicencia.
 
 ## Documentación y contenido pedagógico
 
@@ -28,3 +30,7 @@ distribución pública hasta que sea reemplazado o autorizado.
 
 COBRIA es una composición y formalización de ideas existentes; la licencia permite usar
 la obra, pero no constituye garantía de novedad, idoneidad, seguridad ni asesoría legal.
+
+La atribución y procedencia verificable de recursos se mantiene en `PROVENANCE.md` y
+`editorial/provenance.json`. Los artefactos históricos no son descargas canónicas aunque
+se conserven para auditoría.

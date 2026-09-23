@@ -1,7 +1,17 @@
-import { chromium } from '/Users/billitas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
 import path from 'node:path';
 import http from 'node:http';
 import fs from 'node:fs/promises';
+
+let chromium;
+try {
+  ({ chromium } = await import('playwright'));
+} catch (error) {
+  try {
+    ({ chromium } = await import('/Users/billitas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'));
+  } catch {
+    throw new Error('Playwright no está instalado. Ejecute `npm ci` dentro de libro-cobria.', { cause: error });
+  }
+}
 
 const root = import.meta.dirname;
 const assetCache = new Map();
@@ -26,7 +36,14 @@ const server = http.createServer(async (request, response) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const address = server.address();
 
-const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, timeout: 30000, args: ['--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--allow-file-access-from-files'] });
+const launchOptions = { headless: true, timeout: 30000, args: ['--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--allow-file-access-from-files'] };
+const browserOverride = process.env.COBRIA_BROWSER_BIN;
+const macChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+if (browserOverride) launchOptions.executablePath = browserOverride;
+else {
+  try { await fs.access(macChrome); launchOptions.executablePath = macChrome; } catch {}
+}
+const browser = await chromium.launch(launchOptions);
 const outputDirectory = path.resolve(import.meta.dirname, '..', 'output', 'pdf');
 await fs.mkdir(outputDirectory, { recursive: true });
 for (const [source, output] of [

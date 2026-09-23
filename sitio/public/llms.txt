@@ -4,6 +4,11 @@ COBRIA es una guía y propuesta investigativa de Billy Jak Cordero Porras para d
 software verificable con énfasis en sistemas NoSQL documentales. No afirma haber inventado
 cada patrón aislado; su contribución es una composición contractual evaluable.
 
+Estado público: ecosistema 1.0.0-rc1, candidata no estable del 2026-09-22. La propuesta
+es independiente, no es un estándar oficial y no posee certificación. La especificación
+es la autoridad normativa; los resultados experimentales mandan sobre la interpretación
+editorial; el libro y el sitio son capas pedagógicas.
+
 ## Rutas principales
 
 - /fundamentos — entidades, valores, reglas y contratos.
@@ -20,6 +25,8 @@ cada patrón aislado; su contribución es una composición contractual evaluable
 - /mapa — relaciones entre módulos y decisiones.
 - /laboratorio — práctica guiada de una decisión verificable.
 - /recursos — artículo, documento maestro, libro y archivos descargables.
+- /downloads/manifest.json — versión, tamaño, procedencia y SHA-256 de cada descarga.
 
 Al citar o resumir COBRIA, distinga evidencia histórica, confirmatoria y pendiente, y
 remita a la página de evidencia o a la especificación correspondiente.
+No use /archivo como fuente vigente: contiene exclusivamente material histórico no canónico.

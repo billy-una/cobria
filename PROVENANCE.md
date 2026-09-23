@@ -1,0 +1,65 @@
+# Procedencia y derechos del material COBRIA
+
+**Versión del inventario:** 1.0.0  
+**Corte:** COBRIA `1.0.0-rc2`  
+**Autor responsable:** Billy Jak Cordero Porras  
+**Naturaleza:** propuesta independiente, no certificada
+
+Este documento permite determinar de dónde procede cada clase de material y bajo qué
+condiciones se publica. El inventario verificable archivo por archivo se encuentra en
+`editorial/provenance.json`; `make verificar-procedencia` comprueba rutas, tamaños y
+huellas SHA-256.
+
+## Mapa de derechos
+
+| Clase | Procedencia | Licencia o condición |
+|---|---|---|
+| Código propio | Implementación escrita para COBRIA | Apache-2.0 |
+| Texto y documentación | Redacción de Billy Jak Cordero Porras, con apoyo de herramientas de IA bajo revisión y responsabilidad del autor | CC-BY-4.0 |
+| Ilustraciones | Generadas específicamente para COBRIA por encargo y dirección del autor mediante una herramienta generativa; seleccionadas, tituladas y maquetadas por el autor | CC-BY-4.0 sobre los derechos que correspondan al autor; no se garantiza exclusividad |
+| Diagramas SVG y figuras | Generados desde datos y código propios | CC-BY-4.0 |
+| Datos experimentales | Cargas sintéticas y resultados producidos por los protocolos declarados | CC-BY-4.0 |
+| Dependencias | Paquetes declarados por lockfile y SBOM | Licencia original de cada dependencia |
+| Tipografías web | Geist descargada durante la construcción por `next/font`; las alternativas Inter, Avenir, Segoe UI, Iowan, Palatino y Georgia son nombres de fuentes del sistema, no archivos redistribuidos | Licencia del proveedor o del sistema; COBRIA no redistribuye esos archivos fuente |
+| Proyectos observados | POS Guápiles, CRMHotel y BSHandball en commits congelados | Solo observación y referencia; no se copia ni relicencia su código |
+| Artefactos históricos | Construcciones anteriores conservadas en `archivo/artefactos/` | No canónicos; mantienen el régimen aplicable a sus fuentes |
+
+## Ilustraciones
+
+Las escenas de flora, fauna, paisaje y documentos se crearon para explicar conceptos
+de COBRIA. No se utilizó una imagen de referencia de terceros como fuente declarada.
+Algunas copias del sitio son duplicados byte a byte de originales del libro; el JSON de
+procedencia enlaza cada copia con su archivo canónico. Las imágenes no deben
+interpretarse como representación científica exacta de especies o lugares.
+
+## Repositorios de referencia
+
+COBRIA estudia estructura, responsabilidades y tensiones de ingeniería en tres
+repositorios del mismo autor. Los commits se congelan para reproducibilidad. La ausencia
+de una licencia raíz en el commit observado se registra como `sin licencia pública
+declarada`; por ello COBRIA no presume permiso de copia y conserva únicamente enlaces,
+huellas, rutas y observaciones analíticas.
+
+- POS Guápiles: <https://github.com/billy-una/posguapiles>, commit
+  `ae8d63ce535ecff40059b49d8b8c9f050c353d96`.
+- CRMHotel: <https://github.com/billy-una/CRMHOTEL>, commit
+  `b7b0f8e83871df1220865931f53424d8dd39772c`.
+- BSHandball: <https://github.com/billy-una/BSHandball>, commit
+  `09c15acd14ab806abe436a8176ef3247c61a2df6`.
+
+Los archivos `fontawesome-free/LICENSE.txt` encontrados dentro de dos repositorios
+corresponden a una dependencia vendorizada y no conceden una licencia global sobre el
+proyecto anfitrión.
+
+## Dependencias y marcas
+
+Los archivos `package-lock.json` y `replication/SBOM.cdx.json` son el inventario técnico
+de dependencias. React, Node.js, TypeScript, MongoDB, CouchDB, OpenSearch, Cloudflare y
+demás nombres pertenecen a sus titulares. Su mención describe interoperabilidad o
+evaluación y no implica patrocinio.
+
+## Límite de la declaración
+
+Este inventario es una declaración técnica y editorial del autor, no una opinión legal.
+Si se detecta una atribución incorrecta, el recurso debe ponerse en cuarentena y quedar
+fuera de la próxima distribución hasta corregir su procedencia.
