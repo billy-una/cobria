@@ -339,12 +339,12 @@ verificar-sitio:
 	cd sitio && npm test
 
 construir-maestro:
-	mkdir -p build/maestro
+	mkdir -p build/maestro output/pdf
 	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/maestro main.tex
 	cp build/maestro/main.pdf output/pdf/COBRIA-documento-maestro-ecosistema.pdf
 
 construir-articulo:
-	mkdir -p build/articulo
+	mkdir -p build/articulo output/pdf
 	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/articulo articulo-cobria.tex
 	cp build/articulo/articulo-cobria.pdf output/pdf/COBRIA-articulo-cientifico-actualizado.pdf
 
