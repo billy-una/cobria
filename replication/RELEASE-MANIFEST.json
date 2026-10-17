@@ -1278,8 +1278,8 @@
     },
     {
       "path": "scripts/build-remediation-r9.py",
-      "bytes": 11368,
-      "sha256": "f00ea55fe04a8cf77ba762de4087029024bf522d0ceddd113f6e9dc7db0e2e5d"
+      "bytes": 12434,
+      "sha256": "10861b052c785c96805422731aecb4e3773bb3da0bfe5651424d5e06b7d9f3e2"
     },
     {
       "path": "scripts/capture-delivery-evidence.py",
@@ -1303,8 +1303,8 @@
     },
     {
       "path": "scripts/frozen_project.py",
-      "bytes": 1313,
-      "sha256": "2a06b74150ed9daa53e5bb51de07dad140d490ad4fdc21d5a89a0ddcc0bbcdaf"
+      "bytes": 1653,
+      "sha256": "6186a873b6869478d64d3c3d85d87dcc471c810620f35545ce9da18b6f9320ee"
     },
     {
       "path": "scripts/generate-agent-context.mjs",

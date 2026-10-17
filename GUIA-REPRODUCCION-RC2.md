@@ -7,6 +7,28 @@
 - Chromium para Playwright y al menos 10 GB libres;
 - sistema Unix compatible con `make`.
 
+Las fases de adopción 21–25 necesitan además acceso a los repositorios de referencia
+y a los commits congelados en sus manifiestos. No están incluidos en el ZIP COBRIA.
+Si GitHub exige autenticación, una copia de COBRIA por sí sola no reproduce esas fases.
+Puede proporcionar copias locales sin incorporar credenciales ni código privado al
+paquete:
+
+```sh
+python3 replication/scripts/build-remediation-r9.py \
+  --reference-root /ruta/a/proyectos \
+  --output output/release/rc2-mi-ejecucion
+python3 replication/scripts/validate-remediation-r9.py \
+  --output output/release/rc2-mi-ejecucion
+```
+
+La carpeta de referencias contiene `POSGUAPILES-1`, `CRMHOTEL_NUEVO` y `BSHandball`,
+cada uno con su historia Git necesaria. También puede exportar `COBRIA_REFERENCE_ROOT`
+al ejecutar las verificaciones directamente. Los validadores materializan la revisión
+congelada y verifican sus resultados; no ejecutan código de esos proyectos.
+El informe registra esta dependencia como `referenceInputs`. Una doble construcción
+con referencias locales no demuestra reproducción pública autónoma ni réplica externa.
+R9 rechaza destinos ya existentes para no borrar candidatas anteriores.
+
 ## Construcción desde un clon limpio
 
 ```sh

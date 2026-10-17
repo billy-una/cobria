@@ -8,10 +8,17 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
+import os
 
 
 @contextmanager
 def frozen_project(local: Path, repository: str, revision: str):
+    configured = os.environ.get("COBRIA_REFERENCE_ROOT")
+    if configured and not (local.is_dir() and (local / ".git").exists()):
+        root = Path(configured).expanduser().resolve(strict=True)
+        candidate = root / local.name
+        if candidate.is_dir() and (candidate / ".git").exists():
+            local = candidate
     if local.is_dir() and (local / ".git").exists():
         yield local
         return

@@ -153,7 +153,7 @@ def finalize_stage(stage: Path, commit: str, comparison: dict[str, object] | Non
     return manifest
 
 
-def build_once(repository: Path, destination: Path, commit: str, epoch: str) -> dict[str, object]:
+def build_once(repository: Path, destination: Path, commit: str, epoch: str, reference_root: Path | None = None) -> dict[str, object]:
     destination.mkdir(parents=True, exist_ok=True)
     clone = destination / "clone"
     stage = destination / NAME
@@ -164,6 +164,8 @@ def build_once(repository: Path, destination: Path, commit: str, epoch: str) -> 
 
     environment = os.environ.copy()
     environment.update({"SOURCE_DATE_EPOCH": epoch, "TZ": "UTC", "LC_ALL": "C.UTF-8", "LANG": "C.UTF-8"})
+    if reference_root is not None:
+        environment["COBRIA_REFERENCE_ROOT"] = str(reference_root)
     for package in ("replication", "sitio", "libro-cobria"):
         run(["npm", "ci", "--no-audit", "--no-fund", "--prefix", package], clone, environment)
     run(["npx", "playwright", "install", "chromium"], clone / "libro-cobria", environment)
@@ -229,7 +231,11 @@ def compare(first: dict[str, object], second: dict[str, object]) -> dict[str, ob
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default=str(ROOT / "output" / "release" / TAG))
+    parser.add_argument("--reference-root", help="carpeta local con los repositorios de referencia; no se incluyen en el paquete")
     args = parser.parse_args()
+    reference_root = Path(args.reference_root).resolve(strict=True) if args.reference_root else None
+    if reference_root is not None and not reference_root.is_dir():
+        raise SystemExit("la carpeta de referencias no es un directorio")
     output = Path(args.output).resolve()
     allowed = (ROOT / "output" / "release").resolve()
     if output == allowed or allowed not in output.parents:
@@ -245,9 +251,16 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory(prefix="cobria-r9-") as temporary:
         temp = Path(temporary)
-        first = build_once(ROOT, temp / "build-a", commit, epoch)
-        second = build_once(ROOT, temp / "build-b", commit, epoch)
+        first = build_once(ROOT, temp / "build-a", commit, epoch, reference_root)
+        second = build_once(ROOT, temp / "build-b", commit, epoch, reference_root)
         report = compare(first, second)
+        report["referenceInputs"] = {
+            "mode": "explicit-local-repositories" if reference_root else "declared-remote-or-sibling",
+            "repositories": ["POSGUAPILES-1", "CRMHOTEL_NUEVO", "BSHandball"],
+            "includedInArchive": False,
+            "publicStandaloneReproduction": False,
+            "note": "Las fases 21–25 requieren acceso a los repositorios y commits congelados en specification; no se omiten estas pruebas.",
+        }
         if report["decision"] != "pass":
             raise SystemExit(json.dumps(report, ensure_ascii=False, indent=2))
         shutil.copytree(temp / "build-a" / NAME, output / NAME)
@@ -264,6 +277,7 @@ def main() -> None:
             "sha256": digest(archive),
             "automaticBlockers": [],
             "humanPublicationPending": True,
+            "referenceInputs": report["referenceInputs"],
         }
         (output / "BUILD-SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(summary, ensure_ascii=False, indent=2))
