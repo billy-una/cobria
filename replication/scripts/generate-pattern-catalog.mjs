@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { decisiones } from "../../editorial/pattern-decisions.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const source = JSON.parse(await readFile(path.join(root, "sitio/public/catalogo.json"), "utf8"));
@@ -27,6 +28,8 @@ function firstSentence(text) {
 const names = new Set(source.items.map((item) => item.nombre));
 const items = source.items.map((item) => {
   const example = byId.get(item.id);
+  const decision = decisiones.find(entry => entry.id === item.id);
+  if (!decision || !example?.pruebaPositiva || !example?.pruebaNegativa) throw new Error(`Patrón ${item.id} incompleto`);
   const relations = item.relaciones.filter((name) => names.has(name)).map((name) => ({ type: "complementa", target: name }));
   return {
     id: item.id,
@@ -35,6 +38,8 @@ const items = source.items.map((item) => {
     familia: item.familia,
     tipo: item.tipo,
     estado: "documentado",
+    decision,
+    autoridad: "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
     resumen: item.proposito,
     problema: item.problema,
     contexto: item.aplicacion,

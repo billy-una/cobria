@@ -191,6 +191,15 @@ verificar-cierre-0-1: inventario-cierre
 verificar-cierre-2-3:
 	python3 replication/scripts/validate-closure-phase23.py
 
+.PHONY: verificar-c4
+verificar: verificar-c4
+
+verificar-c4: generar-ejemplos-r4 generar-catalogo-patrones
+	node libro-cobria/build-book.mjs
+	node sitio/scripts/generate-search-pages.mjs
+	npm test --prefix replication/examples/patterns-r4
+	node --test replication/tests/c4-patterns.test.mjs
+
 generar-catalogo-patrones:
 	node replication/scripts/generate-pattern-catalog.mjs
 

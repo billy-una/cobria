@@ -1373,8 +1373,8 @@
     },
     {
       "path": "scripts/generate-pattern-catalog.mjs",
-      "bytes": 4574,
-      "sha256": "6a386559dab0d9d4b45f6c324d130b7d146e06992f6bc94bbb1abd7a9d6bf25b"
+      "bytes": 4937,
+      "sha256": "1eb2c9c72dcf08f056978532b96fc0b55f76bc380347600e6f59f0f8adca6994"
     },
     {
       "path": "scripts/generate-phase11-manifests.py",
@@ -2025,6 +2025,11 @@
       "path": "tests/c3-architecture.test.mjs",
       "bytes": 4080,
       "sha256": "940b08e1b213f33ed314753333ec323475c474ff5dce97fdc906cb5581c272e5"
+    },
+    {
+      "path": "tests/c4-patterns.test.mjs",
+      "bytes": 2678,
+      "sha256": "3fb9726579398cc0de453e0022a740d37c30f1acd326caad8b0f625ad9507857"
     },
     {
       "path": "tests/conformance.test.mjs",

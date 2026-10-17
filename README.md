@@ -96,6 +96,10 @@ incluirse desde `main.tex`.
 ## Compilación
 
 Para aprender desde cero, empieza por [Tu primer proyecto](manuales/26-primer-proyecto-paso-a-paso.md).
+
+Para elegir un mecanismo sin confundir ejemplos con requisitos, consulta
+[Core y patrones en la práctica](manuales/29-core-y-patrones-en-la-practica.md).
+Cada patrón dispone de alternativa, costo, caso adverso y límite de demostración.
 Solo necesita Node y npm; no requiere instalar bases de datos ni las herramientas
 editoriales. `make verificar-c1` comprueba la ruta inicial en una copia nueva y
 distingue su ejecución local de una prueba con lectores reales.

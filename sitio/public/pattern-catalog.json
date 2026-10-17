@@ -23,6 +23,13 @@
       "familia": "Modelado documental",
       "tipo": "Contrato compuesto",
       "estado": "documentado",
+      "decision": {
+        "id": 1,
+        "alternativa": "Una entidad sencilla sin derivados",
+        "criterio": "Validar una sola colección antes de añadir repositorios.",
+        "limite": "El objeto congelado no demuestra autoridad distribuida."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Definir una representación autoritativa mínima y estable para la identidad y las reglas de una entidad.",
       "problema": "Cuando varias pantallas, índices o integraciones escriben su propia versión de un hecho, ninguna copia puede explicar cuál manda. Una corrección se convierte en una reconciliación manual.",
       "contexto": "Úselo cuando hay reglas, múltiples consumidores o copias optimizadas. Evítelo como capa ceremonial en un CRUD pequeño. Empiece inventariando qué escritura posee autoridad y elimine rutas paralelas.",
@@ -137,6 +144,13 @@
       "familia": "Modelado documental",
       "tipo": "Adaptación COBRIA",
       "estado": "documentado",
+      "decision": {
+        "id": 2,
+        "alternativa": "Una fecha de registro sin reconstrucción histórica",
+        "criterio": "Guardar un único tiempo cuando la pregunta no requiere dos.",
+        "limite": "El orden temporal del ejemplo no demuestra relojes sincronizados."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Separar cuándo un hecho fue válido de cuándo el sistema lo conoció o registró.",
       "problema": "Un único campo de fecha no permite reconstruir qué se sabía en un momento ni corregir eventos tardíos sin reescribir historia.",
       "contexto": "Úselo para eventos, tarifas, estados, auditoría y entrenamiento temporal. Puede omitirse cuando el tiempo carece de significado de dominio. Defina primero las preguntas temporales que deben responderse.",
@@ -247,6 +261,13 @@
       "familia": "Seguridad por ámbito",
       "tipo": "Patrón adaptado",
       "estado": "documentado",
+      "decision": {
+        "id": 3,
+        "alternativa": "Colecciones separadas con autorización explícita",
+        "criterio": "Elegir la partición tras verificar todas las rutas de acceso.",
+        "limite": "Comparar ámbitos no autentica al solicitante."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Encapsular persistencia y hacer obligatorio el límite organizacional en cada operación.",
       "problema": "Un filtro de organización añadido al final puede olvidarse. Cachés, consultas auxiliares o tareas administrativas terminan mezclando datos.",
       "contexto": "Úselo en sistemas multiinquilino o con fronteras de privacidad. No confíe únicamente en convenciones. Migre primero lecturas, luego escrituras y finalmente tareas de fondo.",
@@ -368,6 +389,13 @@
       "familia": "Catálogos y vocabularios",
       "tipo": "Contrato",
       "estado": "documentado",
+      "decision": {
+        "id": 4,
+        "alternativa": "Enumeración fija sin cambios de significado",
+        "criterio": "Usarla si no se necesita interpretar ediciones anteriores.",
+        "limite": "Resolver una edición no prueba su conservación histórica."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Gobernar vocabularios de dominio sin incrustar significados cambiantes en código o datos derivados.",
       "problema": "Un código como “A” cambia de significado, desaparece o llega desde una versión antigua; las proyecciones mezclan interpretaciones.",
       "contexto": "Úselo cuando categorías afectan reglas, analítica o interoperabilidad. Evite convertir toda constante local en catálogo remoto. Defina cuarentena o migración para desconocidos.",
@@ -490,6 +518,13 @@
       "familia": "Proyecciones de lectura",
       "tipo": "Patrón adaptado",
       "estado": "documentado",
+      "decision": {
+        "id": 5,
+        "alternativa": "Consulta directa con índice nativo",
+        "criterio": "Preferirla mientras cumpla latencia y frescura medidas.",
+        "limite": "El conteo local no demuestra actualización automática."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Mantener una representación derivada diseñada para una consulta concreta sin crear una nueva autoridad.",
       "problema": "El modelo de escritura contiene más campos, relaciones o particiones de las que una consulta necesita. Leerlo directamente consume tiempo y bytes.",
       "contexto": "Úsela después de medir una consulta y comparar un índice nativo. Evítela cuando la fuente ya responde dentro del objetivo o la frescura estricta no puede sostenerse.",
@@ -623,6 +658,13 @@
       "familia": "Proyecciones de lectura",
       "tipo": "Mecanismo",
       "estado": "documentado",
+      "decision": {
+        "id": 6,
+        "alternativa": "Selección de campos en el motor",
+        "criterio": "Usarla si cubre la consulta sin mantener otra copia.",
+        "limite": "Cubrir campos no sustituye autorización de campos sensibles."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Responder una consulta utilizando una representación estrecha que contiene exactamente filtros, orden y salida.",
       "problema": "Un índice encuentra filas, pero la consulta todavía debe visitar documentos o tablas anchas para completar la respuesta.",
       "contexto": "Úsela cuando la recuperación de filas anchas domina el costo. Evítela si duplica datos sensibles o cambia con demasiada frecuencia. Compare siempre contra B1.",
@@ -748,6 +790,13 @@
       "familia": "Reconstrucción",
       "tipo": "Contrato",
       "estado": "documentado",
+      "decision": {
+        "id": 7,
+        "alternativa": "Actualización incremental",
+        "criterio": "Elegirla si existe un historial completo y verificable.",
+        "limite": "Sumar fuentes no verifica un corte consistente ni equivalencia general."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Regenerar completamente una proyección desde fuentes y versiones declaradas.",
       "problema": "Sin una reconstrucción probada, la pérdida o corrupción obliga a reparar manualmente una copia que ya no es realmente descartable.",
       "contexto": "Impleméntela antes de optimizar la incremental. Ejecútela periódicamente y después de cambios de esquema. No publique una tabla parcialmente llena.",
@@ -877,6 +926,13 @@
       "familia": "Reconstrucción",
       "tipo": "Mecanismo",
       "estado": "documentado",
+      "decision": {
+        "id": 8,
+        "alternativa": "Reconstrucción total",
+        "criterio": "Preferirla si faltan cambios o el cursor no es confiable.",
+        "limite": "Un cursor numérico no demuestra entrega completa ni tolerancia a fallos."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Actualizar solo la fracción modificada manteniendo equivalencia con una reconstrucción total.",
       "problema": "Rehacer todo el conjunto por un cambio pequeño desperdicia recursos y amplía la ventana de obsolescencia.",
       "contexto": "Úsela cuando Δ N≪ N y descubrir cambios cuesta menos que reconstruir. Evítela si no existe registro confiable o si la transformación depende globalmente de todos los registros.",
@@ -1006,6 +1062,13 @@
       "familia": "Eventos y consistencia",
       "tipo": "Mecanismo",
       "estado": "documentado",
+      "decision": {
+        "id": 9,
+        "alternativa": "Lectura directa de la fuente",
+        "criterio": "Mantenerla si no hace falta publicar versiones derivadas.",
+        "limite": "Cambiar un valor en memoria no demuestra publicación atómica del motor."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Evitar que consumidores observen una proyección incompleta durante construcción o migración.",
       "problema": "Vaciar y llenar la representación activa expone faltantes, mezclas de esquema o resultados transitorios.",
       "contexto": "Úsela para reconstrucciones largas o cambios incompatibles. Puede simplificarse si el motor ofrece actualización atómica equivalente. Nunca elimine la versión anterior antes de verificar.",
@@ -1122,6 +1185,13 @@
       "familia": "Eventos y consistencia",
       "tipo": "Patrón de mensajería",
       "estado": "documentado",
+      "decision": {
+        "id": 10,
+        "alternativa": "Restricción única o registro de operaciones",
+        "criterio": "Comparar sus garantías ante duplicados y conflictos.",
+        "limite": "El mapa local no garantiza exactamente un efecto concurrente."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Garantizar que repetir la misma entrega no multiplique efectos.",
       "problema": "Las redes reintentan y las colas pueden entregar más de una vez. Una operación no protegida duplica reservas, saldos o filas derivadas.",
       "contexto": "Úselo en eventos, reintentos e importaciones. No confunda idempotencia con ignorar errores. Defina cuánto tiempo se conservan identificadores.",
@@ -1252,6 +1322,13 @@
       "familia": "Eventos y consistencia",
       "tipo": "Control de concurrencia",
       "estado": "documentado",
+      "decision": {
+        "id": 11,
+        "alternativa": "Transacción o escritura condicional nativa",
+        "criterio": "Usarla para comparar y actualizar en una operación indivisible.",
+        "limite": "La comparación local no demuestra exclusión bajo concurrencia."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Impedir que una actualización basada en estado antiguo sobrescriba conocimiento reciente.",
       "problema": "Dos procesos leen la misma revisión y guardan cambios incompatibles; el último oculta al primero.",
       "contexto": "Úselo cuando las colisiones sean posibles y un bloqueo largo resulte caro. Evite reintentar automáticamente reglas no conmutativas.",
@@ -1367,6 +1444,13 @@
       "familia": "Eventos y consistencia",
       "tipo": "Patrón de integración",
       "estado": "documentado",
+      "decision": {
+        "id": 12,
+        "alternativa": "Transacción nativa con bandeja de salida",
+        "criterio": "Comprobar que documento y evento se confirman juntos.",
+        "limite": "La bandera mismaTransaccion es una precondición simulada, no una transacción."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Publicar cambios sin perder la relación entre escritura canónica y evento de integración.",
       "problema": "Guardar datos y publicar un mensaje son dos operaciones; una puede tener éxito y la otra fallar.",
       "contexto": "Úsela cuando el almacén no comparte transacción con el corredor. No la convierta en una cola sin retención, observabilidad o reparación.",
@@ -1480,6 +1564,13 @@
       "familia": "Reconstrucción",
       "tipo": "Mecanismo",
       "estado": "documentado",
+      "decision": {
+        "id": 13,
+        "alternativa": "Reconstrucción total de la copia",
+        "criterio": "Preferirla si no se puede localizar la divergencia con certeza.",
+        "limite": "Comparar identificadores no demuestra igualdad del contenido."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Detectar diferencias entre fuente y proyección y recuperar equivalencia sin edición manual opaca.",
       "problema": "Una proyección puede corromperse aunque la actualización habitual parezca correcta. Sin verificador, el defecto se descubre mediante usuarios.",
       "contexto": "Úsela como prueba periódica y procedimiento de incidente. Evite modificar ambos lados para hacer coincidir cifras. La fuente debe estar definida antes de reparar.",
@@ -1606,6 +1697,13 @@
       "familia": "Analítica reproducible",
       "tipo": "Contrato analítico",
       "estado": "documentado",
+      "decision": {
+        "id": 14,
+        "alternativa": "Exportación puntual documentada",
+        "criterio": "Suficiente cuando no se promete repetición exacta.",
+        "limite": "Ordenar referencias no congela sus contenidos ni calcula huellas."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Poder regenerar un conjunto analítico con la misma selección, corte, vocabulario y transformación.",
       "problema": "Un archivo exportado sin contexto no explica qué registros faltan, qué versión utilizó ni cómo repetir un resultado.",
       "contexto": "Úselo para minería, entrenamiento, auditoría e informes. No publique datos personales por reproducibilidad; separe metadatos repetibles de contenido restringido.",
@@ -1732,6 +1830,13 @@
       "familia": "Analítica reproducible",
       "tipo": "Contrato de IA",
       "estado": "documentado",
+      "decision": {
+        "id": 15,
+        "alternativa": "Variable cruda sin transformación",
+        "criterio": "Preferirla si no existe una fórmula que mantener.",
+        "limite": "Una fórmula de ejemplo no valida un modelo predictivo."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Definir una variable de modelo como transformación gobernada, no como columna accidental.",
       "problema": "Entrenamiento e inferencia calculan valores similares con código, ventanas o catálogos diferentes.",
       "contexto": "Úsela cuando una variable se comparte o influye en decisiones. Evite crear un almacén complejo para experimentos desechables sin ruta de producción.",
@@ -1842,6 +1947,13 @@
       "familia": "IA con procedencia",
       "tipo": "Control de IA",
       "estado": "documentado",
+      "decision": {
+        "id": 16,
+        "alternativa": "Búsqueda documental sin generación",
+        "criterio": "Preferirla cuando bastan documentos autorizados.",
+        "limite": "Filtrar un corpus recibido no demuestra autorización previa de la recuperación."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Impedir que búsqueda semántica o recuperación aumentada crucen fronteras de autorización.",
       "problema": "Ordenar primero y filtrar después puede recuperar fragmentos prohibidos, contaminar contexto o revelar existencia.",
       "contexto": "Úsela en buscadores multiinquilino y asistentes. No trate metadatos de autorización como texto opcional. Pruebe consultas negativas e inyección.",
@@ -1977,6 +2089,13 @@
       "familia": "IA con procedencia",
       "tipo": "Control de IA",
       "estado": "documentado",
+      "decision": {
+        "id": 17,
+        "alternativa": "Flujo manual autorizado",
+        "criterio": "Preferirlo si no se justifica introducir un agente.",
+        "limite": "La aprobación booleana no autentica a la persona aprobadora."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Permitir que un agente ejecute casos de uso sin saltarse autorización, validación o confirmación.",
       "problema": "Un modelo que llama directamente bases o servicios internos convierte una inferencia incierta en efecto real.",
       "contexto": "Úsela solo con límites, registros y capacidad de revocación. Evite autonomía de alto riesgo basada únicamente en una instrucción textual.",
@@ -2102,6 +2221,13 @@
       "familia": "Gobernanza del ciclo de vida",
       "tipo": "Regla de decisión",
       "estado": "documentado",
+      "decision": {
+        "id": 18,
+        "alternativa": "Caso de uso único con comandos explícitos",
+        "criterio": "Suficiente si conserva autoridad y rechaza escrituras derivadas.",
+        "limite": "La función no aplica permisos del motor."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Decidir cuantitativamente si el ahorro de lectura compensa mantenimiento adicional.",
       "problema": "Las proyecciones suelen adoptarse por intuición y permanecen aun cuando un índice nativo sería suficiente.",
       "contexto": "Mida en el entorno objetivo y por percentil. Si Δ Q≤0 , B1 domina en esa métrica. No generalice el umbral entre motores, escalas o consultas.",
@@ -2217,6 +2343,13 @@
       "familia": "Gobernanza del ciclo de vida",
       "tipo": "Heurística",
       "estado": "documentado",
+      "decision": {
+        "id": 19,
+        "alternativa": "Medición del índice nativo",
+        "criterio": "Compararla con consulta directa y proyección equivalente.",
+        "limite": "Los números son entradas sintéticas, no resultados experimentales."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Exigir una línea base nativa competente antes de añadir una representación derivada.",
       "problema": "Comparar solo contra escaneo exagera el beneficio y oculta una solución más sencilla del motor.",
       "contexto": "Úsela en toda decisión de materialización. Excepciones requieren documentar por qué el motor no puede indexar la consulta.",
@@ -2326,6 +2459,13 @@
       "familia": "Gobernanza del ciclo de vida",
       "tipo": "Mecanismo de ciclo de vida",
       "estado": "documentado",
+      "decision": {
+        "id": 20,
+        "alternativa": "Mantener temporalmente la proyección",
+        "criterio": "Hacerlo si queda un consumidor o no hay reversión segura.",
+        "limite": "El contador recibido no descubre consumidores reales."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Eliminar representaciones cuyo beneficio ya no compensa costo, riesgo o dependencia.",
       "problema": "Las proyecciones se crean para consultas temporales y permanecen como escrituras, almacenamiento y código sin propietario.",
       "contexto": "Actívelo ante cero uso, duplicación de índice, retraso persistente o ausencia de responsable. No borre antes de demostrar que los consumidores migraron.",
@@ -2433,6 +2573,13 @@
       "familia": "Modelado documental",
       "tipo": "Adaptación COBRIA",
       "estado": "documentado",
+      "decision": {
+        "id": 21,
+        "alternativa": "Identificador asignado por el motor",
+        "criterio": "Usarlo si permanece estable al mover y renombrar.",
+        "limite": "Un ejemplo de cambio de ubicación no prueba unicidad global."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Mantener una identidad independiente de ubicación, forma y proveedor.",
       "problema": "Claves derivadas de rutas, nombres visibles o posiciones cambian durante una migración y rompen referencias.",
       "contexto": "Úselo cuando un documento sobreviva importaciones, fusiones o cambios de colección. Evite codificar significado mutable en la identidad.",
@@ -2545,6 +2692,13 @@
       "familia": "Modelado documental",
       "tipo": "Patrón establecido",
       "estado": "documentado",
+      "decision": {
+        "id": 22,
+        "alternativa": "Validador de esquema en frontera",
+        "criterio": "Elegirlo si expresa todas las reglas necesarias.",
+        "limite": "Validar coordenadas no verifica que la observación sea verdadera."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Impedir que formas inválidas entren al núcleo documental.",
       "problema": "Aceptar primero y corregir después dispersa supuestos y convierte cada lector en un validador distinto.",
       "contexto": "Aplíquelo en API, importadores, consumidores y herramientas. Conserve el dato crudo separado cuando sea evidencia legítima.",
@@ -2656,6 +2810,13 @@
       "familia": "Modelado documental",
       "tipo": "Adaptación COBRIA",
       "estado": "documentado",
+      "decision": {
+        "id": 23,
+        "alternativa": "Cambio aditivo compatible",
+        "criterio": "Preferirlo si conserva significado y lectores existentes.",
+        "limite": "La conversión local no demuestra migración de toda una colección."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Evolucionar documentos sin exigir una migración instantánea de todo el conjunto.",
       "problema": "Cambiar el significado de un campo bajo el mismo nombre produce lectores temporalmente incompatibles.",
       "contexto": "Úselo ante cambios aditivos o incompatibles. Mantenga pruebas de lectura hacia atrás y hacia delante durante la convivencia.",
@@ -2764,6 +2925,13 @@
       "familia": "Eventos y consistencia",
       "tipo": "Contrato compuesto",
       "estado": "documentado",
+      "decision": {
+        "id": 24,
+        "alternativa": "Instantánea o sesión consistente del motor",
+        "criterio": "Preferirla si proporciona el corte que la lectura necesita.",
+        "limite": "Igualar etiquetas de revisión no prueba una instantánea compartida."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Evitar respuestas formadas por fragmentos de revisiones incompatibles.",
       "problema": "Consultar varias proyecciones puede mezclar estados aunque cada lectura aislada sea correcta.",
       "contexto": "Aplíquelo en vistas compuestas, informes y recuperación aumentada. No prometa coherencia que el motor o las proyecciones no sostienen.",
@@ -2898,6 +3066,13 @@
       "familia": "Eventos y consistencia",
       "tipo": "Adaptación COBRIA",
       "estado": "documentado",
+      "decision": {
+        "id": 25,
+        "alternativa": "Lectura canónica actual",
+        "criterio": "Preferirla cuando el atraso permitido es cero.",
+        "limite": "La edad depende de relojes y tiempos de origen confiables."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Hacer explícito cuánto atraso puede tolerar cada lectura.",
       "problema": "Sin un límite declarado, una proyección aparentemente rápida puede entregar información inaceptablemente antigua.",
       "contexto": "Úselo en derivados asíncronos. Defina ventanas por decisión, no una cifra universal para todo el sistema.",
@@ -3008,6 +3183,13 @@
       "familia": "Reconstrucción",
       "tipo": "Adaptación COBRIA",
       "estado": "documentado",
+      "decision": {
+        "id": 26,
+        "alternativa": "Registro de exportación simple",
+        "criterio": "Suficiente si no se promete reconstrucción verificable.",
+        "limite": "Validar formato de huella no comprueba el contenido al que apunta."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Explicar exactamente con qué fuentes y transformación se produjo un derivado.",
       "problema": "Una copia puede parecer correcta y aun mezclar semillas, versiones o cortes distintos.",
       "contexto": "Úselo en índices, conjuntos analíticos y publicaciones. El manifiesto referencia secretos sin copiarlos.",
@@ -3133,6 +3315,13 @@
       "familia": "Analítica reproducible",
       "tipo": "Contrato compuesto",
       "estado": "documentado",
+      "decision": {
+        "id": 27,
+        "alternativa": "Separación por entidad y tiempo",
+        "criterio": "Aplicarla según la dependencia real de las observaciones.",
+        "limite": "La prueba local detecta entidad compartida, no toda fuga temporal o semántica."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Separar entrenamiento, validación y prueba sin contaminar tiempo, entidad ni ámbito.",
       "problema": "Una partición aleatoria puede colocar revisiones de la misma entidad a ambos lados y exagerar la calidad del modelo.",
       "contexto": "Úselo en minería de datos y aprendizaje automático. Documente exclusiones y conserve una prueba negativa de contaminación.",
@@ -3265,6 +3454,13 @@
       "familia": "IA con procedencia",
       "tipo": "Control de IA",
       "estado": "documentado",
+      "decision": {
+        "id": 28,
+        "alternativa": "Respuesta manual o lista de evidencia",
+        "criterio": "Preferirla si el umbral no puede calibrarse.",
+        "limite": "Una confianza recibida no demuestra calibración ni exactitud."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Responder solo cuando la evidencia autorizada sostiene la salida.",
       "problema": "Un sistema generativo puede completar vacíos con lenguaje plausible o citar fragmentos inexistentes.",
       "contexto": "Úselo en asistentes y automatizaciones. La abstención debe ser útil: explique qué falta sin revelar material prohibido.",
@@ -3390,6 +3586,13 @@
       "familia": "Gobernanza del ciclo de vida",
       "tipo": "Adaptación COBRIA",
       "estado": "documentado",
+      "decision": {
+        "id": 29,
+        "alternativa": "No crear el derivado",
+        "criterio": "Preferirlo mientras el beneficio no justifique su costo total.",
+        "limite": "El presupuesto usa entradas ilustrativas, no facturación observada."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Limitar cuántas copias optimizadas puede sostener responsablemente un sistema.",
       "problema": "Cada proyección mejora una lectura local, pero añade escritura, almacenamiento, monitoreo y carga cognitiva.",
       "contexto": "Úselo al diseñar o revisar proyecciones. Agrupe necesidades compatibles antes de crear otra copia.",
@@ -3500,6 +3703,13 @@
       "familia": "Modelado documental",
       "tipo": "Experimental",
       "estado": "documentado",
+      "decision": {
+        "id": 30,
+        "alternativa": "Registro técnico estructurado",
+        "criterio": "Suficiente cuando no se necesita una narración derivada.",
+        "limite": "Ordenar eventos no demuestra integridad criptográfica ni ausencia de omisiones."
+      },
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
       "resumen": "Convertir eventos técnicos en una historia verificable de decisión y cambio.",
       "problema": "Los registros aislados muestran acciones, pero no siempre explican quién autorizó, qué versión se usó y qué consecuencia ocurrió.",
       "contexto": "Úselo en incidentes, decisiones asistidas y revisión regulatoria. Proteja datos sensibles y aplique retención diferenciada.",

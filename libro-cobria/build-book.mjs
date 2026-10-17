@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildCurriculum } from '../editorial/build-curriculum.mjs';
+import { decisiones } from '../editorial/pattern-decisions.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const canonical = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'generated/cobria-canonical.json'), 'utf8'));
@@ -200,7 +201,8 @@ const cards = patterns.map((p, index) => {
   const visual = visualByPattern[index] || visualByFamily[family];
   const illustration = visual ? `<figure class="story-illustration"><img src="${visual[0]}" alt="Ilustración pedagógica de ${clean(p[0])}"><figcaption>${visual[1]}</figcaption></figure>` : '';
   const links = related(index);
-  const learningPage = `<article class="book-page learning-page" id="practica-${String(index+1).padStart(2,'0')}"><div class="eyebrow">Decisión y práctica · ${String(index+1).padStart(2,'0')}</div><h1>Aplicar ${clean(p[0])}</h1><div class="flow compact">${participants.slice(0,5).map((x,i)=>`<div><b>${i+1}</b><span>${x}</span></div>`).join('')}</div><div class="learning-grid"><section><h2>Cuándo conviene</h2><p>${body[4]}</p></section><section class="avoid"><h2>Fallo que debe revelar</h2><p>${body[1]}</p></section><section><h2>Ejercicio</h2><p>${exercises[index]}</p></section><section><h2>Solución guiada</h2><ol><li>Declare autoridad, ámbito y revisión.</li><li>Ejecute un caso conforme y uno adverso.</li><li>Compare el resultado con <strong>${body[0]}</strong></li><li>Guarde métricas, procedencia y causa del fallo.</li></ol></section></div><h2>Contrato mínimo</h2><pre>${contracts[index]}</pre><div class="connections"><strong>Señales y costo:</strong> ${body[5]}<br><strong>Conecta con:</strong> ${links.join(' · ')}</div><footer>COBRIA · Ejercicio, solución y caso de fracaso</footer></article>`;
+  const decision = decisiones.find(item => item.id === index + 1);
+  const learningPage = `<article class="book-page learning-page" id="practica-${String(index+1).padStart(2,'0')}"><div class="eyebrow">Decisión y práctica · ${String(index+1).padStart(2,'0')}</div><h1>Aplicar ${clean(p[0])}</h1><div class="flow compact">${participants.slice(0,5).map((x,i)=>`<div><b>${i+1}</b><span>${x}</span></div>`).join('')}</div><div class="learning-grid"><section><h2>Cuándo conviene</h2><p>${body[4]}</p></section><section class="avoid"><h2>Fallo que debe revelar</h2><p>${body[1]}</p></section><section><h2>Ejercicio</h2><p>${exercises[index]}</p></section><section><h2>Alternativa más sencilla</h2><p>${codeEscape(decision.alternativa)}. ${codeEscape(decision.criterio)}</p></section></div><h2>Contrato mínimo</h2><pre>${contracts[index]}</pre><div class="connections"><strong>Señales y costo:</strong> ${body[5]}<br><strong>Límite del ejemplo:</strong> ${codeEscape(decision.limite)} No acredita conformidad Core.<br><strong>Conecta con:</strong> ${links.join(' · ')}</div><footer>COBRIA · Ejercicio, solución y caso de fracaso</footer></article>`;
   const code = implementations(p, index);
   const practical = practicalExamples[index];
   const verified = practical.languagesVerified.map(item => item.language).join(' · ');

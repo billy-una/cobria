@@ -52,6 +52,9 @@ responsabilidades, puertos, composición y comprobación de dependencias del mis
 24. [Organización y operación de un proyecto](24-organizacion-y-operacion-del-proyecto.md)
 25. [Normas y evaluación de calidad: SQuaRE y referencias por área](25-normas-y-evaluacion-de-calidad.md)
 26. [Tu primer proyecto paso a paso](26-primer-proyecto-paso-a-paso.md)
+27. [Datos desde cero](27-datos-desde-cero.md)
+28. [Arquitectura y capas paso a paso](28-arquitectura-y-capas-paso-a-paso.md)
+29. [Core y patrones en la práctica](29-core-y-patrones-en-la-practica.md)
 
 ## Método didáctico
 

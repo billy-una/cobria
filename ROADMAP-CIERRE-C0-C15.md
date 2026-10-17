@@ -15,7 +15,9 @@ Las 17 áreas poseen fuentes, 85 lecciones, 30 laboratorios y 12 prácticas. C0 
 10 brechas, una crítica: la generación acepta simulación sin impedir escrituras.
 La implementación local C1 y sus límites se registran en `editorial/c1/status.json`;
 C2 se registra en `editorial/c2/status.json` y C3 en `editorial/c3/status.json`.
-Las fases C4–C15 siguen pendientes.
+C4 conecta treinta decisiones, alternativas, límites y casos ejecutables al catálogo,
+las fichas web y el libro; su comprobación local se registra en `editorial/c4/status.json`.
+Las fases C5–C15 siguen pendientes.
 Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 

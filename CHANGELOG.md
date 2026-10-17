@@ -5,6 +5,12 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C4: treinta alternativas y límites específicos compartidos por el libro y el
+  catálogo. Las fichas web incorporan código probado, entradas conformes y adversas,
+  costo, no uso y comandos. Se distingue demostración en memoria de conformidad
+  Core; una bandera de transacción no acredita atomicidad. Sin publicación ni
+  modificación de Core 1.0 o del ZIP RC2.
+
 - C3: recorrido de registro por capas, sustitución explícita de un repositorio local,
   mapa de responsabilidades de todos los archivos y diez prácticas ejecutables de
   Arquitectura y Capas. Se corrigen firmas y capacidades de los ejemplos anteriores.

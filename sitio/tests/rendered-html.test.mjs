@@ -14,6 +14,17 @@ async function loadWorker(label) {
 const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":pathname.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 
+test("C4 enlaza ejemplos, entradas, decisiones y límites en cada ficha renderizada", async () => {
+  const worker = await loadWorker("c4");
+  const catalog = JSON.parse(await read("../public/pattern-catalog.json"));
+  for (const item of catalog.items) {
+    const response = await worker.fetch(new Request(`http://localhost/patrones/${item.slug}`, {headers:{accept:"text/html"}}), env, ctx);
+    const html = (await response.text()).replace(/<!--[\s\S]*?-->/g, '');
+    assert.equal(response.status, 200, item.slug);
+    for (const text of ['Ejemplo ejecutable', 'Entrada conforme y resultado esperado', 'Entrada adversa y rechazo o abstención esperados', 'Alternativa más sencilla', 'Cuándo no usarlo', 'Límite de esta demostración', 'patterns-r4']) assert.ok(html.includes(text), `${item.slug}: ${text}`);
+  }
+});
+
 test("C1 muestra directorio, comando, resultado y práctica en módulo y lección", async () => {
   const worker=await loadWorker("c1");
   for(const route of ["/comenzar","/aprender/inicio/4","/aprender/fundamentos/1"]){
