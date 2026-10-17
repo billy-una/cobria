@@ -53,6 +53,12 @@ módulos y el buscador. Cinco mecanismos tienen código y pruebas en
 
 ## Criterio de completitud
 
+Los requisitos siguientes son de completitud estructural. No acreditan profundidad,
+ejecución de cada ejercicio ni comprensión del lector. La evaluación de cierre vigente
+se rige por `ROADMAP-CIERRE-C0-C15.md` y la línea base `editorial/c0/coverage.json`.
+Los campos de evidencia de las lecciones expresan qué comprobar, no que esa
+comprobación ya se haya ejecutado.
+
 Una parte está completa cuando posee propósito, resultados de aprendizaje, proyecto,
 entrega, al menos cinco lecciones con el modelo anterior, un punto de control, fuentes,
 vínculo navegable para cada lección y representación equivalente en el libro. El

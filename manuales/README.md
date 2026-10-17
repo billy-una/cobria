@@ -1,8 +1,9 @@
 # Manuales del ecosistema COBRIA
 
-El plan vigente para integrar estos manuales, completar el catálogo de patrones y
-cerrar libro, artículo, documento maestro, herramientas y sitio se encuentra en
-[`../ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md`](../ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md).
+El plan de cierre pedagógico vigente es [C0 a C15](../ROADMAP-CIERRE-C0-C15.md).
+La [matriz C0](../editorial/c0/AUDITORIA-C0.md) distingue presencia de contenido,
+ejecución, pruebas y comprensión por lectores. El
+[roadmap anterior](../ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md) se conserva como antecedente.
 
 Para comenzar, use `01-fundamentos.md`, continúe con `02-layers.md` y seleccione una
 ruta en `14-rutas-de-aprendizaje.md` según su experiencia y objetivo.

@@ -5,6 +5,12 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- Fase C0: alcance C0–C15 congelado y auditoría de las 17 áreas contra el commit
+  `deca1b1`, con 85 lecciones inventariadas, diez brechas y una crítica confirmada en
+  un directorio temporal. Matriz, fuentes con huellas y sondas quedan separadas de
+  resultados científicos y validación humana. Ocho pruebas evitan equiparar presencia
+  de contenido con completitud; Core 1.0 y el ZIP RC2 no se modifican.
+
 - Comprobación pública endurecida: exige el paquete local, verifica fuentes y bytes
   optimizados desde el ZIP aprobado, no sigue URLs declaradas por el servidor y
   conserva informes fechados fuera de la candidata. Trece regresiones sin red cubren

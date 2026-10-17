@@ -35,7 +35,7 @@ test('CI prepara las referencias fuera del checkout y no persiste sus credencial
     assert.ok(candidate.includes(`repository: ${repository}`));
     assert.ok(candidate.includes(`path: references/${directory}`));
   }
-  assert.equal((candidate.match(/fetch-depth: 0/g) ?? []).length, 3);
+  assert.equal((candidate.match(/fetch-depth: 0/g) ?? []).length, 4);
   assert.ok(candidate.includes('--reference-root "$GITHUB_WORKSPACE/references"'));
   assert.ok(candidate.includes('cobria/output/release/ecosistema-1.0.0-rc2/**'));
   assert.ok(!candidate.includes('continue-on-error'));

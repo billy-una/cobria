@@ -8,6 +8,11 @@ Proyecto LaTeX del trabajo:
 
 ## Estructura
 
+El cierre pedagógico vigente sigue [C0 a C15](ROADMAP-CIERRE-C0-C15.md).
+La [auditoría C0](editorial/c0/AUDITORIA-C0.md) conserva una línea base de las 17
+áreas, evidencias, brechas y criterios pendientes. La cobertura estructural no
+equivale a comprensión por lectores ni a una edición terminada.
+
 - `main.tex`: documento maestro, configuración y elementos preliminares.
 - `portada.tex`: portada editable.
 - `partes/`: ocho partes del documento maestro.
