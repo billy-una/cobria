@@ -57,6 +57,9 @@ for (const [source, output] of [
   try { await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth), null, { timeout: 30000 }); } catch {}
   const pendingImages = await page.evaluate(() => [...document.images].filter(image => !image.complete || !image.naturalWidth).map(image => image.getAttribute('src')));
   if (pendingImages.length) throw new Error(`Ilustraciones no cargadas en ${source}: ${[...new Set(pendingImages)].join(', ')}`);
+  // El papel no permite desplegar respuestas: imprimir su contenido completo.
+  // No se cambia el estado interactivo de los HTML ni del sitio publicados.
+  await page.evaluate(() => document.querySelectorAll('details').forEach(element => { element.open = true; }));
   await page.emulateMedia({ media: 'print' });
   await page.pdf({ path: path.join(outputDirectory, output), format: 'Letter', printBackground: true, preferCSSPageSize: true, margin: { top: '0', right: '0', bottom: '0', left: '0' } });
   await page.close();

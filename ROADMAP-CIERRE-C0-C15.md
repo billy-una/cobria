@@ -14,7 +14,8 @@ C0 se ejecutó el 17 de octubre de 2026 sobre el commit
 Las 17 áreas poseen fuentes, 85 lecciones, 30 laboratorios y 12 prácticas. C0 registra
 10 brechas, una crítica: la generación acepta simulación sin impedir escrituras.
 La implementación local C1 y sus límites se registran en `editorial/c1/status.json`;
-C2 se registra en `editorial/c2/status.json`. Las fases C3–C15 siguen pendientes.
+C2 se registra en `editorial/c2/status.json` y C3 en `editorial/c3/status.json`.
+Las fases C4–C15 siguen pendientes.
 Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 
@@ -58,6 +59,13 @@ candidato. La transformación pura v1 a v2 conserva la entrada y exige una edici
 explícita. Cinco instrucciones y nueve pruebas se verifican en una copia nueva.
 No se confunde con el esquema 3 de referencia ni acredita índices desplegados,
 migración de un motor remoto o comprensión con lectores.
+
+C3 incorpora [un registro por capas](manuales/28-arquitectura-y-capas-paso-a-paso.md):
+el mismo caso avanza de regla a caso de uso, puerto, controlador y composición.
+El mapa de archivos declara responsabilidades y pruebas relacionadas. Dos variantes
+locales prueban sustitución, no dos motores; el análisis estático usa la política
+existente de fase 5 y prueba rechazos sin ejecutar las fuentes inválidas. Diez
+instrucciones se comprueban en copia nueva. La comprensión de lectores sigue en C13.
 
 Antes de ejecutar instrucciones de generación, debe resolverse C0-01: implementar
 simulación sin efectos o rechazar la opción para generación. Pertenece a C9, pero es

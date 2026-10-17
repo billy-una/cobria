@@ -5,6 +5,14 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C3: recorrido de registro por capas, sustitución explícita de un repositorio local,
+  mapa de responsabilidades de todos los archivos y diez prácticas ejecutables de
+  Arquitectura y Capas. Se corrigen firmas y capacidades de los ejemplos anteriores.
+  El análisis AST comprueba imports y ciclos con fixtures no ejecutados; no sustituye
+  revisión semántica, seguridad ni pruebas de motores remotos. Sin cambios en Core 1.0.
+  El PDF del cuaderno imprime ahora las respuestas plegables; una comprobación
+  verifica que las soluciones de los cuatro laboratorios C3 estén presentes.
+
 - C2: diccionario alineado con el Dater inicial, catálogo por ediciones, consulta
   acotada y migración v1 a v2 sin mutaciones; cinco lecciones ejecutables de Datos.
   Se distingue el contrato local de la referencia de gobernanza de fase 3. No se

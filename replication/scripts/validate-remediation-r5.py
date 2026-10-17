@@ -49,8 +49,9 @@ parser = BookParser()
 parser.feed(html)
 
 checks = {
-    'class="book-page beginner-practice"': 15,
+    'class="book-page beginner-practice"': 25,
     'class="book-page data-dictionary"': 1,
+    'class="book-page architecture-map"': 1,
     'class="book-page beginner-lesson"': 85,
     'class="pattern ': 30,
     'class="book-page learning-page"': 30,
@@ -117,9 +118,9 @@ else:
         from pypdf import PdfReader
 
         pages = len(PdfReader(str(PDF)).pages)
-        # C2 añade cinco prácticas y una tabla de diccionario al libro C1.
-        if not 220 <= pages <= 266:
-            fail(f"el libro tiene {pages} páginas; se esperaba la edición integral C2 entre 220 y 266")
+        # C3 añade diez prácticas y un mapa al libro C2 (266 páginas).
+        if not 220 <= pages <= 277:
+            fail(f"el libro tiene {pages} páginas; se esperaba la edición integral C3 entre 220 y 277")
     except Exception as exc:
         fail(f"no se pudo inspeccionar el PDF: {exc}")
 

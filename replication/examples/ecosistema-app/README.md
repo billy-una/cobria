@@ -1,5 +1,10 @@
 # Aplicación de referencia COBRIA
 
+El [recorrido por capas C3](../../../manuales/28-arquitectura-y-capas-paso-a-paso.md)
+continúa el mismo registro y admite un repositorio inyectado en `crearAplicacion`.
+Desde la raíz: `node replication/examples/ecosistema-app/src/demo-capas.mjs`.
+La variante documental usa Map y Dater v1: no es otro motor ni un despliegue remoto.
+
 El [taller de datos C2](../../../manuales/27-datos-desde-cero.md) añade un diccionario
 local, catálogos, consulta acotada y migración pura v1 a v2. Se ejecuta desde la raíz:
 `node replication/examples/ecosistema-app/src/demo-datos.mjs`. No cambia la composición

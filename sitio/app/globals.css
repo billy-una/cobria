@@ -133,3 +133,4 @@ pre{max-width:100%;overflow:auto}
 @media(max-width:800px){.resource-grid,.relation-grid,.search-grid{grid-template-columns:1fr}.resource-card.featured{grid-column:auto}.search-controls{grid-template-columns:1fr}.history-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.lab-card-head{display:grid}.lesson-proof,.lesson-pagination{grid-template-columns:1fr}.lesson-pagination span:last-child{text-align:left}}
 .data-dictionary-table table{table-layout:fixed;width:100%;font-size:.9rem}.data-dictionary-table th,.data-dictionary-table td{overflow-wrap:anywhere;vertical-align:top}.data-dictionary-table th:nth-child(2),.data-dictionary-table th:nth-child(3){width:15%}
+.architecture-map-table{table-layout:fixed;width:100%}.architecture-map-table th,.architecture-map-table td,.architecture-map code{overflow-wrap:anywhere}.architecture-map-table th:first-child{width:28%}.architecture-map summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:700}

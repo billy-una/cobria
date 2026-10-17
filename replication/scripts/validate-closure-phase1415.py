@@ -15,8 +15,8 @@ PUBLIC = ROOT / "sitio" / "public"
 EXPECTED = {
     # Edición compartida: 85 lecciones, prácticas de operación y referencias;
     # mismo intervalo acotado que el validador R5 vigente, no un límite abierto.
-    # Cinco prácticas C2 y una tabla; el conteo de contratos se prueba aparte.
-    "COBRIA-ecosistema-manual-completo.pdf": (220, 266, "COBRIA: patrones, capas, datos y software verificable"),
+    # C3 añade diez prácticas y un mapa; el conteo de contratos se prueba aparte.
+    "COBRIA-ecosistema-manual-completo.pdf": (220, 277, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),
@@ -91,6 +91,12 @@ expected_urls.update(
     f"{origin}/patrones/{item['slug']}" for item in catalog["items"]
 )
 curriculum = json.loads((ROOT / "editorial/curriculum.json").read_text(encoding="utf-8"))
+workbook = PdfReader(PDF / "COBRIA-cuaderno-de-trabajo.pdf")
+printed_solutions = " ".join(" ".join(page.extract_text() or "" for page in workbook.pages).split())
+for lab in curriculum["labs"]:
+    if lab["id"] in {"LAB-05", "LAB-06", "LAB-07", "LAB-08"}:
+        if " ".join(lab["solution"].split()) not in printed_solutions:
+            fail(f"{lab['id']}: solución oculta o incompleta en el PDF del cuaderno")
 expected_urls.update(f"{origin}/aprender/{module['key']}/{index+1}" for module in curriculum["modules"] for index in range(len(module["lessons"])))
 actual_urls = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
 if sitemap.count("<loc>") != len(actual_urls):

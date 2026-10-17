@@ -91,21 +91,22 @@
       "id": "LAB-05",
       "module": "arquitectura",
       "title": "Escribir un ADR mínimo",
-      "objective": "Comparar índice y proyección.",
+      "objective": "Comparar dependencia fija, selección global e inyección explícita.",
       "steps": [
-        "Declare objetivo de latencia.",
-        "Liste tres alternativas.",
-        "Defina criterio de revisión."
+        "Describa el cambio de repositorio que necesita demostrar.",
+        "Compare las tres alternativas del manual C3.",
+        "Registre costo, decisión local y condición de revisión.",
+        "Distinga la prueba funcional de una revisión del razonamiento."
       ],
-      "expected": "Una decisión que pueda cuestionarse con métricas.",
-      "solution": "Adopte índice si cumple el objetivo; reserve proyección para beneficio medido superior al costo.",
-      "command": "make verificar-cierre-14-15",
+      "expected": "Decisión local justificable sin cifras de rendimiento inventadas.",
+      "solution": "La guía C3 conserva memoria por defecto e inyecta el repositorio; revisar al necesitar durabilidad o concurrencia.",
+      "command": "node --test --test-reporter=tap --test-name-pattern='^la composición permite sustituir el puerto y detecta una forma incompleta$' replication/examples/ecosistema-app/test/capas-c3.test.mjs",
       "cwd": ".",
       "prerequisites": [
         "Terminal en la raíz de COBRIA.",
-        "Consulte make ayuda: algunas verificaciones requieren dependencias de réplica, Java, Go, Python, LaTeX o repositorios de referencia. No pertenecen al inicio mínimo."
+        "Node.js 22.13 o superior; manuales/28-arquitectura-y-capas-paso-a-paso.md."
       ],
-      "verificationScope": "Comprobación técnica relacionada; no demuestra por sí sola que la persona completó la tarea conceptual."
+      "verificationScope": "Comprueba la sustitución elegida, no la calidad del ADR escrito por el lector; su razonamiento requiere revisión."
     },
     {
       "id": "LAB-06",
@@ -113,19 +114,20 @@
       "title": "Romper una frontera a propósito",
       "objective": "Comprobar una función de aptitud.",
       "steps": [
-        "Añada import de infraestructura al dominio.",
-        "Ejecute el auditor.",
-        "Revierta el cambio."
+        "Abra las fuentes virtuales de c3-architecture.test.mjs.",
+        "Compare un import prohibido y un comentario con apariencia de import.",
+        "Ejecute el analizador sin modificar la aplicación válida.",
+        "Explique qué detecta y qué no puede demostrar."
       ],
-      "expected": "El gate identifica archivo y dependencia prohibida.",
-      "solution": "El dominio depende solo de lenguaje y contratos propios.",
-      "command": "make verificar-fase-14",
+      "expected": "Se detectan imports prohibidos, ciclos y dependencias calculadas; los comentarios no causan falsos positivos.",
+      "solution": "El analizador usa la política de fase 5. Las fuentes virtuales inválidas no se ejecutan.",
+      "command": "node --test replication/tests/c3-architecture.test.mjs",
       "cwd": ".",
       "prerequisites": [
         "Terminal en la raíz de COBRIA.",
-        "Consulte make ayuda: algunas verificaciones requieren dependencias de réplica, Java, Go, Python, LaTeX o repositorios de referencia. No pertenecen al inicio mínimo."
+        "Node.js 22.13 o superior y dependencias de réplica instaladas con npm ci --prefix replication."
       ],
-      "verificationScope": "Comprobación técnica relacionada; no demuestra por sí sola que la persona completó la tarea conceptual."
+      "verificationScope": "Análisis estático y pruebas del control, no verificación semántica de negocio ni seguridad completa."
     },
     {
       "id": "LAB-07",
@@ -133,13 +135,14 @@
       "title": "Seguir una solicitud por las capas",
       "objective": "Reconocer responsabilidad de cada archivo.",
       "steps": [
-        "Comience en el controlador.",
-        "Siga caso de uso y puerto.",
-        "Termine en el adaptador."
+        "Comience en registrar-observacion-controller.mjs.",
+        "Siga autorización, idempotencia y entidad.",
+        "Observe el guardado mediante el repositorio y el Dater.",
+        "Distinga ese recorrido del sentido de los imports."
       ],
-      "expected": "Mapa presentation-app-domain-port-infrastructure.",
-      "solution": "La composición es la única pieza que conoce implementaciones concretas.",
-      "command": "node replication/examples/ecosistema-app/src/demo.mjs",
+      "expected": "Estado 201 y un documento; cantidad cero devuelve 400 sin otra escritura.",
+      "solution": "La composición inyecta el repositorio. El puerto describe una capacidad y no es otro salto de red.",
+      "command": "node replication/examples/ecosistema-app/src/demo-capas.mjs",
       "cwd": ".",
       "prerequisites": [
         "Terminal en la raíz de COBRIA.",
@@ -153,13 +156,14 @@
       "title": "Cambiar memoria por otro adaptador",
       "objective": "Validar inversión de dependencias.",
       "steps": [
-        "Revise el puerto.",
-        "Seleccione adaptador.",
-        "Ejecute la misma suite."
+        "Revise las cuatro capacidades del puerto.",
+        "Inyecte cada variante local con crearAplicacion({repositorio}).",
+        "Ejecute la misma entrada y repetición.",
+        "Compare entidades lógicas y explique los límites de los Map."
       ],
-      "expected": "El dominio no cambia.",
-      "solution": "La selección ocurre en composition.mjs.",
-      "command": "npm --prefix replication/examples/ecosistema-app test",
+      "expected": "Ambas variantes producen la misma entidad y una observación tras la repetición secuencial.",
+      "solution": "La sustitución es local y explícita; no prueba dos motores ni atomicidad ante concurrencia.",
+      "command": "node --test --test-reporter=tap --test-name-pattern='^dos repositorios locales cumplen el mismo recorrido de registro$' replication/examples/ecosistema-app/test/capas-c3.test.mjs",
       "cwd": ".",
       "prerequisites": [
         "Terminal en la raíz de COBRIA.",

@@ -99,6 +99,13 @@ verificar-c2: verificar-curriculo
 	node --test replication/tests/c2-data.test.mjs
 	node replication/scripts/verify-c2-data.mjs
 
+.PHONY: verificar-c3
+verificar: verificar-c3
+
+verificar-c3: verificar-curriculo
+	node --test replication/tests/c3-architecture.test.mjs
+	node replication/scripts/verify-c3-layers.mjs
+
 verificar-c1: verificar-curriculo
 	node --test replication/tests/c1-simulation.test.mjs replication/tests/c1-learning.test.mjs
 	node replication/scripts/verify-c1-start.mjs

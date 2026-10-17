@@ -3,6 +3,7 @@ import {LessonExecution, type LessonExecutionData} from "./lesson-execution";
 import pedagogy from "../../editorial/curriculum.json";
 import { CopyCode } from "./copy-code";
 import { DataDictionary } from "./data-dictionary";
+import { ArchitectureMap } from "./architecture-map";
 import { OperationPractices } from "./operation-practices";
 import standards from "../../editorial/standards-map.json";
 
@@ -24,6 +25,7 @@ export function ManualPage({ kind }: { kind: string }) {
         <div className="outcomes" aria-label="Resultados de aprendizaje">{page.outcomes.map((item) => <span key={item}>{item}</span>)}</div>
         <section className="module-project" aria-labelledby={`proyecto-${page.key}`}><p className="lesson-label">Proyecto conductor · {page.lessons.length} lecciones · {page.estimatedMinutes} min</p><h2 id={`proyecto-${page.key}`}>{page.project}</h2><p><strong>Entrega comprobable:</strong> {page.deliverable}</p><p><strong>Hito ejecutable:</strong> {page.checkpoint}</p><p className="source-note"><strong>Fuentes:</strong> {page.sources.join(" · ")}</p></section>
         {kind === 'datos' && <DataDictionary/>}
+        {['arquitectura','capas'].includes(kind) && <ArchitectureMap/>}
         {page.lessons.map((lesson, index) => <section className="manual-lesson" id={`leccion-${index+1}`} key={lesson.title}>
           <p className="lesson-label">Lección {page.number}.{index + 1}</p><h2>{lesson.title}</h2><p><Link href={`/aprender/${page.key}/${index+1}`}>Abrir como lección individual</Link></p>
           <div className="lesson-situation"><strong>Situación.</strong> {lesson.situation}</div><p className="lesson-simple"><strong>En palabras sencillas:</strong> {lesson.simple}</p>

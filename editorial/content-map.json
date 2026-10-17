@@ -73,6 +73,8 @@
       ],
       "checkpoint": "B03",
       "sources": [
+        "manuales/28-arquitectura-y-capas-paso-a-paso.md",
+        "replication/examples/ecosistema-app/data/arquitectura.json",
         "specification/MAPA-ECOSISTEMA.md",
         "manuales/11-estado-y-roadmap-integral.md",
         "manuales/24-organizacion-y-operacion-del-proyecto.md"
@@ -102,6 +104,8 @@
       ],
       "checkpoint": "B03",
       "sources": [
+        "manuales/28-arquitectura-y-capas-paso-a-paso.md",
+        "replication/examples/ecosistema-app/data/arquitectura.json",
         "manuales/02-layers.md",
         "replication/examples/ecosistema-app/src/composition.mjs",
         "manuales/24-organizacion-y-operacion-del-proyecto.md"

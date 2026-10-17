@@ -10,25 +10,32 @@ export function buildCurriculum() {
   const labs = JSON.parse(fs.readFileSync(path.join(here, "labs.json"), "utf8"));
   const engineering = JSON.parse(fs.readFileSync(path.join(here, "engineering-practices.json"), "utf8"));
   const dataLessons = JSON.parse(fs.readFileSync(path.join(here, "data-lessons.json"), "utf8"));
+  const architectureLessons = JSON.parse(fs.readFileSync(path.join(here, "architecture-lessons.json"), "utf8"));
+  const workshops = [dataLessons, ...architectureLessons.modules.map(module=>({...module,
+    guide:architectureLessons.guide,testFile:architectureLessons.testFile}))];
   const modules = base.modules.map(module => {
     const original = module.key === "operaciones" ? module.lessons.slice(0, 2) : module.lessons;
     const extra = extension.extraLessons[module.key] ?? [];
     const meta = extension.moduleMeta[module.key];
     if (!meta) throw new Error(`Falta metadata del módulo ${module.key}`);
-    const sourceLessons = module.key === dataLessons.module ? dataLessons.lessons.map(lesson => {
-      const testFile = 'replication/examples/ecosistema-app/test/datos-c2.test.mjs';
+    const workshop = workshops.find(item=>item.module===module.key);
+    const sourceLessons = workshop ? workshop.lessons.map(lesson => {
+      const testFile = workshop.testFile ?? 'replication/examples/ecosistema-app/test/datos-c2.test.mjs';
       const pattern = `--test-name-pattern=^${lesson.testName}$`;
-      return {...lesson, guide:dataLessons.guide, codeKind:'lectura-guiada', execution:{
+      return {...lesson, guide:workshop.guide, codeKind:'lectura-guiada', execution:{
         cwd:'.', binary:'node', argv:['--test','--test-reporter=tap',pattern,testFile],
         command:`node --test --test-reporter=tap --test-name-pattern='^${lesson.testName}$' ${testFile}`,
         kind:'prueba-local', minimumPassed:1, expected:lesson.expected,
         prerequisites:['Node.js 22.13 o superior.', 'Terminal en la raíz de COBRIA; no requiere instalar paquetes ni conectar un motor.'],
         tests:[testFile], troubleshooting:['pass 0 no demuestra el caso: revise el nombre exacto de la prueba.',
-          'Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde.']
+          workshop.module === 'datos' ? 'Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde.' :
+            'Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo.']
       }};
     }) : [...original, ...extra];
     if (module.key === dataLessons.module) meta.sources = [dataLessons.guide,
       'replication/examples/ecosistema-app/data/diccionario-observaciones.json', ...meta.sources];
+    else if(workshop) meta.sources = [workshop.guide,
+      'replication/examples/ecosistema-app/data/arquitectura.json', ...meta.sources];
     const lessons = sourceLessons.map(lesson => ({...lesson,
       execution: lesson.execution ?? null, codeKind: lesson.codeKind ?? 'contrato-orientativo',
       guide: lesson.guide ?? null}));

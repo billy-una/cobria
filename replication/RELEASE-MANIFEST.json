@@ -108,8 +108,13 @@
     },
     {
       "path": "examples/ecosistema-app/README.md",
-      "bytes": 1811,
-      "sha256": "bdf7f92b44327536db7ce37db16a030192f275be08507af9c76a8d8604d65e28"
+      "bytes": 2146,
+      "sha256": "5da9d935a3e0464971a1fff6b0ac5ece68021d75d4ec26f8a0e96974860d3d02"
+    },
+    {
+      "path": "examples/ecosistema-app/data/arquitectura.json",
+      "bytes": 11462,
+      "sha256": "90729c970a5ec106ff81be0aaddd0304f07a612e36b92b923bf73a236aa00541"
     },
     {
       "path": "examples/ecosistema-app/data/catalogos-especies.json",
@@ -148,8 +153,8 @@
     },
     {
       "path": "examples/ecosistema-app/src/application/ports/repositorio-observaciones.mjs",
-      "bytes": 496,
-      "sha256": "1335258806b846ffe6fc32578027e41ac2abe33366fc51dafa0461f8665c0e59"
+      "bytes": 506,
+      "sha256": "efddb476c1797dcf95fa1fad59636edde7de05b627a31941d4c00dc286f2a414"
     },
     {
       "path": "examples/ecosistema-app/src/application/reconstruir-resumen.mjs",
@@ -168,8 +173,13 @@
     },
     {
       "path": "examples/ecosistema-app/src/composition.mjs",
-      "bytes": 1826,
-      "sha256": "f1c57632baadf8664086444ac2fd9b118ab0ea76be2343e476a07747f6fc72fb"
+      "bytes": 2111,
+      "sha256": "43d1350dd7d87d280fb5c2f56d4743ef64a52fbba822aa7777d0ea6b46f6e71c"
+    },
+    {
+      "path": "examples/ecosistema-app/src/demo-capas.mjs",
+      "bytes": 1272,
+      "sha256": "7e52116808871e94ce9dc17c63bb8340739acb7b7bb7cc1c203987c6428ed75d"
     },
     {
       "path": "examples/ecosistema-app/src/demo-datos.mjs",
@@ -210,6 +220,11 @@
       "path": "examples/ecosistema-app/src/infrastructure/repositorio-couchdb.mjs",
       "bytes": 2622,
       "sha256": "1ac5c2919a2b97ef074127194f988c62c958cf80a24f4df8149fe5718e3b2a4a"
+    },
+    {
+      "path": "examples/ecosistema-app/src/infrastructure/repositorio-documental-memoria.mjs",
+      "bytes": 1473,
+      "sha256": "7977eae89870e7548f49efa94ccffbefc8f6e0718671c4c2a054a8c85a0539c2"
     },
     {
       "path": "examples/ecosistema-app/src/infrastructure/repositorio-memoria.mjs",
@@ -255,6 +270,11 @@
       "path": "examples/ecosistema-app/test/app.test.mjs",
       "bytes": 12294,
       "sha256": "0ab835d8ccaabfd47ed888416454a5712a27c901ffcfb784f0029490173a6267"
+    },
+    {
+      "path": "examples/ecosistema-app/test/capas-c3.test.mjs",
+      "bytes": 7777,
+      "sha256": "52b7ab0e8dac9bf5368e95931c89922800f0c05a2502ba68553d094a34fca49c"
     },
     {
       "path": "examples/ecosistema-app/test/datos-c2.test.mjs",
@@ -1267,6 +1287,11 @@
       "sha256": "4147b3476dba18445c962afe455545a1ff676d7bcb7c1a557a6eac013bc4bb4f"
     },
     {
+      "path": "scripts/audit-c3-layers.mjs",
+      "bytes": 5141,
+      "sha256": "357a8fb0b1e0d8eaed295fb14a2309b4a1220a772169be4fc30694050d22b6d4"
+    },
+    {
       "path": "scripts/audit-closure-phase17.py",
       "bytes": 6522,
       "sha256": "6169b495686216daf6176481bee77714970b932c2501eba75c06c9c17bd9dc8e"
@@ -1543,8 +1568,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1415.py",
-      "bytes": 4568,
-      "sha256": "f907e058b3f0fdbff94fb807f4baaa668871a6cd11abb0b445d277e5e2e783cf"
+      "bytes": 4985,
+      "sha256": "5f2e32c14f24dc8491a31fefa6e7e280ed5507ea396004b6d2d39ad6a3bbd820"
     },
     {
       "path": "scripts/validate-closure-phase18.py",
@@ -1778,8 +1803,8 @@
     },
     {
       "path": "scripts/validate-remediation-r5.py",
-      "bytes": 4907,
-      "sha256": "43599e76b9e8e5bfe05869430edfd62d18e4c79b781c23ab524a7449457cf3aa"
+      "bytes": 4949,
+      "sha256": "3a055368f7a1cb04fc21e04d6c7bf8c613f66d81ce9076cc287582910c190596"
     },
     {
       "path": "scripts/validate-remediation-r6.py",
@@ -1810,6 +1835,11 @@
       "path": "scripts/verify-c2-data.mjs",
       "bytes": 3973,
       "sha256": "ef7d7c90b0c2a34115ae450583a7178091d4f9dbc78d8a3ed269870c72ff638f"
+    },
+    {
+      "path": "scripts/verify-c3-layers.mjs",
+      "bytes": 4305,
+      "sha256": "88daac5b9cd946f75750def5657f61367a30dd2e2ee543ac1d19750fb0d82fa2"
     },
     {
       "path": "scripts/verify-site-isolated.mjs",
@@ -1988,8 +2018,13 @@
     },
     {
       "path": "tests/c2-data.test.mjs",
-      "bytes": 2455,
-      "sha256": "9b16d79ebcaa25f41104c7c6a86877000116c009d44fbc3f50b2fd649e47b700"
+      "bytes": 2533,
+      "sha256": "4b2deb2a0f4f8cdaf42dc57f1762b1694f67d3379dff6d386e3684b427e4d14d"
+    },
+    {
+      "path": "tests/c3-architecture.test.mjs",
+      "bytes": 4080,
+      "sha256": "940b08e1b213f33ed314753333ec323475c474ff5dce97fdc906cb5581c272e5"
     },
     {
       "path": "tests/conformance.test.mjs",

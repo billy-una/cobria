@@ -23,6 +23,8 @@ se encuentra en `specification/phase-6/`.
 Prácticas iniciales: [Tu primer proyecto](26-primer-proyecto-paso-a-paso.md) y
 [Datos desde cero](27-datos-desde-cero.md), con diccionario, Dater, catálogo,
 consulta y migración comprobables sin infraestructura remota.
+Continúa con [un registro por capas](28-arquitectura-y-capas-paso-a-paso.md):
+responsabilidades, puertos, composición y comprobación de dependencias del mismo caso.
 
 1. [Fundamentos](01-fundamentos.md)
 2. [Layers: arquitectura por capas](02-layers.md)

@@ -36,9 +36,9 @@ test('C2 distingue el contrato local de la referencia y no atribuye motores al t
 });
 
 test('C2 publica quince contratos ejecutables sin reemplazar la ruta C1',()=>{
-  const lessons=curriculum.modules.flatMap(module=>module.lessons);
+  const lessons=curriculum.modules.filter(module=>['inicio','fundamentos','datos'].includes(module.key)).flatMap(module=>module.lessons);
   assert.equal(lessons.filter(lesson=>lesson.execution).length,15);
-  assert.equal(lessons.length,85);
+  assert.equal(curriculum.lessonCount,85);
   assert.match(read('libro-cobria/build-book.mjs'),/htmlText\(lesson.guide/);
   assert.match(read('sitio/app/aprender/[modulo]/[leccion]/page.tsx'),/LessonExecution execution=/);
 });

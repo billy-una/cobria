@@ -135,3 +135,20 @@ test('C2 muestra el diccionario y cinco prácticas verificables sin atribuir int
     }
   }
 });
+
+test('C3 muestra el mapa de responsabilidades y diez prácticas del mismo caso',async()=>{
+  const worker=await loadWorker('c3-layers');
+  for(const courseKey of ['arquitectura','capas']){
+    const overview=await worker.fetch(new Request(`https://cobria.test/${courseKey}`,{headers:{accept:'text/html'}}),env,ctx);
+    assert.equal(overview.status,200);
+    const html=await overview.text();
+    const visibleText=html.replace(/<!--[\s\S]*?-->/g,'');
+    for(const text of ['El recorrido y sus responsabilidades','Cinco responsabilidades, no cinco servidores',
+      '27 archivos','no hay garantía de exactamente una vez','capas-c3.test.mjs'])assert.ok(visibleText.includes(text),`${courseKey}: ${text}`);
+    for(let number=1;number<=5;number++){
+      const response=await worker.fetch(new Request(`https://cobria.test/aprender/${courseKey}/${number}`,{headers:{accept:'text/html'}}),env,ctx);
+      assert.equal(response.status,200);const lesson=await response.text();
+      for(const marker of ['Práctica verificable','capas-c3.test.mjs','Resultado esperado'])assert.ok(lesson.includes(marker),`${courseKey}/${number}: ${marker}`);
+    }
+  }
+});

@@ -22,6 +22,9 @@ equivale a comprensión por lectores ni a una edición terminada.
   reemplaza para ese módulo las entradas iniciales de `pedagogy.json` y
   `pedagogy-extension.json`. `build-curriculum.mjs` genera el currículo compartido:
   no se edita `curriculum.json` a mano.
+- `editorial/architecture-lessons.json`: fuente vigente de Arquitectura y Capas,
+  con pruebas de un mismo registro. `data/arquitectura.json` de la aplicación
+  documenta las responsabilidades por archivo y alimenta el mapa del libro y la web.
 - `replication/`: protocolos, implementación neutral, resultados y análisis automático.
 - `replication/examples/ecosistema-app/`: aplicación neutral ejecutable y probada.
 - `manuales/`: fundamentos, capas, patrones, datos, calidad, operación, IA y guía de construcción.
@@ -100,6 +103,10 @@ distingue su ejecución local de una prueba con lectores reales.
 Continúa con [Datos desde cero](manuales/27-datos-desde-cero.md): `make verificar-c2`
 comprueba cinco prácticas del diccionario, Dater, catálogos, consulta y migración.
 El taller local no crea índices ni cambia los adaptadores remotos de la aplicación.
+
+Después sigue [Construir un registro por capas](manuales/28-arquitectura-y-capas-paso-a-paso.md).
+Las prácticas iniciales solo necesitan Node; `make verificar-c3` añade el análisis
+sintáctico del grafo y requiere las dependencias de réplica (`npm ci --prefix replication`).
 
 Desde la raíz, la interfaz recomendada es:
 
