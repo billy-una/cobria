@@ -11,8 +11,9 @@
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
     "prebuild": "node ../editorial/build-curriculum.mjs && node scripts/generate-search-pages.mjs && node scripts/sync-downloads.mjs",
     "build": "COBRIA_DETERMINISTIC_BUILD=1 NODE_OPTIONS=--require=./scripts/deterministic-build.cjs WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
+    "postbuild": "node scripts/normalize-build-maps.mjs",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test": "node --test tests/glob-compat.test.mjs && npm run build && node --test tests/rendered-html.test.mjs",
+    "test": "node --test tests/glob-compat.test.mjs tests/build-maps.test.mjs && npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
   },
   "dependencies": {

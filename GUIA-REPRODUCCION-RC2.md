@@ -68,3 +68,9 @@ empaquetados determinísticamente. Para PDF se registra además una huella semá
 texto y el número de páginas, porque metadatos del motor de impresión pueden variar
 entre plataformas. La comparación no convierte una ejecución local en validación
 externa ni reemplaza inspección visual.
+
+La construcción normaliza exclusivamente el nombre generado
+`__vite_rsc_importer_resources_<huella>.Resources` en `dist/server/index.js.map`:
+Vite RSC deriva esa huella de la ruta absoluta del clon. No se modifican código
+ejecutable, fuentes, posiciones ni coordenadas del mapa. La comparación del sitio
+conserva igualdad SHA-256 exacta e incluye el mapa normalizado.
