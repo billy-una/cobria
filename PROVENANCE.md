@@ -53,6 +53,21 @@ proyecto anfitrión.
 
 ## Dependencias y marcas
 
+### Adaptación glob local del sitio
+
+`sitio/vendor/glob-compat/` es código original COBRIA (Apache-2.0), no código
+copiado de fast-glob, micromatch o braces. Su nombre de importación compatible es
+`fast-glob`, versión privada `0.0.0-cobria.1`; no es una publicación oficial de ese
+proyecto. El tarball local es un derivado reproducible de esas fuentes y se incluye
+para la instalación determinista desde lockfile. Las pruebas comparan las fuentes
+con el código y metadatos realmente instalados.
+
+Se apoya en tinyglobby 0.2.17, proyecto de SuperchupuDev con licencia MIT,
+procedencia: <https://github.com/SuperchupuDev/tinyglobby>. Esta dependencia y sus
+dependencias conservan sus licencias, no se relicencian como Apache. La sustitución
+debe retirarse o revisarse al cambiar consumidores; no se declara compatibilidad
+general con toda la API de fast-glob. Véase `sitio/vendor/README.md`.
+
 Los archivos `package-lock.json` y `replication/SBOM.cdx.json` son el inventario técnico
 de dependencias. React, Node.js, TypeScript, MongoDB, CouchDB, OpenSearch, Cloudflare y
 demás nombres pertenecen a sus titulares. Su mención describe interoperabilidad o

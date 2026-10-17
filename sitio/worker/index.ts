@@ -30,6 +30,7 @@ const worker = {
     const redirects: Record<string, string> = {
       "/core-1-1": "/core", "/core-1-2": "/core", "/caso": "/construir",
       "/rutas": "/mapa", "/errores": "/calidad", "/decidir": "/laboratorio",
+      "/engineering": "/construir",
     };
 
     if (redirects[url.pathname]) {

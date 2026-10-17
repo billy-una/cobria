@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./manual.css";
 import { cobria } from "./cobria-canonical";
+import curriculum from "../../editorial/curriculum.json";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,6 +38,7 @@ export default function RootLayout({
     "@graph": [
       { "@type": "WebSite", name: cobria.titles.site, url: "https://cobria-atlas.sectagpt.chatgpt.site/", inLanguage: "es-CR", description: "Guía abierta de patrones, capas, datos y software verificable." },
       { "@type": "CreativeWork", name: "COBRIA", version: cobria.identity.ecosystemVersion, author: { "@type": "Person", name: cobria.identity.author }, license: "https://creativecommons.org/licenses/by/4.0/", url: "https://cobria-atlas.sectagpt.chatgpt.site/recursos", inLanguage: "es-CR" },
+      { "@type": "Course", name: curriculum.title, description: curriculum.promise, inLanguage: "es-CR", numberOfCredits: 0, hasCourseInstance: { "@type": "CourseInstance", courseMode: "autodidacta", courseWorkload: `${curriculum.lessonCount} lecciones y ${curriculum.labCount} laboratorios` }, provider: { "@type": "Person", name: cobria.identity.author }, url: "https://cobria-atlas.sectagpt.chatgpt.site/comenzar" },
     ],
   };
   return (

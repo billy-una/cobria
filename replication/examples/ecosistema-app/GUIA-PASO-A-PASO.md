@@ -5,6 +5,24 @@
 Necesita Node.js compatible con `node:test`. No necesita una cuenta cloud ni datos reales.
 Ejecute `npm test` después de cada hito. Las pruebas negativas son parte del resultado.
 
+## Cómo se conecta con el libro y el sitio
+
+La aplicación es el proyecto conductor del currículo de 17 partes. No implementa una
+segunda teoría: convierte cada parte en un hito observable. Las 85 lecciones viven en
+`editorial/curriculum.json` y las rutas individuales del sitio; los 30 laboratorios
+practican el mismo recorrido.
+
+| Partes | Hitos principales | Laboratorios |
+|---|---|---|
+| 01–02 · primeros pasos y fundamentos | B01–B02 | LAB-01–LAB-04 |
+| 03–05 · arquitectura, capas y código | B02–B03 | LAB-05–LAB-10 |
+| 06 · bases y diccionario de datos | B04–B05 | LAB-11–LAB-12 |
+| 07–08 · Core y patrones | B07–B09 | LAB-13–LAB-16 |
+| 09–10 · API y documentación | B01–B14 | LAB-17–LAB-20 |
+| 11–13 · seguridad, calidad y operación | B06, B12–B13 | LAB-21–LAB-26 |
+| 14 · analítica e inteligencia artificial | B10–B11 | LAB-27–LAB-28 |
+| 15–17 · aplicación, herramientas y evidencia | B01–B14 | LAB-29–LAB-30 |
+
 ## B01–B04: entender y modelar
 
 Lea el problema en `README.md`, escriba actores y límites, y recorra `Observacion`. Cambie

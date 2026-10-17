@@ -55,7 +55,7 @@ for name in ('README.md','RUBRICA-DE-ADOPCION.md','BRECHAS-Y-SIGUIENTE-PASO.md',
     if not (BASE/name).is_file(): errors.append(f'falta {name}')
 roadmap=(ROOT/'manuales/11-estado-y-roadmap-integral.md').read_text(encoding='utf-8')
 if 'Fase 21 — Piloto de adopción COBRIA Engineering' not in roadmap: errors.append('roadmap sin fase 21')
-site=(ROOT/'sitio/app/manual.tsx').read_text(encoding='utf-8')
+site=(ROOT/'editorial/pedagogy.json').read_text(encoding='utf-8')
 book=(ROOT/'libro-cobria/build-book.mjs').read_text(encoding='utf-8')
 if '8/8 estructurales · 0 operacionales' not in site: errors.append('sitio sin resultado limitado del piloto')
 if '0 presentados como validados operacionalmente' not in book: errors.append('libro sin límite operacional del piloto')

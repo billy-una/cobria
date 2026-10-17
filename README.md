@@ -16,6 +16,12 @@ Proyecto LaTeX del trabajo:
 - `replication/`: protocolos, implementación neutral, resultados y análisis automático.
 - `replication/examples/ecosistema-app/`: aplicación neutral ejecutable y probada.
 - `manuales/`: fundamentos, capas, patrones, datos, calidad, operación, IA y guía de construcción.
+- `manuales/25-normas-y-evaluacion-de-calidad.md` y `editorial/standards-map.json`:
+  adopción temática de SQuaRE y referencias oficiales por área, sin certificación implícita.
+- `manuales/24-organizacion-y-operacion-del-proyecto.md`: organización, contratos de datos,
+  límites, offline, UX, Functions, observabilidad y entrega con evidencia.
+- `replication/examples/operacion-documental/`: mecanismos pequeños ejecutables de operación
+  y sus pruebas, sin credenciales ni infraestructura remota.
 - `MANIFESTO.md`: principios, vocabulario, límites y promesa responsable del ecosistema.
 - `ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md`: plan de cierre que integra todas las partes
   COBRIA, el catálogo de patrones, el Toolkit, la evidencia y los productos públicos.
@@ -83,6 +89,18 @@ Desde la raíz, la interfaz recomendada es:
 make ayuda
 make verificar
 ```
+
+Si la salida generada `sitio/dist` está bloqueada por el entorno local, se puede
+comprobar el sitio en una copia temporal conservada, con instalación real desde
+lockfile, lint, construcción y las mismas pruebas:
+
+```sh
+make verificar COBRIA_SITE_ISOLATED=1
+```
+
+Este modo no borra la salida original, no copia secretos `.env*` ni cachés y no
+representa un clon Git limpio o una release reproducible. La puerta de publicación
+y su auditoría completa de dependencias permanecen independientes y obligatorias.
 
 El `Makefile` funciona como puerta de entrada común, pero conserva aisladas las
 dependencias científicas, editoriales y web.

@@ -19,7 +19,8 @@ def require(path, tokens):
 require(ROOT / "manuales/19-analytics-ai.md", ("tiempo válido", "tiempo conocido", "RAG limitado", "abstención", "autoridad de escritura"))
 require(ROOT / "manuales/20-build-reference.md", ("Recorrido completo", "catorce", "HITOS.json", "proyectos originales"))
 require(APP / "GUIA-PASO-A-PASO.md", ("B01–B04", "B05–B09", "B10–B11", "B12–B14"))
-require(ROOT / "sitio/app/manual.tsx", ("Analítica e inteligencia artificial", "RAG autorizado", "Completar catorce hitos", "23 pruebas esperadas"))
+from pedagogy_checks import require_modules
+require_modules(ROOT, {"ia": "/ia", "construir": "/construir"}, errors)
 
 policy = json.loads((ROOT / "specification/analytics-ai/policy.json").read_text(encoding="utf-8"))
 if policy.get("authority") != "read-only-consumer" or "write-canonical" not in policy.get("forbidden", []):

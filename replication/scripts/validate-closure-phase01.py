@@ -26,9 +26,14 @@ baseline = json.loads(baseline_path.read_text())
 products = json.loads((ROOT / "editorial/products.json").read_text())
 
 expected_modules = {
-    "Manifesto", "Fundamentos", "Layers", "Pattern Design", "Data", "Core",
-    "API & UX", "Security", "Quality", "Performance", "Cloud & Operations",
-    "Analytics & AI", "Engineering", "Build", "Toolkit", "Evidence", "Knowledge"
+    "Primeros pasos", "Fundamentos de software", "Arquitectura de software",
+    "Capas, carpetas y responsabilidades", "Código, nombres y comentarios",
+    "Bases de datos y diccionario de datos", "COBRIA Core", "Patrones de diseño",
+    "API, experiencia e internacionalización", "Documentación y comunicación",
+    "Seguridad y privacidad", "Calidad, pruebas y rendimiento",
+    "Nube, ambientes y operaciones", "Analítica e inteligencia artificial",
+    "Aplicación completa", "Herramientas para personas e IA",
+    "Evidencia, evolución y publicación"
 }
 actual_modules = set(canonical["ecosystem"]["modules"])
 assert actual_modules == expected_modules, (expected_modules - actual_modules, actual_modules - expected_modules)

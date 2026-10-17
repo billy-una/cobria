@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as directory:
     if 'no certifica' not in result.get('interpretation',''): errors.append(f'límite ausente: {name}')
 tests=subprocess.run(['node','--test','tests/phase25-dimensional-evidence.test.mjs'],cwd=ROOT/'replication',capture_output=True,text=True)
 if tests.returncode: errors.append(tests.stdout+tests.stderr)
-roadmap=(ROOT/'manuales/11-estado-y-roadmap-integral.md').read_text(); site=(ROOT/'sitio/app/manual.tsx').read_text(); book=(ROOT/'libro-cobria/build-book.mjs').read_text()
+roadmap=(ROOT/'manuales/11-estado-y-roadmap-integral.md').read_text(); site=(ROOT/'editorial/pedagogy.json').read_text(); book=(ROOT/'libro-cobria/build-book.mjs').read_text()
 if 'Fase 25 — Calibración dimensional' not in roadmap: errors.append('roadmap sin fase 25')
 if 'Tres dimensiones, no una palabra' not in site: errors.append('sitio sin fase 25')
 if 'Evidencia por dimensión' not in book: errors.append('libro sin fase 25')

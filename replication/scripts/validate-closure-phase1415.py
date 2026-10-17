@@ -13,10 +13,9 @@ PDF = ROOT / "output" / "pdf"
 PUBLIC = ROOT / "sitio" / "public"
 
 EXPECTED = {
-    # R5 sustituyó seis páginas repetitivas por patrón por una secuencia de tres
-    # páginas y nueve aperturas de familia; la edición visualmente revisada tiene
-    # 162 páginas y debe permanecer dentro de este intervalo compacto.
-    "COBRIA-ecosistema-manual-completo.pdf": (150, 180, "COBRIA: patrones, capas, datos y software verificable"),
+    # Edición compartida: 85 lecciones, prácticas de operación y referencias;
+    # mismo intervalo acotado que el validador R5 vigente, no un límite abierto.
+    "COBRIA-ecosistema-manual-completo.pdf": (220, 260, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),
@@ -81,16 +80,20 @@ if catalog.get("schemaVersion") != "1.0.0" or len(catalog.get("items", [])) != 3
 # vez de conservar un umbral histórico que incluía páginas ya retiradas.
 origin = "https://cobria-atlas.sectagpt.chatgpt.site"
 canonical_routes = [
-    "", "fundamentos", "capas", "patrones-diseno", "datos", "api-ux",
+    "", "comenzar", "fundamentos", "arquitectura", "capas", "codigo", "documentacion", "patrones-diseno", "datos", "api-ux",
     "seguridad", "calidad", "operaciones", "ia", "construir", "herramientas",
-    "engineering", "evidencia", "explorar", "mapa", "laboratorio", "recursos",
+    "evidencia", "explorar", "mapa", "laboratorio", "recursos",
     "core", "historia", "privacidad",
 ]
 expected_urls = {f"{origin}/{route}" for route in canonical_routes}
 expected_urls.update(
     f"{origin}/patrones/{item['slug']}" for item in catalog["items"]
 )
+curriculum = json.loads((ROOT / "editorial/curriculum.json").read_text(encoding="utf-8"))
+expected_urls.update(f"{origin}/aprender/{module['key']}/{index+1}" for module in curriculum["modules"] for index in range(len(module["lessons"])))
 actual_urls = set(re.findall(r"<loc>([^<]+)</loc>", sitemap))
+if sitemap.count("<loc>") != len(actual_urls):
+    fail("sitemap con URL duplicadas")
 if actual_urls != expected_urls:
     missing_urls = sorted(expected_urls - actual_urls)
     extra_urls = sorted(actual_urls - expected_urls)

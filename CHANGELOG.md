@@ -5,6 +5,15 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- Actualización de herramientas Cloudflare/Wrangler y sustitución acotada de la cadena
+  glob vulnerable por un adaptador local sobre tinyglobby. Auditoría completa del
+  sitio del 16 de octubre: cero avisos conocidos; instalación y pruebas de compatibilidad
+  verificadas. No equivale a seguridad exhaustiva ni cierre de publicación.
+- Verificación opcional del sitio en copia temporal con `COBRIA_SITE_ISOLATED=1`,
+  sin borrar salidas locales bloqueadas; mismas comprobaciones funcionales.
+- R6 compara el conjunto exacto de rutas del currículo vigente, sin conservar el
+  conteo histórico de 51 rutas que ya no correspondía al contenido actual.
+
 - Publicación estable bloqueada hasta completar revisión humana, transferencia y réplica
   externa declaradas en la puerta de publicación.
 

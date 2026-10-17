@@ -28,7 +28,8 @@
   },
   "ecosystem": {
     "moduleCount": 17,
-    "modules": ["Manifesto", "Fundamentos", "Layers", "Pattern Design", "Data", "Core", "API & UX", "Security", "Quality", "Performance", "Cloud & Operations", "Analytics & AI", "Engineering", "Build", "Toolkit", "Evidence", "Knowledge"]
+    "modules": ["Primeros pasos", "Fundamentos de software", "Arquitectura de software", "Capas, carpetas y responsabilidades", "Código, nombres y comentarios", "Bases de datos y diccionario de datos", "COBRIA Core", "Patrones de diseño", "API, experiencia e internacionalización", "Documentación y comunicación", "Seguridad y privacidad", "Calidad, pruebas y rendimiento", "Nube, ambientes y operaciones", "Analítica e inteligencia artificial", "Aplicación completa", "Herramientas para personas e IA", "Evidencia, evolución y publicación"],
+    "legacyProductNames": ["Manifesto", "Fundamentos", "Layers", "Pattern Design", "Data", "Core", "API & UX", "Security", "Quality", "Performance", "Cloud & Operations", "Analytics & AI", "Engineering", "Build", "Toolkit", "Evidence", "Knowledge"]
   },
   "claims": [
     {"id": "CLAIM-ALT-630", "value": 630, "unit": "observaciones", "status": "ejecutado", "source": "replication/results/core-1.3-alternatives/summary.json#/rawCount", "allowedProducts": ["article", "master", "book", "site"]},

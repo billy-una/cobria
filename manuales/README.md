@@ -41,6 +41,9 @@ se encuentra en `specification/phase-6/`.
 20. [COBRIA Build: aplicación de referencia](20-build-reference.md)
 21. [COBRIA Toolkit](21-toolkit.md)
 22. [COBRIA Evidence y transferencia](22-evidence-transfer.md)
+23. [Metodología aplicada: del reporte al cierre verificable](23-metodologia-de-correccion-verificable.md)
+24. [Organización y operación de un proyecto](24-organizacion-y-operacion-del-proyecto.md)
+25. [Normas y evaluación de calidad: SQuaRE y referencias por área](25-normas-y-evaluacion-de-calidad.md)
 
 ## Método didáctico
 

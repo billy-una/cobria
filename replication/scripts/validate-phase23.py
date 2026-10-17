@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as directory:
     elif json.loads(target.read_text())!=comparison: errors.append('comparación no reproducible')
 tests=subprocess.run(['node','--test','tests/phase23-engineering-transfer.test.mjs'],cwd=ROOT/'replication',capture_output=True,text=True)
 if tests.returncode: errors.append(tests.stdout+tests.stderr)
-roadmap=(ROOT/'manuales/11-estado-y-roadmap-integral.md').read_text(); site=(ROOT/'sitio/app/manual.tsx').read_text(); book=(ROOT/'libro-cobria/build-book.mjs').read_text()
+roadmap=(ROOT/'manuales/11-estado-y-roadmap-integral.md').read_text(); site=(ROOT/'editorial/pedagogy.json').read_text(); book=(ROOT/'libro-cobria/build-book.mjs').read_text()
 if 'Fase 23 — Comparación de transferencia' not in roadmap: errors.append('roadmap sin fase 23')
 if 'Tres proyectos, una misma rúbrica' not in site: errors.append('sitio sin fase 23')
 if 'Comparar sin clasificar' not in book: errors.append('libro sin fase 23')

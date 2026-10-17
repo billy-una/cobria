@@ -12,3 +12,10 @@
    autorizada apruebe y ejecute la publicación de RC2.
 7. Los experimentos documentales no prueban por sí solos escalabilidad distribuida,
    seguridad total, cumplimiento legal ni superioridad universal.
+8. La cadena glob del sitio usa una sustitución local privada y limitada, no una
+   distribución oficial de fast-glob. Requiere mantenimiento y revisión al cambiar
+   consumidores; las fuentes, artefacto instalable y pruebas están en `sitio/vendor/`.
+9. La salida local `sitio/dist` presentó directorios duplicados y bloqueo de preparación.
+   La verificación funcional se ejecuta en una copia temporal cuando se usa
+   `make verificar COBRIA_SITE_ISOLATED=1`. Esto no demuestra doble construcción
+   desde un clon Git limpio ni repara el estado de esa carpeta original.

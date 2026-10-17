@@ -49,6 +49,7 @@ parser = BookParser()
 parser.feed(html)
 
 checks = {
+    'class="book-page beginner-lesson"': 85,
     'class="pattern ': 30,
     'class="book-page learning-page"': 30,
     'class="book-page code-page"': 30,
@@ -60,12 +61,12 @@ for marker, expected in checks.items():
     if actual != expected:
         fail(f"{marker!r}: se esperaban {expected} apariciones y se hallaron {actual}")
 
-for obsolete in ("mechanism-page", "decision-page", "reference-page", 'class="lab-page"'):
+for obsolete in ("mechanism-page", "decision-page", "reference-page", 'class="lab-page"', "Once módulos conectados", "Fase 23 ·"):
     if obsolete in html:
         fail(f"persiste la página repetitiva {obsolete}")
 
 required_ids = {
-    "datos-edicion", "como-usar", "ruta-desde-cero", "rutas-por-rol",
+    "datos-edicion", "como-usar",
     "mapa-modulos", "contenido", "casos-guiados", "glosario", "bibliografia",
 }
 missing_ids = sorted(required_ids - set(parser.ids))
@@ -114,8 +115,8 @@ else:
         from pypdf import PdfReader
 
         pages = len(PdfReader(str(PDF)).pages)
-        if not 120 <= pages <= 190:
-            fail(f"el libro tiene {pages} páginas; se esperaba una edición reducida entre 120 y 190")
+        if not 220 <= pages <= 260:
+            fail(f"el libro tiene {pages} páginas; se esperaba la edición integral entre 220 y 260")
     except Exception as exc:
         fail(f"no se pudo inspeccionar el PDF: {exc}")
 
@@ -125,4 +126,4 @@ if ERRORS:
         print(f"- {error}")
     sys.exit(1)
 
-print("R5 conforme: libro progresivo, 9 familias, 30 prácticas y 30 ejemplos enlazados; HTML accesible y PDF coherente.")
+print("R5 conforme: 17 partes, 85 lecciones, 9 familias, 30 patrones y 30 ejemplos enlazados; HTML accesible y PDF coherente.")

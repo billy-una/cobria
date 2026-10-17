@@ -1,5 +1,10 @@
 # COBRIA Layers
 
+Para seguir un defecto entre responsabilidades, consulte la
+[metodología de corrección verificable](23-metodologia-de-correccion-verificable.md).
+El recorrido de diagnóstico incluye vista, caso de uso, servicio, datos, autorización,
+funciones e índices, ajustado a las rutas de ejecución reales.
+
 **Versión:** 1.0  
 **Estado:** estable para la ruta del Ecosistema 1.0  
 **Propósito:** separar conocimiento y autoridad, no multiplicar carpetas

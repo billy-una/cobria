@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -15,7 +16,13 @@ from pypdf import PdfReader
 ROOT = Path(__file__).resolve().parents[2]
 TAG = "ecosistema-1.0.0-rc2"
 NAME = "COBRIA-Ecosistema-1.0.0-rc2"
-BASE = ROOT / "output" / "release" / TAG
+parser = argparse.ArgumentParser()
+parser.add_argument("--output", default=str(ROOT / "output" / "release" / TAG))
+args = parser.parse_args()
+BASE = Path(args.output).resolve()
+allowed = (ROOT / "output" / "release").resolve()
+if BASE == allowed or allowed not in BASE.parents:
+    raise SystemExit("el destino debe ser un subdirectorio específico de output/release")
 STAGE = BASE / NAME
 CORE_SHA256 = "9db3b0fffdee83ddf6c7ec8ede7e8f5d675d1e152e0614cadecba884eae1c179"
 ERRORS: list[str] = []

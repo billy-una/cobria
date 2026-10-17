@@ -84,6 +84,9 @@ h1, h2, h3, .sans { font-family: inherit; }
 .lab-page pre { white-space: pre-wrap; margin: 2mm 0 4mm; padding: 4mm 5mm; color: #f7f3e7; background: var(--carbon); border-radius: 3mm; font: 9pt/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; }
 .lab-page ul { margin: 0; padding-left: 5mm; }
 .lab-page li { margin-bottom: 1.2mm; }
+.lab-page details { margin: 5mm 0; padding: 4mm 5mm; border: 1px solid #b9c7be; border-radius: 3mm; background: #edf4ef; }
+.lab-page summary { color: var(--bosque); font-weight: 800; cursor: pointer; }
+.lab-page details p { margin: 3mm 0 0; }
 .closing .roadmap { border-collapse: collapse; width: 100%; }
 .closing th, .closing td { border-bottom: 1px solid #b9c7be; text-align: left; padding: 3mm; }
 .closing th { background: var(--bosque); color: white; font-family: Inter,Arial,sans-serif; }
@@ -105,6 +108,13 @@ footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #b9c7be; color
 .book-page th, .book-page td { padding: 3mm; border-bottom: 1px solid #bdc9c0; text-align: left; vertical-align: top; }
 .book-page th { color: white; background: var(--bosque); font-family: Inter,Arial,sans-serif; }
 .book-page pre { white-space: pre-wrap; padding: 4mm 5mm; color: #f7f3e7; background: var(--carbon); border-radius: 3mm; font: 9pt/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; }
+.module-meta { display: grid; grid-template-columns: repeat(3,1fr); gap: 3mm; margin: 5mm 0; }
+.module-meta span { padding: 4mm; border-top: 4px solid var(--jade); background: #edf4ef; border-radius: 0 0 3mm 3mm; }
+.module-meta strong { display: block; color: var(--bosque); font-size: 12pt; }
+.module-sources,.lesson-path { margin-top: 5mm; color: #49685b; font-size: 8.5pt; overflow-wrap: anywhere; }
+.beginner-lesson { min-height: 0; }
+.beginner-lesson .lesson-columns { margin-top: 4mm; }
+.beginner-lesson .lesson-proof { margin-top: 4mm; }
 .code-page h1 { margin-bottom: 3mm; }
 .code-lead { color: var(--bosque); font-size: 11.5pt; line-height: 1.35; }
 .book-story { margin: 0 0 3mm; padding: 3mm 4mm; border-left: 5px solid var(--jade); border-radius: 2mm; background: #edf4ef; }
@@ -184,8 +194,28 @@ footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #b9c7be; color
 .rubric { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
 .rubric div { display: flex; justify-content: space-between; padding: 4mm; background: #eef4ef; border-bottom: 2px solid var(--jade); }
 .rubric b { color: var(--rana); font-family: Inter,Arial,sans-serif; }
+.module-opening { display: flex; flex-direction: column; justify-content: center; }
+.module-opening h1 { font-size: 39pt; }
+.module-promise { margin: 6mm 0; padding: 5mm 6mm; border-top: 5px solid var(--jade); border-radius: 0 0 4mm 4mm; background: #edf4ef; }
+.module-promise h2 { margin-top: 0; }
+.module-promise ul { columns: 2; padding-left: 5mm; }
+.beginner-lesson h1 { font-size: 27pt; margin-bottom: 4mm; }
+.compact-lead { font-size: 12.5pt; }
+.lesson-situation { margin: 4mm 0; padding: 4mm 5mm; border-left: 5px solid var(--guaria); border-radius: 0 3mm 3mm 0; background: #fbf3d8; font-size: 11pt; line-height: 1.5; }
+.lesson-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 4mm 0; }
+.lesson-columns section { padding: 4mm 5mm; border: 1px solid #bdc9c0; border-radius: 3mm; background: #fffefa; }
+.lesson-columns h2 { margin-top: 0; }
+.lesson-columns ol { padding-left: 5mm; }
+.lesson-columns li { margin-bottom: 1.4mm; }
+.lesson-proof { display: grid; grid-template-columns: 48mm 1fr; gap: 4mm; margin-top: 4mm; padding: 4mm 5mm; border-left: 5px solid var(--jade); border-radius: 0 3mm 3mm 0; background: #edf4ef; }
+.lesson-proof strong { color: var(--bosque); }
+.practice-page h1 { font-size: 25pt; line-height: 1.18; }
+.practice-page ol { padding-left: 6mm; }
+.practice-page li { margin-bottom: 2mm; }
+.practice-page pre { font-size: 9pt; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.practice-reference { margin-top: 4mm; font-size: 8.5pt; overflow-wrap: anywhere; }
 @media screen and (max-width: 760px) {
-  .pattern-grid, .learning-grid, .family-summary, .family-illustration, .toc-page nav, .compact-routes, .code-grid { grid-template-columns: 1fr; }
+  .pattern-grid, .learning-grid, .family-summary, .family-illustration, .toc-page nav, .compact-routes, .code-grid, .lesson-columns, .lesson-proof { grid-template-columns: 1fr; }
   .family-flow { flex-wrap: wrap; }
   .family-flow div { min-width: 28%; }
   .family-flow div::after { display: none; }

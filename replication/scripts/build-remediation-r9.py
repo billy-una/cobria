@@ -240,7 +240,7 @@ def main() -> None:
     epoch = capture(["git", "show", "-s", "--format=%ct", commit], ROOT)
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists():
-        shutil.rmtree(output)
+        raise SystemExit("el destino ya existe; elija otra carpeta para conservar construcciones anteriores")
     output.mkdir()
 
     with tempfile.TemporaryDirectory(prefix="cobria-r9-") as temporary:

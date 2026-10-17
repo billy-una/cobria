@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,7 +36,17 @@ archive = (PUBLIC / "archivo/index.html").read_text()
 require('name="robots" content="noindex,nofollow"' in archive and "Archivo histórico" in archive, "el archivo histórico no está advertido o desindexado")
 
 sitemap = (PUBLIC / "sitemap.xml").read_text()
-require(sitemap.count("<url>") == 51, "el mapa no contiene las 21 rutas canónicas y 30 fichas")
+curriculum = json.loads((ROOT / "editorial/curriculum.json").read_text())
+patterns = json.loads((PUBLIC / "catalogo.json").read_text())["items"]
+routes = {"/", "/explorar", "/mapa", "/laboratorio", "/recursos", "/historia", "/privacidad"}
+routes.update(module["route"] for module in curriculum["modules"])
+routes.update(f"/patrones/{item['slug']}" for item in patterns)
+routes.update(f"/aprender/{module['key']}/{index+1}" for module in curriculum["modules"] for index in range(len(module["lessons"])))
+locations = [element.text for element in ET.fromstring(sitemap).findall("{*}url/{*}loc")]
+require(all(urlparse(url).scheme == "https" and urlparse(url).netloc == "cobria-atlas.sectagpt.chatgpt.site" for url in locations), "origen inesperado en sitemap")
+observed = [urlparse(url).path for url in locations]
+require(len(observed) == len(set(observed)), "rutas duplicadas en sitemap")
+require(set(observed) == routes, "el sitemap no corresponde exactamente a módulos, lecciones, patrones y rutas públicas")
 require(not re.search(r"/(core-1-1|core-1-2|caso|rutas|errores|decidir|archivo)</loc>", sitemap), "el mapa indexa rutas retiradas")
 
 manifest = json.loads((PUBLIC / "downloads/manifest.json").read_text())
@@ -54,8 +66,7 @@ for name in ["Content-Security-Policy", "Strict-Transport-Security", "X-Content-
 configuration = "\n".join((SITE / name).read_text() for name in ["package.json", "vite.config.ts"])
 require(not re.search(r"sqlite|drizzle|\bD1\b", configuration, re.I), "queda configuración SQLite/D1 activa")
 
-routes = {"/", "/fundamentos", "/capas", "/patrones-diseno", "/datos", "/api-ux", "/seguridad", "/calidad", "/operaciones", "/ia", "/construir", "/herramientas", "/engineering", "/evidencia", "/explorar", "/mapa", "/laboratorio", "/recursos", "/core", "/historia", "/privacidad", "/archivo/"}
-routes.update(f"/patrones/{item['slug']}" for item in json.loads((PUBLIC / "catalogo.json").read_text())["items"])
+routes.add("/archivo/")
 for html in [PUBLIC / "archivo/index.html", *sorted((PUBLIC / "patrones").glob("*/index.html"))]:
     for href in re.findall(r'href="([^"]+)"', html.read_text()):
         if href.startswith(("http:", "https:", "#")):

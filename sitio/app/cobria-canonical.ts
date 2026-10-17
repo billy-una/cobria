@@ -30,6 +30,25 @@ export const cobria = {
   "ecosystem": {
     "moduleCount": 17,
     "modules": [
+      "Primeros pasos",
+      "Fundamentos de software",
+      "Arquitectura de software",
+      "Capas, carpetas y responsabilidades",
+      "Código, nombres y comentarios",
+      "Bases de datos y diccionario de datos",
+      "COBRIA Core",
+      "Patrones de diseño",
+      "API, experiencia e internacionalización",
+      "Documentación y comunicación",
+      "Seguridad y privacidad",
+      "Calidad, pruebas y rendimiento",
+      "Nube, ambientes y operaciones",
+      "Analítica e inteligencia artificial",
+      "Aplicación completa",
+      "Herramientas para personas e IA",
+      "Evidencia, evolución y publicación"
+    ],
+    "legacyProductNames": [
       "Manifesto",
       "Fundamentos",
       "Layers",
