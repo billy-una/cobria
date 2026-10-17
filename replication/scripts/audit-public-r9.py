@@ -1,75 +1,63 @@
 #!/usr/bin/env python3
-"""Compara el despliegue público RC2 con el paquete local preparado."""
-
-from __future__ import annotations
-
-import hashlib
+"""Comprueba el sitio público contra una candidata local verificada (solo lectura)."""
+import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
+import subprocess
 import sys
-from urllib.error import URLError
-from urllib.request import Request, urlopen
+from urllib.parse import urlparse
+from urllib.request import Request, HTTPRedirectHandler, build_opener
+from zipfile import BadZipFile
 
+from public_release_gate import audit, load_candidate, TAG
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE_URL = "https://cobria-atlas.sectagpt.chatgpt.site"
-LOCAL = ROOT / "output/release/ecosistema-1.0.0-rc2/COBRIA-Ecosistema-1.0.0-rc2"
-ERRORS: list[str] = []
 
 
-def fetch(path: str) -> tuple[bytes, object]:
-    request = Request(f"{BASE_URL}{path}", headers={"User-Agent": "COBRIA-R9-public-gate/1.0"})
-    response = urlopen(request, timeout=30)
-    return response.read(), response.headers
-
-
-for route in ("/", "/fundamentos", "/explorar", "/laboratorio", "/recursos", "/evidencia"):
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', default=str(ROOT / 'output/release' / TAG))
+    parser.add_argument('--base-url', default='https://cobria-atlas.sectagpt.chatgpt.site')
+    args = parser.parse_args()
+    base = args.base_url.rstrip('/')
+    origin = urlparse(base)
+    if (origin.scheme != 'https' or not origin.hostname or origin.username or origin.password or
+            origin.path or origin.query or origin.fragment):
+        raise SystemExit('La URL debe ser un origen HTTPS sin credenciales, ruta ni consulta')
     try:
-        body, _ = fetch(route)
-        if not body or b"COBRIA" not in body:
-            ERRORS.append(f"ruta pública incompleta: {route}")
-    except (URLError, TimeoutError) as error:
-        ERRORS.append(f"ruta pública inaccesible {route}: {error}")
+        subprocess.run([sys.executable, str(ROOT / 'replication/scripts/validate-remediation-r9.py'),
+                        '--output', args.output], cwd=ROOT, check=True)
+        candidate = load_candidate(Path(args.output).resolve() / 'COBRIA-Ecosistema-1.0.0-rc2')
+    except (subprocess.CalledProcessError, OSError, ValueError, KeyError, BadZipFile) as error:
+        raise SystemExit(f'Paquete local no conforme; no se consultó la red: {error}') from None
 
-try:
-    body, headers = fetch("/")
-    for name in ("content-security-policy", "strict-transport-security", "x-content-type-options", "x-frame-options"):
-        if not headers.get(name):
-            ERRORS.append(f"falta encabezado público {name}")
-except (URLError, TimeoutError):
-    pass
+    class SameOriginRedirect(HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            target = urlparse(newurl)
+            if (target.scheme, target.netloc) != (origin.scheme, origin.netloc):
+                raise ValueError('Redirección fuera del origen HTTPS autorizado')
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
 
-try:
-    remote_bytes, _ = fetch("/downloads/manifest.json")
-    remote = json.loads(remote_bytes)
-    if remote.get("release") != "ecosistema-1.0.0-rc2":
-        ERRORS.append(f"el sitio publica {remote.get('release')!r}, no RC2")
-    if len(remote.get("items", [])) != 6:
-        ERRORS.append("el manifiesto público no contiene seis PDF")
-    for item in remote.get("items", []):
-        data, _ = fetch(item["href"])
-        digest = hashlib.sha256(data).hexdigest()
-        if digest != item.get("sha256"):
-            ERRORS.append(f"huella pública incorrecta: {item.get('id')}")
-        local_candidates = list(LOCAL.glob(f"*{Path(item['source']).name}"))
-        if not local_candidates:
-            local_candidates = [LOCAL / Path(item["source"]).name]
-        if local_candidates[0].is_file() and hashlib.sha256(local_candidates[0].read_bytes()).hexdigest() != item.get("sourceSha256"):
-            ERRORS.append(f"la fuente local no coincide con el manifiesto público: {item.get('id')}")
-except (URLError, TimeoutError, json.JSONDecodeError, KeyError) as error:
-    ERRORS.append(f"no se pudo auditar el manifiesto público: {error}")
+    opener = build_opener(SameOriginRedirect())
 
-report = {
-    "schemaVersion": "1.0.0",
-    "release": "ecosistema-1.0.0-rc2",
-    "url": BASE_URL,
-    "decision": "pass" if not ERRORS else "blocked",
-    "automaticBlockers": ERRORS,
-    "officialPublicationAsserted": False,
-}
-output = ROOT / "output/release/ecosistema-1.0.0-rc2/PUBLIC-GATE.json"
-output.parent.mkdir(parents=True, exist_ok=True)
-output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(json.dumps(report, ensure_ascii=False, indent=2))
-if ERRORS:
-    sys.exit(1)
+    def fetch(path, limit):
+        request = Request(base + path, headers={'User-Agent': 'COBRIA-R9-public-gate/1.1'})
+        with opener.open(request, timeout=30) as response:
+            data = response.read(limit + 1)
+            if len(data) > limit:
+                raise ValueError(f'Respuesta excesiva: {path}')
+            return data, response.headers
+
+    report = audit(candidate, fetch)
+    report['url'] = base
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    destination = ROOT / 'output/review' / TAG / f'PUBLIC-GATE-{stamp}.json'
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    raise SystemExit(1 if report['automaticBlockers'] else 0)
+
+
+if __name__ == '__main__':
+    main()

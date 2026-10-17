@@ -5,6 +5,13 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- Comprobación pública endurecida: exige el paquete local, verifica fuentes y bytes
+  optimizados desde el ZIP aprobado, no sigue URLs declaradas por el servidor y
+  conserva informes fechados fuera de la candidata. Trece regresiones sin red cubren
+  aceptación y rechazos; no equivalen a una comprobación del despliegue real.
+- La puerta histórica de preparación pública obtiene la candidata de la identidad
+  editorial vigente en lugar de mantener RC1 fijada en el código.
+
 - 17 de octubre: registro automático de la doble construcción aprobada de RC2
   (`cf59f07`), con huella del ZIP y dependencia explícita de referencias locales.
   La configuración posterior de GitHub Actions prepara esas referencias por separado,

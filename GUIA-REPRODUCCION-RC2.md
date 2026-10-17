@@ -88,6 +88,28 @@ conservando el mismo número de versión.
 
 ## Alcance de la reproducibilidad
 
+### Comprobación del sitio tras un despliegue autorizado
+
+La comprobación pública necesita el paquete local verificado que se pretende servir:
+
+```sh
+python3 replication/scripts/audit-public-r9.py \
+  --output output/release/ecosistema-1.0.0-rc2-20261017-intento03
+```
+
+No despliega ni publica. Antes de consultar la red valida la candidata, su manifiesto
+y las seis fuentes, y recupera del ZIP del sitio las descargas exactas aprobadas.
+Compara los PDF públicos con esos bytes, no solo con huellas declaradas por el servidor.
+El libro optimizado se compara con la copia optimizada incluida en el sitio; su fuente
+editorial se verifica por separado. Un archivo local ausente bloquea la comprobación.
+
+Se verifican seis rutas, cabeceras básicas y las seis descargas. Las peticiones tienen
+límite de tamaño y tiempo, utilizan exclusivamente las rutas canónicas y rechazan
+redirecciones fuera del origen HTTPS. Esto no constituye una auditoría exhaustiva de
+seguridad, accesibilidad o de todas las rutas del sitio. Los informes fechados se
+guardan en `output/review/ecosistema-1.0.0-rc2/`, sin modificar la candidata ni
+sobrescribir comprobaciones anteriores. Las pruebas sin red no acreditan el despliegue.
+
 La igualdad exacta se exige para fuentes, sitio estático, SBOM, manifiestos y archivos
 empaquetados determinísticamente. Para PDF se registra además una huella semántica del
 texto y el número de páginas, porque metadatos del motor de impresión pueden variar

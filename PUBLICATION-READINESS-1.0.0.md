@@ -15,6 +15,10 @@ La reproducción utilizó copias locales de los repositorios de referencia, no i
 en el ZIP. No equivale a reproducción pública autónoma ni a réplica externa.
 Los cambios posteriores a ese commit no forman parte de la candidata manifestada.
 
+El comprobador público posterior exige el paquete local aprobado y compara sus
+descargas con los bytes publicados, incluidas las copias optimizadas. Sus pruebas
+sin red están aprobadas; la comprobación contra el despliegue real permanece pendiente.
+
 ## Cumplido automáticamente
 
 - construcción reproducible con huellas;

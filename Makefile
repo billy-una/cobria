@@ -89,7 +89,7 @@ verificar: verificar-curriculo verificar-fase-2 verificar-fase-3 verificar-fase-
 verificar-curriculo:
 	node editorial/build-curriculum.mjs
 	python3 replication/scripts/validate-curriculum.py
-	python3 -m unittest discover -s replication/tests -p 'test_pedagogy_checks.py'
+	python3 -m unittest discover -s replication/tests -p 'test_*.py'
 	node --test replication/tests/standards-map.test.mjs
 	npm test --prefix replication/examples/operacion-documental
 

@@ -1238,8 +1238,8 @@
     },
     {
       "path": "scripts/audit-public-r9.py",
-      "bytes": 3045,
-      "sha256": "4323e02b3e863f5dbffc8d07f64a6446a2f5e038c8033a9c43de9d4d406cde0d"
+      "bytes": 2870,
+      "sha256": "a826d8f88216f15dedf431e1c9f331982b0ef375ba3209d6c953c8def6bd1606"
     },
     {
       "path": "scripts/build-closure-phase16.py",
@@ -1412,6 +1412,11 @@
       "sha256": "b07ddc3d1e0a1f5d53dca2d591584a3519789d4670002cca3092f26056c48314"
     },
     {
+      "path": "scripts/public_release_gate.py",
+      "bytes": 5688,
+      "sha256": "1eca48af57c0f571d164e1ec70e67c2022487fae6ec54f640773c1f90ab1056b"
+    },
+    {
       "path": "scripts/record-rc2-verification.py",
       "bytes": 2965,
       "sha256": "69fab446a59ffd9df3caa10ed09ac3b7af7a80b0a2d7fdb25039ce4620544b1c"
@@ -1508,8 +1513,8 @@
     },
     {
       "path": "scripts/validate-closure-phase18.py",
-      "bytes": 4812,
-      "sha256": "be67246e2905ab9487dcd68d63a35d7057f0027096e629d476aa5918265baff7"
+      "bytes": 4883,
+      "sha256": "434d5d583b482993b01511f7d76defd3b9f2547e18293564e55dfa35b5516c6c"
     },
     {
       "path": "scripts/validate-closure-phase23.py",
@@ -2070,6 +2075,11 @@
       "path": "tests/test_pedagogy_checks.py",
       "bytes": 2771,
       "sha256": "9510fd55fabf95777856e0463c300f13f0f74f97d48d52d9f0930655760b90fa"
+    },
+    {
+      "path": "tests/test_public_release_gate.py",
+      "bytes": 6653,
+      "sha256": "e4699bfa52f2d4f7bd5a45928994339fd85784d9f2ca94985ae49746ca52b84a"
     },
     {
       "path": "traceability/traceability.json",
