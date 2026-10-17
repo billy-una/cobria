@@ -1412,6 +1412,11 @@
       "sha256": "b07ddc3d1e0a1f5d53dca2d591584a3519789d4670002cca3092f26056c48314"
     },
     {
+      "path": "scripts/record-rc2-verification.py",
+      "bytes": 2965,
+      "sha256": "69fab446a59ffd9df3caa10ed09ac3b7af7a80b0a2d7fdb25039ce4620544b1c"
+    },
+    {
       "path": "scripts/run-ai-evaluation.mjs",
       "bytes": 2903,
       "sha256": "cd8e1aa2017e60dfa96bb0b1851ae85adfa991311a8fed5e821f06500201869e"
@@ -2045,6 +2050,11 @@
       "path": "tests/phase9-observability.test.mjs",
       "bytes": 1048,
       "sha256": "c780fdc08bf1e4f6b4a2040100fe5533faef2097f333d0f626a1618fd8fa2be4"
+    },
+    {
+      "path": "tests/release-handoff.test.mjs",
+      "bytes": 3413,
+      "sha256": "9b4cd0e0ee6af12a1050773a04b28e699525717025538c339474a12a8bc80e95"
     },
     {
       "path": "tests/script-entrypoints.test.mjs",

@@ -1,7 +1,7 @@
 # Roadmap de remediación y publicación de COBRIA 1.0
 
 **Versión del plan:** 1.0  
-**Fecha de corte:** 21 de septiembre de 2026  
+**Fecha de corte:** 17 de octubre de 2026
 **Estado inicial:** `ecosistema-1.0.0-rc1`, candidata no estable  
 **Alcance:** repositorio, especificación, evidencia, artículo, documento maestro, libro,
 sitio, paquete de réplica y publicación  
@@ -57,16 +57,16 @@ fuente canónica
 
 | Fase | Estado | Evidencia | Pendiente |
 |---|---|---|---|
-| R0 | implementada localmente | identidad canónica RC1, manifiesto, libro, sitio e inventario sincronizados | confirmar cambios en Git y desplegar los derivados públicos |
-| R1 | implementada y verificada localmente | `make verificar-publicacion`, CI ampliada, construcción editorial, fases 2–36 y pruebas aprobadas | confirmar y subir; observar una ejecución verde de GitHub Actions |
-| R2 | implementada y verificada localmente | licencias multiclase, procedencia con SHA-256, archivo histórico y eliminación del andamiaje SQLite/D1 del sitio | confirmar y subir junto con R0–R1; completar metadatos remotos cuando exista sesión de GitHub disponible |
-| R3 | implementada y verificada localmente | especificación normativa, 18 requisitos identificados, perfiles C1–C3, trazabilidad generada y compuerta `make verificar-especificacion` | confirmar y subir junto con R0–R2; someter el contenido a revisión externa en R10 |
-| R4 | implementada y verificada localmente | referencia TypeScript para 30 patrones, 60 casos de comportamiento y ejemplos seleccionados comprobados en Python, Java y Go | confirmar y subir junto con R0–R3; someter pedagogía y API a revisión externa en R10 |
-| R5 | implementada y verificada localmente | libro progresivo, rutas por rol, nueve aperturas de familia, ejercicios con solución, código enlazado y alternativa HTML accesible | confirmar y someter a lectura externa |
-| R6 | funcional local; seguridad conocida mitigada por sustitución acotada | auditoría completa del 16 de octubre: cero avisos; adaptador glob local con 13 pruebas, instalación nueva válida y 10 pruebas web; rutas exactas verificadas | mantener y revisar la capa de compatibilidad, cerrar la puerta integral de publicación y después confirmar, desplegar y revisar accesibilidad externamente |
+| R0 | implementada y consolidada localmente | identidad canónica RC2, manifiesto, libro, sitio e inventario sincronizados | desplegar derivados públicos solo con autorización |
+| R1 | doble construcción local aprobada; CI preparada sin ejecución remota verificada | `make verificar-publicacion`, fases 2–36 y pruebas aprobadas en dos clones | configurar acceso autorizado a referencias, subir si se autoriza y observar una ejecución verde de GitHub Actions |
+| R2 | implementada y verificada localmente | licencias multiclase, procedencia con SHA-256, archivo histórico y eliminación del andamiaje SQLite/D1 del sitio | completar metadatos y publicación remotos cuando exista autorización |
+| R3 | implementada y verificada localmente | especificación normativa, 18 requisitos identificados, perfiles C1–C3, trazabilidad generada y compuerta `make verificar-especificacion` | someter el contenido a revisión externa en R10 |
+| R4 | implementada y verificada localmente | referencia TypeScript para 30 patrones, 60 casos de comportamiento y ejemplos seleccionados comprobados en Python, Java y Go | someter pedagogía y API a revisión externa en R10 |
+| R5 | implementada y verificada localmente | libro progresivo, rutas por rol, nueve aperturas de familia, ejercicios con solución, código enlazado y alternativa HTML accesible | lectura externa auténtica |
+| R6 | funcional local; seguridad conocida mitigada por sustitución acotada | RC2 del 17 de octubre: cero avisos conocidos en la auditoría del sitio, adaptador glob con 13 pruebas, 2 pruebas de mapas de depuración y 11 pruebas web; 139 rutas verificadas | mantener la compatibilidad, desplegar solo con autorización y revisar accesibilidad externamente |
 | R7 | compuerta automática implementada y verificada localmente | protocolo congelado, 270 observaciones distribuidas, 630 comparaciones algorítmicas, estadística y límites regenerables | réplica externa, transferencia y doble cribado permanecen abiertos para R10 |
 | R8 | implementada y verificada localmente | sincronización R7 entre artículo, maestro, libro y sitio; cifras con fuente y límites | revisión editorial externa en R10 |
-| R9 | puerta integral local aprobada; nuevo candidato no construido | verificación de publicación del 16 de octubre aprobada en modo aislado, cero avisos conocidos, seis descargas verificadas y manifiesto de réplica de 398 archivos | revisar eliminaciones y confirmar commit; construir dos veces desde clones limpios antes de CI, despliegue y GitHub Release autorizados |
+| R9 | doble construcción local e integridad aprobadas; publicación pendiente | `review/RC2-LOCAL-2026-10-17.json`: commit `cf59f07`, seis PDF, comparación aprobada, ZIP verificado y manifiesto de réplica de 412 archivos | ejecutar CI con referencias autorizadas; push, despliegue y GitHub Release requieren autorización; la reproducción local no acredita réplica externa |
 | R10 | pendiente externa | protocolo y criterios definidos | revisión, transferencia, réplica y decisión humana auténticas |
 
 ## 4. Fases detalladas
@@ -305,6 +305,13 @@ crea dos clones del mismo commit y prepara el paquete; `make verificar-r9` compr
 integridad. `make verificar-r9-publica` se reserva para después del despliegue. La fase
 no se declara cerrada hasta que una persona autorizada publique la release y la puerta
 pública confirme versión y huellas.
+
+**Actualización del 17 de octubre:** dos clones limpios del commit `cf59f07` superaron
+la puerta integral y produjeron una comparación aprobada. El registro automático está
+en `review/RC2-LOCAL-2026-10-17.json`. Se utilizaron referencias locales explícitas:
+el paquete no es autónomo respecto a los repositorios observados. GitHub Actions está
+preparado para obtenerlos con acceso de solo lectura; no existe una ejecución remota
+confirmada por este registro. La configuración posterior no se atribuye al ZIP anterior.
 
 ### R10. Validación externa y decisión de versión estable
 

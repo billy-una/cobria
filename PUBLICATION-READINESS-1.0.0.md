@@ -1,8 +1,19 @@
 # Preparación de publicación de COBRIA Ecosistema 1.0.0
 
-**Decisión actual:** candidata pública reproducible; versión estable retenida.  
-**Candidata:** `ecosistema-1.0.0-rc1`.  
-**Fecha de corte:** 21 de septiembre de 2026.
+**Decisión actual:** RC2 construida y verificada localmente; publicación y versión estable retenidas.
+**Candidata:** `ecosistema-1.0.0-rc2`.
+**Fecha de corte:** 17 de octubre de 2026.
+
+## Evidencia local vigente
+
+El registro generado `review/RC2-LOCAL-2026-10-17.json` identifica el commit
+`cf59f07e40e75a22db409c499a7970a54f19ef20`, dos construcciones desde clones limpios,
+comparación aprobada e integridad del ZIP comprobada. La huella SHA-256 del paquete es
+`be7c9fa805710db222780358917d2322d5d67f8a39d826dee45328f2d3a655e7`.
+
+La reproducción utilizó copias locales de los repositorios de referencia, no incluidas
+en el ZIP. No equivale a reproducción pública autónoma ni a réplica externa.
+Los cambios posteriores a ese commit no forman parte de la candidata manifestada.
 
 ## Cumplido automáticamente
 
@@ -17,6 +28,8 @@
 
 | Puerta | Estado | Quién puede cerrarla |
 |---|---|---|
+| GitHub Actions con referencias autorizadas | configuración preparada; ejecución remota no verificada | responsable con acceso de lectura a las referencias |
+| publicación RC2 y comprobación de descargas públicas | pendiente; no se hizo push, despliegue ni release | persona autorizada y verificación contra artefactos públicos |
 | lectura técnica y editorial independiente | pendiente | personas externas identificables |
 | doble cribado bibliográfico | pendiente | dos personas trabajando independientemente |
 | transferencia con consentimiento | pendiente | participantes y responsable ético |

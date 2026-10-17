@@ -5,6 +5,13 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- 17 de octubre: registro automático de la doble construcción aprobada de RC2
+  (`cf59f07`), con huella del ZIP y dependencia explícita de referencias locales.
+  La configuración posterior de GitHub Actions prepara esas referencias por separado,
+  con acceso de solo lectura y fallo explícito si falta autorización. Cuatro pruebas
+  protegen esa separación. No se modifica el ZIP anterior ni se acredita CI remota,
+  publicación o revisión humana con este registro.
+
 - Actualización de herramientas Cloudflare/Wrangler y sustitución acotada de la cadena
   glob vulnerable por un adaptador local sobre tinyglobby. Auditoría completa del
   sitio del 16 de octubre: cero avisos conocidos; instalación y pruebas de compatibilidad

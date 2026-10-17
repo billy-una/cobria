@@ -16,16 +16,54 @@ jobs:
   publication-candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: cobria
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: cobria
+          persist-credentials: false
+      - name: Comprobar acceso autorizado a referencias
+        env:
+          REFERENCE_TOKEN: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
+        run: |
+          if [ -z "$REFERENCE_TOKEN" ]; then
+            echo "::error::Falta COBRIA_REFERENCE_TOKEN de solo lectura para los repositorios de referencia; no se omiten las fases 21–25."
+            exit 1
+          fi
+      - name: Referencia POS Guápiles (solo inspección)
+        uses: actions/checkout@v4
+        with:
+          repository: billy-una/posguapiles
+          path: references/POSGUAPILES-1
+          token: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Referencia CRM hotel (solo inspección)
+        uses: actions/checkout@v4
+        with:
+          repository: billy-una/CRMHOTEL
+          path: references/CRMHOTEL_NUEVO
+          token: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Referencia balonmano (solo inspección)
+        uses: actions/checkout@v4
+        with:
+          repository: billy-una/BSHandball
+          path: references/BSHandball
+          token: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: |
-            replication/package-lock.json
-            sitio/package-lock.json
-            libro-cobria/package-lock.json
+            cobria/replication/package-lock.json
+            cobria/sitio/package-lock.json
+            cobria/libro-cobria/package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -48,7 +86,7 @@ jobs:
           npm ci --prefix libro-cobria
           cd libro-cobria && npx playwright install --with-deps chromium
       - name: Construcción doble de RC2 desde clones limpios
-        run: make construir-rc2
+        run: python3 replication/scripts/build-remediation-r9.py --reference-root "$GITHUB_WORKSPACE/references"
       - name: Compuerta local de RC2
         run: make verificar-r9
       - name: Auditoría de dependencias completa
@@ -62,11 +100,7 @@ jobs:
           name: cobria-candidate-evidence
           if-no-files-found: warn
           path: |
-            output/pdf/*.pdf
-            output/review/**/*.json
-            output/release/**/*.json
-            output/review/ecosistema-1.0.0-rc2/release-baseline.json
-            output/release/ecosistema-1.0.0-rc2/**
+            cobria/output/release/ecosistema-1.0.0-rc2/**
 
   package-integrity:
     runs-on: ubuntu-latest

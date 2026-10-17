@@ -131,6 +131,12 @@ permanecen en el nivel raíz.
 
 ## Campos por completar
 
+La candidata RC2 fue construida dos veces desde clones limpios del commit `cf59f07`.
+El registro automático `review/RC2-LOCAL-2026-10-17.json` conserva las huellas y los
+límites de esa verificación. No se publicó. Las referencias locales utilizadas no
+están incluidas en el ZIP; consulte `GUIA-REPRODUCCION-RC2.md` y
+`PUBLICATION-READINESS-1.0.0.md` para distinguir construcción local, CI y validación externa.
+
 Antes de una entrega institucional deberán definirse tutor, programa, universidad y
 tipo de trabajo, si corresponden. La revisión independiente y el estudio con personas
 no se presentan como ejecutados mientras dependan de intervención humana.

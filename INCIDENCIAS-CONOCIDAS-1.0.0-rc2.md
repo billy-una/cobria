@@ -19,3 +19,10 @@
    La verificación funcional se ejecuta en una copia temporal cuando se usa
    `make verificar COBRIA_SITE_ISOLATED=1`. Esto no demuestra doble construcción
    desde un clon Git limpio ni repara el estado de esa carpeta original.
+10. La doble construcción local aprobada del 17 de octubre necesitó repositorios de
+    referencia externos al ZIP. Las fases 21–25 no son reproducibles por una persona
+    sin acceso a esos repositorios y sus commits congelados. No se omiten para obtener
+    una verificación verde. Véase `GUIA-REPRODUCCION-RC2.md`.
+11. La configuración de CI posterior al commit candidato requiere el secreto
+    `COBRIA_REFERENCE_TOKEN`, limitado a lectura de los repositorios de referencia.
+    Su preparación local no demuestra una ejecución verde en GitHub Actions.

@@ -29,6 +29,31 @@ El informe registra esta dependencia como `referenceInputs`. Una doble construcc
 con referencias locales no demuestra reproducción pública autónoma ni réplica externa.
 R9 rechaza destinos ya existentes para no borrar candidatas anteriores.
 
+### Preparación de GitHub Actions
+
+El trabajo `publication-candidate` obtiene COBRIA en `cobria/` y las tres referencias
+en `references/`, fuera del árbol candidato. Las referencias se inspeccionan en sus
+revisiones congeladas; no se ejecuta su código. Configure, si desea ejecutar ese
+trabajo, el secreto `COBRIA_REFERENCE_TOKEN` con lectura de contenido exclusivamente
+en los tres repositorios autorizados. No use permisos de escritura. El flujo no
+persiste credenciales en los checkouts ni incluye las referencias en los artefactos.
+
+Sin ese secreto, incluido normalmente el caso de solicitudes desde forks, el trabajo
+falla con un mensaje explícito antes de instalar dependencias; no salta fases para
+aparentar una validación completa. Los trabajos de integridad e infraestructura
+permanecen separados. Configurar el flujo no lo ejecuta ni acredita CI remota.
+
+El registro local del paquete se genera sin alterar su ZIP mediante:
+
+```sh
+python3 replication/scripts/record-rc2-verification.py \
+  --output output/release/ecosistema-1.0.0-rc2-20261017-intento03 \
+  --date 2026-10-17
+```
+
+El comando rechaza sobrescribir un registro existente. Conserva el commit original
+del paquete, no lo sustituye por el HEAD que documente resultados posteriormente.
+
 ## Construcción desde un clon limpio
 
 ```sh
