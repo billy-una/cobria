@@ -24,10 +24,11 @@ function artifacts(type,name,root){
   ];
 }
 
-export async function generate({type,name,directory}){
+export async function generate({type,name,directory,simulate=false}){
   const root=path.resolve(directory);const planned=artifacts(type,name,root);const conflicts=[];const created=[];const unchanged=[];
   for(const [file,content] of planned){const existing=await fs.readFile(file,'utf8').catch(error=>error.code==='ENOENT'?null:Promise.reject(error));if(existing===null)continue;if(existing===content)unchanged.push(path.relative(root,file));else conflicts.push(path.relative(root,file));}
   if(conflicts.length)throw Object.assign(new Error(`No se sobrescribieron archivos divergentes: ${conflicts.join(', ')}`),{code:'CLI_GENERATOR_CONFLICT',exit:EXIT.CONFLICT,conflicts});
+  if(simulate)return {type,name,root,status:'simulated',mutations:0,created:[],unchanged,planned:planned.map(([file])=>path.relative(root,file))};
   for(const [file,content] of planned){if(unchanged.includes(path.relative(root,file)))continue;await fs.mkdir(path.dirname(file),{recursive:true});try{await fs.writeFile(file,content,{flag:'wx'});created.push(path.relative(root,file));}catch(error){if(error.code==='EEXIST')throw Object.assign(new Error(`Conflicto concurrente: ${path.relative(root,file)}`),{code:'CLI_GENERATOR_CONFLICT',exit:EXIT.CONFLICT});throw error;}}
   return {type,name,root,created,unchanged,status:created.length?'generated':'unchanged'};
 }

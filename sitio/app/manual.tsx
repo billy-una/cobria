@@ -1,10 +1,11 @@
 import Link from "next/link";
+import {LessonExecution, type LessonExecutionData} from "./lesson-execution";
 import pedagogy from "../../editorial/curriculum.json";
 import { CopyCode } from "./copy-code";
 import { OperationPractices } from "./operation-practices";
 import standards from "../../editorial/standards-map.json";
 
-type Lesson = { title: string; situation: string; simple: string; steps: string[]; example: string; mistake: string; evidence: string; code: string };
+type Lesson = { title: string; situation: string; simple: string; steps: string[]; example: string; mistake: string; evidence: string; code: string; execution?: LessonExecutionData | null };
 type Module = { number: string; key: string; route: string; title: string; part: string; intro: string; outcomes: string[]; project: string; deliverable: string; checkpoint: string; sources: string[]; estimatedMinutes: number; lessons: Lesson[] };
 const modules = pedagogy.modules as Module[];
 
@@ -25,7 +26,7 @@ export function ManualPage({ kind }: { kind: string }) {
           <p className="lesson-label">Lección {page.number}.{index + 1}</p><h2>{lesson.title}</h2><p><Link href={`/aprender/${page.key}/${index+1}`}>Abrir como lección individual</Link></p>
           <div className="lesson-situation"><strong>Situación.</strong> {lesson.situation}</div><p className="lesson-simple"><strong>En palabras sencillas:</strong> {lesson.simple}</p>
           <div className="lesson-grid"><div><h3>Hazlo paso a paso</h3><ol>{lesson.steps.map((step) => <li key={step}>{step}</li>)}</ol></div><div><h3>Ejemplo realista</h3><p>{lesson.example}</p><h3>Error frecuente</h3><p>{lesson.mistake}</p></div></div>
-          <CopyCode code={lesson.code} /><div className="lesson-proof"><strong>¿Cómo sé que funciona?</strong><span>{lesson.evidence}</span></div>
+          <CopyCode code={lesson.code} /><LessonExecution execution={lesson.execution}/><div className="lesson-proof"><strong>¿Cómo sé que funciona?</strong><span>{lesson.evidence}</span></div>
         </section>)}
         <OperationPractices kind={kind}/>
         {standards.references.some(row => row.modules.includes(kind)) && <section className="manual-lesson" id="referencias-calidad"><h2>Normas y guías para esta área</h2><p>Correspondencia temática, no certificación ni evaluación de cláusulas. Core 1.0 no cambia. Consulta: {standards.checkedAt}.</p>{standards.references.filter(row => row.modules.includes(kind)).map(row => <section key={row.id}><h3><a href={row.url}>{row.reference}</a></h3><p>{row.practice}</p><p><strong>Evidencia esperada:</strong> {row.evidence}</p><p><strong>Límite:</strong> {row.limit}</p></section>)}</section>}

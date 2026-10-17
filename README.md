@@ -88,6 +88,11 @@ incluirse desde `main.tex`.
 
 ## Compilación
 
+Para aprender desde cero, empieza por [Tu primer proyecto](manuales/26-primer-proyecto-paso-a-paso.md).
+Solo necesita Node y npm; no requiere instalar bases de datos ni las herramientas
+editoriales. `make verificar-c1` comprueba la ruta inicial en una copia nueva y
+distingue su ejecución local de una prueba con lectores reales.
+
 Desde la raíz, la interfaz recomendada es:
 
 ```sh

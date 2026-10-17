@@ -14,6 +14,19 @@ async function loadWorker(label) {
 const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":pathname.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 
+test("C1 muestra directorio, comando, resultado y práctica en módulo y lección", async () => {
+  const worker=await loadWorker("c1");
+  for(const route of ["/comenzar","/aprender/inicio/4","/aprender/fundamentos/1"]){
+    const response=await worker.fetch(new Request(`http://localhost${route}`,{headers:{accept:"text/html"}}),env,ctx);
+    const html=await response.text();
+    assert.equal(response.status,200,route);
+    assert.match(html,/Práctica verificable/);
+    assert.match(html,/raíz de COBRIA/);
+    assert.match(html,/Resultado esperado/);
+    if(route.includes("inicio/4"))assert.match(html,/OBS_QUANTITY_INVALID/);
+  }
+});
+
 test("la publicación conserva un sitio, 24 rutas editoriales, 85 lecciones y 30 fichas", async () => {
   const [sitemap,pattern,robots,archive]=await Promise.all([read("../public/sitemap.xml"),read("../public/patrones/objeto-canonico/index.html"),read("../public/robots.txt"),read("../public/archivo/index.html")]);
   assert.equal((sitemap.match(/<url>/g)||[]).length,139);

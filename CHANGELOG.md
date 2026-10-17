@@ -5,6 +5,12 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C1: ruta inicial con terminal, directorios, resultados y recuperación de fallos;
+  diez instrucciones comprobadas en copia nueva y prácticas enlazadas en libro/web.
+  La demostración usa contexto sintético autorizado y muestra registro, idempotencia,
+  cantidad cero y ámbito ajeno. La simulación de generación calcula el plan sin
+  escribir; no se declara aprendizaje validado con personas ni se modifica el ZIP RC2.
+
 - Fase C0: alcance C0–C15 congelado y auditoría de las 17 áreas contra el commit
   `deca1b1`, con 85 lecciones inventariadas, diez brechas y una crítica confirmada en
   un directorio temporal. Matriz, fuentes con huellas y sondas quedan separadas de

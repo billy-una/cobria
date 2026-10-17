@@ -23,8 +23,8 @@
       ],
       "checkpoint": "B01",
       "sources": [
-        "MANIFESTO.md",
-        "replication/examples/ecosistema-app/README.md"
+        "manuales/26-primer-proyecto-paso-a-paso.md",
+        "replication/examples/ecosistema-app/src/primer-recorrido.mjs"
       ],
       "bookSection": "Parte 1: Primeros pasos",
       "lessonCount": 5,
@@ -132,7 +132,7 @@
       ],
       "checkpoint": "B02",
       "sources": [
-        "specification/phase-6/code-conventions.json",
+        "specification/phase-6/COMENTARIOS-Y-DOCSTRINGS.md",
         "replication/examples/ecosistema-app/src/domain/error-cobria.mjs"
       ],
       "bookSection": "Parte 5: Código, nombres y comentarios",
@@ -160,7 +160,7 @@
       "checkpoint": "B04-B05",
       "sources": [
         "manuales/04-bases-de-datos.md",
-        "specification/phase-3/data-dictionary.json",
+        "specification/phase-3/data-dictionary.yaml",
         "manuales/24-organizacion-y-operacion-del-proyecto.md"
       ],
       "bookSection": "Parte 6: Bases de datos y diccionario de datos",

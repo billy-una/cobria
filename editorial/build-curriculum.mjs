@@ -14,7 +14,18 @@ export function buildCurriculum() {
     const extra = extension.extraLessons[module.key] ?? [];
     const meta = extension.moduleMeta[module.key];
     if (!meta) throw new Error(`Falta metadata del módulo ${module.key}`);
-    const lessons = [...original, ...extra];
+    const lessons = [...original, ...extra].map(lesson => ({...lesson,
+      execution: lesson.execution ?? null, codeKind: lesson.codeKind ?? 'contrato-orientativo',
+      guide: lesson.guide ?? null}));
+    for (const lesson of lessons) if (lesson.execution) {
+      const value = lesson.execution;
+      if (!value.cwd || !value.command || !value.expected || !value.argv?.length || !value.tests?.length) {
+        throw new Error(`Contrato de ejecución incompleto: ${lesson.title}`);
+      }
+      for (const filename of value.tests) if (!fs.existsSync(path.resolve(here, '..', filename))) {
+        throw new Error(`Prueba de lección ausente: ${filename}`);
+      }
+    }
     if (lessons.length < extension.minimumLessonsPerModule) {
       throw new Error(`${module.key} solo tiene ${lessons.length} lecciones`);
     }

@@ -27,6 +27,10 @@ atestaciones humanas permanecen fuera de su autoridad.
 
 ## Seguridad de generación
 
+`generar --simular` valida y calcula las cuatro rutas sin crear archivos ni directorios.
+Devuelve `status: simulated` y `mutations: 0`. Los conflictos siguen rechazándose sin
+escritura. En otros comandos, salvo `publicar`, `--simular` se rechaza en lugar de ignorarse.
+
 Antes de escribir se valida tipo, nombre y destino. La misma entrada produce los mismos
 bytes. Un archivo idéntico se conserva; uno divergente detiene toda la operación. Los
 nombres que escapan rutas o inyectan código se rechazan. Cada generación incluye caso

@@ -13,7 +13,8 @@ C0 se ejecutó el 17 de octubre de 2026 sobre el commit
 
 Las 17 áreas poseen fuentes, 85 lecciones, 30 laboratorios y 12 prácticas. C0 registra
 10 brechas, una crítica: la generación acepta simulación sin impedir escrituras.
-Las restantes fases siguen pendientes. Libro, web, manuales y aplicación deben cerrar
+La implementación local C1 y sus límites se registran en `editorial/c1/status.json`;
+las fases C2–C15 siguen pendientes. Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 
 Esta secuencia C0–C15 no reemplaza los registros históricos R0–R10 ni las fases de
@@ -43,6 +44,11 @@ El ZIP RC2 del commit `cf59f07` permanece intacto y no incluye los cambios poste
 | C15 | Decisión y mantenimiento de 1.0 | Hallazgos resueltos o bloqueantes; autorización humana y responsables de evolución |
 
 ## Orden de corrección
+
+C1 incorpora la ruta [Tu primer proyecto](manuales/26-primer-proyecto-paso-a-paso.md),
+simulación de generación sin efectos y contratos de ejecución para las diez primeras
+lecciones. La copia nueva no instala paquetes externos de la aplicación y no es una
+réplica independiente. La evaluación con principiantes continúa en C13.
 
 Antes de ejecutar instrucciones de generación, debe resolverse C0-01: implementar
 simulación sin efectos o rechazar la opción para generación. Pertenece a C9, pero es

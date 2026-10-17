@@ -29,7 +29,8 @@ Uso: cobria <comando> [opciones]
 Alias: iniciar equivale a init
 
 Opciones comunes: --ruta, --raiz, --id, --json, --ayuda
-Generar: --tipo ${GENERATOR_TYPES.join('|')} --nombre NOMBRE --directorio RUTA
+Generar: --tipo ${GENERATOR_TYPES.join('|')} --nombre NOMBRE --directorio RUTA [--simular]
+Generar --simular calcula el plan sin crear ni modificar archivos.
 Auditar código: --codigo RUTA
 Impacto de archivo: --archivo RUTA --raiz PROYECTO
 Verificar: --adaptador lokijs|pouchdb|archivo --salida directorio --tamano 1000`;
@@ -43,9 +44,10 @@ function profileOf(r){if(!r.P1.pass||!r.S1.pass)return'NO CONFORME';if(!r.P2.pas
 let options;try{options=parse(process.argv.slice(2));}catch(e){fail(e,process.argv.includes('--json'));}
 if(options){
   try{
+    if(options.simulate&&!['generar','publicar'].includes(options.command))throw Object.assign(new Error('--simular solo está disponible para generar y publicar; no se realizaron escrituras.'),{code:'CLI_SIMULATION_UNSUPPORTED',exit:EXIT.USAGE});
     if(options.help||!options.command){emit(HELP,options.json);process.exitCode=options.help?0:EXIT.USAGE;}
     else if(options.command==='init'){emit({ok:true,path:await inicializar(options.directory??process.cwd())},options.json);}
-    else if(options.command==='generar'){if(!options.type||!options.name)throw Object.assign(new Error('generar requiere --tipo y --nombre.'),{code:'CLI_GENERATOR_ARGUMENT_REQUIRED',exit:EXIT.USAGE});emit({ok:true,...await generate({type:options.type,name:options.name,directory:options.directory??process.cwd()})},options.json);}
+    else if(options.command==='generar'){if(!options.type||!options.name)throw Object.assign(new Error('generar requiere --tipo y --nombre.'),{code:'CLI_GENERATOR_ARGUMENT_REQUIRED',exit:EXIT.USAGE});emit({ok:true,...await generate({type:options.type,name:options.name,directory:options.directory??process.cwd(),simulate:options.simulate})},options.json);}
     else if(options.command==='publicar'){
       if(!options.simulate)throw Object.assign(new Error('publicar solo está disponible con --simular; no se realizó ningún despliegue.'),{code:'CLI_PUBLISH_SIMULATION_REQUIRED',exit:EXIT.USAGE});
       if(!['preview','staging','production'].includes(options.environment)||!/^sha256:[a-f0-9]{64}$/.test(options.artifact??''))throw Object.assign(new Error('La simulación requiere --ambiente preview|staging|production y --artefacto sha256:<64 hex>.'),{code:'CLI_PUBLISH_ARGUMENT_INVALID',exit:EXIT.USAGE});

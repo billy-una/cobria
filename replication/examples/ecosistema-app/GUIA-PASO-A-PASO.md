@@ -5,6 +5,11 @@
 Necesita Node.js compatible con `node:test`. No necesita una cuenta cloud ni datos reales.
 Ejecute `npm test` después de cada hito. Las pruebas negativas son parte del resultado.
 
+Para comenzar sin experiencia, siga [Tu primer proyecto](../../../manuales/26-primer-proyecto-paso-a-paso.md).
+Desde la raíz puede ejecutar `npm --prefix replication/examples/ecosistema-app test`
+y `npm --prefix replication/examples/ecosistema-app start`. La demo muestra registro,
+repetición y rechazos con contexto sintético autorizado, no una sesión real de usuario.
+
 ## Cómo se conecta con el libro y el sitio
 
 La aplicación es el proyecto conductor del currículo de 17 partes. No implementa una
@@ -58,6 +63,6 @@ renombra como producción.
 
 ## Resultado esperado
 
-`npm test` aprueba 23 pruebas. `HITOS.json` permite relacionar cada paso con código y una
+`npm test` debe ejecutar pruebas pertinentes y terminar sin fallos. `HITOS.json` permite relacionar cada paso con código y una
 prueba. Los hitos documentales continúan requiriendo lectura; el validador no simula que
 una persona comprendió el material.

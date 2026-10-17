@@ -98,8 +98,8 @@
     },
     {
       "path": "examples/ecosistema-app/GUIA-PASO-A-PASO.md",
-      "bytes": 2731,
-      "sha256": "5f66029494d254877e2745b5703cefe7ccec7b3c9cdf08e45266e71f5c3be536"
+      "bytes": 3143,
+      "sha256": "7a2620cc17696c93586aaffb3e0f0c075441e92799aa3a056cc3429b133c898c"
     },
     {
       "path": "examples/ecosistema-app/HITOS.json",
@@ -108,8 +108,8 @@
     },
     {
       "path": "examples/ecosistema-app/README.md",
-      "bytes": 1028,
-      "sha256": "c5c1b8e7c2854cfa5038ed9c63d39daf77ed7194b81915bf1669d9ad05b48f1d"
+      "bytes": 1470,
+      "sha256": "777d053c9e918c031aaa6bfe4ce055fcb606c8661288dbf6c419b865bf1f6cc4"
     },
     {
       "path": "examples/ecosistema-app/package.json",
@@ -163,8 +163,8 @@
     },
     {
       "path": "examples/ecosistema-app/src/demo.mjs",
-      "bytes": 477,
-      "sha256": "8c1608df879bfbeef13a9aedff1b1d37b3ad8551f2d001e3a6d2a94a5ee32667"
+      "bytes": 153,
+      "sha256": "46b3a3746e8ccf6a896d3b3a12b7808b21b462cf2f748e82ebe4bcee1a9f86d2"
     },
     {
       "path": "examples/ecosistema-app/src/domain/error-cobria.mjs",
@@ -227,9 +227,19 @@
       "sha256": "ac8661952fd5ff5fa16044fcb7faa508b5ec22d81bb667413c0dd119ca5ae48c"
     },
     {
+      "path": "examples/ecosistema-app/src/primer-recorrido.mjs",
+      "bytes": 1978,
+      "sha256": "27bd96867f3c67e2e6929a23199ffeba0c8b00a140c116ad6da8ab5ebdfae4f7"
+    },
+    {
       "path": "examples/ecosistema-app/test/app.test.mjs",
       "bytes": 12294,
       "sha256": "0ab835d8ccaabfd47ed888416454a5712a27c901ffcfb784f0029490173a6267"
+    },
+    {
+      "path": "examples/ecosistema-app/test/primer-recorrido.test.mjs",
+      "bytes": 997,
+      "sha256": "a58f88244f50a63725dd6a5e8010113c80d00edfe21e232501b38d48a0a7227b"
     },
     {
       "path": "examples/engineering-lab/AGENTS.md",
@@ -1498,8 +1508,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1011.py",
-      "bytes": 3584,
-      "sha256": "7c2dd67c0bbd3dad5241655890aab02f16ec43806589b32e0679f05f9dd5726a"
+      "bytes": 3891,
+      "sha256": "15997eda3800682089958c19279547eebc672cdbb31d3f6ee84e2ada8124e508"
     },
     {
       "path": "scripts/validate-closure-phase1213.py",
@@ -1767,9 +1777,14 @@
       "sha256": "f7d3c0cad7164bb9adc5d3515f4808ff130472023dbeb03d57e1eba7c65b6328"
     },
     {
+      "path": "scripts/verify-c1-start.mjs",
+      "bytes": 5140,
+      "sha256": "cd43e0281f12794510e21abe4e243c6266141dbf967b8115db32ba3ea73dafd7"
+    },
+    {
       "path": "scripts/verify-site-isolated.mjs",
-      "bytes": 3023,
-      "sha256": "e6579823b0e987d1d8ea3d66725f93e5f96a23d396c6441ce8a24e2b849af956"
+      "bytes": 3067,
+      "sha256": "88d700862bd84e32fad1933ddd6d067e1eb720b872c041282aaa01a71df15c0d"
     },
     {
       "path": "src/adapters/couchdb-adapter.mjs",
@@ -1813,8 +1828,8 @@
     },
     {
       "path": "src/cli.mjs",
-      "bytes": 10013,
-      "sha256": "cca42a2a31596fc972ff39a018b66172878ed3ab8145b404562d36a3bd7b265f"
+      "bytes": 10366,
+      "sha256": "80f64925622b5042819bd4bb509ed2cf6abce4f629bbff48a7a585ab1c967413"
     },
     {
       "path": "src/conformance.mjs",
@@ -1873,8 +1888,8 @@
     },
     {
       "path": "src/generator.mjs",
-      "bytes": 4475,
-      "sha256": "33bc87aa13585c5e13cacfc2b05e7eff8aab0e7c5bae1a3fef4a95aad21c2755"
+      "bytes": 4637,
+      "sha256": "93e23f6760c521029fa3890b0c925a254a707bf96ae279867944ea1b7900c83e"
     },
     {
       "path": "src/observability.mjs",
@@ -1930,6 +1945,16 @@
       "path": "tests/c0-audit.test.mjs",
       "bytes": 4052,
       "sha256": "6de9ab052fcc19bbf94e98534358b8d5aa2b4ddd5402c80a0d563f455cec9e02"
+    },
+    {
+      "path": "tests/c1-learning.test.mjs",
+      "bytes": 3037,
+      "sha256": "3834795d2268b4ef2fa6bd2974e4053697146f0a0ebaa101959a86fc2a899d06"
+    },
+    {
+      "path": "tests/c1-simulation.test.mjs",
+      "bytes": 2350,
+      "sha256": "4f3078d56a1640c125427d5d7f70cffc7d95c793a69f84b83c335239caa718b4"
     },
     {
       "path": "tests/conformance.test.mjs",

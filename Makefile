@@ -89,6 +89,13 @@ verificar: verificar-curriculo verificar-fase-2 verificar-fase-3 verificar-fase-
 .PHONY: verificar-c0
 verificar: verificar-c0
 
+.PHONY: verificar-c1
+verificar: verificar-c1
+
+verificar-c1: verificar-curriculo
+	node --test replication/tests/c1-simulation.test.mjs replication/tests/c1-learning.test.mjs
+	node replication/scripts/verify-c1-start.mjs
+
 verificar-c0:
 	node editorial/audit-c0.mjs --check
 	node --test replication/tests/c0-audit.test.mjs
