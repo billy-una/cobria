@@ -15,7 +15,8 @@ PUBLIC = ROOT / "sitio" / "public"
 EXPECTED = {
     # Edición compartida: 85 lecciones, prácticas de operación y referencias;
     # mismo intervalo acotado que el validador R5 vigente, no un límite abierto.
-    "COBRIA-ecosistema-manual-completo.pdf": (220, 260, "COBRIA: patrones, capas, datos y software verificable"),
+    # Cinco prácticas C2 y una tabla; el conteo de contratos se prueba aparte.
+    "COBRIA-ecosistema-manual-completo.pdf": (220, 266, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),

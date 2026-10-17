@@ -36,7 +36,7 @@ export function verifyC1Start() {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(),'cobria-c1-clean-'));
   const destination = path.join(temporary,app);
   fs.mkdirSync(destination,{recursive:true});
-  for (const name of ['src','test','package.json']) fs.cpSync(path.join(root,app,name),path.join(destination,name),{
+  for (const name of ['src','test','data','package.json']) fs.cpSync(path.join(root,app,name),path.join(destination,name),{
     recursive:true, filter: filename=>{
       if (fs.lstatSync(filename).isSymbolicLink()) throw new Error('C1 no copia enlaces simbólicos');
       return !path.basename(filename).startsWith('.env');
@@ -55,7 +55,7 @@ export function verifyC1Start() {
     if(result.error||result.status!==0)throw new Error(`${binary}: ${result.error??result.stderr??result.status}`);
     return result.stdout;
   }
-  const suite=run('node',['--test','--test-reporter=tap',`${app}/test/app.test.mjs`,`${app}/test/primer-recorrido.test.mjs`]);
+  const suite=run('node',['--test','--test-reporter=tap',...fs.readdirSync(path.join(destination,'test')).filter(name=>name.endsWith('.test.mjs')).sort().map(name=>`${app}/test/${name}`)]);
   const suitePassed=requireExecutedTests(suite);
   for(const {id,lesson}of lessons){
     const value=lesson.execution;

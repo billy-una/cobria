@@ -18,6 +18,10 @@ equivale a comprensión por lectores ni a una edición terminada.
 - `partes/`: ocho partes del documento maestro.
 - `articulo-cobria.tex`: versión condensada para evaluación como artículo.
 - `editorial/DICCIONARIO-TERMINOLOGICO.md`: vocabulario técnico preferido en español.
+- `editorial/data-lessons.json`: fuente vigente de las cinco lecciones de Datos;
+  reemplaza para ese módulo las entradas iniciales de `pedagogy.json` y
+  `pedagogy-extension.json`. `build-curriculum.mjs` genera el currículo compartido:
+  no se edita `curriculum.json` a mano.
 - `replication/`: protocolos, implementación neutral, resultados y análisis automático.
 - `replication/examples/ecosistema-app/`: aplicación neutral ejecutable y probada.
 - `manuales/`: fundamentos, capas, patrones, datos, calidad, operación, IA y guía de construcción.
@@ -92,6 +96,10 @@ Para aprender desde cero, empieza por [Tu primer proyecto](manuales/26-primer-pr
 Solo necesita Node y npm; no requiere instalar bases de datos ni las herramientas
 editoriales. `make verificar-c1` comprueba la ruta inicial en una copia nueva y
 distingue su ejecución local de una prueba con lectores reales.
+
+Continúa con [Datos desde cero](manuales/27-datos-desde-cero.md): `make verificar-c2`
+comprueba cinco prácticas del diccionario, Dater, catálogos, consulta y migración.
+El taller local no crea índices ni cambia los adaptadores remotos de la aplicación.
 
 Desde la raíz, la interfaz recomendada es:
 

@@ -47,7 +47,7 @@ const report = {
   limitations: ['No es clon Git limpio ni réplica externa.', 'La auditoría completa sigue siendo una puerta independiente.'],
 };
 try {
-  for (const relative of ['sitio', 'editorial', 'replication/scripts/set_pdf_metadata.py', 'replication/examples/ecosistema-app/test']) await copy(relative);
+  for (const relative of ['sitio', 'editorial', 'replication/scripts/set_pdf_metadata.py', 'replication/examples/ecosistema-app/test', 'replication/examples/ecosistema-app/data']) await copy(relative);
   for (const name of [
     'COBRIA-ecosistema-manual-completo.pdf', 'COBRIA-cuaderno-de-trabajo.pdf',
     'COBRIA-anexo-tecnico.pdf', 'COBRIA-articulo-cientifico-actualizado.pdf',

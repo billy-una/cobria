@@ -108,8 +108,18 @@
     },
     {
       "path": "examples/ecosistema-app/README.md",
-      "bytes": 1470,
-      "sha256": "777d053c9e918c031aaa6bfe4ce055fcb606c8661288dbf6c419b865bf1f6cc4"
+      "bytes": 1811,
+      "sha256": "bdf7f92b44327536db7ce37db16a030192f275be08507af9c76a8d8604d65e28"
+    },
+    {
+      "path": "examples/ecosistema-app/data/catalogos-especies.json",
+      "bytes": 488,
+      "sha256": "7d4449695fefd03e41baf773a7c94869feb0bc85a54543583c03706877db3350"
+    },
+    {
+      "path": "examples/ecosistema-app/data/diccionario-observaciones.json",
+      "bytes": 4343,
+      "sha256": "5719ad6491e6eb29f525a8599303d7baa06415876ad773126b2e7768fa5d74d4"
     },
     {
       "path": "examples/ecosistema-app/package.json",
@@ -162,6 +172,11 @@
       "sha256": "f1c57632baadf8664086444ac2fd9b118ab0ea76be2343e476a07747f6fc72fb"
     },
     {
+      "path": "examples/ecosistema-app/src/demo-datos.mjs",
+      "bytes": 1149,
+      "sha256": "62b68be8dca1efd54ade1cdef920623a2a834c71625398e86a1ec642771afc22"
+    },
+    {
       "path": "examples/ecosistema-app/src/demo.mjs",
       "bytes": 153,
       "sha256": "46b3a3746e8ccf6a896d3b3a12b7808b21b462cf2f748e82ebe4bcee1a9f86d2"
@@ -183,8 +198,13 @@
     },
     {
       "path": "examples/ecosistema-app/src/infrastructure/data/observacion-dater.mjs",
-      "bytes": 782,
-      "sha256": "7c4a6d1585bc14c278e7091d14baa0189258307de27a408298b3d3dfe4f225bf"
+      "bytes": 1299,
+      "sha256": "ad9579a5b0eace3afaf63e4fc8603df249b70f4525c9a436f9210dd66c6e59cb"
+    },
+    {
+      "path": "examples/ecosistema-app/src/infrastructure/data/taller-datos.mjs",
+      "bytes": 3504,
+      "sha256": "0c83c93f585f46a20f2029c8e83eb91ddc73e5111c3ed5eec6b4947555b880a8"
     },
     {
       "path": "examples/ecosistema-app/src/infrastructure/repositorio-couchdb.mjs",
@@ -208,8 +228,8 @@
     },
     {
       "path": "examples/ecosistema-app/src/presentation/i18n/mensajes-es.mjs",
-      "bytes": 1537,
-      "sha256": "fcf167e8688ce77e15d407ff8600e31ca8f503de70573b3859f6fe4a34b8b975"
+      "bytes": 2176,
+      "sha256": "2c0850e21ccd5f0808473641c8acc3c6a32c623406456e7fbf345a8d9cf8c78f"
     },
     {
       "path": "examples/ecosistema-app/src/presentation/listar-observaciones-controller.mjs",
@@ -218,8 +238,8 @@
     },
     {
       "path": "examples/ecosistema-app/src/presentation/problema-http.mjs",
-      "bytes": 1115,
-      "sha256": "aebe90abc3e4cb22eb23eb17f67b7b0e22b80c13e1689fae1b2ddc723928e6f5"
+      "bytes": 1151,
+      "sha256": "72a211bfef190de5fdead70f106182ae4153b225a48ac239f53aadda28b7d2fd"
     },
     {
       "path": "examples/ecosistema-app/src/presentation/registrar-observacion-controller.mjs",
@@ -235,6 +255,11 @@
       "path": "examples/ecosistema-app/test/app.test.mjs",
       "bytes": 12294,
       "sha256": "0ab835d8ccaabfd47ed888416454a5712a27c901ffcfb784f0029490173a6267"
+    },
+    {
+      "path": "examples/ecosistema-app/test/datos-c2.test.mjs",
+      "bytes": 6472,
+      "sha256": "3281edefa43e09d74d84035ce1598dcff2797876ec01cdad82efcba764369d02"
     },
     {
       "path": "examples/ecosistema-app/test/primer-recorrido.test.mjs",
@@ -1518,8 +1543,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1415.py",
-      "bytes": 4488,
-      "sha256": "04230bf7ed34283c84c4b874f40cb30e19e0ced983d77c703d0b80f0004ede5b"
+      "bytes": 4568,
+      "sha256": "f907e058b3f0fdbff94fb807f4baaa668871a6cd11abb0b445d277e5e2e783cf"
     },
     {
       "path": "scripts/validate-closure-phase18.py",
@@ -1713,8 +1738,8 @@
     },
     {
       "path": "scripts/validate-phase6.py",
-      "bytes": 3582,
-      "sha256": "a0c3b5cd58313609f0a6f870c39f6fe24923f21d4323eec62c22abc214d7a7ac"
+      "bytes": 3647,
+      "sha256": "dd1f7c59d1eca89a3ff29b143faeed2cf9d4c3493fd1223f633c6b2e2b181fbf"
     },
     {
       "path": "scripts/validate-phase7.py",
@@ -1753,8 +1778,8 @@
     },
     {
       "path": "scripts/validate-remediation-r5.py",
-      "bytes": 4736,
-      "sha256": "ea93c08b3b740106d4d7ffb720de7238ccc20830688ed2737ad93408ce6dad4d"
+      "bytes": 4907,
+      "sha256": "43599e76b9e8e5bfe05869430edfd62d18e4c79b781c23ab524a7449457cf3aa"
     },
     {
       "path": "scripts/validate-remediation-r6.py",
@@ -1778,13 +1803,18 @@
     },
     {
       "path": "scripts/verify-c1-start.mjs",
-      "bytes": 5140,
-      "sha256": "cd43e0281f12794510e21abe4e243c6266141dbf967b8115db32ba3ea73dafd7"
+      "bytes": 5210,
+      "sha256": "f6e982d984e1a61433718e4d30e5f936c9a866b1b901824125839d4ebc3ff78b"
+    },
+    {
+      "path": "scripts/verify-c2-data.mjs",
+      "bytes": 3973,
+      "sha256": "ef7d7c90b0c2a34115ae450583a7178091d4f9dbc78d8a3ed269870c72ff638f"
     },
     {
       "path": "scripts/verify-site-isolated.mjs",
-      "bytes": 3067,
-      "sha256": "88d700862bd84e32fad1933ddd6d067e1eb720b872c041282aaa01a71df15c0d"
+      "bytes": 3111,
+      "sha256": "b8b3d8dcb9d43962220d5dc9a0a1cf4b5f1c9b68ee0beb46f206feff06c8b0fa"
     },
     {
       "path": "src/adapters/couchdb-adapter.mjs",
@@ -1955,6 +1985,11 @@
       "path": "tests/c1-simulation.test.mjs",
       "bytes": 2350,
       "sha256": "4f3078d56a1640c125427d5d7f70cffc7d95c793a69f84b83c335239caa718b4"
+    },
+    {
+      "path": "tests/c2-data.test.mjs",
+      "bytes": 2455,
+      "sha256": "9b16d79ebcaa25f41104c7c6a86877000116c009d44fbc3f50b2fd649e47b700"
     },
     {
       "path": "tests/conformance.test.mjs",

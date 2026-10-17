@@ -159,6 +159,8 @@
       ],
       "checkpoint": "B04-B05",
       "sources": [
+        "manuales/27-datos-desde-cero.md",
+        "replication/examples/ecosistema-app/data/diccionario-observaciones.json",
         "manuales/04-bases-de-datos.md",
         "specification/phase-3/data-dictionary.yaml",
         "manuales/24-organizacion-y-operacion-del-proyecto.md"

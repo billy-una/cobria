@@ -121,3 +121,17 @@ test("el paquete no conserva configuración SQLite o D1 activa", async () => {
   const [pkg,vite]=await Promise.all([read("../package.json"),read("../vite.config.ts")]);
   assert.doesNotMatch(`${pkg}${vite}`,/sqlite|drizzle|\bD1\b/i);
 });
+
+test('C2 muestra el diccionario y cinco prácticas verificables sin atribuir integración remota', async()=>{
+  const worker=await loadWorker('c2-data');
+  for(const route of ['/datos',...Array.from({length:5},(_,index)=>`/aprender/datos/${index+1}`)]){
+    const response=await worker.fetch(new Request(`https://cobria.test${route}`,{headers:{accept:'text/html'}}),env,ctx);
+    assert.equal(response.status,200,route);
+    const html=await response.text();
+    for(const marker of ['Práctica verificable','datos-c2.test.mjs','Resultado esperado'])assert.ok(html.includes(marker),`${route}: ${marker}`);
+    if(route==='/datos'||route==='/aprender/datos/1'){
+      for(const marker of ['Diccionario del caso de la reserva','catalogoVersion','2026.2','no crea nodos remotos ni índices'])assert.ok(html.includes(marker),marker);
+      assert.match(html,/<caption>/);
+    }
+  }
+});

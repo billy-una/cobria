@@ -14,7 +14,8 @@ C0 se ejecutó el 17 de octubre de 2026 sobre el commit
 Las 17 áreas poseen fuentes, 85 lecciones, 30 laboratorios y 12 prácticas. C0 registra
 10 brechas, una crítica: la generación acepta simulación sin impedir escrituras.
 La implementación local C1 y sus límites se registran en `editorial/c1/status.json`;
-las fases C2–C15 siguen pendientes. Libro, web, manuales y aplicación deben cerrar
+C2 se registra en `editorial/c2/status.json`. Las fases C3–C15 siguen pendientes.
+Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 
 Esta secuencia C0–C15 no reemplaza los registros históricos R0–R10 ni las fases de
@@ -49,6 +50,14 @@ C1 incorpora la ruta [Tu primer proyecto](manuales/26-primer-proyecto-paso-a-pas
 simulación de generación sin efectos y contratos de ejecución para las diez primeras
 lecciones. La copia nueva no instala paquetes externos de la aplicación y no es una
 réplica independiente. La evaluación con principiantes continúa en C13.
+
+C2 incorpora [Datos desde cero](manuales/27-datos-desde-cero.md): contrato local
+alineado con el Dater, tabla de ocho claves (siete en v1 y una adición en v2),
+catálogos por edición, nodos con responsabilidades y consulta acotada con índice
+candidato. La transformación pura v1 a v2 conserva la entrada y exige una edición
+explícita. Cinco instrucciones y nueve pruebas se verifican en una copia nueva.
+No se confunde con el esquema 3 de referencia ni acredita índices desplegados,
+migración de un motor remoto o comprensión con lectores.
 
 Antes de ejecutar instrucciones de generación, debe resolverse C0-01: implementar
 simulación sin efectos o rechazar la opción para generación. Pertenece a C9, pero es

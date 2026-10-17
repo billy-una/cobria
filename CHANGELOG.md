@@ -5,6 +5,14 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C2: diccionario alineado con el Dater inicial, catálogo por ediciones, consulta
+  acotada y migración v1 a v2 sin mutaciones; cinco lecciones ejecutables de Datos.
+  Se distingue el contrato local de la referencia de gobernanza de fase 3. No se
+  atribuyen índices creados, motores remotos ni validación con lectores al taller.
+  El Dater v1 rechaza ahora campos incompletos, desconocidos y tipos de texto
+  inválidos; ocho códigos nuevos tienen catálogo y mensajes en español. El catálogo
+  de errores pasa a 1.1.0, sin cambiar la versión ni el contenido de Core 1.0.
+
 - C1: ruta inicial con terminal, directorios, resultados y recuperación de fallos;
   diez instrucciones comprobadas en copia nueva y prácticas enlazadas en libro/web.
   La demostración usa contexto sintético autorizado y muestra registro, idempotencia,

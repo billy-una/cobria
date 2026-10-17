@@ -219,13 +219,13 @@
         "Añada tipo y regla.",
         "Añada sensibilidad, origen y versión."
       ],
-      "expected": "Tabla humana y esquema validable coincidentes.",
+      "expected": "Los siete campos v1 de la tabla coinciden con los valores del Dater; la octava clave h pertenece solo al formato 2 del taller.",
       "solution": "Use nombres de negocio; las claves físicas pertenecen al Dater.",
-      "command": "make verificar-fase-3",
+      "command": "node --test --test-reporter=tap replication/examples/ecosistema-app/test/datos-c2.test.mjs",
       "cwd": ".",
       "prerequisites": [
         "Terminal en la raíz de COBRIA.",
-        "Consulte make ayuda: algunas verificaciones requieren dependencias de réplica, Java, Go, Python, LaTeX o repositorios de referencia. No pertenecen al inicio mínimo."
+        "Node.js 22.13 o superior; siga manuales/27-datos-desde-cero.md. Este taller no requiere paquetes externos ni motor remoto."
       ],
       "verificationScope": "Comprobación técnica relacionada; no demuestra por sí sola que la persona completó la tarea conceptual."
     },

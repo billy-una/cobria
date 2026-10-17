@@ -1,5 +1,10 @@
 # Aplicación de referencia COBRIA
 
+El [taller de datos C2](../../../manuales/27-datos-desde-cero.md) añade un diccionario
+local, catálogos, consulta acotada y migración pura v1 a v2. Se ejecuta desde la raíz:
+`node replication/examples/ecosistema-app/src/demo-datos.mjs`. No cambia la composición
+en memoria ni hace que los adaptadores existentes escriban el formato 2.
+
 Ejemplo pequeño y neutral para aprender COBRIA sin depender de un motor de base de datos. El dominio registra observaciones de biodiversidad; la infraestructura en memoria puede sustituirse por MongoDB, CouchDB u otro almacén documental.
 
 ```bash

@@ -20,6 +20,10 @@ se encuentra en `specification/phase-6/`.
 
 ## Rutas
 
+Prácticas iniciales: [Tu primer proyecto](26-primer-proyecto-paso-a-paso.md) y
+[Datos desde cero](27-datos-desde-cero.md), con diccionario, Dater, catálogo,
+consulta y migración comprobables sin infraestructura remota.
+
 1. [Fundamentos](01-fundamentos.md)
 2. [Layers: arquitectura por capas](02-layers.md)
 3. [Pattern Design](03-pattern-design.md)

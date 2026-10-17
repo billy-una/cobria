@@ -850,99 +850,234 @@
       "lessons": [
         {
           "title": "Diccionario de datos desde cero",
-          "situation": "Un campo a o status puede guardar significados distintos según la pantalla o la época.",
-          "simple": "Cada dato necesita nombre de negocio, tipo, regla, origen, sensibilidad y versión.",
+          "situation": "La reserva registra tres colibríes, pero nadie sabe si g significa cantidad o versión de catálogo.",
+          "simple": "El diccionario explica cada dato; la letra física solo tiene significado dentro de un contrato y una versión.",
           "steps": [
-            "Liste decisiones del usuario.",
-            "Nombre campos semánticos.",
-            "Declare requerido, formato y regla.",
-            "Añada ámbito, tiempo y procedencia.",
-            "Cree ejemplos válidos e inválidos."
+            "Escriba el hecho en una frase.",
+            "Separe identidad, ámbito, instante, especie y cantidad.",
+            "Defina tipo, unidad, origen y sensibilidad.",
+            "Declare revisión y formato como conceptos distintos.",
+            "Compruebe la tabla contra el Dater, no contra una pantalla."
           ],
-          "example": "cantidadObservada: entero ≥ 1; origen: persona; sensible: no; esquema: 1.",
-          "mistake": "Documentar solo el tipo técnico.",
-          "evidence": "Esquema validable y tabla legible que coinciden.",
-          "code": "{\n  \"id\": \"obs-001\",\n  \"ambito\": \"reserva-sur\",\n  \"revision\": 1,\n  \"esquema\": 1\n}",
-          "execution": null,
-          "codeKind": "contrato-orientativo",
-          "guide": null
+          "example": "En la aplicación: c es revisión, d es formato y g es cantidad. La referencia de fase 3 es otro contrato, no una traducción intercambiable.",
+          "mistake": "Copiar letras de otro diccionario o aceptar cero como cantidad válida.",
+          "evidence": "La prueba recorre los siete campos v1 y compara cada valor con la entidad lógica.",
+          "code": "// Observacion: nombres de negocio\n{id:'obs-001', ambito:'reserva-sur', revision:1,\n especie:'colibri', cantidad:3, observadaEn:'2026-10-17T12:00:00Z'}\n// Dater v1: a=id, b=ambito, c=revision, d=formato,\n// e=observadaEn, f=especie, g=cantidad",
+          "testName": "diccionario C2 coincide con las claves y valores del Dater v1",
+          "expected": "Los siete campos físicos coinciden con el Dater v1. La salida termina con pass 1 y fail 0.",
+          "guide": "manuales/27-datos-desde-cero.md",
+          "codeKind": "lectura-guiada",
+          "execution": {
+            "cwd": ".",
+            "binary": "node",
+            "argv": [
+              "--test",
+              "--test-reporter=tap",
+              "--test-name-pattern=^diccionario C2 coincide con las claves y valores del Dater v1$",
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "command": "node --test --test-reporter=tap --test-name-pattern='^diccionario C2 coincide con las claves y valores del Dater v1$' replication/examples/ecosistema-app/test/datos-c2.test.mjs",
+            "kind": "prueba-local",
+            "minimumPassed": 1,
+            "expected": "Los siete campos físicos coinciden con el Dater v1. La salida termina con pass 1 y fail 0.",
+            "prerequisites": [
+              "Node.js 22.13 o superior.",
+              "Terminal en la raíz de COBRIA; no requiere instalar paquetes ni conectar un motor."
+            ],
+            "tests": [
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "troubleshooting": [
+              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
+              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
+            ]
+          }
         },
         {
           "title": "Incrustar, referenciar e indexar",
-          "situation": "Separar cada atributo crea demasiadas lecturas; incrustar todo duplica datos y dificulta cambios.",
-          "simple": "Incruste lo que cambia y se lee junto; referencie lo que tiene ciclo de vida propio.",
+          "situation": "La reserva necesita sus últimas observaciones de colibríes, no todos los datos de todas las reservas.",
+          "simple": "Diseñe filtros, orden y límite antes del índice. Un límite de resultados no convierte un escaneo en una consulta barata.",
           "steps": [
-            "Identifique el agregado.",
-            "Liste consultas reales.",
-            "Estime tamaño y frecuencia de cambio.",
-            "Diseñe índice.",
-            "Mida antes de proyectar."
+            "Filtre por ámbito y especie.",
+            "Ordene por instante descendente e identidad ascendente.",
+            "Limite la salida.",
+            "Documente un índice candidato y traduzca sus claves.",
+            "Mida el plan real antes de crear una proyección."
           ],
-          "example": "La observación incrusta ubicación capturada; referencia el catálogo versionado de especies.",
-          "mistake": "Copiar una normalización relacional o desnormalizar sin límite.",
-          "evidence": "Consultas, cardinalidad, índices y costo medidos.",
-          "code": "indice: { ambito: 1, fecha: -1, especieId: 1 }",
-          "execution": null,
-          "codeKind": "contrato-orientativo",
-          "guide": null
+          "example": "La consulta devuelve obs-001 y obs-002; excluye reserva-norte y conserva un orden determinista en empates.",
+          "mistake": "Afirmar que existe un índice porque su definición aparece en un JSON.",
+          "evidence": "La prueba comprueba filtro, orden, límite, ausencia de mutación y resultado vacío. No mide un motor.",
+          "code": "// Taller local; no adaptador remoto\nconsultarObservaciones(documentos, {\n  ambito:'reserva-sur', especie:'colibri', limite:2\n});\n// Índice candidato: b, f, e descendente, a ascendente\n// Referencia en memoria: O(N + M log M), no O(1)",
+          "testName": "consulta acotada excluye otra reserva y ordena resultados",
+          "expected": "La respuesta contiene solo obs-001 y obs-002 de reserva-sur. La salida termina con pass 1 y fail 0.",
+          "guide": "manuales/27-datos-desde-cero.md",
+          "codeKind": "lectura-guiada",
+          "execution": {
+            "cwd": ".",
+            "binary": "node",
+            "argv": [
+              "--test",
+              "--test-reporter=tap",
+              "--test-name-pattern=^consulta acotada excluye otra reserva y ordena resultados$",
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "command": "node --test --test-reporter=tap --test-name-pattern='^consulta acotada excluye otra reserva y ordena resultados$' replication/examples/ecosistema-app/test/datos-c2.test.mjs",
+            "kind": "prueba-local",
+            "minimumPassed": 1,
+            "expected": "La respuesta contiene solo obs-001 y obs-002 de reserva-sur. La salida termina con pass 1 y fail 0.",
+            "prerequisites": [
+              "Node.js 22.13 o superior.",
+              "Terminal en la raíz de COBRIA; no requiere instalar paquetes ni conectar un motor."
+            ],
+            "tests": [
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "troubleshooting": [
+              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
+              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
+            ]
+          }
         },
         {
           "title": "Diseñar agregados y separar nodos",
-          "situation": "Un documento crece sin límite porque todo dato relacionado se incrusta.",
-          "simple": "Un agregado protege cambios atómicos; un nodo independiente conserva su propio ciclo de vida.",
+          "situation": "Guardar todas las observaciones dentro de una reserva hace crecer un solo documento sin límite.",
+          "simple": "Separe hechos, referencias y resúmenes cuando tengan ciclos de vida diferentes; un nombre n8 no decide la arquitectura.",
           "steps": [
-            "Identifique reglas atómicas.",
-            "Estime cardinalidad.",
-            "Observe frecuencia de cambio.",
-            "Defina referencia y consistencia."
+            "Use un documento por observación.",
+            "Identifique cada hecho por ámbito e id.",
+            "Mantenga el catálogo por ediciones.",
+            "Trate el resumen como derivado reconstruible.",
+            "Documente qué nodos existen realmente y cuáles son candidatos."
           ],
-          "example": "La ubicación capturada se incrusta; la especie de catálogo se referencia por identidad y versión.",
-          "mistake": "Separar o incrustar únicamente por costumbre relacional.",
-          "evidence": "El límite soporta consultas, tamaño y concurrencia esperados.",
-          "code": "observacion.ubicacionCapturada\nobservacion.especie = { id, version }",
-          "execution": null,
-          "codeKind": "contrato-orientativo",
-          "guide": null
+          "example": "observaciones conserva el hecho; catalogos/especies/{version} interpreta códigos; resumenPorEspecie/{ambito} se puede reconstruir.",
+          "mistake": "Confundir una topología documentada con colecciones ya desplegadas o copiar alias sin diccionario.",
+          "evidence": "La prueba verifica identidad compuesta y que el índice candidato empieza por ámbito. El taller usa memoria y JSON.",
+          "code": "// Tres responsabilidades, no tres despliegues\nobservaciones: identidad = [ambito, id]\ncatalogos/especies/{version}: [version, codigo]\nresumenPorEspecie/{ambito}: derivado\n// cantidad se incrusta en la observación;\n// la edición del catálogo se referencia en formato 2",
+          "testName": "nodos e índice candidato conservan identidad y filtro de ámbito",
+          "expected": "La identidad es ambito e id y el índice candidato conserva el ámbito. La salida termina con pass 1 y fail 0.",
+          "guide": "manuales/27-datos-desde-cero.md",
+          "codeKind": "lectura-guiada",
+          "execution": {
+            "cwd": ".",
+            "binary": "node",
+            "argv": [
+              "--test",
+              "--test-reporter=tap",
+              "--test-name-pattern=^nodos e índice candidato conservan identidad y filtro de ámbito$",
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "command": "node --test --test-reporter=tap --test-name-pattern='^nodos e índice candidato conservan identidad y filtro de ámbito$' replication/examples/ecosistema-app/test/datos-c2.test.mjs",
+            "kind": "prueba-local",
+            "minimumPassed": 1,
+            "expected": "La identidad es ambito e id y el índice candidato conserva el ámbito. La salida termina con pass 1 y fail 0.",
+            "prerequisites": [
+              "Node.js 22.13 o superior.",
+              "Terminal en la raíz de COBRIA; no requiere instalar paquetes ni conectar un motor."
+            ],
+            "tests": [
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "troubleshooting": [
+              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
+              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
+            ]
+          }
         },
         {
           "title": "Traducir claves físicas en el Dater",
-          "situation": "Claves compactas como a, b y c llegan al dominio y vuelven ilegible el programa.",
-          "simple": "El adaptador conoce el formato físico; el resto trabaja con nombres de negocio.",
+          "situation": "El código de negocio empieza a leer g y ya no se entiende qué está contando.",
+          "simple": "El Dater traduce ida y vuelta. El dominio habla de cantidad y observadaEn, no de letras.",
           "steps": [
-            "Documente cada clave.",
-            "Implemente ida y vuelta.",
-            "Pruebe ausencia y valor nulo.",
-            "Versione el mapeo."
+            "Construya una Observacion válida.",
+            "Tradúzcala con haciaFisico.",
+            "Recupérela con desdeFisico.",
+            "Compare todos los valores.",
+            "Compruebe que un offset se normaliza a UTC y no se conserva como campo adicional."
           ],
-          "example": "a se traduce a identidad y b a ámbito solamente dentro de observacion-dater.",
-          "mistake": "Usar las claves compactas en servicios o controladores.",
-          "evidence": "Una prueba round-trip conserva significado y revisión.",
-          "code": "desdeFisico({a,b,c}) -> {identidad:a, ambito:b, revision:c}",
-          "execution": null,
-          "codeKind": "contrato-orientativo",
-          "guide": null
+          "example": "2026-10-17T06:00:00-06:00 y 2026-10-17T12:00:00Z representan el mismo instante; la salida usa .000Z.",
+          "mistake": "Decir que se conserva la zona original cuando la implementación solo conserva el instante UTC.",
+          "evidence": "La entidad recuperada equivale a la original normalizada, con identidad, ámbito, revisión y cantidad intactos.",
+          "code": "const dater = new ObservacionDater();\nconst original = new Observacion(entrada);\nconst fisico = dater.haciaFisico(original);\nconst recuperada = dater.desdeFisico(fisico);\n// g === original.cantidad; d === 1\n// No use fisico.g dentro de un caso de uso",
+          "testName": "Dater conserva identidad, ámbito, cantidad y tiempo normalizado",
+          "expected": "El recorrido de ida y vuelta conserva la entidad y normaliza a UTC. La salida termina con pass 1 y fail 0.",
+          "guide": "manuales/27-datos-desde-cero.md",
+          "codeKind": "lectura-guiada",
+          "execution": {
+            "cwd": ".",
+            "binary": "node",
+            "argv": [
+              "--test",
+              "--test-reporter=tap",
+              "--test-name-pattern=^Dater conserva identidad, ámbito, cantidad y tiempo normalizado$",
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "command": "node --test --test-reporter=tap --test-name-pattern='^Dater conserva identidad, ámbito, cantidad y tiempo normalizado$' replication/examples/ecosistema-app/test/datos-c2.test.mjs",
+            "kind": "prueba-local",
+            "minimumPassed": 1,
+            "expected": "El recorrido de ida y vuelta conserva la entidad y normaliza a UTC. La salida termina con pass 1 y fail 0.",
+            "prerequisites": [
+              "Node.js 22.13 o superior.",
+              "Terminal en la raíz de COBRIA; no requiere instalar paquetes ni conectar un motor."
+            ],
+            "tests": [
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "troubleshooting": [
+              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
+              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
+            ]
+          }
         },
         {
           "title": "Migrar documentos sin detener el mundo",
-          "situation": "Cambiar un campo exige reescribir inmediatamente millones de documentos.",
-          "simple": "Lea varias versiones, escriba la nueva y migre de forma idempotente.",
+          "situation": "El formato 1 no guardaba la edición del catálogo. Elegir la más reciente alteraría la interpretación histórica.",
+          "simple": "Una migración idempotente necesita una decisión explícita y una copia para reversión. Cambiar formato no es cambiar el hecho.",
           "steps": [
-            "Añada versionEsquema.",
-            "Defina lectores compatibles.",
-            "Migre por lotes.",
-            "Cuente errores y conserve reversión."
+            "Conserve el documento v1.",
+            "Declare una edición justificada.",
+            "Valide códigos y campos antes de transformar.",
+            "Añada h y cambie d a 2, sin aumentar c.",
+            "Repita y compare; ensaye restaurar la copia anterior."
           ],
-          "example": "codigoEspecie de versión 1 se convierte en especieCodigo de versión 2.",
-          "mistake": "Inferir versión por presencia de campos ambiguos.",
-          "evidence": "Ejecutar la migración dos veces produce la misma huella.",
-          "code": "leer(segun versionEsquema)\nmigrar(v1,v2) // idempotente",
-          "execution": null,
-          "codeKind": "contrato-orientativo",
-          "guide": null
+          "example": "migrarObservacion(v1,'2026.1') produce v2. Una segunda ejecución es idéntica; otra edición produce conflicto.",
+          "mistake": "Inferir la edición por el código o anunciar despliegue sin interrupciones a partir de una función local.",
+          "evidence": "La prueba verifica repetición idéntica, lectura de la copia v1 y rechazo de reclasificación. El despliegue real requiere lotes y lectores compatibles.",
+          "code": "const nuevo = migrarObservacion(antiguo, '2026.1');\nconst repetido = migrarObservacion(nuevo, '2026.1');\n// nuevo.d === 2; nuevo.h === '2026.1'\n// nuevo.c === antiguo.c; la entrada no se modifica\n// El Dater original sigue escribiendo v1;\n// solo el taller adicional interpreta v2",
+          "testName": "migración repetida es idéntica y permite restaurar la copia v1",
+          "expected": "Las dos migraciones son idénticas y la copia v1 sigue legible. La salida termina con pass 1 y fail 0.",
+          "guide": "manuales/27-datos-desde-cero.md",
+          "codeKind": "lectura-guiada",
+          "execution": {
+            "cwd": ".",
+            "binary": "node",
+            "argv": [
+              "--test",
+              "--test-reporter=tap",
+              "--test-name-pattern=^migración repetida es idéntica y permite restaurar la copia v1$",
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "command": "node --test --test-reporter=tap --test-name-pattern='^migración repetida es idéntica y permite restaurar la copia v1$' replication/examples/ecosistema-app/test/datos-c2.test.mjs",
+            "kind": "prueba-local",
+            "minimumPassed": 1,
+            "expected": "Las dos migraciones son idénticas y la copia v1 sigue legible. La salida termina con pass 1 y fail 0.",
+            "prerequisites": [
+              "Node.js 22.13 o superior.",
+              "Terminal en la raíz de COBRIA; no requiere instalar paquetes ni conectar un motor."
+            ],
+            "tests": [
+              "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
+            ],
+            "troubleshooting": [
+              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
+              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
+            ]
+          }
         }
       ],
       "checkpoint": "B04-B05",
       "sources": [
+        "manuales/27-datos-desde-cero.md",
+        "replication/examples/ecosistema-app/data/diccionario-observaciones.json",
         "manuales/04-bases-de-datos.md",
         "specification/phase-3/data-dictionary.yaml",
         "manuales/24-organizacion-y-operacion-del-proyecto.md"
@@ -2438,13 +2573,13 @@
         "Añada tipo y regla.",
         "Añada sensibilidad, origen y versión."
       ],
-      "expected": "Tabla humana y esquema validable coincidentes.",
+      "expected": "Los siete campos v1 de la tabla coinciden con los valores del Dater; la octava clave h pertenece solo al formato 2 del taller.",
       "solution": "Use nombres de negocio; las claves físicas pertenecen al Dater.",
-      "command": "make verificar-fase-3",
+      "command": "node --test --test-reporter=tap replication/examples/ecosistema-app/test/datos-c2.test.mjs",
       "cwd": ".",
       "prerequisites": [
         "Terminal en la raíz de COBRIA.",
-        "Consulte make ayuda: algunas verificaciones requieren dependencias de réplica, Java, Go, Python, LaTeX o repositorios de referencia. No pertenecen al inicio mínimo."
+        "Node.js 22.13 o superior; siga manuales/27-datos-desde-cero.md. Este taller no requiere paquetes externos ni motor remoto."
       ],
       "verificationScope": "Comprobación técnica relacionada; no demuestra por sí sola que la persona completó la tarea conceptual."
     },
