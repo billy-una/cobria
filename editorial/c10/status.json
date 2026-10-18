@@ -23,6 +23,7 @@
   "browserReport":"output/review/c10/browser.json",
   "browserRuntime":"compilación de producción servida únicamente en loopback desde copia de diagnóstico; sin despliegue y con respuesta del portapapeles simulada",
   "browserProductionLog":"output/review/c10/browser-production-final.log",
+  "runtimeFollowUp":"Al finalizar las pruebas se observaron mensajes ERR_STREAM_UNABLE_TO_PIPE en el servidor Vinext local. Las catorce comprobaciones de página pasaron; la causa de los flujos cerrados no fue aislada y queda para C12 antes de una publicación.",
   "retainedFindings":[
     {"log":"output/review/c10/full-verification.log","cause":"La página propia de evidencia carecía de índice y repaso; se corrigió."},
     {"log":"output/review/c10/browser-test.log","cause":"El selector no tenía el nombre accesible exacto Tipo; se corrigió."},

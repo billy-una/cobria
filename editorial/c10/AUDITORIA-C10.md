@@ -36,3 +36,8 @@ La revisión visual es por muestras de páginas afectadas, no una lectura humana
 todo el libro. La búsqueda no demuestra relevancia semántica y los repasos no prueban
 transferencia. El PDF no se declara certificado o validado con tecnologías de apoyo.
 La comprensión por lectores y la revisión externa permanecen pendientes.
+
+Al finalizar las pruebas se observaron mensajes `ERR_STREAM_UNABLE_TO_PIPE` del
+servidor local Vinext. Las catorce comprobaciones de página pasaron, pero no se aisló
+la causa de esos flujos cerrados. Se conserva como seguimiento de ejecución y
+portabilidad para C12, no como una certificación de operación del servidor.
