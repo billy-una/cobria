@@ -9,7 +9,8 @@ const campos = ['id','ambito','especie','cantidad','revision','observadaEn'];
 
 // Solo loopback. Las sesiones se inyectan desde el servidor, nunca desde el cuerpo.
 // No es un proveedor de identidad ni una implementación de producción.
-export async function abrirTaller({sesiones = new Map(), app = crearAplicacion(), puerto = 0} = {}) {
+export async function abrirTaller({sesiones = new Map(), app = crearAplicacion(), puerto = 0,
+  directorioPublico = new URL('./public/', import.meta.url), rutasLectura = {}, finalidad = 'aprendizaje-c5'} = {}) {
   const sesionesLocales = new Map([...sesiones].map(([token, session]) => [token, structuredClone(session)]));
   const server = http.createServer(async (req, res) => {
     const traceId = randomUUID();
@@ -30,15 +31,23 @@ export async function abrirTaller({sesiones = new Map(), app = crearAplicacion()
       const url = new URL(req.url, origin);
       if (archivos[url.pathname] && req.method === 'GET') {
         const [archivo,tipo] = archivos[url.pathname];
-        return enviar(200, await readFile(new URL(`./public/${archivo}`, import.meta.url)), tipo);
+        return enviar(200, await readFile(new URL(archivo, directorioPublico)), tipo);
       }
-      if (url.pathname !== '/api/observaciones') return problema(404);
+      const extension = Object.hasOwn(rutasLectura, url.pathname) ? rutasLectura[url.pathname] : null;
+      if (url.pathname !== '/api/observaciones' && !extension) return problema(404);
+      if (extension && req.method !== 'GET') {res.setHeader('allow','GET');return problema(405);}
       if (!['GET','POST'].includes(req.method)) { res.setHeader('allow','GET, POST'); return problema(405); }
       const token = /^Bearer ([A-Za-z0-9_-]{16,128})$/.exec(req.headers.authorization ?? '')?.[1];
       const session = sesionesLocales.get(token);
       if (!session || !Number.isFinite(session.expiraEn) || session.expiraEn <= Date.now()) return problema(401);
       // La finalidad es del taller y no puede ampliarse mediante datos del cliente.
-      const contexto = {...session, finalidad:'aprendizaje-c5', traceId};
+      const contexto = {...session, finalidad, traceId};
+      if (extension) {
+        if ([...url.searchParams.keys()].some(key => !extension.parametros.includes(key)) ||
+          [...new Set(url.searchParams.keys())].some(key => url.searchParams.getAll(key).length !== 1)) return problema(400);
+        const result = await extension.ejecutar(Object.fromEntries(url.searchParams), contexto);
+        return enviar(result.estado, result.cuerpo, result.contentType ?? 'application/json; charset=utf-8');
+      }
       let respuesta;
       if (req.method === 'GET') {
         if ([...url.searchParams.keys()].some(key => !['ambito','limite','cursor'].includes(key)) || [...new Set(url.searchParams.keys())].some(key => url.searchParams.getAll(key).length !== 1)) return problema(400);

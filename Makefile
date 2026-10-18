@@ -195,6 +195,15 @@ verificar-cierre-2-3:
 .PHONY: verificar-c5
 .PHONY: verificar-c6
 .PHONY: verificar-c7
+.PHONY: verificar-c8
+verificar: verificar-c8
+
+verificar-c8:
+	node libro-cobria/build-book.mjs
+	npm test --prefix replication/examples/integral-c8
+	node replication/examples/integral-c8/verificar.mjs
+	node --test replication/tests/c8-workshop.test.mjs
+
 verificar: verificar-c7
 
 verificar-c7:

@@ -163,8 +163,8 @@
     },
     {
       "path": "examples/api-ux-c5/server.mjs",
-      "bytes": 5698,
-      "sha256": "f6bae1152f56de023090cceacdb955a32107a71abad39409a99473652247299f"
+      "bytes": 6451,
+      "sha256": "5f43985ed20aab30e3aba7a29a21d544d14fa8e6dfc3c38cbe95371a38a3f024"
     },
     {
       "path": "examples/api-ux-c5/test/http.test.mjs",
@@ -415,6 +415,76 @@
       "path": "examples/engineering-lab/test/engineering.test.mjs",
       "bytes": 4410,
       "sha256": "af6484903637b2abd3955cfe8ba2f03e7acf9eac71f2ac58bc1f769f45324eba"
+    },
+    {
+      "path": "examples/integral-c8/README.md",
+      "bytes": 567,
+      "sha256": "9885f8854be0baa1286a9bc1f0e5fee41ad585ed92aad296b06318a0eed21022"
+    },
+    {
+      "path": "examples/integral-c8/application/registrar-durable.mjs",
+      "bytes": 1074,
+      "sha256": "836c8222a93c1d2239b4a98e4f80641bf25e71671e5cf84d2019eb2e8f80ec69"
+    },
+    {
+      "path": "examples/integral-c8/catalogo.json",
+      "bytes": 63,
+      "sha256": "ec8c3603f20f58af9531b2cfd97110b2c07330a07222a866dc3dec0b5b4a85db"
+    },
+    {
+      "path": "examples/integral-c8/composition.mjs",
+      "bytes": 4021,
+      "sha256": "e92e06148a71fd204a4167ae7f1f75b25a8a71a8a2bcc1d297e1aecdf8f39f51"
+    },
+    {
+      "path": "examples/integral-c8/demo.mjs",
+      "bytes": 2019,
+      "sha256": "c64a86f66e729e009329177bdefde4cd959eb02535827dc617227c441cd5c6a7"
+    },
+    {
+      "path": "examples/integral-c8/infrastructure/repositorio-pouch.mjs",
+      "bytes": 7644,
+      "sha256": "450dec622074865ea4446c9f632c83506f932c144682883db61ee6dbdaaf86eb"
+    },
+    {
+      "path": "examples/integral-c8/package.json",
+      "bytes": 221,
+      "sha256": "eda5f3e3dbc52113bf732c8ae1168b1d4628a0f4361927403bfc4484aee069fe"
+    },
+    {
+      "path": "examples/integral-c8/public/app.js",
+      "bytes": 2163,
+      "sha256": "0034e93524bcb5440713582013bf96273ba0402c57d1ddc643d18eda728d629c"
+    },
+    {
+      "path": "examples/integral-c8/public/index.html",
+      "bytes": 2357,
+      "sha256": "85758d41055e91b76d04aac17b4bf5dc40e6b769c4bdb056818dde9b27682e7a"
+    },
+    {
+      "path": "examples/integral-c8/public/style.css",
+      "bytes": 955,
+      "sha256": "c2534e13480104fa6698acdc6ef2612c8a3d0731886489e0d3b8b33520174c63"
+    },
+    {
+      "path": "examples/integral-c8/test/integracion.test.mjs",
+      "bytes": 7716,
+      "sha256": "e0c48e9fd53c8bd74a616fae97927261de14117056f82998735f944afc664a2c"
+    },
+    {
+      "path": "examples/integral-c8/test/worker.mjs",
+      "bytes": 1071,
+      "sha256": "c064853efa7cc9fae6b31dbe7f63bb65ea7f07983fa299000b87b86b3e029721"
+    },
+    {
+      "path": "examples/integral-c8/verificar-interfaz.mjs",
+      "bytes": 3308,
+      "sha256": "3637a6a64469397636d13f6bd63627be01132b2fec06214d885f9870baba32bc"
+    },
+    {
+      "path": "examples/integral-c8/verificar.mjs",
+      "bytes": 3017,
+      "sha256": "1cb87f8cacf0132ef3258874c94bad66f770a7ea94deb0361ef16cb0e634a215"
     },
     {
       "path": "examples/operacion-c6/README.md",
@@ -1688,8 +1758,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1415.py",
-      "bytes": 5218,
-      "sha256": "ff70da716922bfa1d6850eceed1bc0b0686e19ce32a29bf77084d813a4f5e12d"
+      "bytes": 5304,
+      "sha256": "270d5f7f524c29a92951d16cc1bdfe9b6b60e5b59180db7f3bb97e2ad9fe4a93"
     },
     {
       "path": "scripts/validate-closure-phase18.py",
@@ -1923,8 +1993,8 @@
     },
     {
       "path": "scripts/validate-remediation-r5.py",
-      "bytes": 5111,
-      "sha256": "640d0707b5ca3abe81e5fef02e473c0dc085df99186914d8f8762ed522f56e46"
+      "bytes": 5155,
+      "sha256": "603c224f5d021589f13614795a84b8f3d091ea8e6d5657df6b469d16e4891b13"
     },
     {
       "path": "scripts/validate-remediation-r6.py",
@@ -2165,6 +2235,11 @@
       "path": "tests/c7-workshop.test.mjs",
       "bytes": 1055,
       "sha256": "7595ea2ddce137513ca2808cc9c8240100191458c72b834558b98d80cd001902"
+    },
+    {
+      "path": "tests/c8-workshop.test.mjs",
+      "bytes": 1061,
+      "sha256": "80825c788dd5e41bf3539e4a71e943bdba81957c31e38a644ac3fa0891d362a8"
     },
     {
       "path": "tests/conformance.test.mjs",

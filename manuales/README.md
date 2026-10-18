@@ -20,6 +20,9 @@ se encuentra en `specification/phase-6/`.
 
 ## Rutas
 
+Integración real local: [El cuaderno que permanece](33-aplicacion-integral-neutral.md),
+con formulario, HTTP, PouchDB en disco, proyección y recuperación verificable.
+
 Prácticas iniciales: [Tu primer proyecto](26-primer-proyecto-paso-a-paso.md) y
 [Datos desde cero](27-datos-desde-cero.md), con diccionario, Dater, catálogo,
 consulta y migración comprobables sin infraestructura remota.

@@ -26,7 +26,11 @@ No acredita operación de nube, aprobación humana ni recuperación integral del
 C7 añade cortes temporales, rechazo de fuga, manifiesto, recuperación acotada,
 abstención y herramienta de lectura; estado en `editorial/c7/status.json`.
 La evaluación sintética conserva errores y no se atribuye entrenamiento ni calidad de IA real.
-Las fases C8–C15 siguen pendientes.
+C8 conecta formulario, HTTP y PouchDB/LevelDB real en disco, con operación idempotente,
+proyección, reapertura y restauración local. Guía: `manuales/33-aplicacion-integral-neutral.md`.
+No acredita producción, replicación ni conformidad con la API normativa global.
+Su estado local y límites se registran en `editorial/c8/status.json`.
+Las fases C9–C15 siguen pendientes.
 Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 

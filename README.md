@@ -175,6 +175,10 @@ permanecen en el nivel raíz.
 
 ## Campos por completar
 
+C8 añade la [aplicación integral local](manuales/33-aplicacion-integral-neutral.md):
+formulario, HTTP y motor documental real, sin alterar Core 1.0 ni publicar el sitio.
+El alcance y sus límites están separados de los resultados científicos históricos.
+
 La candidata RC2 fue construida dos veces desde clones limpios del commit `cf59f07`.
 El registro automático `review/RC2-LOCAL-2026-10-17.json` conserva las huellas y los
 límites de esa verificación. No se publicó. Las referencias locales utilizadas no

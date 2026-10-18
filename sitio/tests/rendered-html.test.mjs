@@ -14,6 +14,14 @@ async function loadWorker(label) {
 const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":pathname.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 
+test('C8 explica integración documental real sin ejecutar un motor en el sitio',async()=>{
+  const worker=await loadWorker('c8-integral');
+  const response=await worker.fetch(new Request('https://cobria.test/construir',{headers:{accept:'text/html'}}),env,ctx);
+  assert.equal(response.status,200);
+  const html=(await response.text()).replace(/<!--[\s\S]*?-->/g,'');
+  for(const marker of ['El cuaderno que permanece','PouchDB','LevelDB real','1000 documentos','No prueba caída eléctrica','33-aplicacion-integral-neutral.md'])assert.ok(html.includes(marker),marker);
+});
+
 test("C7 enseña cortes, abstención y desaciertos sin atribuir calidad de IA",async()=>{
   const worker=await loadWorker('c7');const r=await worker.fetch(new Request('http://localhost/ia',{headers:{accept:'text/html'}}),env,ctx);
   const html=(await r.text()).replace(/<!--[\s\S]*?-->/g,'');assert.equal(r.status,200);

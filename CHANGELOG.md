@@ -5,6 +5,11 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C8: integración local con formulario, HTTP y PouchDB/LevelDB en disco. Un agregado
+  por ámbito confirma hecho, idempotencia y proyección; doce pruebas de integración
+  incluyen concurrencia, respuesta perdida, reconstrucción y proceso nuevo.
+  Libro y web comparten el recorrido. No acredita producción ni caída eléctrica.
+
 - C7: taller con dos cortes, cronología verificable, exclusiones y fuga por entidad;
   manifiesto y característica versionada. Recuperación léxica autorizada con citas,
   abstención y herramienta de solo lectura. Doce pruebas y diez consultas sintéticas
