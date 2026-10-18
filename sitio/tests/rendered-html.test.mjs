@@ -14,6 +14,20 @@ async function loadWorker(label) {
 const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":pathname.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 
+test('C10 recorrido, repaso y tipo de fragmento son visibles en el manual y las lecciones',async()=>{
+  const worker=await loadWorker('c10-reader');
+  const curriculum=JSON.parse(await read('../../editorial/curriculum.json'));
+  const reading=JSON.parse(await read('../../editorial/c10/reader-guide.json'));
+  for(const course of curriculum.modules){
+    const response=await worker.fetch(new Request(`https://cobria.test${course.route}`,{headers:{accept:'text/html'}}),env,ctx);
+    assert.equal(response.status,200);const html=(await response.text()).replace(/<!--[\s\S]*?-->/g,'');
+    for(const marker of ['En esta parte','id="repaso"','Antes de continuar','Comparar con una respuesta orientativa',reading.codeLabels[course.lessons[0].codeKind]])assert.ok(html.includes(marker),`${course.key}: ${marker}`);
+    if(course.key==='inicio')assert.ok(html.includes('Cómo avanzar sin perderse'));
+    const lesson=await worker.fetch(new Request(`https://cobria.test/aprender/${course.key}/1`,{headers:{accept:'text/html'}}),env,ctx);
+    assert.equal(lesson.status,200);assert.ok((await lesson.text()).includes('Repasar esta parte'));
+  }
+});
+
 test('C9 conecta documentación y herramientas con simulación y límites',async()=>{
   const worker=await loadWorker('c9-documentation');
   for(const courseKey of ['documentacion','herramientas']){

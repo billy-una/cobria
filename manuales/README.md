@@ -20,6 +20,9 @@ se encuentra en `specification/phase-6/`.
 
 ## Rutas
 
+[Cómo recorrer el libro y la web](35-como-recorrer-el-libro-y-la-web.md): rutas de
+entrada, búsqueda, lectura de fragmentos y repaso con límites explícitos.
+
 [Documentación y herramientas prácticas](34-documentacion-y-herramientas-practicas.md):
 generación segura, comentarios, tutorial, referencia, ADR y recuperación del mismo caso.
 

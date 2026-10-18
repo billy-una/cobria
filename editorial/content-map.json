@@ -13,7 +13,7 @@
       "number": 1,
       "key": "inicio",
       "title": "Primeros pasos",
-      "route": "/aprender/inicio",
+      "route": "/comenzar",
       "lessonRoutes": [
         "/aprender/inicio/1",
         "/aprender/inicio/2",
@@ -38,7 +38,7 @@
       "number": 2,
       "key": "fundamentos",
       "title": "Fundamentos de software",
-      "route": "/aprender/fundamentos",
+      "route": "/fundamentos",
       "lessonRoutes": [
         "/aprender/fundamentos/1",
         "/aprender/fundamentos/2",
@@ -63,7 +63,7 @@
       "number": 3,
       "key": "arquitectura",
       "title": "Arquitectura de software",
-      "route": "/aprender/arquitectura",
+      "route": "/arquitectura",
       "lessonRoutes": [
         "/aprender/arquitectura/1",
         "/aprender/arquitectura/2",
@@ -94,7 +94,7 @@
       "number": 4,
       "key": "capas",
       "title": "Capas, carpetas y responsabilidades",
-      "route": "/aprender/capas",
+      "route": "/capas",
       "lessonRoutes": [
         "/aprender/capas/1",
         "/aprender/capas/2",
@@ -126,7 +126,7 @@
       "number": 5,
       "key": "codigo",
       "title": "Código, nombres y comentarios",
-      "route": "/aprender/codigo",
+      "route": "/codigo",
       "lessonRoutes": [
         "/aprender/codigo/1",
         "/aprender/codigo/2",
@@ -153,7 +153,7 @@
       "number": 6,
       "key": "datos",
       "title": "Bases de datos y diccionario de datos",
-      "route": "/aprender/datos",
+      "route": "/datos",
       "lessonRoutes": [
         "/aprender/datos/1",
         "/aprender/datos/2",
@@ -188,7 +188,7 @@
       "number": 7,
       "key": "core",
       "title": "COBRIA Core",
-      "route": "/aprender/core",
+      "route": "/core",
       "lessonRoutes": [
         "/aprender/core/1",
         "/aprender/core/2",
@@ -216,7 +216,7 @@
       "number": 8,
       "key": "patrones",
       "title": "Patrones de diseño",
-      "route": "/aprender/patrones",
+      "route": "/patrones-diseno",
       "lessonRoutes": [
         "/aprender/patrones/1",
         "/aprender/patrones/2",
@@ -241,7 +241,7 @@
       "number": 9,
       "key": "apiux",
       "title": "API, experiencia e internacionalización",
-      "route": "/aprender/apiux",
+      "route": "/api-ux",
       "lessonRoutes": [
         "/aprender/apiux/1",
         "/aprender/apiux/2",
@@ -270,7 +270,7 @@
       "number": 10,
       "key": "documentacion",
       "title": "Documentación y comunicación",
-      "route": "/aprender/documentacion",
+      "route": "/documentacion",
       "lessonRoutes": [
         "/aprender/documentacion/1",
         "/aprender/documentacion/2",
@@ -300,7 +300,7 @@
       "number": 11,
       "key": "seguridad",
       "title": "Seguridad y privacidad",
-      "route": "/aprender/seguridad",
+      "route": "/seguridad",
       "lessonRoutes": [
         "/aprender/seguridad/1",
         "/aprender/seguridad/2",
@@ -330,7 +330,7 @@
       "number": 12,
       "key": "calidad",
       "title": "Calidad, pruebas y rendimiento",
-      "route": "/aprender/calidad",
+      "route": "/calidad",
       "lessonRoutes": [
         "/aprender/calidad/1",
         "/aprender/calidad/2",
@@ -362,7 +362,7 @@
       "number": 13,
       "key": "operaciones",
       "title": "Nube, ambientes y operaciones",
-      "route": "/aprender/operaciones",
+      "route": "/operaciones",
       "lessonRoutes": [
         "/aprender/operaciones/1",
         "/aprender/operaciones/2",
@@ -393,7 +393,7 @@
       "number": 14,
       "key": "ia",
       "title": "Analítica e inteligencia artificial",
-      "route": "/aprender/ia",
+      "route": "/ia",
       "lessonRoutes": [
         "/aprender/ia/1",
         "/aprender/ia/2",
@@ -418,7 +418,7 @@
       "number": 15,
       "key": "construir",
       "title": "Aplicación completa",
-      "route": "/aprender/construir",
+      "route": "/construir",
       "lessonRoutes": [
         "/aprender/construir/1",
         "/aprender/construir/2",
@@ -447,7 +447,7 @@
       "number": 16,
       "key": "toolkit",
       "title": "Herramientas para personas e IA",
-      "route": "/aprender/toolkit",
+      "route": "/herramientas",
       "lessonRoutes": [
         "/aprender/toolkit/1",
         "/aprender/toolkit/2",
@@ -469,7 +469,7 @@
       "number": 17,
       "key": "evidencia",
       "title": "Evidencia, evolución y publicación",
-      "route": "/aprender/evidencia",
+      "route": "/evidencia",
       "lessonRoutes": [
         "/aprender/evidencia/1",
         "/aprender/evidencia/2",

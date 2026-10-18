@@ -91,7 +91,7 @@ export function buildCurriculum() {
       number: index + 1,
       key: module.key,
       title: module.title,
-      route: `/aprender/${module.key}`,
+      route: module.route,
       lessonRoutes: module.lessons.map((_, lessonIndex) => `/aprender/${module.key}/${lessonIndex + 1}`),
       checkpoint: module.checkpoint,
       sources: module.sources,

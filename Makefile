@@ -197,6 +197,13 @@ verificar-cierre-2-3:
 .PHONY: verificar-c7
 .PHONY: verificar-c8
 .PHONY: verificar-c9
+.PHONY: verificar-c10
+verificar: verificar-c10
+
+verificar-c10:
+	node libro-cobria/build-book.mjs
+	node --test replication/tests/c10-reader.test.mjs
+
 verificar: verificar-c9
 
 verificar-c9:

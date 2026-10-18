@@ -33,7 +33,10 @@ Su estado local y límites se registran en `editorial/c8/status.json`.
 C9 consolida el recorrido de Toolkit, tutorial, referencia, decisión del agregado C8
 y procedimiento de recuperación; comprueba simulación, conflictos y código generado.
 El estado y los límites se registran en `editorial/c9/status.json`.
-Las fases C10–C15 siguen pendientes.
+C10 integra rutas de lectura, búsqueda, repasos, navegación y código legible en libro
+y web. Su revisión local y límites están en `editorial/c10/status.json` y la auditoría
+`editorial/c10/AUDITORIA-C10.md`. No acredita comprensión ni accesibilidad con personas.
+Las fases C11–C15 siguen pendientes.
 Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 

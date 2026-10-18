@@ -1682,6 +1682,16 @@
       "sha256": "69fab446a59ffd9df3caa10ed09ac3b7af7a80b0a2d7fdb25039ce4620544b1c"
     },
     {
+      "path": "scripts/review-reader-c10.mjs",
+      "bytes": 3713,
+      "sha256": "3211169239c4680204122fa55a3c0498ccbbd2a85960572ae507f685e1f28001"
+    },
+    {
+      "path": "scripts/review-site-c10.mjs",
+      "bytes": 4605,
+      "sha256": "30ca439d506f2ed32d6e3b05fc49b02d1bd43513589d4cf1e4ae0b88b1a70883"
+    },
+    {
       "path": "scripts/run-ai-evaluation.mjs",
       "bytes": 2903,
       "sha256": "cd8e1aa2017e60dfa96bb0b1851ae85adfa991311a8fed5e821f06500201869e"
@@ -1768,8 +1778,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1415.py",
-      "bytes": 5380,
-      "sha256": "baa2ae4a4778867438df05a4d1965ff297d29ef43aba6470d0808705598abcf9"
+      "bytes": 5474,
+      "sha256": "09a25632dc31ac57f3ecf497d7a361cf81b711d31820e3f5a4c5e24d3ca7d03a"
     },
     {
       "path": "scripts/validate-closure-phase18.py",
@@ -2003,8 +2013,8 @@
     },
     {
       "path": "scripts/validate-remediation-r5.py",
-      "bytes": 5208,
-      "sha256": "2969b9d23de0c4e419c0738d0f2c3500011e80f63127a742af0901eaa2429e8b"
+      "bytes": 5276,
+      "sha256": "925c20aefbb038bd7cc2ef623c0da970ee24f714db16fdfe9f9f2b0aaa7d030d"
     },
     {
       "path": "scripts/validate-remediation-r6.py",
@@ -2215,6 +2225,11 @@
       "path": "tests/c1-simulation.test.mjs",
       "bytes": 2350,
       "sha256": "4f3078d56a1640c125427d5d7f70cffc7d95c793a69f84b83c335239caa718b4"
+    },
+    {
+      "path": "tests/c10-reader.test.mjs",
+      "bytes": 2980,
+      "sha256": "f6480692e202e040b661da8a87dc91de40e4ed1a29fbb12c3824af46a093b52b"
     },
     {
       "path": "tests/c2-data.test.mjs",

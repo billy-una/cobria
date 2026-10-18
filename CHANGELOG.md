@@ -5,6 +5,11 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C10: cuatro rutas de entrada, diecisiete repasos y etiquetas de fragmento en las
+  85 lecciones. Búsqueda sin distinción de tildes con cinco talleres, navegación
+  interna, manejo de copia denegada y mapa web en español. Código impreso a 9 puntos
+  con lenguajes separados; mapa paginado y revisión geométrica sin ocultar contenido.
+
 - C9: recorrido documental ejecutable, tutorial, referencia, ADR del agregado y
   recuperación local. Toolkit rechaza argumentos incompletos/repetidos, símbolos
   inválidos, enlaces detectados y salidas de informe existentes. La validación no

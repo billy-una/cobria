@@ -132,6 +132,10 @@ conecta un tutorial ejecutable, la referencia CLI, el ADR del agregado y la recu
 local. `make verificar-c9` comprueba el recorrido y sus límites; no completa por sí solo
 el contrato de negocio de los esqueletos generados.
 
+La [guía para recorrer libro y web](manuales/35-como-recorrer-el-libro-y-la-web.md)
+explica rutas de entrada, búsqueda, tipos de fragmento y repaso. `make verificar-c10`
+comprueba su coherencia local; no sustituye evaluación con lectores.
+
 Desde la raíz, la interfaz recomendada es:
 
 ```sh
