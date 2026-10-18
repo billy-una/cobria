@@ -92,6 +92,46 @@
       "sha256": "7f3b343a37696591c2c064ea5d95c4948b36f948db592e44e77ca06c17c59771"
     },
     {
+      "path": "examples/analitica-c7/README.md",
+      "bytes": 1210,
+      "sha256": "38a3b5825f6919b288ed26e655dbe4e6ee70d26e07a9f6364f7a5a4162043e12"
+    },
+    {
+      "path": "examples/analitica-c7/demo.mjs",
+      "bytes": 1350,
+      "sha256": "72027ca5cdfecd24914a3fde18a52f4c6f00db08bbfca4043b0bcba316b823fc"
+    },
+    {
+      "path": "examples/analitica-c7/evaluar.mjs",
+      "bytes": 3119,
+      "sha256": "4fce3959e922b57fc36c1a546dedc70ff700ec455143fc58c0685600cca7ba86"
+    },
+    {
+      "path": "examples/analitica-c7/fixtures.json",
+      "bytes": 2333,
+      "sha256": "d49d65c431fef85464cac30e59e28b99635ffa1463e27049877a585ff0788a99"
+    },
+    {
+      "path": "examples/analitica-c7/package.json",
+      "bytes": 218,
+      "sha256": "a3f7bdeac2cbae9586278a5d63b68096518b6df292cf2333897129e3589b9cc7"
+    },
+    {
+      "path": "examples/analitica-c7/protocolo.json",
+      "bytes": 495,
+      "sha256": "646d3c904e7b685191e59541aed4c83424b780d82ee4f3eaef26ba5e0ef89982"
+    },
+    {
+      "path": "examples/analitica-c7/taller.mjs",
+      "bytes": 6218,
+      "sha256": "c31e5f94d1f7de737a0d52d752f1d14e631a659c65086140ec727c6b8f9529b1"
+    },
+    {
+      "path": "examples/analitica-c7/test/taller.test.mjs",
+      "bytes": 6826,
+      "sha256": "2ef15b56b106638bd68a3f15bcd64b7feb46a3b82fd43fc2e6ad22ef6acdc7a9"
+    },
+    {
       "path": "examples/api-ux-c5/README.md",
       "bytes": 1869,
       "sha256": "85256566bc9bdb43e471fb4fd24ca5f2a2085a9116b5797028e23a359aec089c"
@@ -1648,8 +1688,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1415.py",
-      "bytes": 5142,
-      "sha256": "903d5f351d5c3e94abbf9ef7c9168883d4207d87ebab60582bdfc4c3628ef6cb"
+      "bytes": 5218,
+      "sha256": "ff70da716922bfa1d6850eceed1bc0b0686e19ce32a29bf77084d813a4f5e12d"
     },
     {
       "path": "scripts/validate-closure-phase18.py",
@@ -1883,8 +1923,8 @@
     },
     {
       "path": "scripts/validate-remediation-r5.py",
-      "bytes": 5065,
-      "sha256": "9924720e3bc3520064e89d51ffd1426d089de3df7117138ec3d8cb96a02d4ea7"
+      "bytes": 5111,
+      "sha256": "640d0707b5ca3abe81e5fef02e473c0dc085df99186914d8f8762ed522f56e46"
     },
     {
       "path": "scripts/validate-remediation-r6.py",
@@ -2120,6 +2160,11 @@
       "path": "tests/c6-workshop.test.mjs",
       "bytes": 1136,
       "sha256": "6402ceec3be4dbe6cf1449757518fe5a6e10b3174f6818aa04514076b601d2ec"
+    },
+    {
+      "path": "tests/c7-workshop.test.mjs",
+      "bytes": 1055,
+      "sha256": "7595ea2ddce137513ca2808cc9c8240100191458c72b834558b98d80cd001902"
     },
     {
       "path": "tests/conformance.test.mjs",

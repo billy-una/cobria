@@ -57,6 +57,7 @@ responsabilidades, puertos, composición y comprobación de dependencias del mis
 29. [Core y patrones en la práctica](29-core-y-patrones-en-la-practica.md)
 30. [API, experiencia, seguridad y privacidad](30-api-ux-seguridad-y-privacidad.md)
 31. [Calidad, rendimiento y operación](31-calidad-rendimiento-y-operacion.md)
+32. [Analítica e IA con procedencia](32-analitica-e-ia-con-procedencia.md)
 
 ## Método didáctico
 

@@ -194,6 +194,16 @@ verificar-cierre-2-3:
 .PHONY: verificar-c4
 .PHONY: verificar-c5
 .PHONY: verificar-c6
+.PHONY: verificar-c7
+verificar: verificar-c7
+
+verificar-c7:
+	node libro-cobria/build-book.mjs
+	npm test --prefix replication/examples/analitica-c7
+	node replication/examples/analitica-c7/demo.mjs
+	node replication/examples/analitica-c7/evaluar.mjs
+	node --test replication/tests/c7-workshop.test.mjs
+
 verificar: verificar-c6
 
 verificar-c6:

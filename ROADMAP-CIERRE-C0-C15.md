@@ -23,7 +23,10 @@ en `editorial/c5/status.json`. No es autenticación de producción ni certificac
 C6 incorpora defecto de caché reproducible, microensayo con protocolo y recuperación
 documental con ensayo local de candidata y reversión; estado en `editorial/c6/status.json`.
 No acredita operación de nube, aprobación humana ni recuperación integral del servicio.
-Las fases C7–C15 siguen pendientes.
+C7 añade cortes temporales, rechazo de fuga, manifiesto, recuperación acotada,
+abstención y herramienta de lectura; estado en `editorial/c7/status.json`.
+La evaluación sintética conserva errores y no se atribuye entrenamiento ni calidad de IA real.
+Las fases C8–C15 siguen pendientes.
 Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 

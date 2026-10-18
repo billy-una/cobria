@@ -14,6 +14,12 @@ async function loadWorker(label) {
 const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":pathname.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 
+test("C7 enseña cortes, abstención y desaciertos sin atribuir calidad de IA",async()=>{
+  const worker=await loadWorker('c7');const r=await worker.fetch(new Request('http://localhost/ia',{headers:{accept:'text/html'}}),env,ctx);
+  const html=(await r.text()).replace(/<!--[\s\S]*?-->/g,'');assert.equal(r.status,200);
+  for(const text of ['Analizar sin mezclar y responder con procedencia','analitica-c7','Doce pruebas locales','no un modelo entrenado','falso positivo y falso negativo','no representa consentimiento real'])assert.ok(html.includes(text),text);
+});
+
 test("C6 refleja recuperación y medición acotadas en calidad y operaciones",async()=>{
   const worker=await loadWorker('c6');
   for(const route of ['/calidad','/operaciones']){

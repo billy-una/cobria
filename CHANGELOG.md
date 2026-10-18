@@ -5,6 +5,12 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C7: taller con dos cortes, cronología verificable, exclusiones y fuga por entidad;
+  manifiesto y característica versionada. Recuperación léxica autorizada con citas,
+  abstención y herramienta de solo lectura. Doce pruebas y diez consultas sintéticas
+  conservan un falso positivo y un falso negativo. Libro y web comparten el recorrido;
+  no se atribuyen entrenamiento, proveedor, consentimiento real ni calidad de un LLM.
+
 - C6: defecto deliberado de caché entre ámbitos y corrección con el mecanismo
   existente; respaldo documental a archivo exclusivo, restauración nueva y verificada,
   handler local y ensayo de candidata/reversión por huella. Quince pruebas y una

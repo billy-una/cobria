@@ -122,6 +122,11 @@ Continúe con [Calidad, rendimiento y operación](manuales/31-calidad-rendimient
 autorizada y ensaya exportación, restauración y reversión locales. El microensayo de
 consulta tiene protocolo propio; no sustituye los experimentos científicos ni un despliegue.
 
+[Analítica e IA con procedencia](manuales/32-analitica-e-ia-con-procedencia.md)
+añade dos cortes temporales, exclusiones, fuga por entidad, citas y abstención.
+`make verificar-c7` ejecuta el taller y conserva los desaciertos de diez consultas
+sintéticas. No entrena modelos ni llama a proveedores externos de IA.
+
 Desde la raíz, la interfaz recomendada es:
 
 ```sh
