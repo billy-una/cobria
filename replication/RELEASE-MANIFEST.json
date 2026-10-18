@@ -177,6 +177,16 @@
       "sha256": "06b57456e376d99cfae2304bae484c787372afbb1ccdd0d261cae89019a974f2"
     },
     {
+      "path": "examples/documentacion-c9/README.md",
+      "bytes": 550,
+      "sha256": "8a5cabb8a6f127547a54cb7f18c94f94cd3bd50c95aff56d47a08d0fbfe14024"
+    },
+    {
+      "path": "examples/documentacion-c9/recorrido.mjs",
+      "bytes": 2397,
+      "sha256": "4bc0aa5f1bc923fdf6d0bb21a5bb25f8dd7adc825bf4b91d96bd0f9da90fe302"
+    },
+    {
       "path": "examples/ecosistema-app/AGENTS.md",
       "bytes": 378,
       "sha256": "60c278613237926db196f306347387165567a65c8c61fb5130947229c71a202c"
@@ -1758,8 +1768,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1415.py",
-      "bytes": 5304,
-      "sha256": "270d5f7f524c29a92951d16cc1bdfe9b6b60e5b59180db7f3bb97e2ad9fe4a93"
+      "bytes": 5380,
+      "sha256": "baa2ae4a4778867438df05a4d1965ff297d29ef43aba6470d0808705598abcf9"
     },
     {
       "path": "scripts/validate-closure-phase18.py",
@@ -1993,8 +2003,8 @@
     },
     {
       "path": "scripts/validate-remediation-r5.py",
-      "bytes": 5155,
-      "sha256": "603c224f5d021589f13614795a84b8f3d091ea8e6d5657df6b469d16e4891b13"
+      "bytes": 5208,
+      "sha256": "2969b9d23de0c4e419c0738d0f2c3500011e80f63127a742af0901eaa2429e8b"
     },
     {
       "path": "scripts/validate-remediation-r6.py",
@@ -2078,8 +2088,8 @@
     },
     {
       "path": "src/cli.mjs",
-      "bytes": 10366,
-      "sha256": "80f64925622b5042819bd4bb509ed2cf6abce4f629bbff48a7a585ab1c967413"
+      "bytes": 11655,
+      "sha256": "8cc8975fdc5b9d7c3b94e285d2780b9db42ead56008883e7a592ab64ab7e592a"
     },
     {
       "path": "src/conformance.mjs",
@@ -2138,8 +2148,8 @@
     },
     {
       "path": "src/generator.mjs",
-      "bytes": 4637,
-      "sha256": "93e23f6760c521029fa3890b0c925a254a707bf96ae279867944ea1b7900c83e"
+      "bytes": 5524,
+      "sha256": "7a74ccde9619119d0c5e36c048f8d38b60956f349a6e83c37d16e799af3ed19f"
     },
     {
       "path": "src/observability.mjs",
@@ -2178,8 +2188,8 @@
     },
     {
       "path": "src/toolkit.mjs",
-      "bytes": 3338,
-      "sha256": "7d9ac0da3574b7321f4cf79530fcc41e62289afe75275e6d8f9b87fc56278150"
+      "bytes": 6006,
+      "sha256": "a5836f3e0a53a74e96fb18f400b5a0e0a71a1945e83e4c92171f852410217a2c"
     },
     {
       "path": "templates/cloud-function/procesar-observacion.mjs",
@@ -2240,6 +2250,16 @@
       "path": "tests/c8-workshop.test.mjs",
       "bytes": 1061,
       "sha256": "80825c788dd5e41bf3539e4a71e943bdba81957c31e38a644ac3fa0891d362a8"
+    },
+    {
+      "path": "tests/c9-documentation.test.mjs",
+      "bytes": 1458,
+      "sha256": "ef25a7606ec5f6ab4fbb90078fb2563c935464f75ad15cb3673f0b5271111967"
+    },
+    {
+      "path": "tests/c9-toolkit.test.mjs",
+      "bytes": 5551,
+      "sha256": "d044d3e9e04ca5644b3e2b6a0f29ae1d48459da859b4ace05ffb10f7019843ad"
     },
     {
       "path": "tests/conformance.test.mjs",

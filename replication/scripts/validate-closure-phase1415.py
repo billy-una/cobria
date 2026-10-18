@@ -20,7 +20,8 @@ EXPECTED = {
     # C6 añade una página operacional, comprobada estructuralmente por R5.
     # C7 añade una página analítica, comprobada estructuralmente por R5.
     # C8 añade una página de integración real, comprobada estructuralmente por R5.
-    "COBRIA-ecosistema-manual-completo.pdf": (220, 281, "COBRIA: patrones, capas, datos y software verificable"),
+    # C9 añade una página documental, comprobada estructuralmente por R5.
+    "COBRIA-ecosistema-manual-completo.pdf": (220, 282, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),

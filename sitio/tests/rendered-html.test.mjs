@@ -14,6 +14,15 @@ async function loadWorker(label) {
 const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":pathname.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 
+test('C9 conecta documentación y herramientas con simulación y límites',async()=>{
+  const worker=await loadWorker('c9-documentation');
+  for(const courseKey of ['documentacion','herramientas']){
+    const response=await worker.fetch(new Request(`https://cobria.test/${courseKey}`,{headers:{accept:'text/html'}}),env,ctx);
+    assert.equal(response.status,200);const html=(await response.text()).replace(/<!--[\s\S]*?-->/g,'');
+    for(const marker of ['Documentar y generar sin perder el control','recorrido.mjs','no implementan automáticamente reglas de negocio','ADR-C8-AGREGADO-LOCAL.md','RECUPERACION-C8.md'])assert.ok(html.includes(marker),`${courseKey}: ${marker}`);
+  }
+});
+
 test('C8 explica integración documental real sin ejecutar un motor en el sitio',async()=>{
   const worker=await loadWorker('c8-integral');
   const response=await worker.fetch(new Request('https://cobria.test/construir',{headers:{accept:'text/html'}}),env,ctx);

@@ -5,6 +5,12 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C9: recorrido documental ejecutable, tutorial, referencia, ADR del agregado y
+  recuperación local. Toolkit rechaza argumentos incompletos/repetidos, símbolos
+  inválidos, enlaces detectados y salidas de informe existentes. La validación no
+  modifica los manifiestos cargados. Quince generadores prueban simulación sin
+  escrituras y ejecutabilidad de sus esqueletos; no se atribuye semántica de negocio.
+
 - C8: integración local con formulario, HTTP y PouchDB/LevelDB en disco. Un agregado
   por ámbito confirma hecho, idempotencia y proyección; doce pruebas de integración
   incluyen concurrencia, respuesta perdida, reconstrucción y proceso nuevo.

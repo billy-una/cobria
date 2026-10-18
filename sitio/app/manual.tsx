@@ -8,6 +8,7 @@ import { ApiWorkshop } from "./api-workshop";
 import { OperationWorkshop } from "./operation-workshop";
 import { AnalyticsWorkshop } from "./analytics-workshop";
 import { IntegralWorkshop } from "./integral-workshop";
+import { DocumentationWorkshop } from "./documentation-workshop";
 import { OperationPractices } from "./operation-practices";
 import standards from "../../editorial/standards-map.json";
 
@@ -34,6 +35,7 @@ export function ManualPage({ kind }: { kind: string }) {
         {['calidad','operaciones'].includes(kind) && <OperationWorkshop/>}
         {kind === 'ia' && <AnalyticsWorkshop/>}
         {kind === 'construir' && <IntegralWorkshop/>}
+        {['documentacion','toolkit'].includes(kind) && <DocumentationWorkshop/>}
         {page.lessons.map((lesson, index) => <section className="manual-lesson" id={`leccion-${index+1}`} key={lesson.title}>
           <p className="lesson-label">Lección {page.number}.{index + 1}</p><h2>{lesson.title}</h2><p><Link href={`/aprender/${page.key}/${index+1}`}>Abrir como lección individual</Link></p>
           <div className="lesson-situation"><strong>Situación.</strong> {lesson.situation}</div><p className="lesson-simple"><strong>En palabras sencillas:</strong> {lesson.simple}</p>

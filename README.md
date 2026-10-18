@@ -127,6 +127,11 @@ añade dos cortes temporales, exclusiones, fuga por entidad, citas y abstención
 `make verificar-c7` ejecuta el taller y conserva los desaciertos de diez consultas
 sintéticas. No entrena modelos ni llama a proveedores externos de IA.
 
+[Documentación y herramientas prácticas](manuales/34-documentacion-y-herramientas-practicas.md)
+conecta un tutorial ejecutable, la referencia CLI, el ADR del agregado y la recuperación
+local. `make verificar-c9` comprueba el recorrido y sus límites; no completa por sí solo
+el contrato de negocio de los esqueletos generados.
+
 Desde la raíz, la interfaz recomendada es:
 
 ```sh

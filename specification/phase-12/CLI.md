@@ -32,3 +32,18 @@ mutaciones y no solicita credenciales.
 | 4 | conflicto que impediría sobrescribir |
 
 Los errores poseen códigos estables `CLI_*`; el mensaje puede mejorar sin romper automatizaciones.
+
+## Controles de entrada y salida C9
+
+Responsable: COBRIA Toolkit. Alcance: contrato de herramienta, no requisito de Core.
+Aceptación local: `replication/tests/c9-toolkit.test.mjs`.
+
+- C9-CLI-01: una opción sin valor o repetida y un tamaño fuera de 1–100000 se
+  rechazan con salida 2 antes de ejecutar el comando.
+- C9-CLI-02: inicialización y generación rechazan enlaces detectados en su destino;
+  generación simulada comprueba el plan sin crear archivos ni directorios.
+- C9-CLI-03: los informes existentes se rechazan con salida 4 antes de escribir.
+
+Estos controles no ofrecen aislamiento contra cambios concurrentes del sistema de
+archivos ni una transacción de múltiples artefactos. Un generador produce un
+esqueleto genérico, no una solución de dominio ni una decisión semántica validada.

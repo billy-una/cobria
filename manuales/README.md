@@ -20,6 +20,9 @@ se encuentra en `specification/phase-6/`.
 
 ## Rutas
 
+[Documentación y herramientas prácticas](34-documentacion-y-herramientas-practicas.md):
+generación segura, comentarios, tutorial, referencia, ADR y recuperación del mismo caso.
+
 Integración real local: [El cuaderno que permanece](33-aplicacion-integral-neutral.md),
 con formulario, HTTP, PouchDB en disco, proyección y recuperación verificable.
 
