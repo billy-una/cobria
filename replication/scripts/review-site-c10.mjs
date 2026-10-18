@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-let chromium;
-try{({chromium}=await import('playwright'));}catch{({chromium}=await import('/Users/billitas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'));}
+import { loadBrowserRuntime } from './browser-runtime.mjs';
+const { chromium } = loadBrowserRuntime();
 const base=new URL(process.argv[2]??'http://127.0.0.1:4177');
 assert.equal(base.protocol,'http:');assert.equal(base.hostname,'127.0.0.1','Solo revisión de servidor propio local.');
 const output=new URL('../../output/review/c10/',import.meta.url);await fs.mkdir(output,{recursive:true});

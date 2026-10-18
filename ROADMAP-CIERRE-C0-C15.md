@@ -36,7 +36,9 @@ El estado y los límites se registran en `editorial/c9/status.json`.
 C10 integra rutas de lectura, búsqueda, repasos, navegación y código legible en libro
 y web. Su revisión local y límites están en `editorial/c10/status.json` y la auditoría
 `editorial/c10/AUDITORIA-C10.md`. No acredita comprensión ni accesibilidad con personas.
-Las fases C11–C15 siguen pendientes.
+C12 inicia la separación de CI pública y validación con referencias; su auditoría
+está en `editorial/c12/AUDITORIA-C12.md`. Permanece parcial hasta observar ejecución
+remota y construcción integral limpia. C11 y C13–C15 siguen pendientes.
 Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 

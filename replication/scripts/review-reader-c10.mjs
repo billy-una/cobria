@@ -3,8 +3,8 @@ import http from 'node:http';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
-let chromium;
-try{({chromium}=await import('playwright'));}catch{({chromium}=await import('/Users/billitas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'));}
+import { loadBrowserRuntime } from './browser-runtime.mjs';
+const { chromium } = loadBrowserRuntime();
 const root=fileURLToPath(new URL('../../libro-cobria/',import.meta.url));
 const server=http.createServer(async(req,res)=>{
   try{const target=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!target.startsWith(root)||target===root)throw Error('Ruta no permitida');const data=await fs.readFile(target);res.setHeader('content-type',target.endsWith('.png')?'image/png':target.endsWith('.css')?'text/css':'text/html; charset=utf-8');res.end(data);}catch{res.writeHead(404);res.end();}
