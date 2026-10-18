@@ -117,6 +117,11 @@ conecta esas capas mediante HTTP local y una interfaz con estados observables.
 `make verificar-c5` comprueba aceptación, rechazo y coherencia editorial; no requiere
 instalar paquetes para el servidor. Las sesiones son DEMO, no autenticación de producción.
 
+Continúe con [Calidad, rendimiento y operación](manuales/31-calidad-rendimiento-y-operacion.md).
+`make verificar-c6` reproduce un defecto de caché aislado, comprueba la lectura
+autorizada y ensaya exportación, restauración y reversión locales. El microensayo de
+consulta tiene protocolo propio; no sustituye los experimentos científicos ni un despliegue.
+
 Desde la raíz, la interfaz recomendada es:
 
 ```sh

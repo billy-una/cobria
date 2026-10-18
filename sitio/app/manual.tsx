@@ -5,6 +5,7 @@ import { CopyCode } from "./copy-code";
 import { DataDictionary } from "./data-dictionary";
 import { ArchitectureMap } from "./architecture-map";
 import { ApiWorkshop } from "./api-workshop";
+import { OperationWorkshop } from "./operation-workshop";
 import { OperationPractices } from "./operation-practices";
 import standards from "../../editorial/standards-map.json";
 
@@ -28,6 +29,7 @@ export function ManualPage({ kind }: { kind: string }) {
         {kind === 'datos' && <DataDictionary/>}
         {['arquitectura','capas'].includes(kind) && <ArchitectureMap/>}
         {['apiux','seguridad'].includes(kind) && <ApiWorkshop/>}
+        {['calidad','operaciones'].includes(kind) && <OperationWorkshop/>}
         {page.lessons.map((lesson, index) => <section className="manual-lesson" id={`leccion-${index+1}`} key={lesson.title}>
           <p className="lesson-label">Lección {page.number}.{index + 1}</p><h2>{lesson.title}</h2><p><Link href={`/aprender/${page.key}/${index+1}`}>Abrir como lección individual</Link></p>
           <div className="lesson-situation"><strong>Situación.</strong> {lesson.situation}</div><p className="lesson-simple"><strong>En palabras sencillas:</strong> {lesson.simple}</p>

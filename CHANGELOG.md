@@ -5,6 +5,13 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C6: defecto deliberado de caché entre ámbitos y corrección con el mecanismo
+  existente; respaldo documental a archivo exclusivo, restauración nueva y verificada,
+  handler local y ensayo de candidata/reversión por huella. Quince pruebas y una
+  microcomparación con protocolo, calentamiento y treinta pares; no son mediciones
+  de motores, despliegue, aprobación humana ni recuperación integral del servicio.
+  Libro y módulos de calidad/operación comparten el recorrido y sus límites.
+
 - C5: taller HTTP loopback y formulario que reutilizan la aplicación C3. Sesiones
   DEMO temporales del servidor, ámbito/capacidad verificados antes del repositorio,
   formato y tamaño acotados, errores sin detalles internos, privacidad y estados UX.

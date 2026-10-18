@@ -377,6 +377,41 @@
       "sha256": "af6484903637b2abd3955cfe8ba2f03e7acf9eac71f2ac58bc1f769f45324eba"
     },
     {
+      "path": "examples/operacion-c6/README.md",
+      "bytes": 1000,
+      "sha256": "4faaf11e04dfa57d261d9627dcad6a4fe8e5803d5fc6a89f72d772deae2f4e4f"
+    },
+    {
+      "path": "examples/operacion-c6/demo.mjs",
+      "bytes": 2768,
+      "sha256": "34271922832062bf08fbc056c602615ffb4c40bd2156965eebe0969c4bcba4ed"
+    },
+    {
+      "path": "examples/operacion-c6/medir.mjs",
+      "bytes": 3708,
+      "sha256": "289a129d644d8d521b01fd87b4704661965acded1a31cd1b840b2f40d83889dc"
+    },
+    {
+      "path": "examples/operacion-c6/operacion.mjs",
+      "bytes": 5857,
+      "sha256": "0839c739064b6ad379a0f452a69ea69e25c2ee97a5c13b3ff8b6963cb57566fc"
+    },
+    {
+      "path": "examples/operacion-c6/package.json",
+      "bytes": 214,
+      "sha256": "5fda822b3dc65da2e104a32b0262b7cc654bb81632745c7fe39f3d4741c46795"
+    },
+    {
+      "path": "examples/operacion-c6/protocolo.json",
+      "bytes": 719,
+      "sha256": "fb4c48af34f4f52f38f59f6781ec65a1cce7e98d07a2779b0bb9aea16dbe985b"
+    },
+    {
+      "path": "examples/operacion-c6/test/operacion.test.mjs",
+      "bytes": 7010,
+      "sha256": "222f01cc4232ca895f55f8a025ffde1f09d15d454fba73263a49e048027d4a2d"
+    },
+    {
       "path": "examples/operacion-documental/README.md",
       "bytes": 2305,
       "sha256": "f8b346a8018fb024a301fc3ff03edf4dfc146cd38fb03b76ace833c7cc305d82"
@@ -1613,8 +1648,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1415.py",
-      "bytes": 5065,
-      "sha256": "5bce09a977a87d5cc81c1fd2ab0743277b8f3febf027c9f0a728abea78d4972d"
+      "bytes": 5142,
+      "sha256": "903d5f351d5c3e94abbf9ef7c9168883d4207d87ebab60582bdfc4c3628ef6cb"
     },
     {
       "path": "scripts/validate-closure-phase18.py",
@@ -1848,8 +1883,8 @@
     },
     {
       "path": "scripts/validate-remediation-r5.py",
-      "bytes": 5011,
-      "sha256": "8b9928ed4f415857ddd9cdc3db9e8c664b769141a45c2b8aaaea164b24b4bb36"
+      "bytes": 5065,
+      "sha256": "9924720e3bc3520064e89d51ffd1426d089de3df7117138ec3d8cb96a02d4ea7"
     },
     {
       "path": "scripts/validate-remediation-r6.py",
@@ -2080,6 +2115,11 @@
       "path": "tests/c5-workshop.test.mjs",
       "bytes": 938,
       "sha256": "dc24045dada308902b17173302545dd4cc075133a31f1e0b40c443f466514375"
+    },
+    {
+      "path": "tests/c6-workshop.test.mjs",
+      "bytes": 1136,
+      "sha256": "6402ceec3be4dbe6cf1449757518fe5a6e10b3174f6818aa04514076b601d2ec"
     },
     {
       "path": "tests/conformance.test.mjs",

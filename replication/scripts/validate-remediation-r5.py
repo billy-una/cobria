@@ -53,6 +53,7 @@ checks = {
     'class="book-page data-dictionary"': 1,
     'class="book-page architecture-map"': 1,
     'class="book-page api-workshop"': 1,
+    'class="book-page operation-workshop"': 1,
     'class="book-page beginner-lesson"': 85,
     'class="pattern ': 30,
     'class="book-page learning-page"': 30,
@@ -120,8 +121,8 @@ else:
 
         pages = len(PdfReader(str(PDF)).pages)
         # C3 añade diez prácticas y un mapa al libro C2 (266 páginas).
-        if not 220 <= pages <= 278:
-            fail(f"el libro tiene {pages} páginas; se esperaba la edición C5 entre 220 y 278, con un taller HTTP adicional")
+        if not 220 <= pages <= 279:
+            fail(f"el libro tiene {pages} páginas; se esperaba la edición C6 entre 220 y 279, con un taller operacional adicional")
     except Exception as exc:
         fail(f"no se pudo inspeccionar el PDF: {exc}")
 

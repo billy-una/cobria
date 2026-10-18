@@ -20,7 +20,10 @@ las fichas web y el libro; su comprobación local se registra en `editorial/c4/s
 C5 añade un puente HTTP local con formulario, sesiones DEMO temporales, validación,
 permisos, privacidad y rechazo antes del repositorio; su estado y límites se registran
 en `editorial/c5/status.json`. No es autenticación de producción ni certificación accesible.
-Las fases C6–C15 siguen pendientes.
+C6 incorpora defecto de caché reproducible, microensayo con protocolo y recuperación
+documental con ensayo local de candidata y reversión; estado en `editorial/c6/status.json`.
+No acredita operación de nube, aprobación humana ni recuperación integral del servicio.
+Las fases C7–C15 siguen pendientes.
 Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 
