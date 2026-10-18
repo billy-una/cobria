@@ -17,7 +17,10 @@ La implementación local C1 y sus límites se registran en `editorial/c1/status.
 C2 se registra en `editorial/c2/status.json` y C3 en `editorial/c3/status.json`.
 C4 conecta treinta decisiones, alternativas, límites y casos ejecutables al catálogo,
 las fichas web y el libro; su comprobación local se registra en `editorial/c4/status.json`.
-Las fases C5–C15 siguen pendientes.
+C5 añade un puente HTTP local con formulario, sesiones DEMO temporales, validación,
+permisos, privacidad y rechazo antes del repositorio; su estado y límites se registran
+en `editorial/c5/status.json`. No es autenticación de producción ni certificación accesible.
+Las fases C6–C15 siguen pendientes.
 Libro, web, manuales y aplicación deben cerrar
 las brechas de uso; sus conteos no constituyen un porcentaje de calidad.
 

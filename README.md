@@ -112,6 +112,11 @@ Después sigue [Construir un registro por capas](manuales/28-arquitectura-y-capa
 Las prácticas iniciales solo necesitan Node; `make verificar-c3` añade el análisis
 sintáctico del grafo y requiere las dependencias de réplica (`npm ci --prefix replication`).
 
+El taller [Del formulario al permiso comprobado](manuales/30-api-ux-seguridad-y-privacidad.md)
+conecta esas capas mediante HTTP local y una interfaz con estados observables.
+`make verificar-c5` comprueba aceptación, rechazo y coherencia editorial; no requiere
+instalar paquetes para el servidor. Las sesiones son DEMO, no autenticación de producción.
+
 Desde la raíz, la interfaz recomendada es:
 
 ```sh

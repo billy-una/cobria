@@ -14,6 +14,16 @@ async function loadWorker(label) {
 const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":pathname.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 
+test("C5 refleja el taller local y sus límites en API y seguridad", async () => {
+  const worker=await loadWorker("c5");
+  for(const route of ['/api-ux','/seguridad']){
+    const r=await worker.fetch(new Request(`http://localhost${route}`,{headers:{accept:'text/html'}}),env,ctx);
+    const html=(await r.text()).replace(/<!--[\s\S]*?-->/g,'');
+    assert.equal(r.status,200);
+    for(const text of ['Del formulario al permiso comprobado','api-ux-c5','4096 bytes','sesiones DEMO no sustituyen','Doce pruebas HTTP']) assert.ok(html.includes(text),`${route}: ${text}`);
+  }
+});
+
 test("C4 enlaza ejemplos, entradas, decisiones y límites en cada ficha renderizada", async () => {
   const worker = await loadWorker("c4");
   const catalog = JSON.parse(await read("../public/pattern-catalog.json"));

@@ -92,6 +92,51 @@
       "sha256": "7f3b343a37696591c2c064ea5d95c4948b36f948db592e44e77ca06c17c59771"
     },
     {
+      "path": "examples/api-ux-c5/README.md",
+      "bytes": 1869,
+      "sha256": "85256566bc9bdb43e471fb4fd24ca5f2a2085a9116b5797028e23a359aec089c"
+    },
+    {
+      "path": "examples/api-ux-c5/demo.mjs",
+      "bytes": 700,
+      "sha256": "d695a15237a7a36cd5858d1a0f5e9cc109ef51a104361e1f943c5b64b16251fe"
+    },
+    {
+      "path": "examples/api-ux-c5/package.json",
+      "bytes": 222,
+      "sha256": "577c566ef692ccfe11774a55e7227907100e4f2141b19cd4fa8721b7c5b5ee75"
+    },
+    {
+      "path": "examples/api-ux-c5/public/app.js",
+      "bytes": 2145,
+      "sha256": "77295359d7b4947040f96c840ca97adc4c9bec04a94ce39448988a13cd7ec8d0"
+    },
+    {
+      "path": "examples/api-ux-c5/public/index.html",
+      "bytes": 1882,
+      "sha256": "01c127f25329ab5aa95b6d96e02c22c9ba419ff674aecd9626a9e7088ac84451"
+    },
+    {
+      "path": "examples/api-ux-c5/public/style.css",
+      "bytes": 866,
+      "sha256": "42278cc9456b004eb2c427021ed1230e9cdcb3f86d1a7d0aef658e8d820aeb66"
+    },
+    {
+      "path": "examples/api-ux-c5/server.mjs",
+      "bytes": 5698,
+      "sha256": "f6bae1152f56de023090cceacdb955a32107a71abad39409a99473652247299f"
+    },
+    {
+      "path": "examples/api-ux-c5/test/http.test.mjs",
+      "bytes": 6418,
+      "sha256": "c8db235bd4c7d28a2d10780c608cdaf14edc94f580f299a100533d3ff6959e49"
+    },
+    {
+      "path": "examples/api-ux-c5/verificar-interfaz.mjs",
+      "bytes": 3225,
+      "sha256": "06b57456e376d99cfae2304bae484c787372afbb1ccdd0d261cae89019a974f2"
+    },
+    {
       "path": "examples/ecosistema-app/AGENTS.md",
       "bytes": 378,
       "sha256": "60c278613237926db196f306347387165567a65c8c61fb5130947229c71a202c"
@@ -1568,8 +1613,8 @@
     },
     {
       "path": "scripts/validate-closure-phase1415.py",
-      "bytes": 4985,
-      "sha256": "5f2e32c14f24dc8491a31fefa6e7e280ed5507ea396004b6d2d39ad6a3bbd820"
+      "bytes": 5065,
+      "sha256": "5bce09a977a87d5cc81c1fd2ab0743277b8f3febf027c9f0a728abea78d4972d"
     },
     {
       "path": "scripts/validate-closure-phase18.py",
@@ -1803,8 +1848,8 @@
     },
     {
       "path": "scripts/validate-remediation-r5.py",
-      "bytes": 4949,
-      "sha256": "3a055368f7a1cb04fc21e04d6c7bf8c613f66d81ce9076cc287582910c190596"
+      "bytes": 5011,
+      "sha256": "8b9928ed4f415857ddd9cdc3db9e8c664b769141a45c2b8aaaea164b24b4bb36"
     },
     {
       "path": "scripts/validate-remediation-r6.py",
@@ -2030,6 +2075,11 @@
       "path": "tests/c4-patterns.test.mjs",
       "bytes": 2678,
       "sha256": "3fb9726579398cc0de453e0022a740d37c30f1acd326caad8b0f625ad9507857"
+    },
+    {
+      "path": "tests/c5-workshop.test.mjs",
+      "bytes": 938,
+      "sha256": "dc24045dada308902b17173302545dd4cc075133a31f1e0b40c443f466514375"
     },
     {
       "path": "tests/conformance.test.mjs",

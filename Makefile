@@ -192,6 +192,14 @@ verificar-cierre-2-3:
 	python3 replication/scripts/validate-closure-phase23.py
 
 .PHONY: verificar-c4
+.PHONY: verificar-c5
+verificar: verificar-c5
+
+verificar-c5:
+	node libro-cobria/build-book.mjs
+	npm test --prefix replication/examples/api-ux-c5
+	node --test replication/tests/c5-workshop.test.mjs
+
 verificar: verificar-c4
 
 verificar-c4: generar-ejemplos-r4 generar-catalogo-patrones

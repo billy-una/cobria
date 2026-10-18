@@ -16,7 +16,8 @@ EXPECTED = {
     # Edición compartida: 85 lecciones, prácticas de operación y referencias;
     # mismo intervalo acotado que el validador R5 vigente, no un límite abierto.
     # C3 añade diez prácticas y un mapa; el conteo de contratos se prueba aparte.
-    "COBRIA-ecosistema-manual-completo.pdf": (220, 277, "COBRIA: patrones, capas, datos y software verificable"),
+    # C5 añade una página de taller HTTP, comprobada estructuralmente por R5.
+    "COBRIA-ecosistema-manual-completo.pdf": (220, 278, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),

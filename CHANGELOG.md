@@ -5,6 +5,13 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- C5: taller HTTP loopback y formulario que reutilizan la aplicación C3. Sesiones
+  DEMO temporales del servidor, ámbito/capacidad verificados antes del repositorio,
+  formato y tamaño acotados, errores sin detalles internos, privacidad y estados UX.
+  Una fuente compartida alimenta el libro y los módulos API/seguridad de la web.
+  Doce pruebas HTTP y nueve comprobaciones automatizadas de navegador; no se
+  atribuyen autenticación externa, atomicidad, certificación ni revisión humana.
+
 - C4: treinta alternativas y límites específicos compartidos por el libro y el
   catálogo. Las fichas web incorporan código probado, entradas conformes y adversas,
   costo, no uso y comandos. Se distingue demostración en memoria de conformidad
