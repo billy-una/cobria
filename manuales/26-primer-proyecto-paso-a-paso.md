@@ -1,5 +1,9 @@
 # Tu primer proyecto con COBRIA
 
+Si nunca has programado, empieza por [De una idea a tu primera prueba](35-programar-desde-cero.md).
+Allí aprenderás dato, variable, condición, función, objeto, archivo, módulo, error y
+prueba mediante cambios reales antes de recorrer las capas de esta aplicación.
+
 Vas a registrar tres colibríes en una reserva, repetir la operación sin duplicarla y
 comprobar dos rechazos. No necesitas saber arquitectura, abrir una cuenta cloud,
 instalar una base de datos ni utilizar datos personales. El ejemplo usa memoria: al

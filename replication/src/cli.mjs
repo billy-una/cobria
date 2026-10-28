@@ -2,14 +2,15 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { LokiJsAdapter } from './adapters/lokijs-adapter.mjs';
-import { PouchDbAdapter } from './adapters/pouchdb-adapter.mjs';
 import { runConformance } from './conformance.mjs';
 import { EXIT, cargarManifiestos, validarManifiestos, buscar, impacto, inicializar, comprobarDestino } from './toolkit.mjs';
 import { generate, GENERATOR_TYPES } from './generator.mjs';
 import { auditProject, analyzeFileImpact } from './auditor.mjs';
+import {generateDictionary} from './dictionary-generator.mjs';
 
 const REPO=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const BUNDLED=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../resources');
+const DEFAULT_ROOT=await fs.access(path.join(REPO,'specification/phase-11')).then(()=>REPO,()=>BUNDLED);
 const HELP=`COBRIA Toolkit — ayuda
 
 Uso: cobria <comando> [opciones]
@@ -31,6 +32,7 @@ Alias: iniciar equivale a init
 Opciones comunes: --ruta, --raiz, --id, --json, --ayuda
 Generar: --tipo ${GENERATOR_TYPES.join('|')} --nombre NOMBRE --directorio RUTA [--simular]
 Generar --simular calcula el plan sin crear ni modificar archivos.
+Generar diccionario: generar diccionario --nombre NOMBRE --directorio RUTA [--simular]
 Auditar código: --codigo RUTA
 Impacto de archivo: --archivo RUTA --raiz PROYECTO
 Verificar: --adaptador lokijs|pouchdb|archivo --salida directorio --tamano 1000`;
@@ -38,10 +40,12 @@ Verificar: --adaptador lokijs|pouchdb|archivo --salida directorio --tamano 1000`
 function parse(argv){
   const first=argv[0],raw=first?.startsWith('-')?undefined:first;
   const command=raw==='iniciar'?'init':raw;
-  const o={command,adapter:'lokijs',output:'cobria-informe',root:REPO,json:false,simulate:false,help:false};
+  const positionalType=command==='generar'&&!argv[1]?.startsWith('-')?argv[1]:undefined;
+  const o={command,adapter:'lokijs',output:'cobria-informe',root:DEFAULT_ROOT,json:false,simulate:false,help:false,...(positionalType?{type:positionalType}:{})};
   const values={'--adaptador':'adapter','--salida':'output','--tamano':'size','--ruta':'route','--raiz':'root','--id':'id','--directorio':'directory','--tipo':'type','--nombre':'name','--codigo':'codePath','--archivo':'file','--ambiente':'environment','--artefacto':'artifact'};
   const switches={'--json':'json','--simular':'simulate','--ayuda':'help','-h':'help'},seen=new Set();
-  for(let i=command?1:0;i<argv.length;i++){
+  if(positionalType)seen.add('type');
+  for(let i=command?(positionalType?2:1):0;i<argv.length;i++){
     const flag=argv[i],key=values[flag]??switches[flag];
     if(!key)throw Object.assign(new Error(`Opción desconocida: ${flag}`),{code:'CLI_OPTION_UNKNOWN',exit:EXIT.USAGE});
     if(seen.has(key))throw Object.assign(new Error(`Opción repetida: ${flag}`),{code:'CLI_OPTION_DUPLICATED',exit:EXIT.USAGE});
@@ -56,7 +60,7 @@ function parse(argv){
 }
 function emit(value,json){if(json)console.log(JSON.stringify(value,null,2));else if(typeof value==='string')console.log(value);else console.log(Object.entries(value).map(([k,v])=>`${k}: ${typeof v==='object'?JSON.stringify(v):v}`).join('\n'));}
 function fail(error,json){const body={ok:false,code:error.code??'CLI_INTERNAL_ERROR',message:error.message};if(json)console.error(JSON.stringify(body));else console.error(`${body.code}: ${body.message}`);process.exitCode=error.exit??EXIT.INVALID;}
-async function adapterOf(value){if(value==='lokijs')return new LokiJsAdapter();if(value==='pouchdb')return new PouchDbAdapter();const url=value.startsWith('file:')?value:pathToFileURL(path.resolve(value)).href;const loaded=await import(url);if(typeof loaded.crearAdaptador==='function')return loaded.crearAdaptador();if(loaded.default&&typeof loaded.default==='function')return new loaded.default();throw new Error('El módulo debe exportar crearAdaptador() o una clase predeterminada.');}
+async function adapterOf(value){if(value==='lokijs'){const {LokiJsAdapter}=await import('./adapters/lokijs-adapter.mjs');return new LokiJsAdapter();}if(value==='pouchdb'){const {PouchDbAdapter}=await import('./adapters/pouchdb-adapter.mjs');return new PouchDbAdapter();}const url=value.startsWith('file:')?value:pathToFileURL(path.resolve(value)).href;const loaded=await import(url);if(typeof loaded.crearAdaptador==='function')return loaded.crearAdaptador();if(loaded.default&&typeof loaded.default==='function')return new loaded.default();throw new Error('El módulo debe exportar crearAdaptador() o una clase predeterminada.');}
 function profileOf(r){if(!r.P1.pass||!r.S1.pass)return'NO CONFORME';if(!r.P2.pass||!r.R1.pass)return'C1 FUNCIONAL';if(!r.A1.pass)return'C2 FUNCIONAL';return'C3 FUNCIONAL';}
 
 async function comprobarSalida(directory,names){
@@ -71,7 +75,7 @@ if(options){
     if(options.simulate&&!['generar','publicar'].includes(options.command))throw Object.assign(new Error('--simular solo está disponible para generar y publicar; no se realizaron escrituras.'),{code:'CLI_SIMULATION_UNSUPPORTED',exit:EXIT.USAGE});
     if(options.help||!options.command){emit(HELP,options.json);process.exitCode=options.help?0:EXIT.USAGE;}
     else if(options.command==='init'){emit({ok:true,path:await inicializar(options.directory??process.cwd())},options.json);}
-    else if(options.command==='generar'){if(!options.type||!options.name)throw Object.assign(new Error('generar requiere --tipo y --nombre.'),{code:'CLI_GENERATOR_ARGUMENT_REQUIRED',exit:EXIT.USAGE});emit({ok:true,...await generate({type:options.type,name:options.name,directory:options.directory??process.cwd(),simulate:options.simulate})},options.json);}
+    else if(options.command==='generar'){if(!options.type||!options.name)throw Object.assign(new Error('generar requiere --tipo y --nombre.'),{code:'CLI_GENERATOR_ARGUMENT_REQUIRED',exit:EXIT.USAGE});const generator=options.type==='diccionario'?generateDictionary:generate;emit({ok:true,...await generator({type:options.type,name:options.name,directory:options.directory??process.cwd(),simulate:options.simulate})},options.json);}
     else if(options.command==='publicar'){
       if(!options.simulate)throw Object.assign(new Error('publicar solo está disponible con --simular; no se realizó ningún despliegue.'),{code:'CLI_PUBLISH_SIMULATION_REQUIRED',exit:EXIT.USAGE});
       if(!['preview','staging','production'].includes(options.environment)||!/^sha256:[a-f0-9]{64}$/.test(options.artifact??''))throw Object.assign(new Error('La simulación requiere --ambiente preview|staging|production y --artefacto sha256:<64 hex>.'),{code:'CLI_PUBLISH_ARGUMENT_INVALID',exit:EXIT.USAGE});

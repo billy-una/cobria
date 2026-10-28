@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { abrirTaller } from './server.mjs';
-let chromium;
-try { ({chromium} = await import('playwright')); }
-catch { ({chromium} = await import('/Users/billitas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs')); }
+import {loadBrowserRuntime} from '../../scripts/browser-runtime.mjs';
+const {chromium}=loadBrowserRuntime();
 const token = 'sesion_demo_navegador_c5_12345';
 const taller = await abrirTaller({sesiones:new Map([[token,{actorId:'demo-browser',permisos:['observaciones:leer','observaciones:escribir'],ambitos:['reserva-sur'],expiraEn:Date.now()+60000}]])});
 const browser = await chromium.launch({headless:true});

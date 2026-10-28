@@ -1,5 +1,10 @@
 # Roadmap de remediación y publicación de COBRIA 1.0
 
+> **Antecedente conservado.** El plan operativo vigente desde la auditoría del 19 de
+> octubre de 2026 es [Entrega pública EP0–EP12](ROADMAP-ENTREGA-PUBLICA-COBRIA.md).
+> Los estados siguientes describen comprobaciones anteriores; no acreditan que el
+> libro esté editorialmente terminado ni que el alojamiento sirva los archivos actuales.
+
 **Versión del plan:** 1.0  
 **Fecha de corte:** 17 de octubre de 2026
 **Estado inicial:** `ecosistema-1.0.0-rc1`, candidata no estable  

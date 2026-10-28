@@ -1,10 +1,19 @@
 # Preparación de publicación de COBRIA Ecosistema 1.0.0
 
-**Decisión actual:** RC2 construida y verificada localmente; publicación y versión estable retenidas.
+**Decisión actual:** publicación y versión estable retenidas; revisión local de la instantánea interna de fase 16.
 **Candidata:** `ecosistema-1.0.0-rc2`.
-**Fecha de corte:** 17 de octubre de 2026.
+**Fecha de corte:** 19 de octubre de 2026.
 
-## Evidencia local vigente
+## Evidencia local vigente y antecedentes
+
+La [revisión de fases 17 y 18](editorial/ecosistema-17-18/ENTREGA.md) identifica el ZIP
+interno por huella y conserva separado su resultado automático de las puertas humanas.
+La instantánea revisada es `2b0120a9c82b43ee903118b480ce02e29d110822`, no un commit
+aprobado del repositorio principal. Los cambios posteriores requieren otra candidata.
+El archivo conserva historia Git: su integridad no autoriza distribuirlo sin revisión
+de privacidad y derechos. No está desplegado ni constituye una nueva RC2 publicada.
+
+### Antecedente RC2 del 17 de octubre
 
 El registro generado `review/RC2-LOCAL-2026-10-17.json` identifica el commit
 `cf59f07e40e75a22db409c499a7970a54f19ef20`, dos construcciones desde clones limpios,

@@ -1,19 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./manual.css";
 import { cobria } from "./cobria-canonical";
 import curriculum from "../../editorial/curriculum.json";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cobria-atlas.sectagpt.chatgpt.site"),
@@ -43,8 +32,12 @@ export default function RootLayout({
   };
   return (
     <html lang="es">
+      <head>
+        {/* eslint-disable-next-line @next/next/no-css-tags -- Hoja local sin transformación para conservar las rutas públicas de fuentes en Vinext. */}
+        <link rel="stylesheet" href="/fonts/fonts.css" />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
         <a className="skip-link" href="#contenido">Saltar al contenido principal</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }} />

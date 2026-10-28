@@ -1,17 +1,7 @@
 import path from 'node:path';
 import http from 'node:http';
 import fs from 'node:fs/promises';
-
-let chromium;
-try {
-  ({ chromium } = await import('playwright'));
-} catch (error) {
-  try {
-    ({ chromium } = await import('/Users/billitas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'));
-  } catch {
-    throw new Error('Playwright no está instalado. Ejecute `npm ci` dentro de libro-cobria.', { cause: error });
-  }
-}
+import {chromium} from 'playwright';
 
 const root = import.meta.dirname;
 const assetCache = new Map();
@@ -38,22 +28,24 @@ const address = server.address();
 
 const launchOptions = { headless: true, timeout: 30000, args: ['--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--allow-file-access-from-files'] };
 const browserOverride = process.env.COBRIA_BROWSER_BIN;
-const macChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 if (browserOverride) launchOptions.executablePath = browserOverride;
-else {
-  try { await fs.access(macChrome); launchOptions.executablePath = macChrome; } catch {}
-}
-const browser = await chromium.launch(launchOptions);
+let browser;
+try {
+browser = await chromium.launch(launchOptions);
 const outputDirectory = path.resolve(import.meta.dirname, '..', 'output', 'pdf');
 await fs.mkdir(outputDirectory, { recursive: true });
 for (const [source, output] of [
   ['index.html', 'COBRIA-ecosistema-manual-completo.pdf'],
   ['cuaderno.html', 'COBRIA-cuaderno-de-trabajo.pdf'],
   ['anexo-tecnico.html', 'COBRIA-anexo-tecnico.pdf'],
-]) {
+  ['primeros-pasos.html', 'COBRIA-primeros-pasos.pdf'],
+  ['casos-por-areas.html', 'COBRIA-casos-por-areas.pdf'],
+  ['proyecto-integral.html', 'COBRIA-proyecto-integral.pdf'],
+].filter(([source])=>process.argv.includes('--ep9')?['index.html','cuaderno.html','anexo-tecnico.html'].includes(source):process.argv.includes('--ep7')?source==='index.html':process.argv.includes('--ep4')?['index.html','proyecto-integral.html'].includes(source):process.argv.includes('--ep3')?['index.html','casos-por-areas.html'].includes(source):!process.argv.includes('--ep2')||['index.html','primeros-pasos.html'].includes(source))) {
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${address.port}/${source}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForFunction(() => document.styleSheets.length > 0, null, { timeout: 30000 });
+  await page.evaluate(()=>document.fonts.ready);
   try { await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth), null, { timeout: 30000 }); } catch {}
   const pendingImages = await page.evaluate(() => [...document.images].filter(image => !image.complete || !image.naturalWidth).map(image => image.getAttribute('src')));
   if (pendingImages.length) throw new Error(`Ilustraciones no cargadas en ${source}: ${[...new Set(pendingImages)].join(', ')}`);
@@ -61,8 +53,10 @@ for (const [source, output] of [
   // No se cambia el estado interactivo de los HTML ni del sitio publicados.
   await page.evaluate(() => document.querySelectorAll('details').forEach(element => { element.open = true; }));
   await page.emulateMedia({ media: 'print' });
-  await page.pdf({ path: path.join(outputDirectory, output), format: 'Letter', printBackground: true, preferCSSPageSize: true, margin: { top: '0', right: '0', bottom: '0', left: '0' } });
+  await page.pdf({ path: path.join(outputDirectory, output), format: 'Letter', tagged: true, outline: true, printBackground: true, preferCSSPageSize: true, margin: { top: '0', right: '0', bottom: '0', left: '0' } });
   await page.close();
 }
-await browser.close();
-await new Promise(resolve => server.close(resolve));
+} finally {
+  await browser?.close();
+  await new Promise(resolve => server.close(resolve));
+}

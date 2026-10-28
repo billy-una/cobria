@@ -4,6 +4,11 @@ El alcance de esta secuencia es completar una edición pública comprensible y p
 en las 17 áreas del currículo y separar su validación científica. Es una propuesta
 independiente; no promete software universalmente optimizado ni altera Core 1.0.
 
+La revisión profunda del 18 de octubre de 2026 se atiende mediante el
+[plan correctivo PC0–PC11](ROADMAP-CORRECTIVO-COBRIA.md). Detalla integridad,
+regresiones, alcance experimental, pedagogía y cierre externo sin sustituir
+las fases C ni declarar resueltos sus criterios pendientes.
+
 ## Línea base y estado
 
 C0 se ejecutó el 17 de octubre de 2026 sobre el commit

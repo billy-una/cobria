@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import {createBaselineReader} from './c0-inputs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -124,12 +124,8 @@ export function renderAudit(audit) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const review = JSON.parse(fs.readFileSync(path.join(root, 'editorial/c0/review.json'), 'utf8'));
-  const read = filename => {
-    if (path.isAbsolute(filename) || filename.split('/').includes('..')) throw new Error('Ruta C0 no válida');
-    try { return execFileSync('git', ['show', `${review.baselineCommit}:${filename}`], {cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024**2, stdio: ['ignore','pipe','pipe']}); }
-    catch { return null; }
-  };
-  if (read('editorial/curriculum.json') === null) throw new Error('Falta la línea base C0 en Git; obtenga su historia completa');
+  const read = createBaselineReader(root);
+  if (read('editorial/curriculum.json') === null) throw new Error('Falta la línea base C0 en Git o sus entradas congeladas verificables');
   const probes = JSON.parse(fs.readFileSync(path.join(root, 'editorial/c0/probes.json'), 'utf8'));
   const result = buildAudit(review, read, probes);
   const outputs = {'coverage.json': `${JSON.stringify(result, null, 2)}\n`, 'AUDITORIA-C0.md': renderAudit(result)};

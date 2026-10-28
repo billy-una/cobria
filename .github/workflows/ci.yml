@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      verify_references:
+        description: "Ejecutar auditoría autorizada de repositorios de referencia"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,7 +18,51 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  public-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+      - name: Herramientas públicas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk biber texlive-latex-extra texlive-bibtex-extra texlive-lang-spanish texlive-fonts-recommended texlive-fonts-extra poppler-utils ghostscript
+          python -m pip install -r requirements-build.txt
+          npm ci --prefix replication
+          npm ci --prefix sitio
+          npm ci --prefix libro-cobria
+          cd libro-cobria && npx playwright install --with-deps chromium
+      - name: Construcción sin referencias privadas
+        run: make construir-publico
+      - name: Regresión HTTP del servidor construido
+        run: node replication/scripts/review-pc8-server.mjs "$GITHUB_WORKSPACE/sitio"
+      - name: Evidencia pública local al runner
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobria-public-build
+          path: |
+            output/pdf/
+            output/review/
+
   publication-candidate:
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_references
     runs-on: ubuntu-latest
     timeout-minutes: 90
     defaults:
@@ -37,6 +86,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: billy-una/posguapiles
+          ref: ae8d63ce535ecff40059b49d8b8c9f050c353d96
           path: references/POSGUAPILES-1
           token: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
           fetch-depth: 0
@@ -45,6 +95,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: billy-una/CRMHOTEL
+          ref: b7b0f8e83871df1220865931f53424d8dd39772c
           path: references/CRMHOTEL_NUEVO
           token: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
           fetch-depth: 0
@@ -53,6 +104,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: billy-una/BSHandball
+          ref: 09c15acd14ab806abe436a8176ef3247c61a2df6
           path: references/BSHandball
           token: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
           fetch-depth: 0
@@ -79,7 +131,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y latexmk biber texlive-latex-extra texlive-bibtex-extra texlive-lang-spanish texlive-fonts-recommended texlive-fonts-extra poppler-utils
-          python -m pip install --disable-pip-version-check pypdf
+          python -m pip install --disable-pip-version-check -r requirements-build.txt
       - name: Dependencias Node
         run: |
           npm ci --prefix replication
@@ -110,7 +162,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 replication/scripts/build-release-manifest.py
+      - name: Comprobar el manifiesto conservado sin regenerarlo
+        run: make verificar-pc0
       - uses: actions/upload-artifact@v4
         with:
           name: replication-manifest
@@ -120,4 +173,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose -f replication/infrastructure/docker-compose.core12.yml config
+      - name: Validar configuración de infraestructura
+        run: docker compose -f replication/infrastructure/docker-compose.core12.yml config

@@ -1,4 +1,4 @@
-import { copyFile, mkdir, stat, readdir, readFile, writeFile, rename } from "node:fs/promises";
+import { copyFile, mkdir, stat, lstat, readdir, readFile, writeFile, rename } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -25,11 +25,8 @@ const sha256 = async file => createHash("sha256").update(await readFile(file)).d
 
 await mkdir(downloads, { recursive: true });
 const staleMaster = path.join(downloads, "COBRIA-tesis.pdf");
-if ((await stat(staleMaster).catch(() => null))?.isFile()) {
-  const archive = path.join(siteRoot, "public", "archivo");
-  await mkdir(archive, { recursive: true });
-  await rename(staleMaster, path.join(archive, "COBRIA-documento-maestro-historico.pdf"));
-}
+if (await lstat(staleMaster).catch(error => { if (error.code === 'ENOENT') return null; throw error; }))
+  throw new Error('Existe una copia tesis histórica: conservarla y revisarla explícitamente; la compatibilidad se resuelve por redirección, no sobrescribiendo el archivo.');
 
 const manifestItems = [];
 for (const [id, title, sourceRelative, targetName, authority] of artifacts) {
@@ -41,15 +38,8 @@ for (const [id, title, sourceRelative, targetName, authority] of artifacts) {
   }
   if (info.size > 24 * 1024 * 1024) {
     const temporary = `${target}.optimizado.pdf`;
-    await run("gs", ["-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.6", "-dPDFSETTINGS=/ebook", "-dNOPAUSE", "-dQUIET", "-dBATCH", `-sOutputFile=${temporary}`, source]);
-    // Ghostscript añade fechas de ejecución al PDF optimizado. Reescribir solo
-    // los metadatos elimina esa fuente de variación sin recomprimir páginas.
-    await run("python3", [
-      path.join(repositoryRoot, "replication", "scripts", "set_pdf_metadata.py"),
-      temporary,
-      "COBRIA: patrones, capas, datos y software verificable",
-      "Libro pedagógico de la propuesta independiente COBRIA",
-    ]);
+    const optimized = await run("python3", [path.join(repositoryRoot, "replication", "scripts", "optimize-web-pdf.py"), source, temporary]);
+    console.log(optimized.stdout.trim());
     await rename(temporary, target);
   } else {
     await copyFile(source, target);
@@ -65,7 +55,8 @@ for (const [id, title, sourceRelative, targetName, authority] of artifacts) {
     sha256: await sha256(target),
     sourceBytes: info.size,
     sourceSha256: await sha256(source),
-    optimized: info.size > 24 * 1024 * 1024,
+    optimized: targetInfo.size < info.size,
+    optimization: info.size > 24 * 1024 * 1024 ? "jpeg-rgb-92-sin-remuestreo-texto-y-estructura-conservados" : "copia-canonica",
   });
   console.log(`Sincronizado ${sourceRelative} → public/downloads/${targetName}`);
 }
@@ -80,6 +71,9 @@ const manifest = {
   items: manifestItems,
 };
 await writeFile(path.join(downloads, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+
+// HTML de lectura con texto conservado, fuentes locales y límites de accesibilidad.
+await run('python3', [path.join(repositoryRoot, 'editorial', 'ep9', 'reader_html.py')]);
 
 async function cleanHtml(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {

@@ -4,6 +4,7 @@ import pedagogy from "../../../editorial/curriculum.json";
 import { CopyCode } from "../copy-code";
 import {ModuleReview} from '../reader-guide';
 import reading from '../../../editorial/c10/reader-guide.json';
+import {AreaWorkshop} from '../area-workshop';
 
 const learningModule = pedagogy.modules.find((item) => item.key === "evidencia")!;
 const motorNombre = { mongodb: "MongoDB", couchdb: "CouchDB", opensearch: "OpenSearch" } as const;
@@ -21,6 +22,8 @@ export default function Evidencia() {
         <div className="outcomes">{learningModule.outcomes.map((item)=><span key={item}>{item}</span>)}</div>
         <nav className="lesson-index" aria-label="En esta parte"><h2>En esta parte</h2><ol>{learningModule.lessons.map((lesson,index)=><li key={lesson.title}><a href={`#leccion-${index+1}`}>{lesson.title}</a></li>)}</ol><a href="#repaso">Repasar antes de continuar</a></nav>
         <section id="aprender" className="module-project"><p className="lesson-label">Proyecto conductor</p><h2>{learningModule.project}</h2><p><strong>Entrega comprobable:</strong> {learningModule.deliverable}</p></section>
+        <p><a href="#caso-desarrollado">Abrir el caso desarrollado de esta área</a></p>
+        <AreaWorkshop kind="evidencia"/>
         {learningModule.lessons.map((lesson,index)=><section className="manual-lesson" id={`leccion-${index+1}`} key={lesson.title}><p className="lesson-label">Lección 17.{index+1}</p><h2>{lesson.title}</h2><p><Link href={`/aprender/evidencia/${index+1}`}>Abrir como lección individual</Link></p><div className="lesson-situation"><strong>Situación.</strong> {lesson.situation}</div><p className="lesson-simple"><strong>En palabras sencillas:</strong> {lesson.simple}</p><div className="lesson-grid"><div><h3>Hazlo paso a paso</h3><ol>{lesson.steps.map(step=><li key={step}>{step}</li>)}</ol></div><div><h3>Ejemplo realista</h3><p>{lesson.example}</p><h3>Error frecuente</h3><p>{lesson.mistake}</p></div></div><p className="code-kind">{reading.codeLabels[lesson.codeKind as keyof typeof reading.codeLabels]}</p><p>{reading.codeNote}</p><CopyCode code={lesson.code}/><div className="lesson-proof"><strong>¿Cómo sé que funciona?</strong><span>{lesson.evidence}</span></div></section>)}
         <ModuleReview courseKey="evidencia"/>
         <p><Link href="/herramientas">Volver a Herramientas</Link></p>

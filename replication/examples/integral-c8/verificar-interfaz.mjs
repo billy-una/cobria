@@ -3,8 +3,8 @@ import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { abrirIntegral } from './composition.mjs';
-let chromium;
-try{({chromium}=await import('playwright'));}catch{({chromium}=await import('/Users/billitas/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'));}
+import {loadBrowserRuntime} from '../../scripts/browser-runtime.mjs';
+const {chromium}=loadBrowserRuntime();
 const directory=await mkdtemp(path.join(tmpdir(),'cobria-c8-browser-'));
 const token='sesion_demo_browser_c8_123456';
 const sesiones=new Map([[token,{actorId:'browser-demo',permisos:['observaciones:leer','observaciones:escribir','observaciones:respaldar'],ambitos:['reserva-sur'],expiraEn:Date.now()+600000}]]);

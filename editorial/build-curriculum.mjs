@@ -1,10 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { practiceFor } from './lesson-practice.mjs';
+import { buildEp2 } from './ep2/build.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 export function buildCurriculum() {
+  buildEp2();
   const base = JSON.parse(fs.readFileSync(path.join(here, "pedagogy.json"), "utf8"));
   const extension = JSON.parse(fs.readFileSync(path.join(here, "pedagogy-extension.json"), "utf8"));
   const labs = JSON.parse(fs.readFileSync(path.join(here, "labs.json"), "utf8"));
@@ -51,7 +54,9 @@ export function buildCurriculum() {
     if (lessons.length < extension.minimumLessonsPerModule) {
       throw new Error(`${module.key} solo tiene ${lessons.length} lecciones`);
     }
-    return {...module, ...meta, lessons};
+    const contextual = {...module,...meta};
+    return {...contextual, lessons:lessons.map((lesson,index)=>({...lesson,
+      guide:lesson.guide ?? meta.sources[0],practice:practiceFor(contextual,lesson,index)}))};
   });
   const known = new Set(modules.map(module => module.key));
   const practiceIds = new Set();

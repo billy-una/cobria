@@ -104,7 +104,8 @@ node replication/examples/integral-c8/verificar-interfaz.mjs
 El último comando requiere Playwright y Chromium disponibles. Comprueba el formulario
 móvil, permisos, foco, almacenamiento del navegador y reapertura; no certifica accesibilidad.
 
-Las doce pruebas de integración usan el motor real. Incluyen concurrencia y fallos
+Las diecisiete pruebas de integración usan el motor real. Incluyen cuatro perfiles,
+rechazo de sesiones vencidas antes del repositorio, concurrencia y fallos
 controlados antes/después del guardado; otro proceso cierra y reabre el motor.
 Eso no representa caída eléctrica, disco averiado, SIGKILL, múltiples nodos ni nube.
 Los puntos de fallo son solo de pruebas y no se exponen por HTTP. No se garantiza

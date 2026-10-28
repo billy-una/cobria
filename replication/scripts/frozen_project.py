@@ -13,6 +13,8 @@ import os
 
 @contextmanager
 def frozen_project(local: Path, repository: str, revision: str):
+    if os.environ.get("COBRIA_PUBLIC_BUILD") == "1":
+        raise RuntimeError("La construcción pública no accede a repositorios de referencia; use la auditoría autorizada separada")
     configured = os.environ.get("COBRIA_REFERENCE_ROOT")
     if configured and not (local.is_dir() and (local / ".git").exists()):
         root = Path(configured).expanduser().resolve(strict=True)

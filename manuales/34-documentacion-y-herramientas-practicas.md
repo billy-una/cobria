@@ -42,6 +42,18 @@ metadatos diferentes. Un generador `adr` o `runbook` no inventa una decisión ni
 
 ## Referencia rápida de comandos
 
+La [guía Build y Toolkit](../editorial/ecosistema-11-12/ENTREGA.md) conecta la aplicación
+con un paquete instalable y un diccionario específico editable. Compruebe la instalación
+fuera del checkout con `make probar-instalacion-toolkit`; no publica en npm.
+
+```sh
+node replication/src/cli.mjs generar diccionario --nombre Observaciones --directorio ./ejemplo-reserva --simular --json
+```
+
+Este generador adicional no es uno de los quince esqueletos genéricos: produce JSON
+con identidad, ámbito, revisión y versión de formato, sin inventar claves físicas ni
+índices. Complete reglas, catálogos y retención antes de utilizar datos reales.
+
 ```sh
 node replication/src/cli.mjs --ayuda
 node replication/src/cli.mjs validar --json

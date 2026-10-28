@@ -50,6 +50,7 @@ parser.feed(html)
 
 checks = {
     'class="book-page beginner-practice"': 25,
+    'class="book-page lesson-practice-page"': 85,
     'class="book-page data-dictionary"': 1,
     'class="book-page architecture-map"': 1,
     'class="book-page api-workshop"': 1,
@@ -95,7 +96,7 @@ required_text = [
     "Candidata pública RC2; propuesta independiente no estable",
     "Creative Commons Atribución 4.0 Internacional (CC BY 4.0)",
     "Procedencia visual",
-    "PDF y HTML accesible equivalente",
+    "PDF y HTML de lectura con alcance de accesibilidad declarado",
 ]
 for text in required_text:
     if text not in html:
@@ -124,9 +125,9 @@ else:
         from pypdf import PdfReader
 
         pages = len(PdfReader(str(PDF)).pages)
-        # C3 añade diez prácticas y un mapa al libro C2 (266 páginas).
-        if not 220 <= pages <= 286:
-            fail(f"el libro tiene {pages} páginas; se esperaba la edición C10 entre 220 y 286: guía de lectura y tres lenguajes en páginas separadas")
+        # EP9 añade índice y conserva las lecciones y prácticas comprobadas arriba.
+        if pages != 469:
+            fail(f"el libro tiene {pages} páginas; se esperaba la edición EP9 inspeccionada de 469 páginas")
     except Exception as exc:
         fail(f"no se pudo inspeccionar el PDF: {exc}")
 

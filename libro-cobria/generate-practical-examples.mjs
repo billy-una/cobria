@@ -1,6 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+// Describe lo que el ejemplo ejecuta, no la garantía del patrón completo.
+const resultadosLocales = {
+  7: 'Calcula una candidata; todavía no comprueba equivalencia ni un corte consistente.',
+  9: 'Propone la versión siguiente y la reversión; no cambia la versión persistida.',
+  12: 'Prepara documento y evento en memoria; no ejecuta una transacción del motor.',
+  17: 'Valida una propuesta con aprobación declarada; no autentica a una persona ni ejecuta la acción.',
+  20: 'Propone retirar la copia según entradas declaradas; no borra datos ni descubre consumidores reales.',
+  22: 'Valida coordenadas y normaliza texto; la existencia de la especie en catálogo se comprueba aparte.'
+};
+
 const scenarios = [
 ['Objeto canónico','Expediente de un árbol patrimonial','Varias brigadas guardan altura, especie y estado en archivos distintos.','ArbolPatrimonial','registrar','arbolId: "roble-42", especie: "Quercus costaricensis"','Un único expediente conserva identidad y reglas; los mapas son derivados.'],
 ['Dato fechado','Medición de un río después de una tormenta','Una lectura sin tiempo válido confunde cuándo ocurrió con cuándo se transmitió.','MedicionRio','registrar','rioId: "terraba", nivelCm: 184, observadoEn: "2026-08-24T06:15:00Z"','La observación conserva tiempo observado, recibido y procedencia del sensor.'],
@@ -87,7 +97,7 @@ const outputs = scenarios.map((scenario,index)=>{
     solucion: item.solucion,
     contrato: item.contrato,
     participantes:[clase,'Contrato de entrada','Repositorio documental','Evidencia'],
-    resultado,
+    resultado: resultadosLocales[id] ?? resultado,
     costo: item.metricas,
     cuandoNoUsar: contraindication(item.aplicacion, nombre),
     pruebaPositiva: {entrada: testCase.valid, esperado: testCase.expected},

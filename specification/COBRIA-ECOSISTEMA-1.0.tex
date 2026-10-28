@@ -6,13 +6,14 @@
 \usepackage[margin=2.25cm,headheight=15pt]{geometry}
 \usepackage{xcolor,booktabs,longtable,tabularx,array,enumitem,hyperref,microtype,amssymb}
 \usepackage{fancyhdr,lastpage,titlesec,tcolorbox,tikz}
+\usepackage{xurl}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \tcbuselibrary{breakable,skins}
 
 \definecolor{bosque}{HTML}{174A3A}
 \definecolor{bosqueoscuro}{HTML}{0B3027}
 \definecolor{jade}{HTML}{2F7D62}
-\definecolor{coral}{HTML}{C95F43}
+\definecolor{coral}{HTML}{A84330}
 \definecolor{oro}{HTML}{E4B43C}
 \definecolor{papel}{HTML}{FAF7EF}
 \definecolor{niebla}{HTML}{EAF1ED}
@@ -293,7 +294,7 @@ terminal/.style={state,fill=papel,draw=coral},flow/.style={-{Latex[length=2mm]},
 \draw[flow,bend right=30] (rechazada.east) to (construyendo.south);
 \end{tikzpicture}
 \end{center}
-\begin{longtable}{p{.19\linewidth}p{.34\linewidth}p{.39\linewidth}}
+\begin{longtable}{p{.20\linewidth}p{.34\linewidth}p{.38\linewidth}}
 \toprule Transición & Condición mínima & Prohibición \\ \midrule
 AUSENTE $\rightarrow$ CONSTRUYENDO & contrato y fuentes declaradas & no escribir sobre versión activa \\
 CONSTRUYENDO $\rightarrow$ CANDIDATA & recorrido completo y manifiesto cerrado & no ocultar errores o faltantes \\

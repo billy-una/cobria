@@ -20,7 +20,7 @@ huellas SHA-256.
 | Diagramas SVG y figuras | Generados desde datos y código propios | CC-BY-4.0 |
 | Datos experimentales | Cargas sintéticas y resultados producidos por los protocolos declarados | CC-BY-4.0 |
 | Dependencias | Paquetes declarados por lockfile y SBOM | Licencia original de cada dependencia |
-| Tipografías web | Geist descargada durante la construcción por `next/font`; las alternativas Inter, Avenir, Segoe UI, Iowan, Palatino y Georgia son nombres de fuentes del sistema, no archivos redistribuidos | Licencia del proveedor o del sistema; COBRIA no redistribuye esos archivos fuente |
+| Tipografías del libro y web | Inter y Roboto Mono locales, obtenidas de google/fonts en revisión fijada; fuentes y avisos íntegros en ambos productos; registro `editorial/fonts.json` | SIL Open Font License 1.1; no se atribuyen a COBRIA |
 | Proyectos observados | POS Guápiles, CRMHotel y BSHandball en commits congelados | Solo observación y referencia; no se copia ni relicencia su código |
 | Artefactos históricos | Construcciones anteriores conservadas en `archivo/artefactos/` | No canónicos; mantienen el régimen aplicable a sus fuentes |
 
@@ -74,6 +74,17 @@ demás nombres pertenecen a sus titulares. Su mención describe interoperabilida
 evaluación y no implica patrocinio.
 
 ## Límite de la declaración
+
+### Corte bibliográfico y técnico EP7
+
+`editorial/ep7/provenance-audit.json` contrasta las huellas del inventario anterior
+y las fuentes tipográficas originales y derivadas. La declaración de origen de
+una ilustración asistida por IA no acredita por sí misma recibos, herramienta,
+modelo, fecha o prompt de generación; esos datos no se inventan desde el archivo.
+El corpus de referencias y sus restricciones de consulta están en
+`editorial/ep7/references.json` y `editorial/ep7/link-check.json`.
+Las obras citadas se enlazan y parafrasean: no se relicencian ni se redistribuyen
+sus textos o figuras como material propio COBRIA. El doble cribado sigue pendiente.
 
 Este inventario es una declaración técnica y editorial del autor, no una opinión legal.
 Si se detecta una atribución incorrecta, el recurso debe ponerse en cuarentena y quedar

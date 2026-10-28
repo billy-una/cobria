@@ -1,22 +1,37 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildAudit, renderAudit } from '../../editorial/audit-c0.mjs';
+import {createBaselineReader,verifyFrozenInputs} from '../../editorial/c0-inputs.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const review = JSON.parse(fs.readFileSync(new URL('../../editorial/c0/review.json', import.meta.url)));
 const probes = JSON.parse(fs.readFileSync(new URL('../../editorial/c0/probes.json', import.meta.url)));
-const cache = new Map();
-function read(filename) {
-  if (!cache.has(filename)) {
-    try { cache.set(filename, execFileSync('git', ['show', `${review.baselineCommit}:${filename}`], {cwd:root, encoding:'utf8', maxBuffer:16*1024**2, stdio:['ignore','pipe','pipe']})); }
-    catch { cache.set(filename, null); }
-  }
-  return cache.get(filename);
-}
+const read=createBaselineReader(root);
 const baseline = buildAudit(review, read, probes);
+
+test('EP10 las entradas históricas permiten reconstruir C0 sin historia Git',()=>{
+  const saved=JSON.parse(fs.readFileSync(new URL('../../editorial/c0/coverage.json',import.meta.url)));
+  const frozen=JSON.parse(fs.readFileSync(new URL('../../editorial/c0/frozen-inputs.json',import.meta.url)));
+  const inputs=verifyFrozenInputs(review,saved,frozen);
+  assert.deepEqual(buildAudit(review,name=>inputs.get(name)??null,probes),saved);
+  frozen.files.find(x=>x.content!==null).content+=' ALTERADO';
+  assert.throws(()=>verifyFrozenInputs(review,saved,frozen),/BYTES_DIVERGED/);
+});
+
+test('EP10 una distribución sin Git conserva rutas con corchetes literalmente',()=>{
+  const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'cobria-c0-portable-'));
+  try{
+    const target=path.join(temporary,'editorial/c0');fs.mkdirSync(target,{recursive:true});
+    for(const file of ['review.json','coverage.json','frozen-inputs.json'])fs.copyFileSync(path.join(root,'editorial/c0',file),path.join(target,file));
+    const readFrozen=createBaselineReader(temporary);
+    assert.ok(readFrozen('sitio/app/aprender/[modulo]/[leccion]/page.tsx').includes('Fuentes del módulo'));
+    assert.deepEqual(buildAudit(review,readFrozen,probes),baseline);
+  }finally{fs.rmSync(temporary,{recursive:true,force:true});}
+});
 
 test('C0 registra las 17 áreas sin convertir presencia en completitud', () => {
   assert.equal(baseline.totals.areas, 17);

@@ -5,6 +5,12 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- Ecosistema 17–18: revisión de la candidata interna por huella, inventario del ZIP y
+  restauración de fuentes verificadas; consulta completa de cuatro bloqueos npm.
+  Decisión estable conservadora, regresiones contra evidencia de otra versión y
+  declaraciones humanas simuladas; plan de entrega y mantenimiento. No se publica,
+  no se cambia Core 1.0 y las correcciones requieren otra candidata revisada.
+
 - C10: cuatro rutas de entrada, diecisiete repasos y etiquetas de fragmento en las
   85 lecciones. Búsqueda sin distinción de tildes con cinco talleres, navegación
   interna, manejo de copia denegada y mapa web en español. Código impreso a 9 puntos

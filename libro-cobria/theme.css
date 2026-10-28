@@ -1,9 +1,15 @@
+@font-face { font-family: Inter; src: url('./fonts/Inter-400.ttf') format('truetype'); font-weight: 400; font-display: block; }
+@font-face { font-family: Inter; src: url('./fonts/Inter-600.ttf') format('truetype'); font-weight: 600; font-display: block; }
+@font-face { font-family: Inter; src: url('./fonts/Inter-700.ttf') format('truetype'); font-weight: 700; font-display: block; }
+@font-face { font-family: Inter; src: url('./fonts/Inter-900.ttf') format('truetype'); font-weight: 900; font-display: block; }
+@font-face { font-family: 'COBRIA Mono'; src: url('./fonts/RobotoMono-400.ttf') format('truetype'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'COBRIA Mono'; src: url('./fonts/RobotoMono-700.ttf') format('truetype'); font-weight: 700; font-display: block; }
 :root {
   --bosque: #174a3a;
   --musgo: #5f7a3d;
   --jade: #2f8f71;
   --guaria: #e6b84a;
-  --rana: #d95d45;
+  --rana: #a84330;
   --rio: #3d7ea6;
   --marfil: #f6f0df;
   --papel: #fffdf7;
@@ -13,10 +19,11 @@
 @page { size: letter; margin: 17mm 18mm 18mm; }
 @page :first { margin: 0; }
 * { box-sizing: border-box; }
+* { font-feature-settings: 'calt' 0, 'liga' 0 !important; }
 html { background: #d9d6cc; }
 body {
   margin: 0 auto; color: var(--carbon); background: var(--papel);
-  font-family: Inter, "Avenir Next", Avenir, Helvetica, Arial, sans-serif; font-size: 10.2pt;
+  font-family: Inter, Arial, sans-serif; font-size: 10.2pt;
   line-height: 1.48; max-width: 216mm;
 }
 a { color: #1f6f59; text-decoration-thickness: 1px; text-underline-offset: 2px; }
@@ -27,7 +34,7 @@ h1, h2, h3, .sans { font-family: inherit; }
   height: 279.4mm; position: relative; overflow: hidden; color: white;
   page-break-after: always; background: var(--bosque);
 }
-.cover img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) brightness(.68); }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) brightness(.68); }
 .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(23,74,58,.78) 0%,rgba(23,74,58,.1) 48%,rgba(20,36,31,.72) 100%); }
 .cover-title { position: absolute; z-index: 2; inset: 17mm 18mm auto; }
 .cover-title .kicker { color: var(--guaria); letter-spacing: .18em; font: 700 9pt/1.2 Inter,Arial,sans-serif; text-transform: uppercase; }
@@ -36,6 +43,10 @@ h1, h2, h3, .sans { font-family: inherit; }
 .cover-author { position: absolute; z-index: 2; left: 18mm; bottom: 15mm; font: 600 11pt/1.5 Inter,Arial,sans-serif; }
 .edition-chip { position: absolute; z-index: 3; right: 0; bottom: 0; min-width: 47mm; padding: 13mm 7mm 3mm 9mm; text-align: right; color: var(--guaria); background: var(--bosque); border-radius: 18mm 0 0 0; font: 700 7.5pt/1 Inter,Arial,sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .opening, .catalog-map, .pattern, .lab-page, .book-page, .closing { page-break-before: always; }
+@media print { .opening, .catalog-map, .pattern, .lab-page, .book-page, .closing { break-after: page; } }
+/* Alejar los diacríticos de la frontera evita que Chromium los pinte en la
+   página anterior. No aumenta la altura del bloque ni cambia su flujo. */
+@media print { .eyebrow:first-child { position: relative; top: .8mm; } }
 .opening h1, .catalog-map h1, .closing h1 { color: var(--bosque); font-size: 31pt; line-height: 1.05; margin: 3mm 0 7mm; }
 .eyebrow { color: var(--rana); font: 700 8.5pt/1.2 Inter,Arial,sans-serif; letter-spacing: .15em; text-transform: uppercase; }
 .lead { font-size: 15pt; line-height: 1.42; color: var(--bosque); }
@@ -107,6 +118,9 @@ footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #b9c7be; color
 .operation-workshop h1, .analytics-workshop h1, .integral-workshop h1 { margin-bottom: 4mm; }
 .operation-workshop h2, .analytics-workshop h2, .integral-workshop h2 { margin-top: 3mm; }
 .operation-workshop p, .analytics-workshop p, .integral-workshop p { margin-bottom: 2mm; }
+.operation-workshop h1 { font-size: 27pt; }
+.operation-workshop pre { padding-block: 2.5mm; }
+.operation-workshop h2 { margin-top: 2mm; }
 .operation-workshop pre, .analytics-workshop pre, .integral-workshop pre { margin: 2mm 0; padding: 3mm 5mm; }
 .documentation-workshop h1 { margin-bottom: 4mm; }
 .documentation-workshop h2 { margin-top: 3mm; }
@@ -125,6 +139,11 @@ footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #b9c7be; color
 .beginner-lesson .lesson-proof { margin-top: 4mm; }
 .beginner-practice pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 9pt; }
 .beginner-practice h1 { font-size: 25pt; }
+.ep3-page h1 { font-size: 25pt; margin-bottom: 4mm; }
+.ep3-page h2 { margin-top: 3mm; }
+.ep3-page p { margin-bottom: 2.5mm; }
+.ep3-page pre { font-size: 8pt; margin: 2mm 0; padding: 3mm; overflow-wrap: anywhere; }
+.ep3-page .ep3-source { font-size: 8pt; overflow-wrap: anywhere; }
 .code-page h1 { margin-bottom: 3mm; }
 .code-lead { color: var(--bosque); font-size: 11.5pt; line-height: 1.35; }
 .book-story { margin: 0 0 3mm; padding: 3mm 4mm; border-left: 5px solid var(--jade); border-radius: 2mm; background: #edf4ef; }
@@ -208,8 +227,14 @@ footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #b9c7be; color
 .rubric { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
 .rubric div { display: flex; justify-content: space-between; padding: 4mm; background: #eef4ef; border-bottom: 2px solid var(--jade); }
 .rubric b { color: var(--rana); font-family: Inter,Arial,sans-serif; }
-.module-opening { display: flex; flex-direction: column; justify-content: center; }
+.module-opening { display: block; min-height: 0; break-inside: avoid-page; }
 .module-opening h1 { font-size: 39pt; margin-bottom: 5mm; }
+/* Las lecturas EP7 comparten la apertura sin crear páginas vacías por el
+   último borde del repaso. Se ajusta espacio, no el tamaño del texto. */
+.module-opening .module-sources { margin-top: 2mm; margin-bottom: 2mm; }
+.module-opening .module-review { margin-top: 2mm; }
+.consultation-index { columns: 2; column-gap: 8mm; padding-left: 6mm; }
+.consultation-index li { margin-block: 2mm; break-inside: avoid; }
 .module-promise { margin: 3mm 0; padding: 3mm 5mm; border-top: 5px solid var(--jade); border-radius: 0 0 4mm 4mm; background: #edf4ef; }
 .module-promise h2 { margin-top: 0; }
 .module-promise ul { columns: 2; padding-left: 5mm; }
@@ -229,6 +254,12 @@ footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #b9c7be; color
 .practice-page li { margin-bottom: 2mm; }
 .practice-page pre { font-size: 9pt; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .practice-reference { margin-top: 4mm; font-size: 8.5pt; overflow-wrap: anywhere; }
+.lesson-practice-page { font-size: 10pt; line-height: 1.4; }
+.lesson-practice-page h1 { font-size: 24pt; margin-bottom: 3mm; }
+.lesson-practice-page h2 { font-size: 12pt; margin: 3mm 0 1.5mm; }
+.lesson-practice-page p, .lesson-practice-page ul { margin-top: 1.5mm; margin-bottom: 2mm; }
+.lesson-practice-page li { margin-bottom: 1mm; }
+pre, code, .contract { font-family: 'COBRIA Mono', monospace !important; font-variant-ligatures: none; }
 @media screen and (max-width: 760px) {
   .pattern-grid, .learning-grid, .family-summary, .family-illustration, .toc-page nav, .compact-routes, .code-grid, .lesson-columns, .lesson-proof { grid-template-columns: 1fr; }
   .family-flow { flex-wrap: wrap; }

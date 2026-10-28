@@ -38,7 +38,7 @@
       "codigoError": "ID_REQUIRED"
     },
     "code": {
-      "TypeScript": "export function objetoCanonico(entrada: Entrada): Resultado {\n  const id = texto(entrada, \"id\");\n  const ambito = texto(entrada, \"ambito\");\n  const revision = numero(entrada, \"revision\");\n  exigir(Number.isInteger(revision) && revision > 0, \"REVISION_INVALID\", \"La revisión debe ser positiva\");\n  return Object.freeze({ id, ambito, revision, especie: texto(entrada, \"especie\"), autoridad: \"canonica\" });\n}"
+      "TypeScript": "export function objetoCanonico(entrada: Entrada): Resultado {\n  const id = texto(entrada, \"id\");\n  const ambito = texto(entrada, \"ambito\");\n  const revision = numero(entrada, \"revision\");\n  exigir(Number.isSafeInteger(revision) && revision > 0, \"REVISION_INVALID\", \"La revisión debe ser positiva y segura\");\n  return Object.freeze({ id, ambito, revision, especie: texto(entrada, \"especie\"), autoridad: \"canonica\" });\n}"
     },
     "languagesVerified": [
       {
@@ -84,7 +84,7 @@
       "codigoError": "TIME_ORDER_INVALID"
     },
     "code": {
-      "TypeScript": "export function datoFechado(entrada: Entrada): Resultado {\n  const observadoEn = Date.parse(texto(entrada, \"observadoEn\"));\n  const conocidoEn = Date.parse(texto(entrada, \"conocidoEn\"));\n  exigir(Number.isFinite(observadoEn) && Number.isFinite(conocidoEn), \"TIME_INVALID\", \"Los tiempos deben ser ISO-8601\");\n  exigir(observadoEn <= conocidoEn, \"TIME_ORDER_INVALID\", \"No puede conocerse antes de observarse\");\n  return { observadoEn: new Date(observadoEn).toISOString(), conocidoEn: new Date(conocidoEn).toISOString(), procedencia: texto(entrada, \"procedencia\") };\n}"
+      "TypeScript": "export function datoFechado(entrada: Entrada): Resultado {\n  const observadoEn = fechaIso(texto(entrada, \"observadoEn\"));\n  const conocidoEn = fechaIso(texto(entrada, \"conocidoEn\"));\n  exigir(Number.isFinite(observadoEn) && Number.isFinite(conocidoEn), \"TIME_INVALID\", \"Los tiempos deben ser ISO-8601\");\n  exigir(observadoEn <= conocidoEn, \"TIME_ORDER_INVALID\", \"No puede conocerse antes de observarse\");\n  return { observadoEn: new Date(observadoEn).toISOString(), conocidoEn: new Date(conocidoEn).toISOString(), procedencia: texto(entrada, \"procedencia\") };\n}"
     },
     "languagesVerified": [
       {
@@ -134,7 +134,7 @@
       "codigoError": "SCOPE_DENIED"
     },
     "code": {
-      "TypeScript": "export function repositorioConAmbito(entrada: Entrada): Resultado {\n  const ambitoSolicitado = texto(entrada, \"ambitoSolicitado\");\n  const documento = entrada.documento as Entrada | undefined;\n  exigir(documento && documento.ambito === ambitoSolicitado, \"SCOPE_DENIED\", \"El documento no pertenece al ámbito autorizado\");\n  return { documento: { ...documento }, acceso: \"permitido\" };\n}",
+      "TypeScript": "export function repositorioConAmbito(entrada: Entrada): Resultado {\n  const ambitoSolicitado = texto(entrada, \"ambitoSolicitado\");\n  const documento = entrada.documento as Entrada | undefined;\n  exigir(documento && tiene(documento, 'ambito') && documento.ambito === ambitoSolicitado, \"SCOPE_DENIED\", \"El documento no pertenece al ámbito autorizado\");\n  return { documento: { ...documento }, acceso: \"permitido\" };\n}",
       "Python": "\"\"\"Patrón 03: el ámbito se valida antes de entregar un documento.\"\"\"\n\n\nclass AmbitoDenegado(ValueError):\n    pass\n\n\nclass RepositorioObservaciones:\n    def __init__(self, documentos):\n        self._documentos = {documento[\"id\"]: dict(documento) for documento in documentos}\n\n    def buscar(self, observacion_id, ambito_solicitado):\n        if not ambito_solicitado:\n            raise AmbitoDenegado(\"El ámbito es obligatorio\")\n        documento = self._documentos.get(observacion_id)\n        if documento is None or documento[\"ambito\"] != ambito_solicitado:\n            raise AmbitoDenegado(\"El documento no pertenece al ámbito autorizado\")\n        return dict(documento)"
     },
     "languagesVerified": [
@@ -195,7 +195,7 @@
       "codigoError": "CATALOG_VALUE_UNKNOWN"
     },
     "code": {
-      "TypeScript": "export function catalogoVersionado(entrada: Entrada): Resultado {\n  const clave = texto(entrada, \"clave\");\n  const version = texto(entrada, \"version\");\n  const catalogos = entrada.catalogos as Record<string, Record<string, string>> | undefined;\n  const significado = catalogos?.[version]?.[clave];\n  exigir(significado, \"CATALOG_VALUE_UNKNOWN\", \"La clave no existe en la versión solicitada\");\n  return { clave, version, significado };\n}"
+      "TypeScript": "export function catalogoVersionado(entrada: Entrada): Resultado {\n  const clave = texto(entrada, \"clave\");\n  const version = texto(entrada, \"version\");\n  const catalogos = entrada.catalogos as Record<string, Record<string, string>> | undefined;\n  const edicion = catalogos && tiene(catalogos, version) ? catalogos[version] : undefined;\n  const significado = edicion && tiene(edicion, clave) ? edicion[clave] : undefined;\n  exigir(typeof significado === 'string' && significado.trim(), \"CATALOG_VALUE_UNKNOWN\", \"La clave no existe en la versión solicitada\");\n  return { clave, version, significado };\n}"
     },
     "languagesVerified": [
       {
@@ -260,7 +260,7 @@
       "codigoError": "PROJECTION_EMPTY"
     },
     "code": {
-      "TypeScript": "export function proyeccionLectura(entrada: Entrada): Resultado {\n  const ambito = texto(entrada, \"ambito\");\n  const observaciones = lista(entrada, \"observaciones\") as Entrada[];\n  const conteos: Record<string, number> = {};\n  for (const item of observaciones.filter((item) => item.ambito === ambito)) {\n    const especie = texto(item, \"especie\");\n    conteos[especie] = (conteos[especie] ?? 0) + numero(item, \"cantidad\");\n  }\n  exigir(Object.keys(conteos).length > 0, \"PROJECTION_EMPTY\", \"No hay fuentes autorizadas para proyectar\");\n  return { ambito, conteos, autoridadEscritura: false };\n}"
+      "TypeScript": "export function proyeccionLectura(entrada: Entrada): Resultado {\n  const ambito = texto(entrada, \"ambito\");\n  const observaciones = lista(entrada, \"observaciones\") as Entrada[];\n  const conteos = new Map<string, number>();\n  for (const item of observaciones.filter((item) => tiene(item, 'ambito') && item.ambito === ambito)) {\n    const especie = texto(item, \"especie\");\n    const cantidad = numero(item, 'cantidad');\n    exigir(Number.isSafeInteger(cantidad) && cantidad > 0, 'QUANTITY_INVALID', 'La cantidad debe ser un entero positivo seguro');\n    const total = (conteos.get(especie) ?? 0) + cantidad;\n    exigir(Number.isSafeInteger(total), 'QUANTITY_INVALID', 'El total excede el entero seguro');\n    conteos.set(especie, total);\n  }\n  exigir(conteos.size > 0, \"PROJECTION_EMPTY\", \"No hay fuentes autorizadas para proyectar\");\n  return { ambito, conteos: Object.fromEntries(conteos), autoridadEscritura: false };\n}"
     },
     "languagesVerified": [
       {
@@ -318,7 +318,7 @@
       "codigoError": "FIELD_NOT_COVERED"
     },
     "code": {
-      "TypeScript": "export function proyeccionCobertura(entrada: Entrada): Resultado {\n  const documento = entrada.documento as Entrada | undefined;\n  const campos = lista(entrada, \"campos\") as string[];\n  exigir(documento, \"DOCUMENT_REQUIRED\", \"Falta el documento fuente\");\n  const salida = Object.fromEntries(campos.filter((campo) => campo in documento).map((campo) => [campo, documento[campo]]));\n  exigir(Object.keys(salida).length === campos.length, \"FIELD_NOT_COVERED\", \"La fuente no cubre todos los campos\");\n  return { ...salida, autoridadEscritura: false };\n}"
+      "TypeScript": "export function proyeccionCobertura(entrada: Entrada): Resultado {\n  const documento = entrada.documento as Entrada | undefined;\n  const campos = lista(entrada, \"campos\") as string[];\n  exigir(documento, \"DOCUMENT_REQUIRED\", \"Falta el documento fuente\");\n  const salida = Object.fromEntries(campos.filter((campo) => typeof campo === 'string' && tiene(documento, campo)).map((campo) => [campo, documento[campo]]));\n  exigir(Object.keys(salida).length === campos.length, \"FIELD_NOT_COVERED\", \"La fuente no cubre todos los campos\");\n  return { ...salida, autoridadEscritura: false };\n}"
     },
     "languagesVerified": [
       {
@@ -342,7 +342,7 @@
       "Repositorio documental",
       "Evidencia"
     ],
-    "resultado": "Se construye una versión candidata completa, se verifica y luego se publica.",
+    "resultado": "Calcula una candidata; todavía no comprueba equivalencia ni un corte consistente.",
     "costo": "Mida duración, exactitud, pico de almacenamiento y tiempo de cambio. Se relaciona con Publicación por versión y Reparación verificable.",
     "cuandoNoUsar": "No adopte Reconstrucción total si el problema no fue observado o una alternativa más simple satisface el contrato.",
     "pruebaPositiva": {
@@ -358,7 +358,8 @@
         "version": "v3"
       },
       "esperado": {
-        "estado": "verificada",
+        "estado": "candidata-calculada",
+        "equivalenciaVerificada": false,
         "total": 5,
         "fuentes": 2
       }
@@ -378,7 +379,7 @@
       "codigoError": "REBUILD_INVALID"
     },
     "code": {
-      "TypeScript": "export function reconstruccionTotal(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\") as Entrada[];\n  const version = texto(entrada, \"version\");\n  const total = fuentes.reduce((suma, item) => suma + numero(item, \"cantidad\"), 0);\n  exigir(total >= 0, \"REBUILD_INVALID\", \"La candidata no supera equivalencia\");\n  return { estado: \"verificada\", version, total, fuentes: fuentes.length };\n}"
+      "TypeScript": "export function reconstruccionTotal(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\") as Entrada[];\n  const version = texto(entrada, \"version\");\n  const cantidades = fuentes.map(item => numero(item, 'cantidad'));\n  exigir(cantidades.every(n => Number.isSafeInteger(n) && n > 0), 'REBUILD_INVALID', 'Cantidades positivas y seguras requeridas');\n  const total = cantidades.reduce((suma, cantidad) => suma + cantidad, 0);\n  exigir(Number.isSafeInteger(total), 'REBUILD_INVALID', 'El total excede el entero seguro');\n  return { estado: 'candidata-calculada', equivalenciaVerificada: false, version, total, fuentes: fuentes.length };\n}"
     },
     "languagesVerified": [
       {
@@ -464,7 +465,7 @@
       "Repositorio documental",
       "Evidencia"
     ],
-    "resultado": "La versión candidata se activa mediante un único cambio de referencia.",
+    "resultado": "Propone la versión siguiente y la reversión; no cambia la versión persistida.",
     "costo": "Mida pérdida visible, duración del cambio y almacenamiento máximo. Se relaciona con Reconstrucción total y Migración compatible.",
     "cuandoNoUsar": "No adopte Publicación por versión si el problema no fue observado o una alternativa más simple satisface el contrato.",
     "pruebaPositiva": {
@@ -474,8 +475,9 @@
         "verificada": true
       },
       "esperado": {
-        "activa": "cobertura-v7",
-        "anterior": "cobertura-v6"
+        "activaPropuesta": "cobertura-v7",
+        "anterior": "cobertura-v6",
+        "persistida": false
       }
     },
     "pruebaNegativa": {
@@ -487,8 +489,8 @@
       "codigoError": "CANDIDATE_NOT_VERIFIED"
     },
     "code": {
-      "TypeScript": "export function publicacionPorVersion(entrada: Entrada): Resultado {\n  const activa = texto(entrada, \"activa\");\n  const candidata = texto(entrada, \"candidata\");\n  exigir(entrada.verificada === true, \"CANDIDATE_NOT_VERIFIED\", \"Solo una candidata verificada puede publicarse\");\n  exigir(activa !== candidata, \"VERSION_ALREADY_ACTIVE\", \"La candidata ya está activa\");\n  return { activa: candidata, anterior: activa, rollback: activa };\n}",
-      "Go": "package publicacionversionada\n\nimport \"errors\"\n\n// Resultado conserva la versión anterior para permitir una reversión explícita.\ntype Resultado struct {\n\tActiva   string\n\tAnterior string\n\tRollback string\n}\n\nfunc Publicar(activa, candidata string, verificada bool) (Resultado, error) {\n\tif !verificada {\n\t\treturn Resultado{}, errors.New(\"la candidata no fue verificada\")\n\t}\n\tif activa == \"\" || candidata == \"\" || activa == candidata {\n\t\treturn Resultado{}, errors.New(\"las versiones deben ser distintas y explícitas\")\n\t}\n\treturn Resultado{Activa: candidata, Anterior: activa, Rollback: activa}, nil\n}"
+      "TypeScript": "export function publicacionPorVersion(entrada: Entrada): Resultado {\n  const activa = texto(entrada, \"activa\");\n  const candidata = texto(entrada, \"candidata\");\n  exigir(entrada.verificada === true, \"CANDIDATE_NOT_VERIFIED\", \"Solo una candidata verificada puede publicarse\");\n  exigir(activa !== candidata, \"VERSION_ALREADY_ACTIVE\", \"La candidata ya está activa\");\n  // Es una propuesta en memoria; el llamador todavía debe persistirla atómicamente.\n  return { activaPropuesta: candidata, anterior: activa, rollbackPropuesto: activa, persistida: false };\n}",
+      "Go": "package publicacionversionada\n\nimport \"errors\"\n\n// Resultado propone un cambio; no realiza persistencia ni un intercambio atómico.\ntype Resultado struct {\n\tActivaPropuesta   string\n\tAnterior          string\n\tRollbackPropuesto string\n\tPersistida        bool\n}\n\nfunc Publicar(activa, candidata string, verificada bool) (Resultado, error) {\n\tif !verificada {\n\t\treturn Resultado{}, errors.New(\"la candidata no fue verificada\")\n\t}\n\tif activa == \"\" || candidata == \"\" || activa == candidata {\n\t\treturn Resultado{}, errors.New(\"las versiones deben ser distintas y explícitas\")\n\t}\n\treturn Resultado{ActivaPropuesta: candidata, Anterior: activa, RollbackPropuesto: activa, Persistida: false}, nil\n}"
     },
     "languagesVerified": [
       {
@@ -546,8 +548,8 @@
       "codigoError": "IDEMPOTENCY_CONFLICT"
     },
     "code": {
-      "TypeScript": "export function procesamientoIdempotente(entrada: Entrada): Resultado {\n  const eventoId = texto(entrada, \"eventoId\");\n  const procesados = entrada.procesados as Record<string, string> | undefined;\n  exigir(procesados, \"IDEMPOTENCY_STORE_REQUIRED\", \"Falta el registro idempotente\");\n  const huella = JSON.stringify(entrada.payload);\n  exigir(!procesados[eventoId] || procesados[eventoId] === huella, \"IDEMPOTENCY_CONFLICT\", \"La clave ya protege otra entrada\");\n  const repetido = procesados[eventoId] === huella;\n  procesados[eventoId] = huella;\n  return { eventoId, aplicado: !repetido, repetido };\n}",
-      "Java": "public final class ProcesamientoIdempotente {\n    public record Resultado(String eventoId, boolean aplicado, boolean repetido) {}\n\n    private final Map<String, String> procesados = new HashMap<>();\n\n    public Resultado procesar(String eventoId, String cargaCanonica) {\n        if (eventoId == null || eventoId.isBlank()) {\n            throw new IllegalArgumentException(\"El evento es obligatorio\");\n        }\n        String huellaAnterior = procesados.get(eventoId);\n        if (huellaAnterior != null && !huellaAnterior.equals(cargaCanonica)) {\n            throw new IllegalStateException(\"La clave ya protege otra carga\");\n        }\n        boolean repetido = huellaAnterior != null;\n        procesados.put(eventoId, cargaCanonica);\n        return new Resultado(eventoId, !repetido, repetido);\n    }"
+      "TypeScript": "export function procesamientoIdempotente(entrada: Entrada): Resultado {\n  const eventoId = texto(entrada, \"eventoId\");\n  const procesados = entrada.procesados as Record<string, string> | undefined;\n  exigir(procesados, \"IDEMPOTENCY_STORE_REQUIRED\", \"Falta el registro idempotente\");\n  let huella;\n  try { huella = JSON.stringify(entrada.payload); }\n  catch { throw new ErrorPatron('PAYLOAD_INVALID', 'El payload no es JSON serializable'); }\n  exigir(typeof huella === 'string', 'PAYLOAD_INVALID', 'Se requiere un payload JSON serializable');\n  const existe = tiene(procesados, eventoId);\n  exigir(!existe || procesados[eventoId] === huella, \"IDEMPOTENCY_CONFLICT\", \"La clave ya protege otra entrada\");\n  const repetido = existe && procesados[eventoId] === huella;\n  Object.defineProperty(procesados, eventoId, {value: huella, enumerable: true, writable: true, configurable: true});\n  return { eventoId, aplicado: !repetido, repetido };\n}",
+      "Java": "public final class ProcesamientoIdempotente {\n    public record Resultado(String eventoId, boolean aplicado, boolean repetido) {}\n\n    private final Map<String, String> procesados = new HashMap<>();\n\n    public Resultado procesar(String eventoId, String cargaCanonica) {\n        if (eventoId == null || eventoId.isBlank() || cargaCanonica == null) {\n            throw new IllegalArgumentException(\"El evento y la carga son obligatorios\");\n        }\n        String huellaAnterior = procesados.get(eventoId);\n        if (huellaAnterior != null && !huellaAnterior.equals(cargaCanonica)) {\n            throw new IllegalStateException(\"La clave ya protege otra carga\");\n        }\n        boolean repetido = huellaAnterior != null;\n        procesados.put(eventoId, cargaCanonica);\n        return new Resultado(eventoId, !repetido, repetido);\n    }"
     },
     "languagesVerified": [
       {
@@ -606,7 +608,7 @@
       "codigoError": "STALE_REVISION"
     },
     "code": {
-      "TypeScript": "export function revisionObsoletaRechazada(entrada: Entrada): Resultado {\n  const actual = numero(entrada, \"revisionActual\");\n  const esperada = numero(entrada, \"revisionEsperada\");\n  exigir(actual === esperada, \"STALE_REVISION\", \"La revisión esperada ya no es vigente\");\n  return { revision: actual + 1, cambio: entrada.cambio };\n}"
+      "TypeScript": "export function revisionObsoletaRechazada(entrada: Entrada): Resultado {\n  const actual = numero(entrada, \"revisionActual\");\n  const esperada = numero(entrada, \"revisionEsperada\");\n  exigir(Number.isSafeInteger(actual) && actual > 0 && actual < Number.MAX_SAFE_INTEGER && Number.isSafeInteger(esperada) && esperada > 0, 'REVISION_INVALID', 'Revisiones positivas sin desbordamiento');\n  exigir(actual === esperada, \"STALE_REVISION\", \"La revisión esperada ya no es vigente\");\n  return { revision: actual + 1, cambio: entrada.cambio };\n}"
     },
     "languagesVerified": [
       {
@@ -630,7 +632,7 @@
       "Repositorio documental",
       "Evidencia"
     ],
-    "resultado": "Documento y mensaje pendiente nacen juntos; un trabajador publica después.",
+    "resultado": "Prepara documento y evento en memoria; no ejecuta una transacción del motor.",
     "costo": "Mida retraso, reintentos, mensajes atascados y duplicados. Se relaciona con Proyección asíncrona y Punto de control.",
     "cuandoNoUsar": "No adopte Cola de salida transaccional si el problema no fue observado o una alternativa más simple satisface el contrato.",
     "pruebaPositiva": {
@@ -640,7 +642,8 @@
         "mismaTransaccion": true
       },
       "esperado": {
-        "commit": "unico",
+        "planCommit": "unico",
+        "persistido": false,
         "outbox": {
           "eventoId": "alerta-8",
           "estado": "pendiente"
@@ -656,7 +659,7 @@
       "codigoError": "OUTBOX_NOT_ATOMIC"
     },
     "code": {
-      "TypeScript": "export function colaSalidaTransaccional(entrada: Entrada): Resultado {\n  const documentoId = texto(entrada, \"documentoId\");\n  const eventoId = texto(entrada, \"eventoId\");\n  exigir(entrada.mismaTransaccion === true, \"OUTBOX_NOT_ATOMIC\", \"Documento y evento deben persistirse juntos\");\n  return { documentoId, outbox: { eventoId, estado: \"pendiente\" }, commit: \"unico\" };\n}"
+      "TypeScript": "export function colaSalidaTransaccional(entrada: Entrada): Resultado {\n  const documentoId = texto(entrada, \"documentoId\");\n  const eventoId = texto(entrada, \"eventoId\");\n  exigir(entrada.mismaTransaccion === true, \"OUTBOX_NOT_ATOMIC\", \"Documento y evento deben persistirse juntos\");\n  return { documentoId, outbox: { eventoId, estado: \"pendiente\" }, planCommit: \"unico\", persistido: false };\n}"
     },
     "languagesVerified": [
       {
@@ -714,7 +717,7 @@
       "codigoError": "NO_DIFFERENCE"
     },
     "code": {
-      "TypeScript": "export function reparacionVerificable(entrada: Entrada): Resultado {\n  const fuente = lista(entrada, \"fuente\").map(String);\n  const indice = lista(entrada, \"indice\").map(String);\n  const faltantes = fuente.filter((id) => !indice.includes(id));\n  exigir(faltantes.length > 0, \"NO_DIFFERENCE\", \"No existe una diferencia que reparar\");\n  return { reparados: faltantes, equivalente: [...new Set([...indice, ...faltantes])].sort().join() === [...fuente].sort().join() };\n}"
+      "TypeScript": "export function reparacionVerificable(entrada: Entrada): Resultado {\n  const fuente = lista(entrada, \"fuente\").map(String);\n  const indice = lista(entrada, \"indice\").map(String);\n  const faltantes = fuente.filter((id) => !indice.includes(id));\n  exigir(faltantes.length > 0, \"NO_DIFFERENCE\", \"No existe una diferencia que reparar\");\n  return { reparados: faltantes, equivalente: JSON.stringify([...new Set([...indice, ...faltantes])].sort()) === JSON.stringify([...new Set(fuente)].sort()) };\n}"
     },
     "languagesVerified": [
       {
@@ -774,7 +777,7 @@
       "codigoError": "CUT_INVALID"
     },
     "code": {
-      "TypeScript": "export function conjuntoReproducible(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\").map(String).sort();\n  const corte = texto(entrada, \"corte\");\n  const semilla = numero(entrada, \"semilla\");\n  exigir(Number.isFinite(Date.parse(corte)), \"CUT_INVALID\", \"El corte temporal no es válido\");\n  return { manifiesto: { fuentes, corte, semilla, transformacion: texto(entrada, \"transformacion\") }, autoridadEscritura: false };\n}"
+      "TypeScript": "export function conjuntoReproducible(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\").map(String).sort();\n  const corte = texto(entrada, \"corte\");\n  const semilla = numero(entrada, \"semilla\");\n  try { fechaIso(corte); } catch { throw new ErrorPatron('CUT_INVALID', 'El corte temporal no es válido'); }\n  return { manifiesto: { fuentes, corte, semilla, transformacion: texto(entrada, \"transformacion\") }, autoridadEscritura: false };\n}"
     },
     "languagesVerified": [
       {
@@ -888,7 +891,7 @@
       "codigoError": "EVIDENCE_INSUFFICIENT"
     },
     "code": {
-      "TypeScript": "export function recuperacionLimitada(entrada: Entrada): Resultado {\n  const ambito = texto(entrada, \"ambito\");\n  const corpus = lista(entrada, \"corpus\") as Entrada[];\n  const citas = corpus.filter((item) => item.ambito === ambito).map((item) => ({ id: item.id, revision: item.revision }));\n  exigir(citas.length > 0, \"EVIDENCE_INSUFFICIENT\", \"No existe evidencia autorizada\");\n  return { citas, ambito, autoridadEscritura: false };\n}"
+      "TypeScript": "export function recuperacionLimitada(entrada: Entrada): Resultado {\n  const ambito = texto(entrada, \"ambito\");\n  const corpus = lista(entrada, \"corpus\") as Entrada[];\n  const citas = corpus.filter((item) => tiene(item, 'ambito') && item.ambito === ambito).map((item) => ({ id: texto(item, 'id'), revision: numero(item, 'revision') }));\n  exigir(citas.length > 0, \"EVIDENCE_INSUFFICIENT\", \"No existe evidencia autorizada\");\n  return { citas, ambito, autoridadEscritura: false };\n}"
     },
     "languagesVerified": [
       {
@@ -912,7 +915,7 @@
       "Repositorio documental",
       "Evidencia"
     ],
-    "resultado": "La herramienta valida permiso, muestra evidencia y exige aprobación humana.",
+    "resultado": "Valida una propuesta con aprobación declarada; no autentica a una persona ni ejecuta la acción.",
     "costo": "Mida acciones rechazadas, confirmaciones, efectos duplicados y decisiones sin evidencia. Se relaciona con Contexto autorizado e Idempotencia.",
     "cuandoNoUsar": "No adopte Herramienta de agente gobernada si el problema no fue observado o una alternativa más simple satisface el contrato.",
     "pruebaPositiva": {
@@ -927,7 +930,8 @@
         "aprobacionHumana": true
       },
       "esperado": {
-        "estado": "aprobada",
+        "estado": "propuesta-validada",
+        "aprobacionDeclarada": true,
         "ejecutadaPorModelo": false
       }
     },
@@ -945,7 +949,7 @@
       "codigoError": "HUMAN_APPROVAL_REQUIRED"
     },
     "code": {
-      "TypeScript": "export function herramientaAgenteGobernada(entrada: Entrada): Resultado {\n  const accion = texto(entrada, \"accion\");\n  exigir(Array.isArray(entrada.capacidades) && entrada.capacidades.includes(`proponer:${accion}`), \"CAPABILITY_DENIED\", \"La herramienta no posee la capacidad\");\n  exigir(entrada.evidencia && entrada.aprobacionHumana === true, \"HUMAN_APPROVAL_REQUIRED\", \"Falta evidencia o aprobación humana\");\n  return { accion, estado: \"aprobada\", ejecutadaPorModelo: false };\n}"
+      "TypeScript": "export function herramientaAgenteGobernada(entrada: Entrada): Resultado {\n  const accion = texto(entrada, \"accion\");\n  exigir(Array.isArray(entrada.capacidades) && entrada.capacidades.includes(`proponer:${accion}`), \"CAPABILITY_DENIED\", \"La herramienta no posee la capacidad\");\n  exigir(entrada.evidencia && entrada.aprobacionHumana === true, \"HUMAN_APPROVAL_REQUIRED\", \"Falta evidencia o aprobación humana\");\n  return { accion, estado: \"propuesta-validada\", aprobacionDeclarada: true, ejecutadaPorModelo: false };\n}"
     },
     "languagesVerified": [
       {
@@ -1042,7 +1046,7 @@
       "codigoError": "MEASUREMENTS_INVALID"
     },
     "code": {
-      "TypeScript": "export function indiceAntesQueProyeccion(entrada: Entrada): Resultado {\n  const ahorroIndice = numero(entrada, \"ahorroIndice\");\n  const ahorroProyeccion = numero(entrada, \"ahorroProyeccion\");\n  const costoProyeccion = numero(entrada, \"costoProyeccion\");\n  exigir(ahorroIndice >= 0 && costoProyeccion >= 0, \"MEASUREMENTS_INVALID\", \"Las mediciones no pueden ser negativas\");\n  return { decision: ahorroIndice >= ahorroProyeccion - costoProyeccion ? \"indice\" : \"proyeccion\" };\n}"
+      "TypeScript": "export function indiceAntesQueProyeccion(entrada: Entrada): Resultado {\n  const ahorroIndice = numero(entrada, \"ahorroIndice\");\n  const ahorroProyeccion = numero(entrada, \"ahorroProyeccion\");\n  const costoProyeccion = numero(entrada, \"costoProyeccion\");\n  exigir(ahorroIndice >= 0 && ahorroProyeccion >= 0 && costoProyeccion >= 0, \"MEASUREMENTS_INVALID\", \"Las mediciones no pueden ser negativas\");\n  return { decision: ahorroIndice >= ahorroProyeccion - costoProyeccion ? \"indice\" : \"proyeccion\" };\n}"
     },
     "languagesVerified": [
       {
@@ -1066,7 +1070,7 @@
       "Repositorio documental",
       "Evidencia"
     ],
-    "resultado": "Se confirma ausencia de consumidores, se conserva la fuente y se retira la copia.",
+    "resultado": "Propone retirar la copia según entradas declaradas; no borra datos ni descubre consumidores reales.",
     "costo": "Mida consultas, costo evitado, dependientes y errores posteriores. Se relaciona con Registro de dependencias y Frontera lectura—escritura.",
     "cuandoNoUsar": "No adopte Retiro de proyección si el problema no fue observado o una alternativa más simple satisface el contrato.",
     "pruebaPositiva": {
@@ -1075,8 +1079,8 @@
         "fuenteDisponible": true
       },
       "esperado": {
-        "estado": "retirada",
-        "reconstruible": true
+        "estado": "retiro-propuesto",
+        "persistido": false
       }
     },
     "pruebaNegativa": {
@@ -1087,7 +1091,7 @@
       "codigoError": "PROJECTION_IN_USE"
     },
     "code": {
-      "TypeScript": "export function retiroProyeccion(entrada: Entrada): Resultado {\n  const consumidores = numero(entrada, \"consumidores\");\n  exigir(consumidores === 0, \"PROJECTION_IN_USE\", \"La proyección conserva consumidores\");\n  exigir(entrada.fuenteDisponible === true, \"SOURCE_REQUIRED\", \"La fuente debe conservarse antes del retiro\");\n  return { estado: \"retirada\", reconstruible: true };\n}"
+      "TypeScript": "export function retiroProyeccion(entrada: Entrada): Resultado {\n  const consumidores = numero(entrada, \"consumidores\");\n  exigir(consumidores === 0, \"PROJECTION_IN_USE\", \"La proyección conserva consumidores\");\n  exigir(entrada.fuenteDisponible === true, \"SOURCE_REQUIRED\", \"La fuente debe conservarse antes del retiro\");\n  return { estado: \"retiro-propuesto\", fuenteDeclarada: true, persistido: false };\n}"
     },
     "languagesVerified": [
       {
@@ -1159,7 +1163,7 @@
       "Repositorio documental",
       "Evidencia"
     ],
-    "resultado": "La entrada se normaliza o rechaza antes de crear el documento.",
+    "resultado": "Valida coordenadas y normaliza texto; la existencia de la especie en catálogo se comprueba aparte.",
     "costo": "Mida rechazos por causa, campos desconocidos y escrituras parciales. Se conecta con Contrato versionado y Herramienta de agente gobernada.",
     "cuandoNoUsar": "No adopte Validación en frontera si el problema no fue observado o una alternativa más simple satisface el contrato.",
     "pruebaPositiva": {
@@ -1338,7 +1342,7 @@
       "codigoError": "FRESHNESS_EXCEEDED"
     },
     "code": {
-      "TypeScript": "export function ventanaFrescura(entrada: Entrada): Resultado {\n  const generadoEn = Date.parse(texto(entrada, \"generadoEn\"));\n  const consultadoEn = Date.parse(texto(entrada, \"consultadoEn\"));\n  const maxMin = numero(entrada, \"frescuraMaxMin\");\n  const edadMin = (consultadoEn - generadoEn) / 60_000;\n  exigir(edadMin >= 0 && edadMin <= maxMin, \"FRESHNESS_EXCEEDED\", \"La proyección excedió su ventana de frescura\");\n  return { edadMin, vigente: true };\n}"
+      "TypeScript": "export function ventanaFrescura(entrada: Entrada): Resultado {\n  const generadoEn = fechaIso(texto(entrada, \"generadoEn\"));\n  const consultadoEn = fechaIso(texto(entrada, \"consultadoEn\"));\n  const maxMin = numero(entrada, \"frescuraMaxMin\");\n  const edadMin = (consultadoEn - generadoEn) / 60_000;\n  exigir(edadMin >= 0 && edadMin <= maxMin, \"FRESHNESS_EXCEEDED\", \"La proyección excedió su ventana de frescura\");\n  return { edadMin, vigente: true };\n}"
     },
     "languagesVerified": [
       {
@@ -1395,7 +1399,7 @@
       "codigoError": "PROVENANCE_INCOMPLETE"
     },
     "code": {
-      "TypeScript": "export function manifiestoProyeccion(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\").map(String);\n  const huellas = entrada.huellas as Record<string, string> | undefined;\n  exigir(huellas && fuentes.every((fuente) => /^[a-f0-9]{64}$/.test(huellas[fuente] ?? \"\")), \"PROVENANCE_INCOMPLETE\", \"Cada fuente requiere una huella SHA-256\");\n  return { version: texto(entrada, \"version\"), fuentes, huellas, responsable: texto(entrada, \"responsable\") };\n}"
+      "TypeScript": "export function manifiestoProyeccion(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\").map(String);\n  const huellas = entrada.huellas as Record<string, string> | undefined;\n  exigir(huellas && fuentes.every((fuente) => tiene(huellas, fuente) && /^[a-f0-9]{64}$/.test(huellas[fuente] ?? \"\")), \"PROVENANCE_INCOMPLETE\", \"Cada fuente requiere una huella SHA-256\");\n  return { version: texto(entrada, \"version\"), fuentes, huellas, responsable: texto(entrada, \"responsable\") };\n}"
     },
     "languagesVerified": [
       {
@@ -1513,7 +1517,7 @@
       }
     },
     "code": {
-      "TypeScript": "export function abstencionConEvidencia(entrada: Entrada): Resultado {\n  const confianza = numero(entrada, \"confianza\");\n  const minimo = numero(entrada, \"minimo\");\n  const candidatos = lista(entrada, \"candidatos\").map(String);\n  return confianza < minimo\n    ? { estado: \"abstencion\", causa: \"EVIDENCIA_INSUFICIENTE\", candidatos }\n    : { estado: \"respuesta\", especie: candidatos[0], confianza };\n}"
+      "TypeScript": "export function abstencionConEvidencia(entrada: Entrada): Resultado {\n  const confianza = numero(entrada, \"confianza\");\n  const minimo = numero(entrada, \"minimo\");\n  exigir(confianza >= 0 && confianza <= 1 && minimo >= 0 && minimo <= 1, 'CONFIDENCE_INVALID', 'Confianza y mínimo deben estar entre cero y uno');\n  const candidatos = lista(entrada, \"candidatos\").map(String);\n  return confianza < minimo\n    ? { estado: \"abstencion\", causa: \"EVIDENCIA_INSUFICIENTE\", candidatos }\n    : { estado: \"respuesta\", especie: candidatos[0], confianza };\n}"
     },
     "languagesVerified": [
       {
@@ -1560,7 +1564,7 @@
       "codigoError": "OWNER_OR_CONSUMER_REQUIRED"
     },
     "code": {
-      "TypeScript": "export function presupuestoDerivados(entrada: Entrada): Resultado {\n  const beneficio = numero(entrada, \"beneficioMensual\");\n  const costo = numero(entrada, \"costoMensual\");\n  const consumidores = numero(entrada, \"consumidores\");\n  exigir(consumidores > 0, \"OWNER_OR_CONSUMER_REQUIRED\", \"Un derivado sin consumidores no se justifica\");\n  return { decision: beneficio > costo ? \"aprobar\" : \"rechazar\", margen: beneficio - costo };\n}"
+      "TypeScript": "export function presupuestoDerivados(entrada: Entrada): Resultado {\n  const beneficio = numero(entrada, \"beneficioMensual\");\n  const costo = numero(entrada, \"costoMensual\");\n  const consumidores = numero(entrada, \"consumidores\");\n  exigir(beneficio >= 0 && costo >= 0 && Number.isSafeInteger(consumidores), 'MEASUREMENTS_INVALID', 'Costos no negativos y consumidores enteros');\n  exigir(consumidores > 0, \"OWNER_OR_CONSUMER_REQUIRED\", \"Un derivado sin consumidores no se justifica\");\n  return { decision: beneficio > costo ? \"aprobar\" : \"rechazar\", margen: beneficio - costo };\n}"
     },
     "languagesVerified": [
       {
@@ -1625,7 +1629,7 @@
       "codigoError": "AUDIT_EVENT_INCOMPLETE"
     },
     "code": {
-      "TypeScript": "export function auditoriaNarrativa(entrada: Entrada): Resultado {\n  const eventos = lista(entrada, \"eventos\") as Entrada[];\n  const ordenados = [...eventos].sort((a, b) => Date.parse(texto(a, \"ocurridoEn\")) - Date.parse(texto(b, \"ocurridoEn\")));\n  exigir(ordenados.every((evento) => evento.revision !== undefined && evento.responsable), \"AUDIT_EVENT_INCOMPLETE\", \"Un evento no explica revisión y responsable\");\n  return { historia: ordenados.map((evento) => `${evento.ocurridoEn}: ${evento.accion}`), completa: true };\n}"
+      "TypeScript": "export function auditoriaNarrativa(entrada: Entrada): Resultado {\n  const eventos = lista(entrada, \"eventos\") as Entrada[];\n  try {\n    for (const evento of eventos) {\n      fechaIso(texto(evento, 'ocurridoEn')); texto(evento, 'responsable'); texto(evento, 'accion');\n      exigir(Number.isSafeInteger(numero(evento, 'revision')) && Number(evento.revision) > 0, 'AUDIT_EVENT_INCOMPLETE', 'Revisión inválida');\n    }\n  } catch { throw new ErrorPatron('AUDIT_EVENT_INCOMPLETE', 'Fecha, revisión, responsable y acción propios requeridos'); }\n  const ordenados = [...eventos].sort((a, b) => Date.parse(texto(a, \"ocurridoEn\")) - Date.parse(texto(b, \"ocurridoEn\")));\n  exigir(ordenados.every((evento) => evento.revision !== undefined && evento.responsable), \"AUDIT_EVENT_INCOMPLETE\", \"Un evento no explica revisión y responsable\");\n  return { historia: ordenados.map((evento) => `${evento.ocurridoEn}: ${evento.accion}`), completa: true };\n}"
     },
     "languagesVerified": [
       {

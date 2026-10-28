@@ -17,6 +17,16 @@ class RepositorioConAmbitoTest(unittest.TestCase):
         with self.assertRaises(AmbitoDenegado):
             self.repositorio.buscar("obs-184", "corcovado")
 
+    def test_claves_reservadas_son_identificadores_y_no_propiedades(self):
+        for clave in ['constructor', '__proto__', 'toString']:
+            repositorio = RepositorioObservaciones([{'id': clave, 'ambito': 'sur'}])
+            self.assertEqual(repositorio.buscar(clave, 'sur')['id'], clave)
+
+    def test_copia_devuelta_no_modifica_el_documento_original(self):
+        copia = self.repositorio.buscar('obs-184', 'las-tablas')
+        copia['ambito'] = 'otra'
+        self.assertEqual(self.repositorio.buscar('obs-184', 'las-tablas')['ambito'], 'las-tablas')
+
 
 if __name__ == "__main__":
     unittest.main()

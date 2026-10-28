@@ -63,6 +63,16 @@ renombra como producción.
 
 ## Resultado esperado
 
+Para conectar registro, reconstrucción, analítica y citas en una ejecución:
+
+```sh
+node src/recorrido-build.mjs
+```
+
+Ejecute desde esta carpeta. La [guía Build y Toolkit](../../../editorial/ecosistema-11-12/ENTREGA.md)
+incluye ejercicios y soluciones. El recorrido utiliza memoria y consentimiento sintético;
+no despliega staging ni llama a un modelo generativo.
+
 `npm test` debe ejecutar pruebas pertinentes y terminar sin fallos. `HITOS.json` permite relacionar cada paso con código y una
 prueba. Los hitos documentales continúan requiriendo lectura; el validador no simula que
 una persona comprendió el material.

@@ -22,7 +22,9 @@ EXPECTED = {
     # C8 añade una página de integración real, comprobada estructuralmente por R5.
     # C9 añade una página documental, comprobada estructuralmente por R5.
     # C10 añade guía de lectura y tres páginas para separar lenguajes, sin reducir fuente.
-    "COBRIA-ecosistema-manual-completo.pdf": (220, 286, "COBRIA: patrones, capas, datos y software verificable"),
+    # Edición EP9 inspeccionada: 469 páginas; el conteo no sustituye la paridad
+    # de las 85 lecciones, verificada por review-pc7-pdf.py.
+    "COBRIA-ecosistema-manual-completo.pdf": (469, 469, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),
@@ -87,7 +89,7 @@ if catalog.get("schemaVersion") != "1.0.0" or len(catalog.get("items", [])) != 3
 # vez de conservar un umbral histórico que incluía páginas ya retiradas.
 origin = "https://cobria-atlas.sectagpt.chatgpt.site"
 canonical_routes = [
-    "", "comenzar", "fundamentos", "arquitectura", "capas", "codigo", "documentacion", "patrones-diseno", "datos", "api-ux",
+    "", "comenzar", "comenzar/desde-cero", "comenzar/proyecto-integral", "fundamentos", "arquitectura", "capas", "codigo", "documentacion", "patrones-diseno", "datos", "api-ux",
     "seguridad", "calidad", "operaciones", "ia", "construir", "herramientas",
     "evidencia", "explorar", "mapa", "laboratorio", "recursos",
     "core", "historia", "privacidad",

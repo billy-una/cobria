@@ -39,7 +39,7 @@ const items = source.items.map((item) => {
     tipo: item.tipo,
     estado: "documentado",
     decision,
-    autoridad: "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+    autoridad: `Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. ${example.resultado}`,
     resumen: item.proposito,
     problema: item.problema,
     contexto: item.aplicacion,

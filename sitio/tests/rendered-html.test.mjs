@@ -1,18 +1,161 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir, stat } from "node:fs/promises";
 import test from "node:test";
 
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 const securityHeaders = ["content-security-policy","strict-transport-security","x-content-type-options","x-frame-options","referrer-policy","permissions-policy"];
+
+test('EP1 ningún recurso construido excede el límite de Workers',async()=>{
+  async function inspect(directory){
+    for(const entry of await readdir(directory,{withFileTypes:true})){
+      const file=new URL(entry.name+(entry.isDirectory()?'/':''),directory);
+      assert.ok(!entry.isSymbolicLink(),`Recurso enlazado no permitido: ${file.pathname}`);
+      if(entry.isDirectory())await inspect(file);
+      else assert.ok((await stat(file)).size<=25*1024**2,`Recurso mayor a 25 MiB: ${file.pathname}`);
+    }
+  }
+  await inspect(new URL('../dist/client/',import.meta.url));
+});
 
 async function loadWorker(label) {
   const workerUrl=new URL("../dist/server/index.js",import.meta.url);
   workerUrl.searchParams.set(label,`${process.pid}-${Date.now()}-${Math.random()}`);
   return (await import(workerUrl.href)).default;
 }
-const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":pathname.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"}})}catch{return new Response("Not found",{status:404})}}}};
+const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");const mime=pathname.endsWith('.html')?'text/html; charset=utf-8':pathname.endsWith('.json')?'application/json':pathname.endsWith('.pdf')?'application/pdf':'application/octet-stream';try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":mime}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
+
+test('EP10 solo el contexto Node confiable puede delegar archivos sin ASSETS',async()=>{
+  const worker=await loadWorker('ep10-assets');
+  const request=new Request('https://cobria.test/fonts/Inter-400.ttf',{headers:{'x-vinext-host-runtime':'node'}});
+  const missing=await worker.fetch(request,{},ctx);assert.equal(missing.status,503);
+  const delegated=await worker.fetch(request,{}, {...ctx,hostRuntime:'node'});
+  assert.equal(delegated.status,200);
+  assert.equal(decodeURIComponent(delegated[Symbol.for('vinext.static-file-signal')]),'/fonts/Inter-400.ttf');
+  for(const name of securityHeaders)assert.ok(delegated.headers.has(name));
+  const manifest=await worker.fetch(new Request('https://cobria.test/downloads/manifest.json'),{}, {...ctx,hostRuntime:'node'});
+  assert.equal(manifest.headers.get('cache-control'),'public, max-age=0, must-revalidate');
+});
+
+test('EP9 recursos enlaza seis lecturas y el Worker conserva sus formatos',async()=>{
+  const worker=await loadWorker('ep9');
+  const response=await worker.fetch(new Request('https://cobria.test/recursos'),env,ctx);
+  assert.equal(response.status,200);const html=await response.text();
+  for(const name of ['libro','cuaderno','anexo','articulo','maestro','especificacion']){
+    assert.ok(html.includes(`/lecturas/${name}.html`),name);
+    const reading=await worker.fetch(new Request(`https://cobria.test/lecturas/${name}.html`),env,ctx);
+    assert.equal(reading.status,200);const body=await reading.text();
+    assert.ok(body.includes('Saltar al contenido'));
+    assert.ok(body.includes('Índice de esta lectura'));
+    assert.equal((body.match(/<h1\b/g)||[]).length,1);
+  }
+  assert.ok(html.includes('sin certificación PDF/UA'));
+  const manifest=await worker.fetch(new Request('https://cobria.test/lecturas/manifest.json'),env,ctx);
+  assert.equal(manifest.status,200);const data=await manifest.json();
+  assert.equal(data.items.length,6);assert.equal(data.screenReaderTested,false);
+  assert.ok(!data.items.some(x=>x.id==='ciega'));
+  const absent=await worker.fetch(new Request('https://cobria.test/lecturas/ciega.html'),env,ctx);
+  assert.equal(absent.status,404);
+});
+
+test('EP7 sirve lecturas externas por área desde la bibliografía compartida',async()=>{
+  const worker=await loadWorker('ep7');
+  for(const [route,markers]of [['/datos',['Fuentes para entender y contrastar','Managing Schema Evolution','prepublicacion']],['/ia',['Leakage and the Reproducibility Crisis','Kapoor','doble cribado independiente']],['/calidad',['norma-ficha','ISO/IEC 25010']]]){
+    const response=await worker.fetch(new Request('https://cobria.test'+route),env,ctx);assert.equal(response.status,200);const html=await response.text();for(const marker of markers)assert.ok(html.includes(marker),route+': '+marker);
+  }
+});
+
+test('EP5 la guía, las lecciones y el mapa comparten recorrido y progreso voluntario',async()=>{
+  const worker=await loadWorker('ep5');
+  for(const [route,markers] of [
+    ['/comenzar',['Tu cuaderno de lectura','Continúa a tu ritmo','no una evaluación']],
+    ['/aprender/inicio/1',['Marcar como leída','Conectar con el libro y el proyecto','/comenzar/proyecto-integral']],
+    ['/mapa',['El libro, la web y el mismo proyecto','Ejercicio de diseño','Ejemplo ejecutable']],
+    ['/privacidad',['Marcas de lectura y laboratorios','almacenamiento está bloqueado']]
+  ]){const response=await worker.fetch(new Request('https://cobria.test'+route),env,ctx);assert.equal(response.status,200);const html=await response.text();for(const marker of markers)assert.ok(html.includes(marker),`${route}: ${marker}`);}
+});
+
+test('EP4 publica instrucciones, responsabilidades, solución y código completo',async()=>{
+  const worker=await loadWorker('ep4');
+  const response=await worker.fetch(new Request('https://cobria.test/comenzar/proyecto-integral'),env,ctx);
+  assert.equal(response.status,200);
+  const html=await response.text();
+  for(const text of ['Ejercicio y solución verificable','Límites de adopción','Consultar el código real','registrar-durable.mjs']){
+    assert.ok(html.includes(text),text);
+  }
+  assert.ok(html.includes('recorrido-ep4.mjs'));
+  const inicio=await worker.fetch(new Request('https://cobria.test/comenzar'),env,ctx);
+  assert.ok((await inicio.text()).includes('/comenzar/proyecto-integral'));
+});
+
+test('EP3 las diecisiete áreas publican su caso desarrollado y solución',async()=>{
+  const worker=await loadWorker('ep3');
+  const curriculum=JSON.parse(await read('../../editorial/curriculum.json'));
+  for(const area of curriculum.modules){
+    const response=await worker.fetch(new Request(`https://cobria.test${area.route}`),env,ctx);
+    assert.equal(response.status,200);const html=await response.text();
+    assert.ok(html.includes('id="caso-desarrollado"'),area.key);
+    assert.ok(html.includes('<summary>Consultar la solución del caso</summary>'),area.key);
+    assert.ok(html.includes('Caso adverso y recuperación'),area.key);
+    if(area.key==='patrones'){
+      assert.ok(html.includes('Revisión de las treinta fichas especializadas'));
+      assert.ok(html.includes('Auditoría narrativa reconstruible'));
+      assert.ok(html.includes('Factory Method'));
+    }
+  }
+});
+
+test('EP2 el taller desde cero contiene diez cambios, fallos y soluciones',async()=>{
+  const worker=await loadWorker('ep2');
+  const response=await worker.fetch(new Request('https://cobria.test/comenzar/desde-cero'),env,ctx);
+  assert.equal(response.status,200);const html=await response.text();
+  for(let number=1;number<=10;number++)assert.ok(html.includes(`id="unidad-${String(number).padStart(2,'0')}"`));
+  assert.equal((html.match(/<summary>Ver la solución razonada<\/summary>/g)||[]).length,10);
+  assert.equal((html.match(/<h3>Provocar y reparar un fallo<\/h3>/g)||[]).length,10);
+  for(const text of ['taller-inicial/09-error.mjs','OBS_QUANTITY_INVALID','IDEMPOTENCY_CONFLICT','sesión confiable','node --test --test-reporter=tap'])assert.ok(html.includes(text),text);
+  const start=await worker.fetch(new Request('https://cobria.test/comenzar'),env,ctx);
+  assert.match(await start.text(),/href="\/comenzar\/desde-cero"/);
+});
+
+test('PC7 glosario compartido y fuentes sin descarga durante la construcción',async()=>{
+  const worker=await loadWorker('pc7');
+  const response=await worker.fetch(new Request('http://localhost/mapa',{headers:{accept:'text/html'}}),env,ctx);
+  assert.equal(response.status,200);const html=(await response.text()).replace(/<!--[\s\S]*?-->/g,'');
+  const glossary=JSON.parse(await read('../../editorial/glossary.json'));
+  for(const [term,definition] of glossary){assert.ok(html.includes(term));assert.ok(html.includes(definition));}
+  assert.doesNotMatch(await read('../app/layout.tsx'),/next\/font\/google/);
+});
+
+test('PC6 las 85 lecciones publican su ejercicio y solución propios',async()=>{
+  const worker=await loadWorker('pc6');
+  const curriculum=JSON.parse(await read('../../editorial/curriculum.json'));
+  for(const course of curriculum.modules)for(const [i,lesson] of course.lessons.entries()){
+    const response=await worker.fetch(new Request(`http://localhost/aprender/${course.key}/${i+1}`,{headers:{accept:'text/html'}}),env,ctx);
+    assert.equal(response.status,200);
+    const html=(await response.text()).replace(/<!--[\s\S]*?-->/g,'');
+    for(const text of ['Ahora inténtelo','Ver solución explicada','Revise su entrega',lesson.practice.exercise,lesson.practice.solution])assert.ok(html.includes(text),`${course.key}/${i+1}: ${text}`);
+    const decoded=html.replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+    for(const value of [lesson.title,lesson.situation,lesson.simple,lesson.example,lesson.mistake,lesson.evidence,lesson.code,...lesson.steps,lesson.practice.recovery])assert.ok(decoded.includes(value),`${course.key}/${i+1}: ${value}`);
+  }
+});
+
+test('PC1 distingue candidatas y propuestas de efectos persistidos en las fichas',async()=>{
+  const worker=await loadWorker('pc1');
+  for(const [slug,expected] of [
+    ['reconstruccion-total','equivalenciaVerificada'],
+    ['publicacion-por-version','activaPropuesta'],
+    ['cola-de-salida-transaccional','planCommit'],
+    ['retiro-de-proyeccion','retiro-propuesto']
+  ]){
+    const response=await worker.fetch(new Request(`http://localhost/patrones/${slug}`,{headers:{accept:'text/html'}}),env,ctx);
+    assert.equal(response.status,200);
+    const html=await response.text();
+    assert.ok(html.includes(expected),slug);
+    assert.ok(html.includes('regresiones PC1'),slug);
+    assert.ok(!html.includes('61 pruebas aprobadas'),slug);
+  }
+});
 
 test('C10 recorrido, repaso y tipo de fragmento son visibles en el manual y las lecciones',async()=>{
   const worker=await loadWorker('c10-reader');
@@ -95,9 +238,10 @@ test("C1 muestra directorio, comando, resultado y práctica en módulo y lecció
   }
 });
 
-test("la publicación conserva un sitio, 24 rutas editoriales, 85 lecciones y 30 fichas", async () => {
+test("la publicación conserva un sitio, 25 rutas editoriales, 85 lecciones y 30 fichas", async () => {
   const [sitemap,pattern,robots,archive]=await Promise.all([read("../public/sitemap.xml"),read("../public/patrones/objeto-canonico/index.html"),read("../public/robots.txt"),read("../public/archivo/index.html")]);
-  assert.equal((sitemap.match(/<url>/g)||[]).length,139);
+  assert.equal((sitemap.match(/<url>/g)||[]).length,141);
+  assert.match(sitemap,/\/comenzar\/desde-cero<\/loc>/);
   for(const route of ["comenzar","arquitectura","codigo","documentacion"]) assert.match(sitemap,new RegExp(`/${route}</loc>`));
   for(const obsolete of ["core-1-1","core-1-2","caso","rutas","errores","decidir","archivo","engineering"]) assert.doesNotMatch(sitemap,new RegExp(`/${obsolete}`));
   assert.match(sitemap,/\/aprender\/inicio\/1<\/loc>/);
@@ -110,6 +254,43 @@ test("cada descarga publicada coincide con el manifiesto SHA-256", async () => {
   const [manifest,canonical]=await Promise.all([read("../public/downloads/manifest.json"),read("../public/cobria-canonical.json")].map(async value=>JSON.parse(await value)));
   assert.equal(manifest.items.length,6); assert.equal(manifest.version,canonical.identity.ecosystemVersion); assert.equal(manifest.publicationDate,canonical.release.candidateDate);
   for(const item of manifest.items){const data=await readFile(new URL(`../public${item.href}`,import.meta.url));assert.equal(data.length,item.bytes);assert.equal(createHash("sha256").update(data).digest("hex"),item.sha256);assert.match(item.source,/^output\/pdf\//)}
+});
+
+test('EP1 el Worker sirve manifiesto y PDF con huellas, tipo y seguridad',async()=>{
+  const worker=await loadWorker('ep1-assets');
+  const response=await worker.fetch(new Request('https://cobria.test/downloads/manifest.json'),env,ctx);
+  assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/application\/json/);
+  assert.equal(response.headers.get('cache-control'),'public, max-age=0, must-revalidate');
+  const manifest=await response.json();
+  for(const doc of manifest.items){
+    const result=await worker.fetch(new Request('https://cobria.test'+doc.href),env,ctx);
+    assert.equal(result.status,200);assert.match(result.headers.get('content-type'),/application\/pdf/);
+    for(const header of securityHeaders)assert.ok(result.headers.has(header));
+    const bytes=Buffer.from(await result.arrayBuffer());assert.equal(bytes.length,doc.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),doc.sha256);
+  }
+  const redirect=await worker.fetch(new Request('https://cobria.test/downloads/COBRIA-tesis.pdf'),env,ctx);
+  assert.equal(redirect.status,308);assert.equal(new URL(redirect.headers.get('location')).pathname,'/downloads/COBRIA-documento-maestro.pdf');
+  const missing=await worker.fetch(new Request('https://cobria.test/downloads/no-existe.pdf'),env,ctx);
+  assert.equal(missing.status,404);assert.ok(missing.headers.has('x-content-type-options'));
+});
+
+test('EP1 un index heredado en ASSETS no sustituye la portada de la aplicación',async()=>{
+  const worker=await loadWorker('ep1-shadow');
+  const hostile={ASSETS:{fetch:async()=>new Response('<h1>PORTADA-HEREDADA</h1>',{headers:{'content-type':'text/html'}})}};
+  const response=await worker.fetch(new Request('https://cobria.test/'),hostile,ctx);
+  const html=await response.text();assert.equal(response.status,200);
+  assert.doesNotMatch(html,/PORTADA-HEREDADA/);assert.match(html,/Diecisiete partes/);
+  assert.equal(response.headers.get('cache-control'),'no-cache');
+});
+
+test('EP1 la configuración construida exige Worker antes de ASSETS',async()=>{
+  const config=JSON.parse(await read('../dist/server/wrangler.json'));
+  assert.equal(config.assets.binding,'ASSETS');
+  assert.equal(config.assets.run_worker_first,true);
+  assert.equal(config.assets.html_handling,'none');
+  assert.equal(config.assets.not_found_handling,'none');
+  await access(new URL('../dist/server/'+config.main,import.meta.url));
 });
 
 test("la aplicación renderizada conserva identidad, navegación y estado candidato", async () => {
@@ -206,13 +387,14 @@ test('C2 muestra el diccionario y cinco prácticas verificables sin atribuir int
 
 test('C3 muestra el mapa de responsabilidades y diez prácticas del mismo caso',async()=>{
   const worker=await loadWorker('c3-layers');
+  const architecture=JSON.parse(await read('../../replication/examples/ecosistema-app/data/arquitectura.json'));
   for(const courseKey of ['arquitectura','capas']){
     const overview=await worker.fetch(new Request(`https://cobria.test/${courseKey}`,{headers:{accept:'text/html'}}),env,ctx);
     assert.equal(overview.status,200);
     const html=await overview.text();
     const visibleText=html.replace(/<!--[\s\S]*?-->/g,'');
     for(const text of ['El recorrido y sus responsabilidades','Cinco responsabilidades, no cinco servidores',
-      '27 archivos','no hay garantía de exactamente una vez','capas-c3.test.mjs'])assert.ok(visibleText.includes(text),`${courseKey}: ${text}`);
+      `${architecture.files.length} archivos`,'no hay garantía de exactamente una vez','capas-c3.test.mjs'])assert.ok(visibleText.includes(text),`${courseKey}: ${text}`);
     for(let number=1;number<=5;number++){
       const response=await worker.fetch(new Request(`https://cobria.test/aprender/${courseKey}/${number}`,{headers:{accept:'text/html'}}),env,ctx);
       assert.equal(response.status,200);const lesson=await response.text();

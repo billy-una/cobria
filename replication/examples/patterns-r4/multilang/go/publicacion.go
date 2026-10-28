@@ -2,11 +2,12 @@ package publicacionversionada
 
 import "errors"
 
-// Resultado conserva la versión anterior para permitir una reversión explícita.
+// Resultado propone un cambio; no realiza persistencia ni un intercambio atómico.
 type Resultado struct {
-	Activa   string
-	Anterior string
-	Rollback string
+	ActivaPropuesta   string
+	Anterior          string
+	RollbackPropuesto string
+	Persistida        bool
 }
 
 func Publicar(activa, candidata string, verificada bool) (Resultado, error) {
@@ -16,5 +17,5 @@ func Publicar(activa, candidata string, verificada bool) (Resultado, error) {
 	if activa == "" || candidata == "" || activa == candidata {
 		return Resultado{}, errors.New("las versiones deben ser distintas y explícitas")
 	}
-	return Resultado{Activa: candidata, Anterior: activa, Rollback: activa}, nil
+	return Resultado{ActivaPropuesta: candidata, Anterior: activa, RollbackPropuesto: activa, Persistida: false}, nil
 }

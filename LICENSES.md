@@ -23,6 +23,11 @@ versión de COBRIA y la huella del artefacto utilizado.
 
 ## Exclusiones y terceros
 
+Las fuentes locales Inter y Roboto Mono conservan SIL Open Font License 1.1,
+con sus avisos íntegros en `libro-cobria/fonts/` y `sitio/public/fonts/`.
+`editorial/fonts.json` registra revisión de origen y huellas de cada archivo.
+No se les atribuye la licencia Apache ni la licencia de los textos de COBRIA.
+
 Estas licencias no transfieren derechos sobre marcas, datos personales, código, fuentes,
 fotografías, ilustraciones u otros recursos de terceros. Cada dependencia conserva su
 propia licencia. Un recurso sin procedencia o licencia comprobable no forma parte de una

@@ -29,7 +29,7 @@
         "criterio": "Validar una sola colección antes de añadir repositorios.",
         "limite": "El objeto congelado no demuestra autoridad distribuida."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Un único expediente conserva identidad y reglas; los mapas son derivados.",
       "resumen": "Definir una representación autoritativa mínima y estable para la identidad y las reglas de una entidad.",
       "problema": "Cuando varias pantallas, índices o integraciones escriben su propia versión de un hecho, ninguna copia puede explicar cuál manda. Una corrección se convierte en una reconciliación manual.",
       "contexto": "Úselo cuando hay reglas, múltiples consumidores o copias optimizadas. Evítelo como capa ceremonial en un CRUD pequeño. Empiece inventariando qué escritura posee autoridad y elimine rutas paralelas.",
@@ -79,7 +79,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function objetoCanonico(entrada: Entrada): Resultado {\n  const id = texto(entrada, \"id\");\n  const ambito = texto(entrada, \"ambito\");\n  const revision = numero(entrada, \"revision\");\n  exigir(Number.isInteger(revision) && revision > 0, \"REVISION_INVALID\", \"La revisión debe ser positiva\");\n  return Object.freeze({ id, ambito, revision, especie: texto(entrada, \"especie\"), autoridad: \"canonica\" });\n}"
+        "TypeScript": "export function objetoCanonico(entrada: Entrada): Resultado {\n  const id = texto(entrada, \"id\");\n  const ambito = texto(entrada, \"ambito\");\n  const revision = numero(entrada, \"revision\");\n  exigir(Number.isSafeInteger(revision) && revision > 0, \"REVISION_INVALID\", \"La revisión debe ser positiva y segura\");\n  return Object.freeze({ id, ambito, revision, especie: texto(entrada, \"especie\"), autoridad: \"canonica\" });\n}"
       },
       "lenguajesVerificados": [
         {
@@ -150,7 +150,7 @@
         "criterio": "Guardar un único tiempo cuando la pregunta no requiere dos.",
         "limite": "El orden temporal del ejemplo no demuestra relojes sincronizados."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La observación conserva tiempo observado, recibido y procedencia del sensor.",
       "resumen": "Separar cuándo un hecho fue válido de cuándo el sistema lo conoció o registró.",
       "problema": "Un único campo de fecha no permite reconstruir qué se sabía en un momento ni corregir eventos tardíos sin reescribir historia.",
       "contexto": "Úselo para eventos, tarifas, estados, auditoría y entrenamiento temporal. Puede omitirse cuando el tiempo carece de significado de dominio. Defina primero las preguntas temporales que deben responderse.",
@@ -197,7 +197,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function datoFechado(entrada: Entrada): Resultado {\n  const observadoEn = Date.parse(texto(entrada, \"observadoEn\"));\n  const conocidoEn = Date.parse(texto(entrada, \"conocidoEn\"));\n  exigir(Number.isFinite(observadoEn) && Number.isFinite(conocidoEn), \"TIME_INVALID\", \"Los tiempos deben ser ISO-8601\");\n  exigir(observadoEn <= conocidoEn, \"TIME_ORDER_INVALID\", \"No puede conocerse antes de observarse\");\n  return { observadoEn: new Date(observadoEn).toISOString(), conocidoEn: new Date(conocidoEn).toISOString(), procedencia: texto(entrada, \"procedencia\") };\n}"
+        "TypeScript": "export function datoFechado(entrada: Entrada): Resultado {\n  const observadoEn = fechaIso(texto(entrada, \"observadoEn\"));\n  const conocidoEn = fechaIso(texto(entrada, \"conocidoEn\"));\n  exigir(Number.isFinite(observadoEn) && Number.isFinite(conocidoEn), \"TIME_INVALID\", \"Los tiempos deben ser ISO-8601\");\n  exigir(observadoEn <= conocidoEn, \"TIME_ORDER_INVALID\", \"No puede conocerse antes de observarse\");\n  return { observadoEn: new Date(observadoEn).toISOString(), conocidoEn: new Date(conocidoEn).toISOString(), procedencia: texto(entrada, \"procedencia\") };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -267,7 +267,7 @@
         "criterio": "Elegir la partición tras verificar todas las rutas de acceso.",
         "limite": "Comparar ámbitos no autentica al solicitante."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. El repositorio rechaza cualquier lectura que no declare primero la reserva.",
       "resumen": "Encapsular persistencia y hacer obligatorio el límite organizacional en cada operación.",
       "problema": "Un filtro de organización añadido al final puede olvidarse. Cachés, consultas auxiliares o tareas administrativas terminan mezclando datos.",
       "contexto": "Úselo en sistemas multiinquilino o con fronteras de privacidad. No confíe únicamente en convenciones. Migre primero lecturas, luego escrituras y finalmente tareas de fondo.",
@@ -318,7 +318,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function repositorioConAmbito(entrada: Entrada): Resultado {\n  const ambitoSolicitado = texto(entrada, \"ambitoSolicitado\");\n  const documento = entrada.documento as Entrada | undefined;\n  exigir(documento && documento.ambito === ambitoSolicitado, \"SCOPE_DENIED\", \"El documento no pertenece al ámbito autorizado\");\n  return { documento: { ...documento }, acceso: \"permitido\" };\n}",
+        "TypeScript": "export function repositorioConAmbito(entrada: Entrada): Resultado {\n  const ambitoSolicitado = texto(entrada, \"ambitoSolicitado\");\n  const documento = entrada.documento as Entrada | undefined;\n  exigir(documento && tiene(documento, 'ambito') && documento.ambito === ambitoSolicitado, \"SCOPE_DENIED\", \"El documento no pertenece al ámbito autorizado\");\n  return { documento: { ...documento }, acceso: \"permitido\" };\n}",
         "Python": "\"\"\"Patrón 03: el ámbito se valida antes de entregar un documento.\"\"\"\n\n\nclass AmbitoDenegado(ValueError):\n    pass\n\n\nclass RepositorioObservaciones:\n    def __init__(self, documentos):\n        self._documentos = {documento[\"id\"]: dict(documento) for documento in documentos}\n\n    def buscar(self, observacion_id, ambito_solicitado):\n        if not ambito_solicitado:\n            raise AmbitoDenegado(\"El ámbito es obligatorio\")\n        documento = self._documentos.get(observacion_id)\n        if documento is None or documento[\"ambito\"] != ambito_solicitado:\n            raise AmbitoDenegado(\"El documento no pertenece al ámbito autorizado\")\n        return dict(documento)"
       },
       "lenguajesVerificados": [
@@ -395,7 +395,7 @@
         "criterio": "Usarla si no se necesita interpretar ediciones anteriores.",
         "limite": "Resolver una edición no prueba su conservación histórica."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Cada observación se interpreta con la edición del catálogo que estaba vigente.",
       "resumen": "Gobernar vocabularios de dominio sin incrustar significados cambiantes en código o datos derivados.",
       "problema": "Un código como “A” cambia de significado, desaparece o llega desde una versión antigua; las proyecciones mezclan interpretaciones.",
       "contexto": "Úselo cuando categorías afectan reglas, analítica o interoperabilidad. Evite convertir toda constante local en catálogo remoto. Defina cuarentena o migración para desconocidos.",
@@ -451,7 +451,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function catalogoVersionado(entrada: Entrada): Resultado {\n  const clave = texto(entrada, \"clave\");\n  const version = texto(entrada, \"version\");\n  const catalogos = entrada.catalogos as Record<string, Record<string, string>> | undefined;\n  const significado = catalogos?.[version]?.[clave];\n  exigir(significado, \"CATALOG_VALUE_UNKNOWN\", \"La clave no existe en la versión solicitada\");\n  return { clave, version, significado };\n}"
+        "TypeScript": "export function catalogoVersionado(entrada: Entrada): Resultado {\n  const clave = texto(entrada, \"clave\");\n  const version = texto(entrada, \"version\");\n  const catalogos = entrada.catalogos as Record<string, Record<string, string>> | undefined;\n  const edicion = catalogos && tiene(catalogos, version) ? catalogos[version] : undefined;\n  const significado = edicion && tiene(edicion, clave) ? edicion[clave] : undefined;\n  exigir(typeof significado === 'string' && significado.trim(), \"CATALOG_VALUE_UNKNOWN\", \"La clave no existe en la versión solicitada\");\n  return { clave, version, significado };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -524,7 +524,7 @@
         "criterio": "Preferirla mientras cumpla latencia y frescura medidas.",
         "limite": "El conteo local no demuestra actualización automática."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Una vista reconstruible entrega conteos diarios sin reemplazar las observaciones.",
       "resumen": "Mantener una representación derivada diseñada para una consulta concreta sin crear una nueva autoridad.",
       "problema": "El modelo de escritura contiene más campos, relaciones o particiones de las que una consulta necesita. Leerlo directamente consume tiempo y bytes.",
       "contexto": "Úsela después de medir una consulta y comparar un índice nativo. Evítela cuando la fuente ya responde dentro del objetivo o la frescura estricta no puede sostenerse.",
@@ -590,7 +590,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function proyeccionLectura(entrada: Entrada): Resultado {\n  const ambito = texto(entrada, \"ambito\");\n  const observaciones = lista(entrada, \"observaciones\") as Entrada[];\n  const conteos: Record<string, number> = {};\n  for (const item of observaciones.filter((item) => item.ambito === ambito)) {\n    const especie = texto(item, \"especie\");\n    conteos[especie] = (conteos[especie] ?? 0) + numero(item, \"cantidad\");\n  }\n  exigir(Object.keys(conteos).length > 0, \"PROJECTION_EMPTY\", \"No hay fuentes autorizadas para proyectar\");\n  return { ambito, conteos, autoridadEscritura: false };\n}"
+        "TypeScript": "export function proyeccionLectura(entrada: Entrada): Resultado {\n  const ambito = texto(entrada, \"ambito\");\n  const observaciones = lista(entrada, \"observaciones\") as Entrada[];\n  const conteos = new Map<string, number>();\n  for (const item of observaciones.filter((item) => tiene(item, 'ambito') && item.ambito === ambito)) {\n    const especie = texto(item, \"especie\");\n    const cantidad = numero(item, 'cantidad');\n    exigir(Number.isSafeInteger(cantidad) && cantidad > 0, 'QUANTITY_INVALID', 'La cantidad debe ser un entero positivo seguro');\n    const total = (conteos.get(especie) ?? 0) + cantidad;\n    exigir(Number.isSafeInteger(total), 'QUANTITY_INVALID', 'El total excede el entero seguro');\n    conteos.set(especie, total);\n  }\n  exigir(conteos.size > 0, \"PROJECTION_EMPTY\", \"No hay fuentes autorizadas para proyectar\");\n  return { ambito, conteos: Object.fromEntries(conteos), autoridadEscritura: false };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -664,7 +664,7 @@
         "criterio": "Usarla si cubre la consulta sin mantener otra copia.",
         "limite": "Cubrir campos no sustituye autorización de campos sensibles."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La proyección contiene exactamente los campos que necesita la ronda de campo.",
       "resumen": "Responder una consulta utilizando una representación estrecha que contiene exactamente filtros, orden y salida.",
       "problema": "Un índice encuentra filas, pero la consulta todavía debe visitar documentos o tablas anchas para completar la respuesta.",
       "contexto": "Úsela cuando la recuperación de filas anchas domina el costo. Evítela si duplica datos sensibles o cambia con demasiada frecuencia. Compare siempre contra B1.",
@@ -723,7 +723,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function proyeccionCobertura(entrada: Entrada): Resultado {\n  const documento = entrada.documento as Entrada | undefined;\n  const campos = lista(entrada, \"campos\") as string[];\n  exigir(documento, \"DOCUMENT_REQUIRED\", \"Falta el documento fuente\");\n  const salida = Object.fromEntries(campos.filter((campo) => campo in documento).map((campo) => [campo, documento[campo]]));\n  exigir(Object.keys(salida).length === campos.length, \"FIELD_NOT_COVERED\", \"La fuente no cubre todos los campos\");\n  return { ...salida, autoridadEscritura: false };\n}"
+        "TypeScript": "export function proyeccionCobertura(entrada: Entrada): Resultado {\n  const documento = entrada.documento as Entrada | undefined;\n  const campos = lista(entrada, \"campos\") as string[];\n  exigir(documento, \"DOCUMENT_REQUIRED\", \"Falta el documento fuente\");\n  const salida = Object.fromEntries(campos.filter((campo) => typeof campo === 'string' && tiene(documento, campo)).map((campo) => [campo, documento[campo]]));\n  exigir(Object.keys(salida).length === campos.length, \"FIELD_NOT_COVERED\", \"La fuente no cubre todos los campos\");\n  return { ...salida, autoridadEscritura: false };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -796,7 +796,7 @@
         "criterio": "Elegirla si existe un historial completo y verificable.",
         "limite": "Sumar fuentes no verifica un corte consistente ni equivalencia general."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Calcula una candidata; todavía no comprueba equivalencia ni un corte consistente.",
       "resumen": "Regenerar completamente una proyección desde fuentes y versiones declaradas.",
       "problema": "Sin una reconstrucción probada, la pérdida o corrupción obliga a reparar manualmente una copia que ya no es realmente descartable.",
       "contexto": "Impleméntela antes de optimizar la incremental. Ejecútela periódicamente y después de cambios de esquema. No publique una tabla parcialmente llena.",
@@ -821,7 +821,7 @@
         "problemaIngenuo": "Sin una reconstrucción probada, la pérdida o corrupción obliga a reparar manualmente una copia que ya no es realmente descartable.",
         "solucion": "Se construye una versión candidata, se verifica conteo y contenido, y solo después se publica. La versión activa permanece visible durante el proceso.",
         "contrato": "candidata = reconstruir(canónicos); verificar(candidata); publicar()",
-        "resultado": "Se construye una versión candidata completa, se verifica y luego se publica.",
+        "resultado": "Calcula una candidata; todavía no comprueba equivalencia ni un corte consistente.",
         "costo": "Mida duración, exactitud, pico de almacenamiento y tiempo de cambio. Se relaciona con Publicación por versión y Reparación verificable.",
         "pruebaPositiva": {
           "entrada": {
@@ -836,7 +836,8 @@
             "version": "v3"
           },
           "esperado": {
-            "estado": "verificada",
+            "estado": "candidata-calculada",
+            "equivalenciaVerificada": false,
             "total": 5,
             "fuentes": 2
           }
@@ -857,7 +858,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function reconstruccionTotal(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\") as Entrada[];\n  const version = texto(entrada, \"version\");\n  const total = fuentes.reduce((suma, item) => suma + numero(item, \"cantidad\"), 0);\n  exigir(total >= 0, \"REBUILD_INVALID\", \"La candidata no supera equivalencia\");\n  return { estado: \"verificada\", version, total, fuentes: fuentes.length };\n}"
+        "TypeScript": "export function reconstruccionTotal(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\") as Entrada[];\n  const version = texto(entrada, \"version\");\n  const cantidades = fuentes.map(item => numero(item, 'cantidad'));\n  exigir(cantidades.every(n => Number.isSafeInteger(n) && n > 0), 'REBUILD_INVALID', 'Cantidades positivas y seguras requeridas');\n  const total = cantidades.reduce((suma, cantidad) => suma + cantidad, 0);\n  exigir(Number.isSafeInteger(total), 'REBUILD_INVALID', 'El total excede el entero seguro');\n  return { estado: 'candidata-calculada', equivalenciaVerificada: false, version, total, fuentes: fuentes.length };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -932,7 +933,7 @@
         "criterio": "Preferirla si faltan cambios o el cursor no es confiable.",
         "limite": "Un cursor numérico no demuestra entrega completa ni tolerancia a fallos."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Solo se procesa el cambio nuevo y se conserva un cursor verificable.",
       "resumen": "Actualizar solo la fracción modificada manteniendo equivalencia con una reconstrucción total.",
       "problema": "Rehacer todo el conjunto por un cambio pequeño desperdicia recursos y amplía la ventana de obsolescencia.",
       "contexto": "Úsela cuando Δ N≪ N y descubrir cambios cuesta menos que reconstruir. Evítela si no existe registro confiable o si la transformación depende globalmente de todos los registros.",
@@ -1068,7 +1069,7 @@
         "criterio": "Mantenerla si no hace falta publicar versiones derivadas.",
         "limite": "Cambiar un valor en memoria no demuestra publicación atómica del motor."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Propone la versión siguiente y la reversión; no cambia la versión persistida.",
       "resumen": "Evitar que consumidores observen una proyección incompleta durante construcción o migración.",
       "problema": "Vaciar y llenar la representación activa expone faltantes, mezclas de esquema o resultados transitorios.",
       "contexto": "Úsela para reconstrucciones largas o cambios incompatibles. Puede simplificarse si el motor ofrece actualización atómica equivalente. Nunca elimine la versión anterior antes de verificar.",
@@ -1093,7 +1094,7 @@
         "problemaIngenuo": "Vaciar y llenar la representación activa expone faltantes, mezclas de esquema o resultados transitorios.",
         "solucion": "Se construye una versión candidata aislada, se valida y se cambia un puntero o alias de forma atómica. La anterior se conserva durante una ventana reversible.",
         "contrato": "construir(vNueva); verificar(); cambiarAlias(); conservar(vAnterior)",
-        "resultado": "La versión candidata se activa mediante un único cambio de referencia.",
+        "resultado": "Propone la versión siguiente y la reversión; no cambia la versión persistida.",
         "costo": "Mida pérdida visible, duración del cambio y almacenamiento máximo. Se relaciona con Reconstrucción total y Migración compatible.",
         "pruebaPositiva": {
           "entrada": {
@@ -1102,8 +1103,9 @@
             "verificada": true
           },
           "esperado": {
-            "activa": "cobertura-v7",
-            "anterior": "cobertura-v6"
+            "activaPropuesta": "cobertura-v7",
+            "anterior": "cobertura-v6",
+            "persistida": false
           }
         },
         "pruebaNegativa": {
@@ -1116,8 +1118,8 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function publicacionPorVersion(entrada: Entrada): Resultado {\n  const activa = texto(entrada, \"activa\");\n  const candidata = texto(entrada, \"candidata\");\n  exigir(entrada.verificada === true, \"CANDIDATE_NOT_VERIFIED\", \"Solo una candidata verificada puede publicarse\");\n  exigir(activa !== candidata, \"VERSION_ALREADY_ACTIVE\", \"La candidata ya está activa\");\n  return { activa: candidata, anterior: activa, rollback: activa };\n}",
-        "Go": "package publicacionversionada\n\nimport \"errors\"\n\n// Resultado conserva la versión anterior para permitir una reversión explícita.\ntype Resultado struct {\n\tActiva   string\n\tAnterior string\n\tRollback string\n}\n\nfunc Publicar(activa, candidata string, verificada bool) (Resultado, error) {\n\tif !verificada {\n\t\treturn Resultado{}, errors.New(\"la candidata no fue verificada\")\n\t}\n\tif activa == \"\" || candidata == \"\" || activa == candidata {\n\t\treturn Resultado{}, errors.New(\"las versiones deben ser distintas y explícitas\")\n\t}\n\treturn Resultado{Activa: candidata, Anterior: activa, Rollback: activa}, nil\n}"
+        "TypeScript": "export function publicacionPorVersion(entrada: Entrada): Resultado {\n  const activa = texto(entrada, \"activa\");\n  const candidata = texto(entrada, \"candidata\");\n  exigir(entrada.verificada === true, \"CANDIDATE_NOT_VERIFIED\", \"Solo una candidata verificada puede publicarse\");\n  exigir(activa !== candidata, \"VERSION_ALREADY_ACTIVE\", \"La candidata ya está activa\");\n  // Es una propuesta en memoria; el llamador todavía debe persistirla atómicamente.\n  return { activaPropuesta: candidata, anterior: activa, rollbackPropuesto: activa, persistida: false };\n}",
+        "Go": "package publicacionversionada\n\nimport \"errors\"\n\n// Resultado propone un cambio; no realiza persistencia ni un intercambio atómico.\ntype Resultado struct {\n\tActivaPropuesta   string\n\tAnterior          string\n\tRollbackPropuesto string\n\tPersistida        bool\n}\n\nfunc Publicar(activa, candidata string, verificada bool) (Resultado, error) {\n\tif !verificada {\n\t\treturn Resultado{}, errors.New(\"la candidata no fue verificada\")\n\t}\n\tif activa == \"\" || candidata == \"\" || activa == candidata {\n\t\treturn Resultado{}, errors.New(\"las versiones deben ser distintas y explícitas\")\n\t}\n\treturn Resultado{ActivaPropuesta: candidata, Anterior: activa, RollbackPropuesto: activa, Persistida: false}, nil\n}"
       },
       "lenguajesVerificados": [
         {
@@ -1191,7 +1193,7 @@
         "criterio": "Comparar sus garantías ante duplicados y conflictos.",
         "limite": "El mapa local no garantiza exactamente un efecto concurrente."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La clave del evento permite repetir la operación sin duplicar efectos.",
       "resumen": "Garantizar que repetir la misma entrega no multiplique efectos.",
       "problema": "Las redes reintentan y las colas pueden entregar más de una vez. Una operación no protegida duplica reservas, saldos o filas derivadas.",
       "contexto": "Úselo en eventos, reintentos e importaciones. No confunda idempotencia con ignorar errores. Defina cuánto tiempo se conservan identificadores.",
@@ -1245,8 +1247,8 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function procesamientoIdempotente(entrada: Entrada): Resultado {\n  const eventoId = texto(entrada, \"eventoId\");\n  const procesados = entrada.procesados as Record<string, string> | undefined;\n  exigir(procesados, \"IDEMPOTENCY_STORE_REQUIRED\", \"Falta el registro idempotente\");\n  const huella = JSON.stringify(entrada.payload);\n  exigir(!procesados[eventoId] || procesados[eventoId] === huella, \"IDEMPOTENCY_CONFLICT\", \"La clave ya protege otra entrada\");\n  const repetido = procesados[eventoId] === huella;\n  procesados[eventoId] = huella;\n  return { eventoId, aplicado: !repetido, repetido };\n}",
-        "Java": "public final class ProcesamientoIdempotente {\n    public record Resultado(String eventoId, boolean aplicado, boolean repetido) {}\n\n    private final Map<String, String> procesados = new HashMap<>();\n\n    public Resultado procesar(String eventoId, String cargaCanonica) {\n        if (eventoId == null || eventoId.isBlank()) {\n            throw new IllegalArgumentException(\"El evento es obligatorio\");\n        }\n        String huellaAnterior = procesados.get(eventoId);\n        if (huellaAnterior != null && !huellaAnterior.equals(cargaCanonica)) {\n            throw new IllegalStateException(\"La clave ya protege otra carga\");\n        }\n        boolean repetido = huellaAnterior != null;\n        procesados.put(eventoId, cargaCanonica);\n        return new Resultado(eventoId, !repetido, repetido);\n    }"
+        "TypeScript": "export function procesamientoIdempotente(entrada: Entrada): Resultado {\n  const eventoId = texto(entrada, \"eventoId\");\n  const procesados = entrada.procesados as Record<string, string> | undefined;\n  exigir(procesados, \"IDEMPOTENCY_STORE_REQUIRED\", \"Falta el registro idempotente\");\n  let huella;\n  try { huella = JSON.stringify(entrada.payload); }\n  catch { throw new ErrorPatron('PAYLOAD_INVALID', 'El payload no es JSON serializable'); }\n  exigir(typeof huella === 'string', 'PAYLOAD_INVALID', 'Se requiere un payload JSON serializable');\n  const existe = tiene(procesados, eventoId);\n  exigir(!existe || procesados[eventoId] === huella, \"IDEMPOTENCY_CONFLICT\", \"La clave ya protege otra entrada\");\n  const repetido = existe && procesados[eventoId] === huella;\n  Object.defineProperty(procesados, eventoId, {value: huella, enumerable: true, writable: true, configurable: true});\n  return { eventoId, aplicado: !repetido, repetido };\n}",
+        "Java": "public final class ProcesamientoIdempotente {\n    public record Resultado(String eventoId, boolean aplicado, boolean repetido) {}\n\n    private final Map<String, String> procesados = new HashMap<>();\n\n    public Resultado procesar(String eventoId, String cargaCanonica) {\n        if (eventoId == null || eventoId.isBlank() || cargaCanonica == null) {\n            throw new IllegalArgumentException(\"El evento y la carga son obligatorios\");\n        }\n        String huellaAnterior = procesados.get(eventoId);\n        if (huellaAnterior != null && !huellaAnterior.equals(cargaCanonica)) {\n            throw new IllegalStateException(\"La clave ya protege otra carga\");\n        }\n        boolean repetido = huellaAnterior != null;\n        procesados.put(eventoId, cargaCanonica);\n        return new Resultado(eventoId, !repetido, repetido);\n    }"
       },
       "lenguajesVerificados": [
         {
@@ -1328,7 +1330,7 @@
         "criterio": "Usarla para comparar y actualizar en una operación indivisible.",
         "limite": "La comparación local no demuestra exclusión bajo concurrencia."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La escritura falla con conflicto y conserva la revisión más reciente.",
       "resumen": "Impedir que una actualización basada en estado antiguo sobrescriba conocimiento reciente.",
       "problema": "Dos procesos leen la misma revisión y guardan cambios incompatibles; el último oculta al primero.",
       "contexto": "Úselo cuando las colisiones sean posibles y un bloqueo largo resulte caro. Evite reintentar automáticamente reglas no conmutativas.",
@@ -1379,7 +1381,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function revisionObsoletaRechazada(entrada: Entrada): Resultado {\n  const actual = numero(entrada, \"revisionActual\");\n  const esperada = numero(entrada, \"revisionEsperada\");\n  exigir(actual === esperada, \"STALE_REVISION\", \"La revisión esperada ya no es vigente\");\n  return { revision: actual + 1, cambio: entrada.cambio };\n}"
+        "TypeScript": "export function revisionObsoletaRechazada(entrada: Entrada): Resultado {\n  const actual = numero(entrada, \"revisionActual\");\n  const esperada = numero(entrada, \"revisionEsperada\");\n  exigir(Number.isSafeInteger(actual) && actual > 0 && actual < Number.MAX_SAFE_INTEGER && Number.isSafeInteger(esperada) && esperada > 0, 'REVISION_INVALID', 'Revisiones positivas sin desbordamiento');\n  exigir(actual === esperada, \"STALE_REVISION\", \"La revisión esperada ya no es vigente\");\n  return { revision: actual + 1, cambio: entrada.cambio };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -1450,7 +1452,7 @@
         "criterio": "Comprobar que documento y evento se confirman juntos.",
         "limite": "La bandera mismaTransaccion es una precondición simulada, no una transacción."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Prepara documento y evento en memoria; no ejecuta una transacción del motor.",
       "resumen": "Publicar cambios sin perder la relación entre escritura canónica y evento de integración.",
       "problema": "Guardar datos y publicar un mensaje son dos operaciones; una puede tener éxito y la otra fallar.",
       "contexto": "Úsela cuando el almacén no comparte transacción con el corredor. No la convierta en una cola sin retención, observabilidad o reparación.",
@@ -1475,7 +1477,7 @@
         "problemaIngenuo": "Guardar datos y publicar un mensaje son dos operaciones; una puede tener éxito y la otra fallar.",
         "solucion": "La transacción escribe entidad y registro de salida. Un publicador reintentable entrega el mensaje y marca progreso. Los consumidores permanecen idempotentes.",
         "contrato": "enUnaOperación { guardarCanónico(); guardarEventoSalida(); }",
-        "resultado": "Documento y mensaje pendiente nacen juntos; un trabajador publica después.",
+        "resultado": "Prepara documento y evento en memoria; no ejecuta una transacción del motor.",
         "costo": "Mida retraso, reintentos, mensajes atascados y duplicados. Se relaciona con Proyección asíncrona y Punto de control.",
         "pruebaPositiva": {
           "entrada": {
@@ -1484,7 +1486,8 @@
             "mismaTransaccion": true
           },
           "esperado": {
-            "commit": "unico",
+            "planCommit": "unico",
+            "persistido": false,
             "outbox": {
               "eventoId": "alerta-8",
               "estado": "pendiente"
@@ -1501,7 +1504,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function colaSalidaTransaccional(entrada: Entrada): Resultado {\n  const documentoId = texto(entrada, \"documentoId\");\n  const eventoId = texto(entrada, \"eventoId\");\n  exigir(entrada.mismaTransaccion === true, \"OUTBOX_NOT_ATOMIC\", \"Documento y evento deben persistirse juntos\");\n  return { documentoId, outbox: { eventoId, estado: \"pendiente\" }, commit: \"unico\" };\n}"
+        "TypeScript": "export function colaSalidaTransaccional(entrada: Entrada): Resultado {\n  const documentoId = texto(entrada, \"documentoId\");\n  const eventoId = texto(entrada, \"eventoId\");\n  exigir(entrada.mismaTransaccion === true, \"OUTBOX_NOT_ATOMIC\", \"Documento y evento deben persistirse juntos\");\n  return { documentoId, outbox: { eventoId, estado: \"pendiente\" }, planCommit: \"unico\", persistido: false };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -1570,7 +1573,7 @@
         "criterio": "Preferirla si no se puede localizar la divergencia con certeza.",
         "limite": "Comparar identificadores no demuestra igualdad del contenido."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La reparación compara fuente e índice, corrige diferencias y vuelve a medir.",
       "resumen": "Detectar diferencias entre fuente y proyección y recuperar equivalencia sin edición manual opaca.",
       "problema": "Una proyección puede corromperse aunque la actualización habitual parezca correcta. Sin verificador, el defecto se descubre mediante usuarios.",
       "contexto": "Úsela como prueba periódica y procedimiento de incidente. Evite modificar ambos lados para hacer coincidir cifras. La fuente debe estar definida antes de reparar.",
@@ -1629,7 +1632,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function reparacionVerificable(entrada: Entrada): Resultado {\n  const fuente = lista(entrada, \"fuente\").map(String);\n  const indice = lista(entrada, \"indice\").map(String);\n  const faltantes = fuente.filter((id) => !indice.includes(id));\n  exigir(faltantes.length > 0, \"NO_DIFFERENCE\", \"No existe una diferencia que reparar\");\n  return { reparados: faltantes, equivalente: [...new Set([...indice, ...faltantes])].sort().join() === [...fuente].sort().join() };\n}"
+        "TypeScript": "export function reparacionVerificable(entrada: Entrada): Resultado {\n  const fuente = lista(entrada, \"fuente\").map(String);\n  const indice = lista(entrada, \"indice\").map(String);\n  const faltantes = fuente.filter((id) => !indice.includes(id));\n  exigir(faltantes.length > 0, \"NO_DIFFERENCE\", \"No existe una diferencia que reparar\");\n  return { reparados: faltantes, equivalente: JSON.stringify([...new Set([...indice, ...faltantes])].sort()) === JSON.stringify([...new Set(fuente)].sort()) };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -1703,7 +1706,7 @@
         "criterio": "Suficiente cuando no se promete repetición exacta.",
         "limite": "Ordenar referencias no congela sus contenidos ni calcula huellas."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. El manifiesto fija consulta, corte, catálogo, transformación y huellas.",
       "resumen": "Poder regenerar un conjunto analítico con la misma selección, corte, vocabulario y transformación.",
       "problema": "Un archivo exportado sin contexto no explica qué registros faltan, qué versión utilizó ni cómo repetir un resultado.",
       "contexto": "Úselo para minería, entrenamiento, auditoría e informes. No publique datos personales por reproducibilidad; separe metadatos repetibles de contenido restringido.",
@@ -1764,7 +1767,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function conjuntoReproducible(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\").map(String).sort();\n  const corte = texto(entrada, \"corte\");\n  const semilla = numero(entrada, \"semilla\");\n  exigir(Number.isFinite(Date.parse(corte)), \"CUT_INVALID\", \"El corte temporal no es válido\");\n  return { manifiesto: { fuentes, corte, semilla, transformacion: texto(entrada, \"transformacion\") }, autoridadEscritura: false };\n}"
+        "TypeScript": "export function conjuntoReproducible(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\").map(String).sort();\n  const corte = texto(entrada, \"corte\");\n  const semilla = numero(entrada, \"semilla\");\n  try { fechaIso(corte); } catch { throw new ErrorPatron('CUT_INVALID', 'El corte temporal no es válido'); }\n  return { manifiesto: { fuentes, corte, semilla, transformacion: texto(entrada, \"transformacion\") }, autoridadEscritura: false };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -1836,7 +1839,7 @@
         "criterio": "Preferirla si no existe una fórmula que mantener.",
         "limite": "Una fórmula de ejemplo no valida un modelo predictivo."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. El valor viaja con la versión exacta de la fórmula que lo produjo.",
       "resumen": "Definir una variable de modelo como transformación gobernada, no como columna accidental.",
       "problema": "Entrenamiento e inferencia calculan valores similares con código, ventanas o catálogos diferentes.",
       "contexto": "Úsela cuando una variable se comparte o influye en decisiones. Evite crear un almacén complejo para experimentos desechables sin ruta de producción.",
@@ -1953,7 +1956,7 @@
         "criterio": "Preferirla cuando bastan documentos autorizados.",
         "limite": "Filtrar un corpus recibido no demuestra autorización previa de la recuperación."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Filtro, búsqueda y citas conservan el mismo ámbito autorizado.",
       "resumen": "Impedir que búsqueda semántica o recuperación aumentada crucen fronteras de autorización.",
       "problema": "Ordenar primero y filtrar después puede recuperar fragmentos prohibidos, contaminar contexto o revelar existencia.",
       "contexto": "Úsela en buscadores multiinquilino y asistentes. No trate metadatos de autorización como texto opcional. Pruebe consultas negativas e inyección.",
@@ -2021,7 +2024,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function recuperacionLimitada(entrada: Entrada): Resultado {\n  const ambito = texto(entrada, \"ambito\");\n  const corpus = lista(entrada, \"corpus\") as Entrada[];\n  const citas = corpus.filter((item) => item.ambito === ambito).map((item) => ({ id: item.id, revision: item.revision }));\n  exigir(citas.length > 0, \"EVIDENCE_INSUFFICIENT\", \"No existe evidencia autorizada\");\n  return { citas, ambito, autoridadEscritura: false };\n}"
+        "TypeScript": "export function recuperacionLimitada(entrada: Entrada): Resultado {\n  const ambito = texto(entrada, \"ambito\");\n  const corpus = lista(entrada, \"corpus\") as Entrada[];\n  const citas = corpus.filter((item) => tiene(item, 'ambito') && item.ambito === ambito).map((item) => ({ id: texto(item, 'id'), revision: numero(item, 'revision') }));\n  exigir(citas.length > 0, \"EVIDENCE_INSUFFICIENT\", \"No existe evidencia autorizada\");\n  return { citas, ambito, autoridadEscritura: false };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -2095,7 +2098,7 @@
         "criterio": "Preferirlo si no se justifica introducir un agente.",
         "limite": "La aprobación booleana no autentica a la persona aprobadora."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Valida una propuesta con aprobación declarada; no autentica a una persona ni ejecuta la acción.",
       "resumen": "Permitir que un agente ejecute casos de uso sin saltarse autorización, validación o confirmación.",
       "problema": "Un modelo que llama directamente bases o servicios internos convierte una inferencia incierta en efecto real.",
       "contexto": "Úsela solo con límites, registros y capacidad de revocación. Evite autonomía de alto riesgo basada únicamente en una instrucción textual.",
@@ -2120,7 +2123,7 @@
         "problemaIngenuo": "Un modelo que llama directamente bases o servicios internos convierte una inferencia incierta en efecto real.",
         "solucion": "Cada herramienta declara entrada, ámbito, riesgo, idempotencia, permisos, evidencia y confirmación. El agente invoca casos de uso; no escribe proyecciones ni fuentes directamente.",
         "contrato": "herramienta.validar(); exigirCapacidad(); confirmarSiRiesgo(); auditar()",
-        "resultado": "La herramienta valida permiso, muestra evidencia y exige aprobación humana.",
+        "resultado": "Valida una propuesta con aprobación declarada; no autentica a una persona ni ejecuta la acción.",
         "costo": "Mida acciones rechazadas, confirmaciones, efectos duplicados y decisiones sin evidencia. Se relaciona con Contexto autorizado e Idempotencia.",
         "pruebaPositiva": {
           "entrada": {
@@ -2134,7 +2137,8 @@
             "aprobacionHumana": true
           },
           "esperado": {
-            "estado": "aprobada",
+            "estado": "propuesta-validada",
+            "aprobacionDeclarada": true,
             "ejecutadaPorModelo": false
           }
         },
@@ -2153,7 +2157,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function herramientaAgenteGobernada(entrada: Entrada): Resultado {\n  const accion = texto(entrada, \"accion\");\n  exigir(Array.isArray(entrada.capacidades) && entrada.capacidades.includes(`proponer:${accion}`), \"CAPABILITY_DENIED\", \"La herramienta no posee la capacidad\");\n  exigir(entrada.evidencia && entrada.aprobacionHumana === true, \"HUMAN_APPROVAL_REQUIRED\", \"Falta evidencia o aprobación humana\");\n  return { accion, estado: \"aprobada\", ejecutadaPorModelo: false };\n}"
+        "TypeScript": "export function herramientaAgenteGobernada(entrada: Entrada): Resultado {\n  const accion = texto(entrada, \"accion\");\n  exigir(Array.isArray(entrada.capacidades) && entrada.capacidades.includes(`proponer:${accion}`), \"CAPABILITY_DENIED\", \"La herramienta no posee la capacidad\");\n  exigir(entrada.evidencia && entrada.aprobacionHumana === true, \"HUMAN_APPROVAL_REQUIRED\", \"Falta evidencia o aprobación humana\");\n  return { accion, estado: \"propuesta-validada\", aprobacionDeclarada: true, ejecutadaPorModelo: false };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -2227,7 +2231,7 @@
         "criterio": "Suficiente si conserva autoridad y rechaza escrituras derivadas.",
         "limite": "La función no aplica permisos del motor."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. El resumen solo se lee; toda corrección entra por la medición canónica.",
       "resumen": "Decidir cuantitativamente si el ahorro de lectura compensa mantenimiento adicional.",
       "problema": "Las proyecciones suelen adoptarse por intuición y permanecen aun cuando un índice nativo sería suficiente.",
       "contexto": "Mida en el entorno objetivo y por percentil. Si Δ Q≤0 , B1 domina en esa métrica. No generalice el umbral entre motores, escalas o consultas.",
@@ -2349,7 +2353,7 @@
         "criterio": "Compararla con consulta directa y proyección equivalente.",
         "limite": "Los números son entradas sintéticas, no resultados experimentales."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Se prueba primero una clave pequeña antes de mantener otra representación.",
       "resumen": "Exigir una línea base nativa competente antes de añadir una representación derivada.",
       "problema": "Comparar solo contra escaneo exagera el beneficio y oculta una solución más sencilla del motor.",
       "contexto": "Úsela en toda decisión de materialización. Excepciones requieren documentar por qué el motor no puede indexar la consulta.",
@@ -2396,7 +2400,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function indiceAntesQueProyeccion(entrada: Entrada): Resultado {\n  const ahorroIndice = numero(entrada, \"ahorroIndice\");\n  const ahorroProyeccion = numero(entrada, \"ahorroProyeccion\");\n  const costoProyeccion = numero(entrada, \"costoProyeccion\");\n  exigir(ahorroIndice >= 0 && costoProyeccion >= 0, \"MEASUREMENTS_INVALID\", \"Las mediciones no pueden ser negativas\");\n  return { decision: ahorroIndice >= ahorroProyeccion - costoProyeccion ? \"indice\" : \"proyeccion\" };\n}"
+        "TypeScript": "export function indiceAntesQueProyeccion(entrada: Entrada): Resultado {\n  const ahorroIndice = numero(entrada, \"ahorroIndice\");\n  const ahorroProyeccion = numero(entrada, \"ahorroProyeccion\");\n  const costoProyeccion = numero(entrada, \"costoProyeccion\");\n  exigir(ahorroIndice >= 0 && ahorroProyeccion >= 0 && costoProyeccion >= 0, \"MEASUREMENTS_INVALID\", \"Las mediciones no pueden ser negativas\");\n  return { decision: ahorroIndice >= ahorroProyeccion - costoProyeccion ? \"indice\" : \"proyeccion\" };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -2465,7 +2469,7 @@
         "criterio": "Hacerlo si queda un consumidor o no hay reversión segura.",
         "limite": "El contador recibido no descubre consumidores reales."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Propone retirar la copia según entradas declaradas; no borra datos ni descubre consumidores reales.",
       "resumen": "Eliminar representaciones cuyo beneficio ya no compensa costo, riesgo o dependencia.",
       "problema": "Las proyecciones se crean para consultas temporales y permanecen como escrituras, almacenamiento y código sin propietario.",
       "contexto": "Actívelo ante cero uso, duplicación de índice, retraso persistente o ausencia de responsable. No borre antes de demostrar que los consumidores migraron.",
@@ -2490,7 +2494,7 @@
         "problemaIngenuo": "Las proyecciones se crean para consultas temporales y permanecen como escrituras, almacenamiento y código sin propietario.",
         "solucion": "El inventario identifica consumidores, frecuencia, propietario, costo y sustituto. Se detienen escritores, se observa una ventana reversible y luego se retiran datos conforme a política.",
         "contrato": "detenerConsumidores(); retirarProductor(); esperar(); eliminarDerivado()",
-        "resultado": "Se confirma ausencia de consumidores, se conserva la fuente y se retira la copia.",
+        "resultado": "Propone retirar la copia según entradas declaradas; no borra datos ni descubre consumidores reales.",
         "costo": "Mida consultas, costo evitado, dependientes y errores posteriores. Se relaciona con Registro de dependencias y Frontera lectura—escritura.",
         "pruebaPositiva": {
           "entrada": {
@@ -2498,8 +2502,8 @@
             "fuenteDisponible": true
           },
           "esperado": {
-            "estado": "retirada",
-            "reconstruible": true
+            "estado": "retiro-propuesto",
+            "persistido": false
           }
         },
         "pruebaNegativa": {
@@ -2511,7 +2515,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function retiroProyeccion(entrada: Entrada): Resultado {\n  const consumidores = numero(entrada, \"consumidores\");\n  exigir(consumidores === 0, \"PROJECTION_IN_USE\", \"La proyección conserva consumidores\");\n  exigir(entrada.fuenteDisponible === true, \"SOURCE_REQUIRED\", \"La fuente debe conservarse antes del retiro\");\n  return { estado: \"retirada\", reconstruible: true };\n}"
+        "TypeScript": "export function retiroProyeccion(entrada: Entrada): Resultado {\n  const consumidores = numero(entrada, \"consumidores\");\n  exigir(consumidores === 0, \"PROJECTION_IN_USE\", \"La proyección conserva consumidores\");\n  exigir(entrada.fuenteDisponible === true, \"SOURCE_REQUIRED\", \"La fuente debe conservarse antes del retiro\");\n  return { estado: \"retiro-propuesto\", fuenteDeclarada: true, persistido: false };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -2579,7 +2583,7 @@
         "criterio": "Usarlo si permanece estable al mover y renombrar.",
         "limite": "Un ejemplo de cambio de ubicación no prueba unicidad global."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La identidad permanece estable mientras sus atributos pueden cambiar.",
       "resumen": "Mantener una identidad independiente de ubicación, forma y proveedor.",
       "problema": "Claves derivadas de rutas, nombres visibles o posiciones cambian durante una migración y rompen referencias.",
       "contexto": "Úselo cuando un documento sobreviva importaciones, fusiones o cambios de colección. Evite codificar significado mutable en la identidad.",
@@ -2698,7 +2702,7 @@
         "criterio": "Elegirlo si expresa todas las reglas necesarias.",
         "limite": "Validar coordenadas no verifica que la observación sea verdadera."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Valida coordenadas y normaliza texto; la existencia de la especie en catálogo se comprueba aparte.",
       "resumen": "Impedir que formas inválidas entren al núcleo documental.",
       "problema": "Aceptar primero y corregir después dispersa supuestos y convierte cada lector en un validador distinto.",
       "contexto": "Aplíquelo en API, importadores, consumidores y herramientas. Conserve el dato crudo separado cuando sea evidencia legítima.",
@@ -2723,7 +2727,7 @@
         "problemaIngenuo": "Aceptar primero y corregir después dispersa supuestos y convierte cada lector en un validador distinto.",
         "solucion": "La frontera comprueba forma, ámbito, revisión, vocabulario y reglas invariantes; devuelve errores estructurados sin escritura parcial.",
         "contrato": "validar(entrada, contrato, ámbito) o rechazarSinEfectos()",
-        "resultado": "La entrada se normaliza o rechaza antes de crear el documento.",
+        "resultado": "Valida coordenadas y normaliza texto; la existencia de la especie en catálogo se comprueba aparte.",
         "costo": "Mida rechazos por causa, campos desconocidos y escrituras parciales. Se conecta con Contrato versionado y Herramienta de agente gobernada.",
         "pruebaPositiva": {
           "entrada": {
@@ -2816,7 +2820,7 @@
         "criterio": "Preferirlo si conserva significado y lectores existentes.",
         "limite": "La conversión local no demuestra migración de toda una colección."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. El lector selecciona el contrato correcto y migra de forma explícita.",
       "resumen": "Evolucionar documentos sin exigir una migración instantánea de todo el conjunto.",
       "problema": "Cambiar el significado de un campo bajo el mismo nombre produce lectores temporalmente incompatibles.",
       "contexto": "Úselo ante cambios aditivos o incompatibles. Mantenga pruebas de lectura hacia atrás y hacia delante durante la convivencia.",
@@ -2931,7 +2935,7 @@
         "criterio": "Preferirla si proporciona el corte que la lectura necesita.",
         "limite": "Igualar etiquetas de revisión no prueba una instantánea compartida."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Todas las piezas declaran la misma revisión o la lectura se repite.",
       "resumen": "Evitar respuestas formadas por fragmentos de revisiones incompatibles.",
       "problema": "Consultar varias proyecciones puede mezclar estados aunque cada lectura aislada sea correcta.",
       "contexto": "Aplíquelo en vistas compuestas, informes y recuperación aumentada. No prometa coherencia que el motor o las proyecciones no sostienen.",
@@ -3072,7 +3076,7 @@
         "criterio": "Preferirla cuando el atraso permitido es cero.",
         "limite": "La edad depende de relojes y tiempos de origen confiables."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. El consumidor acepta, espera o rechaza según la edad declarada.",
       "resumen": "Hacer explícito cuánto atraso puede tolerar cada lectura.",
       "problema": "Sin un límite declarado, una proyección aparentemente rápida puede entregar información inaceptablemente antigua.",
       "contexto": "Úselo en derivados asíncronos. Defina ventanas por decisión, no una cifra universal para todo el sistema.",
@@ -3120,7 +3124,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function ventanaFrescura(entrada: Entrada): Resultado {\n  const generadoEn = Date.parse(texto(entrada, \"generadoEn\"));\n  const consultadoEn = Date.parse(texto(entrada, \"consultadoEn\"));\n  const maxMin = numero(entrada, \"frescuraMaxMin\");\n  const edadMin = (consultadoEn - generadoEn) / 60_000;\n  exigir(edadMin >= 0 && edadMin <= maxMin, \"FRESHNESS_EXCEEDED\", \"La proyección excedió su ventana de frescura\");\n  return { edadMin, vigente: true };\n}"
+        "TypeScript": "export function ventanaFrescura(entrada: Entrada): Resultado {\n  const generadoEn = fechaIso(texto(entrada, \"generadoEn\"));\n  const consultadoEn = fechaIso(texto(entrada, \"consultadoEn\"));\n  const maxMin = numero(entrada, \"frescuraMaxMin\");\n  const edadMin = (consultadoEn - generadoEn) / 60_000;\n  exigir(edadMin >= 0 && edadMin <= maxMin, \"FRESHNESS_EXCEEDED\", \"La proyección excedió su ventana de frescura\");\n  return { edadMin, vigente: true };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -3189,7 +3193,7 @@
         "criterio": "Suficiente si no se promete reconstrucción verificable.",
         "limite": "Validar formato de huella no comprueba el contenido al que apunta."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La proyección publica receta, entradas, versión, huellas y responsable.",
       "resumen": "Explicar exactamente con qué fuentes y transformación se produjo un derivado.",
       "problema": "Una copia puede parecer correcta y aun mezclar semillas, versiones o cortes distintos.",
       "contexto": "Úselo en índices, conjuntos analíticos y publicaciones. El manifiesto referencia secretos sin copiarlos.",
@@ -3247,7 +3251,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function manifiestoProyeccion(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\").map(String);\n  const huellas = entrada.huellas as Record<string, string> | undefined;\n  exigir(huellas && fuentes.every((fuente) => /^[a-f0-9]{64}$/.test(huellas[fuente] ?? \"\")), \"PROVENANCE_INCOMPLETE\", \"Cada fuente requiere una huella SHA-256\");\n  return { version: texto(entrada, \"version\"), fuentes, huellas, responsable: texto(entrada, \"responsable\") };\n}"
+        "TypeScript": "export function manifiestoProyeccion(entrada: Entrada): Resultado {\n  const fuentes = lista(entrada, \"fuentes\").map(String);\n  const huellas = entrada.huellas as Record<string, string> | undefined;\n  exigir(huellas && fuentes.every((fuente) => tiene(huellas, fuente) && /^[a-f0-9]{64}$/.test(huellas[fuente] ?? \"\")), \"PROVENANCE_INCOMPLETE\", \"Cada fuente requiere una huella SHA-256\");\n  return { version: texto(entrada, \"version\"), fuentes, huellas, responsable: texto(entrada, \"responsable\") };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -3321,7 +3325,7 @@
         "criterio": "Aplicarla según la dependencia real de las observaciones.",
         "limite": "La prueba local detecta entidad compartida, no toda fuga temporal o semántica."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La partición respeta grupos y tiempo antes de calcular características.",
       "resumen": "Separar entrenamiento, validación y prueba sin contaminar tiempo, entidad ni ámbito.",
       "problema": "Una partición aleatoria puede colocar revisiones de la misma entidad a ambos lados y exagerar la calidad del modelo.",
       "contexto": "Úselo en minería de datos y aprendizaje automático. Documente exclusiones y conserve una prueba negativa de contaminación.",
@@ -3460,7 +3464,7 @@
         "criterio": "Preferirla si el umbral no puede calibrarse.",
         "limite": "Una confianza recibida no demuestra calibración ni exactitud."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. El asistente se abstiene, explica qué falta y conserva candidatos.",
       "resumen": "Responder solo cuando la evidencia autorizada sostiene la salida.",
       "problema": "Un sistema generativo puede completar vacíos con lenguaje plausible o citar fragmentos inexistentes.",
       "contexto": "Úselo en asistentes y automatizaciones. La abstención debe ser útil: explique qué falta sin revelar material prohibido.",
@@ -3517,7 +3521,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function abstencionConEvidencia(entrada: Entrada): Resultado {\n  const confianza = numero(entrada, \"confianza\");\n  const minimo = numero(entrada, \"minimo\");\n  const candidatos = lista(entrada, \"candidatos\").map(String);\n  return confianza < minimo\n    ? { estado: \"abstencion\", causa: \"EVIDENCIA_INSUFICIENTE\", candidatos }\n    : { estado: \"respuesta\", especie: candidatos[0], confianza };\n}"
+        "TypeScript": "export function abstencionConEvidencia(entrada: Entrada): Resultado {\n  const confianza = numero(entrada, \"confianza\");\n  const minimo = numero(entrada, \"minimo\");\n  exigir(confianza >= 0 && confianza <= 1 && minimo >= 0 && minimo <= 1, 'CONFIDENCE_INVALID', 'Confianza y mínimo deben estar entre cero y uno');\n  const candidatos = lista(entrada, \"candidatos\").map(String);\n  return confianza < minimo\n    ? { estado: \"abstencion\", causa: \"EVIDENCIA_INSUFICIENTE\", candidatos }\n    : { estado: \"respuesta\", especie: candidatos[0], confianza };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -3592,7 +3596,7 @@
         "criterio": "Preferirlo mientras el beneficio no justifique su costo total.",
         "limite": "El presupuesto usa entradas ilustrativas, no facturación observada."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. La copia solo se aprueba con propietario, beneficio y criterio de retiro.",
       "resumen": "Limitar cuántas copias optimizadas puede sostener responsablemente un sistema.",
       "problema": "Cada proyección mejora una lectura local, pero añade escritura, almacenamiento, monitoreo y carga cognitiva.",
       "contexto": "Úselo al diseñar o revisar proyecciones. Agrupe necesidades compatibles antes de crear otra copia.",
@@ -3640,7 +3644,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function presupuestoDerivados(entrada: Entrada): Resultado {\n  const beneficio = numero(entrada, \"beneficioMensual\");\n  const costo = numero(entrada, \"costoMensual\");\n  const consumidores = numero(entrada, \"consumidores\");\n  exigir(consumidores > 0, \"OWNER_OR_CONSUMER_REQUIRED\", \"Un derivado sin consumidores no se justifica\");\n  return { decision: beneficio > costo ? \"aprobar\" : \"rechazar\", margen: beneficio - costo };\n}"
+        "TypeScript": "export function presupuestoDerivados(entrada: Entrada): Resultado {\n  const beneficio = numero(entrada, \"beneficioMensual\");\n  const costo = numero(entrada, \"costoMensual\");\n  const consumidores = numero(entrada, \"consumidores\");\n  exigir(beneficio >= 0 && costo >= 0 && Number.isSafeInteger(consumidores), 'MEASUREMENTS_INVALID', 'Costos no negativos y consumidores enteros');\n  exigir(consumidores > 0, \"OWNER_OR_CONSUMER_REQUIRED\", \"Un derivado sin consumidores no se justifica\");\n  return { decision: beneficio > costo ? \"aprobar\" : \"rechazar\", margen: beneficio - costo };\n}"
       },
       "lenguajesVerificados": [
         {
@@ -3709,7 +3713,7 @@
         "criterio": "Suficiente cuando no se necesita una narración derivada.",
         "limite": "Ordenar eventos no demuestra integridad criptográfica ni ausencia de omisiones."
       },
-      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0.",
+      "autoridad": "Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. Una línea temporal enlaza eventos, revisiones, política, responsable y resultado.",
       "resumen": "Convertir eventos técnicos en una historia verificable de decisión y cambio.",
       "problema": "Los registros aislados muestran acciones, pero no siempre explican quién autorizó, qué versión se usó y qué consecuencia ocurrió.",
       "contexto": "Úselo en incidentes, decisiones asistidas y revisión regulatoria. Proteja datos sensibles y aplique retención diferenciada.",
@@ -3775,7 +3779,7 @@
         }
       },
       "codigo": {
-        "TypeScript": "export function auditoriaNarrativa(entrada: Entrada): Resultado {\n  const eventos = lista(entrada, \"eventos\") as Entrada[];\n  const ordenados = [...eventos].sort((a, b) => Date.parse(texto(a, \"ocurridoEn\")) - Date.parse(texto(b, \"ocurridoEn\")));\n  exigir(ordenados.every((evento) => evento.revision !== undefined && evento.responsable), \"AUDIT_EVENT_INCOMPLETE\", \"Un evento no explica revisión y responsable\");\n  return { historia: ordenados.map((evento) => `${evento.ocurridoEn}: ${evento.accion}`), completa: true };\n}"
+        "TypeScript": "export function auditoriaNarrativa(entrada: Entrada): Resultado {\n  const eventos = lista(entrada, \"eventos\") as Entrada[];\n  try {\n    for (const evento of eventos) {\n      fechaIso(texto(evento, 'ocurridoEn')); texto(evento, 'responsable'); texto(evento, 'accion');\n      exigir(Number.isSafeInteger(numero(evento, 'revision')) && Number(evento.revision) > 0, 'AUDIT_EVENT_INCOMPLETE', 'Revisión inválida');\n    }\n  } catch { throw new ErrorPatron('AUDIT_EVENT_INCOMPLETE', 'Fecha, revisión, responsable y acción propios requeridos'); }\n  const ordenados = [...eventos].sort((a, b) => Date.parse(texto(a, \"ocurridoEn\")) - Date.parse(texto(b, \"ocurridoEn\")));\n  exigir(ordenados.every((evento) => evento.revision !== undefined && evento.responsable), \"AUDIT_EVENT_INCOMPLETE\", \"Un evento no explica revisión y responsable\");\n  return { historia: ordenados.map((evento) => `${evento.ocurridoEn}: ${evento.accion}`), completa: true };\n}"
       },
       "lenguajesVerificados": [
         {

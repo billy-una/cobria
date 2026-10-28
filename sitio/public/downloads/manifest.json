@@ -15,11 +15,12 @@
       "status": "candidate-non-stable",
       "href": "/downloads/COBRIA-libro-web.pdf",
       "source": "output/pdf/COBRIA-ecosistema-manual-completo.pdf",
-      "bytes": 3288914,
-      "sha256": "54e6dc9b179a54872e6387526ece04eee5fee040167ed8283e3d431263c0a3fd",
-      "sourceBytes": 40505449,
-      "sourceSha256": "549e42fbeb25b40630b35e6fa3ef1f76fd6ba4b81baf0d705f879d5517e664f5",
-      "optimized": true
+      "bytes": 16573408,
+      "sha256": "0fae1c3c185cec8e3a05470a9ecfc0764f57163484f9637c47628d2075a03c19",
+      "sourceBytes": 44110593,
+      "sourceSha256": "e043f404441f4c13a5b83bc4e9b93ddff7c0718587bf7e04cc75bb9aedfcf0d0",
+      "optimized": true,
+      "optimization": "jpeg-rgb-92-sin-remuestreo-texto-y-estructura-conservados"
     },
     {
       "id": "cuaderno",
@@ -30,11 +31,12 @@
       "status": "candidate-non-stable",
       "href": "/downloads/COBRIA-cuaderno.pdf",
       "source": "output/pdf/COBRIA-cuaderno-de-trabajo.pdf",
-      "bytes": 2699821,
-      "sha256": "9635144c1edd37f7b3dbbd15de071714e53f2e6bffd85059a9e210102a4e2b33",
-      "sourceBytes": 2699821,
-      "sourceSha256": "9635144c1edd37f7b3dbbd15de071714e53f2e6bffd85059a9e210102a4e2b33",
-      "optimized": false
+      "bytes": 2782175,
+      "sha256": "04b1ef8cae6bab809fd68205bcf43f80c6785ad3d018d3fe299b501d77808468",
+      "sourceBytes": 2782175,
+      "sourceSha256": "04b1ef8cae6bab809fd68205bcf43f80c6785ad3d018d3fe299b501d77808468",
+      "optimized": false,
+      "optimization": "copia-canonica"
     },
     {
       "id": "anexo",
@@ -45,11 +47,12 @@
       "status": "candidate-non-stable",
       "href": "/downloads/COBRIA-anexo-tecnico.pdf",
       "source": "output/pdf/COBRIA-anexo-tecnico.pdf",
-      "bytes": 2940859,
-      "sha256": "217e3a4150da289132d2ddca666ef170c6a7972cbdf3c41e333e54c8c80c3cca",
-      "sourceBytes": 2940859,
-      "sourceSha256": "217e3a4150da289132d2ddca666ef170c6a7972cbdf3c41e333e54c8c80c3cca",
-      "optimized": false
+      "bytes": 2914952,
+      "sha256": "76bce23a1b5b69d7d26a4694dfe9f0b9a3b42e9ce43097304e91b591e3db479d",
+      "sourceBytes": 2914952,
+      "sourceSha256": "76bce23a1b5b69d7d26a4694dfe9f0b9a3b42e9ce43097304e91b591e3db479d",
+      "optimized": false,
+      "optimization": "copia-canonica"
     },
     {
       "id": "articulo",
@@ -60,11 +63,12 @@
       "status": "candidate-non-stable",
       "href": "/downloads/COBRIA-articulo.pdf",
       "source": "output/pdf/COBRIA-articulo-cientifico-actualizado.pdf",
-      "bytes": 205345,
-      "sha256": "a4117fb248bc2b99a588e9d7156da14e6d0b21997ac9eb8a1cfb9c4fae6e90a9",
-      "sourceBytes": 205345,
-      "sourceSha256": "a4117fb248bc2b99a588e9d7156da14e6d0b21997ac9eb8a1cfb9c4fae6e90a9",
-      "optimized": false
+      "bytes": 263048,
+      "sha256": "f76fda49f3c2a5ad3001456ebca8e0bd47071a749a7433c356196b73c041fa02",
+      "sourceBytes": 263048,
+      "sourceSha256": "f76fda49f3c2a5ad3001456ebca8e0bd47071a749a7433c356196b73c041fa02",
+      "optimized": false,
+      "optimization": "copia-canonica"
     },
     {
       "id": "maestro",
@@ -75,11 +79,12 @@
       "status": "candidate-non-stable",
       "href": "/downloads/COBRIA-documento-maestro.pdf",
       "source": "output/pdf/COBRIA-documento-maestro-ecosistema.pdf",
-      "bytes": 592699,
-      "sha256": "3ff1ebaa903c93a0b1193222560817560f68c5c8d054d6a55214c231321b3b53",
-      "sourceBytes": 592699,
-      "sourceSha256": "3ff1ebaa903c93a0b1193222560817560f68c5c8d054d6a55214c231321b3b53",
-      "optimized": false
+      "bytes": 991408,
+      "sha256": "04ccf8209d7d4a83f304ca9dda0c07def2f661a848f5552184a5b99f778d8e1b",
+      "sourceBytes": 991408,
+      "sourceSha256": "04ccf8209d7d4a83f304ca9dda0c07def2f661a848f5552184a5b99f778d8e1b",
+      "optimized": false,
+      "optimization": "copia-canonica"
     },
     {
       "id": "especificacion",
@@ -90,11 +95,12 @@
       "status": "candidate-non-stable",
       "href": "/downloads/COBRIA-especificacion.pdf",
       "source": "output/pdf/COBRIA-especificacion-ecosistema-1.0.pdf",
-      "bytes": 345155,
-      "sha256": "92c9acf00fd209412b8ac77d82eedb2cb1b239cafbc35bc7b23d3520ba36dae1",
-      "sourceBytes": 345155,
-      "sourceSha256": "92c9acf00fd209412b8ac77d82eedb2cb1b239cafbc35bc7b23d3520ba36dae1",
-      "optimized": false
+      "bytes": 366835,
+      "sha256": "2b7c8fe1971b9cf5be7f421a87bf1e59eb7baa173ca12e400945a51233afce7a",
+      "sourceBytes": 366835,
+      "sourceSha256": "2b7c8fe1971b9cf5be7f421a87bf1e59eb7baa173ca12e400945a51233afce7a",
+      "optimized": false,
+      "optimization": "copia-canonica"
     }
   ]
 }

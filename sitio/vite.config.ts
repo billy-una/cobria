@@ -11,6 +11,13 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const localBindingConfig = {
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
+  // La política de rutas y seguridad también debe envolver los archivos estáticos.
+  assets: {
+    binding: "ASSETS",
+    run_worker_first: true,
+    html_handling: "none" as const,
+    not_found_handling: "none" as const,
+  },
   r2_buckets: r2
     ? [
         {

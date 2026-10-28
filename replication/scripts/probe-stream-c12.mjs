@@ -10,9 +10,9 @@ let observed;
 try {
   await sendWebResponse(new Response('prueba sintética'), { method: 'GET', headers: {} }, response, false);
 } catch (error) { observed = error.code; }
-assert.equal(observed, 'ERR_STREAM_UNABLE_TO_PIPE');
+assert.equal(observed, undefined);
 console.log(JSON.stringify({
   kind: 'sonda-proveedor-no-servidor-integral', node: process.version,
-  observed, reproduced: true, fixed: false,
-  limit: 'Reproduce la firma con un destino destruido; no demuestra que explique todos los mensajes de C10.',
+  observed: observed ?? null, reproduced: false, fixedForClosedDestination: true,
+  limit: 'La sonda comprueba el destino destruido con el parche PC8; no sustituye HTTP integral ni cubre todos los mensajes de C10.',
 }, null, 2));

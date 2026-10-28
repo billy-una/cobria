@@ -19,6 +19,17 @@ node replication/src/cli.mjs publicar --simular --ambiente staging --artefacto s
 rechaza toda ejecución sin `--simular`: produce un plan de comprobaciones, realiza cero
 mutaciones y no solicita credenciales.
 
+`generar diccionario --nombre Observaciones --directorio RUTA [--simular]` genera
+un diccionario JSON editable, no un manifiesto de fase 11 ni un índice físico.
+`generar modulo` admite también el tipo como argumento posicional; no se puede repetir
+mediante `--tipo`. El diccionario preserva ediciones humanas y deja las claves físicas
+sin asignar hasta diseñar el Dater. Sus errores estables son
+`CLI_DICTIONARY_NAME_INVALID` (uso) y `CLI_GENERATOR_CONFLICT` (contenido divergente).
+
+El paquete instalable incluye manifiestos y esquemas preparados mediante `prepack`.
+Cuando no existe el checkout fuente, la CLI consulta esos recursos; las referencias
+describen su procedencia y no prometen que sus archivos fuente completos estén instalados.
+
 `init --directorio RUTA` crea `.cobria/project.yaml` y un README solamente cuando no existe; nunca sobrescribe el manifiesto. Las salidas JSON son apropiadas para CI y agentes. La salida humana permanece en español.
 
 ## Códigos de proceso

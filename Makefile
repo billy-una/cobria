@@ -126,8 +126,99 @@ verificar-publicacion: verificar-procedencia sincronizar-editorial construir-edi
 verificar-publicacion-publica: verificar-publicacion verificar-cierre-16 verificar-cierre-17 verificar-cierre-18
 
 verificar-integridad-paquete:
-	python3 replication/scripts/build-release-manifest.py
 	python3 replication/scripts/validate-release-manifest.py
+
+.PHONY: generar-manifiesto-paquete verificar-pc0
+verificar: verificar-pc0
+generar-manifiesto-paquete:
+	python3 replication/scripts/build-release-manifest.py
+
+verificar-pc0:
+	python3 -m unittest discover -s replication/tests -p 'test_release_manifest.py'
+	python3 replication/scripts/validate-release-manifest.py
+
+.PHONY: verificar-pc1
+verificar-pc1: verificar-r4
+
+.PHONY: verificar-pc2
+.PHONY: verificar-pc7 revisar-edicion-pc7
+verificar-pc7:
+	node --test replication/tests/pc7-fonts.test.mjs
+revisar-edicion-pc7: verificar-pc7
+	node replication/scripts/review-pc7-book.mjs
+verificar: verificar-pc7
+
+.PHONY: verificar-publico verificar-referencias-autorizadas verificar-pc8 construir-publico
+verificar-publico: export COBRIA_PUBLIC_BUILD=1
+verificar-publico: verificar-curriculo verificar-c0 verificar-c1 verificar-c2 verificar-c3 verificar-c4 verificar-c5 verificar-c6 verificar-c7 verificar-c8 verificar-c9 verificar-c10 verificar-pc0 verificar-pc2 verificar-pc3 verificar-pc5 verificar-pc6 verificar-pc7 verificar-pc8 verificar-replica verificar-r7 verificar-r8 verificar-sitio
+verificar-publico: $(addprefix verificar-fase-,2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 24 26 27 28 29 30 31 32 33 34 35 36)
+
+construir-publico: export COBRIA_PUBLIC_BUILD=1
+construir-publico: construir-editorial verificar-publico verificar-especificacion sincronizar-descargas
+	node replication/scripts/review-pc7-book.mjs
+	python3 replication/scripts/review-pc7-pdf.py
+	python3 replication/scripts/validate-closure-phase1415.py
+
+verificar-referencias-autorizadas: verificar-fase-21 verificar-fase-22 verificar-fase-23 verificar-fase-25
+
+verificar-pc8:
+	npm run test:stream --prefix sitio
+	node --test replication/tests/pc8-portability.test.mjs
+verificar: verificar-pc8
+.PHONY: verificar-pc9-pc10 preparar-pc9-pc10
+verificar-pc9-pc10:
+	python3 -m unittest discover -s replication/tests -p 'test_pc9_pc10.py'
+preparar-pc9-pc10: verificar-pc9-pc10
+	python3 replication/scripts/prepare-pc9-pc10.py
+verificar: verificar-pc9-pc10
+verificar-publico: verificar-pc9-pc10
+.PHONY: verificar-ecosistema-11-12 probar-instalacion-toolkit
+verificar-ecosistema-11-12:
+	npm test --prefix replication/examples/ecosistema-app
+	node --test replication/tests/ecosystem-build-toolkit.test.mjs
+probar-instalacion-toolkit:
+	node replication/scripts/verify-ecosystem-build-toolkit.mjs
+verificar: verificar-ecosistema-11-12
+verificar-publico: verificar-ecosistema-11-12
+.PHONY: generar-evidencia-ecosistema-13 verificar-ecosistema-13-14 auditar-pdf-ecosistema-14
+generar-evidencia-ecosistema-13:
+	python3 replication/scripts/build-ecosystem-evidence.py
+verificar-ecosistema-13-14:
+	python3 replication/scripts/build-ecosystem-evidence.py --check
+	python3 -m unittest discover -s replication/tests -p 'test_ecosystem_evidence.py'
+	python3 -m unittest discover -s replication/tests -p 'test_pdf_metadata_structure.py'
+auditar-pdf-ecosistema-14:
+	python3 replication/scripts/audit-ecosystem-pdfs.py --downloads
+verificar: verificar-ecosistema-13-14
+verificar-publico: verificar-ecosistema-13-14
+.PHONY: verificar-ecosistema-15-16 auditar-web-ecosistema-15
+verificar-ecosistema-15-16:
+	node --test replication/tests/ecosystem-site-candidate.test.mjs
+	python3 -m unittest discover -s replication/tests -p 'test_ecosystem_candidate.py'
+auditar-web-ecosistema-15:
+	node replication/scripts/audit-site-ecosystem.mjs "$(COBRIA_QA_SITE)"
+verificar: verificar-ecosistema-15-16
+verificar-publico: verificar-ecosistema-15-16
+.PHONY: doble-construccion-ecosistema-16 preparar-candidata-ecosistema-16
+doble-construccion-ecosistema-16:
+	node replication/scripts/build-pc8-clean.mjs
+preparar-candidata-ecosistema-16:
+	python3 replication/scripts/package-ecosystem-candidate.py
+.PHONY: verificar-pc3 verificar-pc5 verificar-pc6 diagnosticar-pc3
+verificar-pc3:
+	node --test replication/tests/pc3-analysis.test.mjs replication/tests/pc3-storage.test.mjs
+diagnosticar-pc3:
+	node replication/scripts/preflight-pc3.mjs
+verificar-pc5:
+	npm test --prefix replication/examples/integral-c8
+verificar-pc6:
+	node --test replication/tests/pc6-curriculum.test.mjs
+verificar: verificar-pc3 verificar-pc5 verificar-pc6
+verificar: verificar-pc2
+verificar-pc2:
+	node --test replication/tests/pc2-contracts.test.mjs replication/tests/pc2-freeze.test.mjs replication/tests/pc2-analysis.test.mjs
+	node replication/scripts/freeze-pc2.mjs --check
+	node replication/scripts/check-pc2-analysis.mjs --check
 
 verificar-procedencia:
 	python3 replication/scripts/validate-remediation-r2.py
@@ -443,11 +534,67 @@ construir-maestro:
 	mkdir -p build/maestro output/pdf
 	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/maestro main.tex
 	cp build/maestro/main.pdf output/pdf/COBRIA-documento-maestro-ecosistema.pdf
+	python3 replication/scripts/set_pdf_metadata.py output/pdf/COBRIA-documento-maestro-ecosistema.pdf "COBRIA: diseño y evaluación de contratos reconstruibles para sistemas NoSQL documentales" "Desarrollo científico de la propuesta independiente COBRIA"
+
+.PHONY: generar-ep6 verificar-ep6
+.PHONY: generar-ep7 verificar-ep7 generar-ep8 verificar-ep8 revisar-edicion-ep7
+revisar-edicion-ep7:
+	python3 editorial/ep7/verify-pdf.py
+generar-ep7:
+	node editorial/ep7/build.mjs
+generar-ep8:
+	node editorial/ep8/build.mjs
+construir-maestro construir-articulo construir-articulo-ciego: generar-ep7 generar-ep8
+verificar: verificar-ep7 verificar-ep8
+verificar-ep7:
+	node editorial/ep7/build.mjs --check
+	node --test replication/tests/ep7-literature.test.mjs
+verificar-ep8:
+	node editorial/ep8/build.mjs --check
+	node --test replication/tests/ep8-scope.test.mjs
+
+.PHONY: generar-lecturas-ep9 verificar-ep9
+generar-lecturas-ep9:
+	python3 editorial/ep9/reader_html.py
+verificar: verificar-ep9
+verificar-ep9:
+	python3 -m unittest discover -s replication/tests -p 'test_ep9_readers.py'
+	python3 editorial/ep9/reader_html.py
+	python3 editorial/ep9/reader_html.py --check
+	python3 editorial/ep9/verify.py
+
+# Una compilación nueva puede variar en metadatos PDF: aquí se comprueban las
+# fuentes y lecturas. EP10 compara aparte con los PDF inspeccionados de EP9.
+.PHONY: verificar-ep9-construccion
+verificar-ep9-construccion:
+	python3 -m unittest discover -s replication/tests -p 'test_ep9_readers.py'
+	python3 editorial/ep9/reader_html.py --check
+verificar-publico: verificar-ep4 verificar-ep5 verificar-ep6 verificar-ep7 verificar-ep8 verificar-ep9-construccion
+
+.PHONY: verificar-ep10 preparar-ep10
+verificar-ep10:
+	python3 -m unittest discover -s replication/tests -p 'test_ep10_candidate.py'
+	python3 -m unittest discover -s editorial/ep10 -p 'test_observe_ci.py'
+preparar-ep10: verificar-ep10
+	python3 editorial/ep10/candidate.py
+verificar: verificar-ep10
+verificar-publico: verificar-ep10
+generar-ep6:
+	node editorial/ep6/build.mjs
+construir-maestro construir-articulo construir-articulo-ciego: generar-ep6
+verificar: verificar-ep6
+verificar-ep6:
+	node editorial/ep6/build.mjs --check
+	node --test replication/tests/ep6-scientific.test.mjs
+.PHONY: revisar-edicion-ep6
+revisar-edicion-ep6:
+	python3 editorial/ep6/verify-pdf.py
 
 construir-articulo:
 	mkdir -p build/articulo output/pdf
 	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/articulo articulo-cobria.tex
 	cp build/articulo/articulo-cobria.pdf output/pdf/COBRIA-articulo-cientifico-actualizado.pdf
+	python3 replication/scripts/set_pdf_metadata.py output/pdf/COBRIA-articulo-cientifico-actualizado.pdf "Contratos reconstruibles con ámbito explícito para sistemas NoSQL documentales" "Artículo científico de la propuesta independiente COBRIA"
 
 construir-editorial: generar-ejemplos-r4 construir-maestro construir-articulo
 	cd libro-cobria && npm run all
@@ -478,9 +625,78 @@ verificar-cierre-18:
 preparar-estable:
 	python3 replication/scripts/prepare-stable-release.py
 
+.PHONY: verificar-ep0 capturar-ep0
+verificar: verificar-ep0
+verificar-publico: verificar-ep0
+verificar-ep0:
+	node --test replication/tests/ep0-baseline.test.mjs
+
+.PHONY: verificar-ep1 auditar-ep1-local
+.PHONY: verificar-ep2 generar-ep2
+.PHONY: verificar-ep3 generar-ep3
+.PHONY: revisar-edicion-ep3
+revisar-edicion-ep3:
+	python3 replication/scripts/review-ep3-pdf.py
+verificar: verificar-ep3 verificar-ep4
+verificar: verificar-ep5
+.PHONY: verificar-ep5
+verificar-ep5:
+	node --test replication/tests/ep5-learning.test.mjs
+
+.PHONY: verificar-ep4
+.PHONY: revisar-edicion-ep4
+revisar-edicion-ep4:
+	python3 editorial/ep4/verify-pdf.py
+verificar-ep4:
+	node --test replication/tests/ep4-recorrido.test.mjs
+	node --test replication/tests/ep4-editorial.test.mjs
+verificar-publico: verificar-ep3
+generar-ep3:
+	node editorial/ep3/build.mjs
+verificar-ep3:
+	node --test replication/tests/ep3-areas.test.mjs replication/tests/ep3-editorial.test.mjs
+	node replication/scripts/verify-ep3-areas.mjs
+.PHONY: revisar-edicion-ep2
+revisar-edicion-ep2:
+	python3 replication/scripts/review-ep2-pdf.py
+verificar: verificar-ep2
+verificar-publico: verificar-ep2
+generar-ep2:
+	node editorial/ep2/build.mjs
+verificar-ep2:
+	node --test replication/tests/ep2-start.test.mjs
+	node replication/scripts/verify-ep2-start.mjs
+verificar: verificar-ep1
+verificar-publico: verificar-ep1
+verificar-ep1:
+	node --test replication/tests/ep1-routing.test.mjs
+	python3 -m unittest discover -s replication/tests -p 'test_ep1_web_pdf.py'
+
+# Copia construida explícita; solo escucha en loopback, no publica.
+auditar-ep1-local:
+	node replication/scripts/audit-ep1-local.mjs "$(COBRIA_EP1_SITE)"
+
+# Consulta anónima; conserva una captura nueva. No construye ni despliega productos.
+capturar-ep0:
+	node replication/scripts/capture-ep0.mjs
+
+.PHONY: verificar-ecosistema-17-18 revisar-candidata-ecosistema-17 decidir-publicacion-ecosistema-18
+verificar: verificar-ecosistema-17-18
+verificar-publico: verificar-ecosistema-17-18
+verificar-ecosistema-17-18:
+	python3 -m unittest discover -s replication/tests -p 'test_ecosystem_release_review.py'
+
+# Rutas explícitas: no se selecciona otra candidata ni se sobrescribe evidencia.
+revisar-candidata-ecosistema-17:
+	python3 replication/scripts/ecosystem_release_review.py revisar --candidate "$(COBRIA_CANDIDATE)" --output "$(COBRIA_REVIEW_OUTPUT)"
+
+decidir-publicacion-ecosistema-18:
+	python3 replication/scripts/ecosystem_release_review.py decidir --candidate "$(COBRIA_CANDIDATE)" --audit "$(COBRIA_REVIEW_REPORT)" --output "$(COBRIA_DECISION_OUTPUT)"
+
 construir-articulo-ciego:
-	mkdir -p build/review
+	mkdir -p build/review output/pdf
 	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build/review review/blind-article.tex
+	cp build/review/blind-article.pdf output/pdf/COBRIA-articulo-revision-ciega.pdf
 .PHONY: verificar-cierre-6-7
 .PHONY: verificar-cierre-8-9
 .PHONY: ejecutar-ensayo-operacional-8-9 validar-ensayo-operacional-8-9

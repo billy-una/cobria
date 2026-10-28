@@ -9,8 +9,8 @@ public final class ProcesamientoIdempotente {
     private final Map<String, String> procesados = new HashMap<>();
 
     public Resultado procesar(String eventoId, String cargaCanonica) {
-        if (eventoId == null || eventoId.isBlank()) {
-            throw new IllegalArgumentException("El evento es obligatorio");
+        if (eventoId == null || eventoId.isBlank() || cargaCanonica == null) {
+            throw new IllegalArgumentException("El evento y la carga son obligatorios");
         }
         String huellaAnterior = procesados.get(eventoId);
         if (huellaAnterior != null && !huellaAnterior.equals(cargaCanonica)) {
@@ -24,6 +24,17 @@ public final class ProcesamientoIdempotente {
 
     public static void main(String[] args) {
         var procesador = new ProcesamientoIdempotente();
+        try {
+            procesador.procesar("nulo", null);
+            throw new AssertionError("Se aceptó una carga nula");
+        } catch (IllegalArgumentException esperado) {
+            // El registro no puede confundir ausencia con una carga previamente guardada.
+        }
+        for (String id : new String[]{"constructor", "__proto__", "toString"}) {
+            if (!procesador.procesar(id, "carga").aplicado() || !procesador.procesar(id, "carga").repetido()) {
+                throw new AssertionError("La clave reservada no fue idempotente");
+            }
+        }
         var primera = procesador.procesar("sensor-17:8842", "humedad=86");
         var repetida = procesador.procesar("sensor-17:8842", "humedad=86");
         if (!primera.aplicado() || !repetida.repetido()) {
