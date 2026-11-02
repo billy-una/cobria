@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-02",
+  "scope": "correccion-de-referencia-portable-de-titularidad",
+  "initialConsolidationCommit": "3a62a1a",
+  "verificationCommand": "make verificar",
+  "exitCode": 0,
+  "evaluationTestsPassed": 5,
+  "ep12TestsPassed": 40,
+  "verificationLog": "output/review/evaluacion-libro-web/verificacion-portabilidad-20261102.log",
+  "verificationLogSha256": "253fca24b4d52a3f3759d757370f36d9fa0b220cae18da1692029ed084d66a06",
+  "authorizationRevalidatedFromDurableEvidence": true,
+  "publishedVersionChanged": false,
+  "scientificDataChanged": false,
+  "githubActionsUsed": false,
+  "pushPerformed": false,
+  "participantsRecruited": 0,
+  "sessionsPerformed": 0
+}

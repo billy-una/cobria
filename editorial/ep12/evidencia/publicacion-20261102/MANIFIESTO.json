@@ -57,6 +57,11 @@
       "sha256": "74e307fbe2596dd529cfda38c83620284459f9efc25b0eae4d1dfa9660c62217"
     },
     {
+      "path": "ERRATA-PORTABILIDAD.md",
+      "bytes": 752,
+      "sha256": "4db0836cca296a8427fa9ab202b502372eab0ab970b9059b8998985aa38ecc94"
+    },
+    {
       "path": "HTTP-PUBLICO19-RECHAZADO.json",
       "bytes": 7282,
       "sha256": "9da73851af99d20460dfb48ebf08e0b6d130a6a5dfe113b8ad79127991b2010b"
@@ -133,8 +138,8 @@
     },
     {
       "path": "autorizacion-21/alojamiento.json",
-      "bytes": 904,
-      "sha256": "a98ed1d449e325924da9687b98d3b58126a0ca1efaff2c502f8548db831c6a7f"
+      "bytes": 1016,
+      "sha256": "29a76d10428ffc1d52f5c5557aca2c0d91ce2c6122bc14ffe39e0f48e4b60593"
     },
     {
       "path": "autorizacion-21/autorizacion.json",
@@ -145,6 +150,11 @@
       "path": "autorizacion-21/instruccion-publicacion.json",
       "bytes": 586,
       "sha256": "c4811fa9f2933fd10a8ad45d2a8f467c37ba666b47c9183b0c4f1cffdd60350f"
+    },
+    {
+      "path": "autorizacion-21/titularidad-reconsulta.json",
+      "bytes": 286,
+      "sha256": "101ddd785821591c8c84f8d43864e3b5329b8d7a08e57528b3f7218a722f2dcd"
     }
   ]
 }

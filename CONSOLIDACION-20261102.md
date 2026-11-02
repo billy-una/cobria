@@ -69,3 +69,12 @@ extraída ejecutó el ejemplo inicial, el cambio a cinco tucanes y la prueba del
 taller. Core conserva su huella. [VERIFICACION.json](editorial/evaluacion-libro-web/VERIFICACION.json)
 vincula el registro y sus límites. La muestra, el consentimiento y la evaluación
 con personas continúan sin aprobar ni ejecutar.
+
+## Corrección de portabilidad posterior
+
+Después del commit `3a62a1a` se corrigió una referencia que distinguía archivos
+solo por mayúsculas. [La errata](editorial/ep12/evidencia/publicacion-20261102/ERRATA-PORTABILIDAD.md)
+conserva el alcance: se reconsultó titularidad y se registró una ruta inequívoca,
+sin modificar documentos, publicación ni autorización. La verificación completa
+volvió a pasar, incluidas 5 pruebas de evaluación y 40 de EP12.
+[Registro](editorial/evaluacion-libro-web/VERIFICACION-PORTABILIDAD.json).

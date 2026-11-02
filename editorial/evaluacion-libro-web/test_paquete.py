@@ -32,3 +32,13 @@ class EvaluationPacketTests(unittest.TestCase):
         self.assertFalse(identity['planApproved']);self.assertFalse(approval['approved'])
         self.assertEqual(identity['sessionsPerformed'],0);self.assertEqual(identity['participantsRecruited'],0)
         self.assertIsNone(approval['responsable'])
+
+    def test_published_ownership_reference_is_portable_and_hashed(self):
+        folder=HERE.parent/'ep12/evidencia/publicacion-20261102/autorizacion-21'
+        provider=json.loads((folder/'alojamiento.json').read_text())
+        name=provider['ownershipReadEvidence']
+        names=[p.name for p in folder.iterdir() if p.is_file()]
+        self.assertIn(name,names)
+        self.assertEqual(len(names),len({n.casefold() for n in names}))
+        self.assertEqual(sha((folder/name).read_bytes()),provider['ownershipReadEvidenceSha256'])
+        self.assertEqual(json.loads((folder/name).read_text())['role'],'owner')
