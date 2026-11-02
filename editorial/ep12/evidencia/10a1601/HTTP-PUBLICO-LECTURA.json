@@ -1,0 +1,549 @@
+{
+  "kind": "contraste-HTTP-anonimo",
+  "candidateCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "payloadDigest": "08582f6c70ad6efd98604d0a4c471262377bbaf44667f35311448026d0bfdde3",
+  "baseUrl": "https://cobria-atlas.sectagpt.chatgpt.site",
+  "passed": false,
+  "checks": [
+    {
+      "path": "/",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/comenzar",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "HTML no disponible",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/comenzar/desde-cero",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "HTML no disponible",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/comenzar/proyecto-integral",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "HTML no disponible",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/fundamentos",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/arquitectura",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "HTML no disponible",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/capas",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/codigo",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "HTML no disponible",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/datos",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/core",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/patrones-diseno",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/api-ux",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/documentacion",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "HTML no disponible",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/seguridad",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/calidad",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/operaciones",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/ia",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política"
+      ]
+    },
+    {
+      "path": "/construir",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/herramientas",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política"
+      ]
+    },
+    {
+      "path": "/evidencia",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/explorar",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/mapa",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política"
+      ]
+    },
+    {
+      "path": "/laboratorio",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/recursos",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/historia",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/privacidad",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Encabezado distinto del sitio local fijado"
+      ]
+    },
+    {
+      "path": "/downloads/manifest.json",
+      "passed": false,
+      "errors": [
+        "Respuesta excede el límite: /downloads/manifest.json"
+      ]
+    },
+    {
+      "path": "/downloads/COBRIA-libro-web.pdf",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/downloads/COBRIA-cuaderno.pdf",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/downloads/COBRIA-anexo-tecnico.pdf",
+      "passed": false,
+      "errors": [
+        "Respuesta excede el límite: /downloads/COBRIA-anexo-tecnico.pdf"
+      ]
+    },
+    {
+      "path": "/downloads/COBRIA-articulo.pdf",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/downloads/COBRIA-documento-maestro.pdf",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/downloads/COBRIA-especificacion.pdf",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/lecturas/anexo.html",
+      "passed": false,
+      "errors": [
+        "Respuesta excede el límite: /lecturas/anexo.html"
+      ]
+    },
+    {
+      "path": "/lecturas/articulo.html",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Estado o tipo de contenido incorrectos",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/lecturas/cuaderno.html",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Estado o tipo de contenido incorrectos",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/lecturas/especificacion.html",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Estado o tipo de contenido incorrectos",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/lecturas/libro.html",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Estado o tipo de contenido incorrectos",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/lecturas/maestro.html",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Estado o tipo de contenido incorrectos",
+        "Bytes distintos de la candidata"
+      ]
+    },
+    {
+      "path": "/core-1-1",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Redirección distinta o fuera del origen"
+      ]
+    },
+    {
+      "path": "/core-1-2",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Redirección distinta o fuera del origen"
+      ]
+    },
+    {
+      "path": "/caso",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Redirección distinta o fuera del origen"
+      ]
+    },
+    {
+      "path": "/rutas",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Redirección distinta o fuera del origen"
+      ]
+    },
+    {
+      "path": "/errores",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Redirección distinta o fuera del origen"
+      ]
+    },
+    {
+      "path": "/decidir",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Redirección distinta o fuera del origen"
+      ]
+    },
+    {
+      "path": "/engineering",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Redirección distinta o fuera del origen"
+      ]
+    },
+    {
+      "path": "/downloads/COBRIA-tesis.pdf",
+      "passed": false,
+      "errors": [
+        "cabeceras de seguridad incompletas",
+        "nosniff ausente",
+        "protección de marcos ausente",
+        "caché distinta de la política",
+        "Redirección distinta o fuera del origen"
+      ]
+    },
+    {
+      "path": "/no-existe-ep12",
+      "passed": false,
+      "errors": [
+        "Ruta obsoleta o inexistente sin rechazo 404"
+      ]
+    },
+    {
+      "path": "/downloads/no-existe-ep12.pdf",
+      "passed": false,
+      "errors": [
+        "Ruta obsoleta o inexistente sin rechazo 404"
+      ]
+    },
+    {
+      "path": "/index.html",
+      "passed": false,
+      "errors": [
+        "Ruta obsoleta o inexistente sin rechazo 404"
+      ]
+    },
+    {
+      "path": "/recursos.html",
+      "passed": false,
+      "errors": [
+        "Ruta obsoleta o inexistente sin rechazo 404"
+      ]
+    }
+  ],
+  "matchingPublicContentObserved": false,
+  "publicationPerformedByThisTool": false,
+  "publicationAuthorized": false,
+  "humanValidationAsserted": false
+}

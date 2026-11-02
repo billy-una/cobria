@@ -1,4 +1,27 @@
-# COBRIA — investigación y ecosistema pedagógico
+# COBRIA — ecosistema pedagógico y propuesta independiente
+
+
+## Estado actual
+
+La **versión 21 del sitio está publicada como candidata educativa y preprint**,
+no como versión estable. [Sitio público](https://cobria-atlas.sectagpt.chatgpt.site) ·
+[Cierre y evidencia EP12](editorial/ep12/CIERRE-PUBLICO.md). Se comprobaron 51/51
+controles públicos, seis PDF y seis lectores por SHA-256, y recuperación real.
+Las revisiones humanas siguen pendientes; publicar no equivale a validarlas.
+
+- **Leer o aprender:** sitio público, libro y proyecto conductor.
+- **Evaluar libro y web:** [protocolo y materiales preparados](editorial/evaluacion-libro-web/LEEME.md).
+- **Revisión independiente y ciencia:** [coordinación EP11](editorial/ep11/GUIA-COORDINACION.md).
+- **Entender las versiones y Git:** [consolidación del repositorio](CONSOLIDACION-20261102.md).
+
+GitHub Actions no se usa. La consolidación se verifica y confirma localmente;
+no se hace push mientras los workflows actuales puedan activarse con el envío.
+
+La base documental congelada es `10a1601`; la corrección desplegada pertenece al
+repositorio de alojamiento, commit `1df3c372f6cf0e7ac233460735ad735e1bb6e940`.
+Son identidades distintas: no se renombra una como si fuera la otra.
+
+## Fuentes e historial
 
 Proyecto LaTeX del trabajo:
 
@@ -17,7 +40,7 @@ incidencias y la matriz de productos. `make capturar-ep0` registra fuentes y est
 público en un corte nuevo; no construye, corrige ni despliega los productos.
 
 La [entrega EP1](editorial/ep1/ENTREGA.md) prepara la reparación web y las descargas:
-validada localmente, **sin despliegue ni cierre público**. Para construir o verificar,
+su preparación histórica fue local; el estado publicado actual está en EP12. Para construir o verificar,
 active un entorno Python e instale `python -m pip install -r requirements-build.txt`.
 `make verificar-ep1` prueba las regresiones; `make auditar-ep1-local
 COBRIA_EP1_SITE=/ruta/absoluta/sitio-construido` prueba HTTP con Workers local.
@@ -42,7 +65,8 @@ PC7 añade [tipografías locales, glosario compartido y revisión de edición](e
 PC8 incorpora [construcción pública y portabilidad](editorial/pc8/AUDITORIA-PC8.md):
 `make construir-publico` no necesita los repositorios observados;
 `make verificar-referencias-autorizadas` mantiene esa auditoría separada.
-La CI remota del candidato final sigue pendiente de ejecución y observación.
+Para EP10 rige la verificación local autorizada el 29 de octubre: GitHub Actions
+no se usa. Los requisitos antiguos de CI se conservan como historia.
 PC9 y PC10 añaden [protocolo y guía de revisión](editorial/pc9/GUIA-REVISION.md)
 y [preparación de entrega](editorial/pc10/ENTREGA-Y-PUBLICACION.md).
 `make preparar-pc9-pc10` genera un ZIP editorial identificado y un registro de
@@ -58,7 +82,7 @@ la revisión humana ni la revisión visual integral pendiente.
 Las [fases 15 y 16 del ecosistema](editorial/ecosistema-15-16/ENTREGA.md) añaden
 entradas por necesidad, auditoría de navegador con umbrales explícitos y candidata
 interna desde dos construcciones. No autorizan publicar ni sustituyen el commit
-final revisado y su CI remota.
+final revisado y su evidencia de verificación; EP10 usa el perfil local vigente.
 Las [fases 17 y 18 del ecosistema](editorial/ecosistema-17-18/ENTREGA.md) incorporan
 revisión del ZIP por huella, restauración e inventario de sus fuentes, consulta de
 los cuatro bloqueos de dependencias y decisión de publicación retenida. La revisión
@@ -150,14 +174,28 @@ incluirse desde `main.tex`.
 
 ## Compilación
 
-La [preparación EP10](editorial/ep10/ENTREGA.md) distingue instantánea local,
-reconstrucción doble, revisión de distribución y CI del SHA aprobado. Su recibo
-no autoriza una release ni convierte el árbol de trabajo en un commit aprobado.
+El [cierre técnico local EP10](editorial/ep10/ENTREGA.md) verifica la candidata
+documental `10a1601` mediante dos construcciones y sus huellas, sin GitHub Actions.
+`make cerrar-ep10-local` exige la evidencia y el ZIP íntegro antes de generar el
+estado. Las revisiones humanas, la distribución de fuentes completas y la
+publicación permanecen separadas; este cierre no certifica el árbol de trabajo
+posterior ni autoriza una release.
+
+La [preparación EP11](editorial/ep11/ENTREGA.md) añade un paquete de revisión
+manual de la candidata, formularios y recepción de originales por huella. Distingue
+recepción, decisión de coordinación y aceptación de puertas; no autentica personas
+ni inventa participantes. `make verificar-ep11` prueba el flujo con datos ficticios
+que nunca se incorporan a la ronda real. Las tareas humanas permanecen pendientes.
+
+El [cierre EP12](editorial/ep12/CIERRE-PUBLICO.md) conserva la publicación autorizada
+de la versión 21, sus correcciones, 51 comprobaciones públicas y recuperación.
+`make verificar-ep12` comprueba las regresiones locales; no despliega. Para cualquier
+publicación posterior se reconfirman autorización, titularidad, audiencia y recuperación.
 
 La [edición EP9](editorial/ep9/ENTREGA.md) añade seis lecturas HTML con índice,
 fórmulas MathML y transcripciones de diagramas; documenta el etiquetado de siete
 PDF y sus límites. La prueba con tecnología de apoyo y la lectura humana siguen
-pendientes; no hay declaración PDF/UA ni publicación.
+pendientes; no hay declaración PDF/UA. La publicación posterior se registra en EP12.
 
 La [revisión EP7](editorial/ep7/ENTREGA.md) comparte 46 referencias entre los
 productos, documenta correcciones, consultas y procedencia y conserva el cribado
@@ -284,3 +322,6 @@ están incluidas en el ZIP; consulte `GUIA-REPRODUCCION-RC2.md` y
 Antes de una entrega institucional deberán definirse tutor, programa, universidad y
 tipo de trabajo, si corresponden. La revisión independiente y el estudio con personas
 no se presentan como ejecutados mientras dependan de intervención humana.
+
+
+**Cierre EP12 (02-11-2026):** [versión 21 publicada como candidata educativa y preprint](editorial/ep12/CIERRE-PUBLICO.md), con 51/51 controles públicos y recuperación ejercida. Las versiones 19 y 20 se rechazaron y revirtieron; sus fallos se conservan. Las revisiones humanas de EP11 siguen pendientes y no se declara versión estable.

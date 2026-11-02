@@ -1,0 +1,33 @@
+{
+  "phase": "EP10",
+  "date": "2026-10-28",
+  "sourceCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "sourceTree": "9db38cf39a52641bcf736ad37cd1dac86904aa76",
+  "localEquivalentCommit": "055e967452786e9794166824286193cc5b48daeb",
+  "sameTreeVerified": true,
+  "integrationMethod": "conexion-GitHub-arboles-identicos-actualizacion-fast-forward-con-expected-sha",
+  "forceUsed": false,
+  "integrationSteps": [
+    {
+      "remoteCommit": "811bbcbb3cadd19d776db9a60a6cc810f9d4899e",
+      "localEquivalentCommit": "b59a4b6eabb9134d274718f468f622bef9fff5ea",
+      "previousRemoteHead": "73a43f94f580f4956f824c2a72b5dc3286201fe9",
+      "backupBranch": "respaldo/ep10-local-20261028"
+    },
+    {
+      "remoteCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+      "localEquivalentCommit": "055e967452786e9794166824286193cc5b48daeb",
+      "previousRemoteHead": "811bbcbb3cadd19d776db9a60a6cc810f9d4899e",
+      "backupBranch": "respaldo/ep10-licencia-20261028"
+    }
+  ],
+  "historyPreservedLocally": true,
+  "fullVerificationLog": "output/review/ep10/verificacion-final.log",
+  "ep10TestsPassed": 14,
+  "ciObservation": "output/review/ep10/ci-integracion.json",
+  "rightsAndPrivacyTechnicalReview": "editorial/ep10/revision-distribucion.json",
+  "pdfPrivacyReview": "PRIVACIDAD-PDF.json",
+  "published": false,
+  "deployed": false,
+  "sourceWorkingTreeClean": true
+}

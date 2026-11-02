@@ -14,6 +14,9 @@
 - Ámbito, identidad, revisión, procedencia y autoridad no se omiten para simplificar ejemplos.
 - No escriba en producción, no use secretos reales y no ejecute operaciones destructivas.
 - No edite resultados experimentales a mano: regénere los artefactos con su comando declarado.
+- Por instrucción del autor, no consulte ni ejecute GitHub Actions. EP10 usa la política
+  local de `editorial/ep10/politica-local.json`. No haga envíos remotos que activen
+  workflows; las comprobaciones locales no se presentan como CI remota superada.
 
 ## Cierre de un cambio
 

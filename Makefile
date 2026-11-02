@@ -571,10 +571,12 @@ verificar-ep9-construccion:
 	python3 editorial/ep9/reader_html.py --check
 verificar-publico: verificar-ep4 verificar-ep5 verificar-ep6 verificar-ep7 verificar-ep8 verificar-ep9-construccion
 
-.PHONY: verificar-ep10 preparar-ep10
+.PHONY: verificar-ep10 preparar-ep10 cerrar-ep10-local
+cerrar-ep10-local: verificar-ep10
+	python3 editorial/ep10/local_closure.py --write-state
 verificar-ep10:
 	python3 -m unittest discover -s replication/tests -p 'test_ep10_candidate.py'
-	python3 -m unittest discover -s editorial/ep10 -p 'test_observe_ci.py'
+	python3 -m unittest discover -s editorial/ep10 -p 'test_local_closure.py'
 preparar-ep10: verificar-ep10
 	python3 editorial/ep10/candidate.py
 verificar: verificar-ep10
@@ -704,3 +706,24 @@ construir-articulo-ciego:
 .PHONY: generar-inventario-cientifico verificar-cierre-12-13
 .PHONY: construir-editorial verificar-cierre-14-15
 .PHONY: construir-rc1 verificar-cierre-16 auditar-rc1 verificar-cierre-17 verificar-cierre-18 preparar-estable
+
+.PHONY: verificar-ep11 preparar-ep11
+verificar-ep11:
+	python3 -m unittest discover -s editorial/ep11 -p 'test_review.py'
+preparar-ep11: verificar-ep11
+	python3 editorial/ep11/prepare.py
+verificar: verificar-ep11
+verificar-publico: verificar-ep11
+
+.PHONY: verificar-ep12 ensayar-ep12-local
+verificar-ep12:
+	python3 -m unittest discover -s editorial/ep12 -p 'test_*.py'
+ensayar-ep12-local: verificar-ep12
+	node editorial/ep12/local_smoke.mjs
+verificar: verificar-ep12
+verificar-publico: verificar-ep12
+
+.PHONY: verificar-evaluacion-libro-web
+verificar-evaluacion-libro-web:
+	python3 -m unittest discover -s editorial/evaluacion-libro-web -p 'test_*.py'
+verificar: verificar-evaluacion-libro-web

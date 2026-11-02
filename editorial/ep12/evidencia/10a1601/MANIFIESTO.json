@@ -1,0 +1,65 @@
+{
+  "kind": "preparacion-local-consultas-remotas-y-version-nativa-guardada-sin-despliegue",
+  "files": [
+    {
+      "path": "ALOJAMIENTO-LECTURA.json",
+      "bytes": 483,
+      "sha256": "7552fbf1d40752f558e1f5542adaee25eb0413e7dca0e48c82318375dd3b1844"
+    },
+    {
+      "path": "DECISION.json",
+      "bytes": 140,
+      "sha256": "9f7dd8e895f5909f78fc183b1a91172692eb55448da9949390c2c84be2b59155"
+    },
+    {
+      "path": "HTTP-LOCAL.json",
+      "bytes": 4870,
+      "sha256": "48bccbb78b0f0bde3700e5e4a6e7e6d3d6d8960ba03c7a9a928c6fb67c9c88ac"
+    },
+    {
+      "path": "HTTP-PUBLICO-LECTURA.json",
+      "bytes": 14883,
+      "sha256": "c30c27ae6e028999efe754226622ea2f19ccc78b6c0c6269414cd9d849c488a3"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 83917,
+      "sha256": "3cdd84e0e23e6cea3404d77ee25293cd50c081e2010a8b3201a82cc98b633509"
+    },
+    {
+      "path": "VERSIONES-GUARDADAS.json",
+      "bytes": 7326,
+      "sha256": "f8a6f2ac06a9b8858d6bc01354243dde780f456ad5e5dc2b7ed44e4ea53b7ca1"
+    },
+    {
+      "path": "RECUPERACION-LECTURA.json",
+      "bytes": 15978,
+      "sha256": "c2467e705730fbb01911336be29232a85ce258324860c3d8eba0f1ffd195ea4e"
+    },
+    {
+      "path": "RECUPERACION-DECISION.json",
+      "bytes": 656,
+      "sha256": "ffff2da15b116f854d2efdd586e51ab30a6eabbad8fa6a4efac64b111b9156e1"
+    },
+    {
+      "path": "PLAN-NATIVO.json",
+      "bytes": 84109,
+      "sha256": "6b5b750c1c735b8daf2adeea106f7053d811f4dd9e3fa82b4e4f467f6af3b506"
+    },
+    {
+      "path": "ARCHIVO-NATIVO-VERIFICADO.json",
+      "bytes": 411,
+      "sha256": "cf2e525fd2df66afc7676fdac51477a05eb5ffe0ea51b302d04c9aef6f8c4db1"
+    },
+    {
+      "path": "HTTP-NATIVO.json",
+      "bytes": 4870,
+      "sha256": "4b2c9f0b44c9c3cd044305bca69afdbb69a4dc7b781bf6cfaf01891ebaabcd2d"
+    },
+    {
+      "path": "VERSION-NATIVA-GUARDADA.json",
+      "bytes": 1183,
+      "sha256": "99840271d747104ee9d7fc10d1bfdbd8186da2f289c001623adb5c8effdcdc71"
+    }
+  ]
+}

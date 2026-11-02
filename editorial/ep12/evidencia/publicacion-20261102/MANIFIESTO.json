@@ -1,0 +1,150 @@
+{
+  "kind": "cierre-publicacion-educativa-preprint-con-historico-de-rechazos",
+  "files": [
+    {
+      "path": "ALOJAMIENTO21.json",
+      "bytes": 904,
+      "sha256": "a98ed1d449e325924da9687b98d3b58126a0ca1efaff2c502f8548db831c6a7f"
+    },
+    {
+      "path": "ARCHIVO21-VERIFICADO.json",
+      "bytes": 411,
+      "sha256": "74ddf7014e66db271bffb160640538a15dd7d0b593a7b1fd9990ab21eae44499"
+    },
+    {
+      "path": "AUTORIZACION19.json",
+      "bytes": 1001,
+      "sha256": "dea3256cd924000b71a4f93f1e5e666b15549a75fa0eb8ca819481dd6b255853"
+    },
+    {
+      "path": "AUTORIZACION20.json",
+      "bytes": 1009,
+      "sha256": "ebb3de2786e1dfbc9905081754a8bb4ea7e429ef7112a8557b166ee091047902"
+    },
+    {
+      "path": "AUTORIZACION21.json",
+      "bytes": 999,
+      "sha256": "c44ad4fdae49f9737366c1c738b776f7f31be41eba0f4b1b874ea852856ae1fb"
+    },
+    {
+      "path": "CIERRE.json",
+      "bytes": 1981,
+      "sha256": "fb0b7ceaede464967bd982c54889745ad8d214c96bed21f38eb33390ad1ea61a"
+    },
+    {
+      "path": "DECISION21-AUTORIZADA.json",
+      "bytes": 130,
+      "sha256": "fcbf342fac9a8a42f8ac79bfa044395753662416d49b56e2203d283588e199ac"
+    },
+    {
+      "path": "DESPLIEGUE19.json",
+      "bytes": 616,
+      "sha256": "a7486630151277b09b94e0977712b1dfe9a3ca720550a98166afb1ac0dc70f55"
+    },
+    {
+      "path": "DESPLIEGUE20.json",
+      "bytes": 616,
+      "sha256": "e65528119ce49fd6b86f68915cc3c950fb487a4adaecb9ed7f2304fd502eaf40"
+    },
+    {
+      "path": "DESPLIEGUE21.json",
+      "bytes": 616,
+      "sha256": "821d3a8bc56001d6f13862aed59bc8dfb583c18bf10ba805347383eca392a587"
+    },
+    {
+      "path": "DIAGNOSTICO-CDN.json",
+      "bytes": 681,
+      "sha256": "74e307fbe2596dd529cfda38c83620284459f9efc25b0eae4d1dfa9660c62217"
+    },
+    {
+      "path": "HTTP-PUBLICO19-RECHAZADO.json",
+      "bytes": 7282,
+      "sha256": "9da73851af99d20460dfb48ebf08e0b6d130a6a5dfe113b8ad79127991b2010b"
+    },
+    {
+      "path": "HTTP-PUBLICO20-RECHAZADO.json",
+      "bytes": 5318,
+      "sha256": "8ade2d2d21d43df3a5dc6685d9fec1af4afba75c2e922f7ed9b1589ba13221f2"
+    },
+    {
+      "path": "HTTP-PUBLICO21.json",
+      "bytes": 4891,
+      "sha256": "1930bf196ccd7a51d929d27c55fabb7b0bbe8891f58481a141a5a1f3c8a566e7"
+    },
+    {
+      "path": "HTTP21-LOCAL-ASSETS-FIRST.json",
+      "bytes": 4870,
+      "sha256": "a401f27c5a73cf17cdd4901d726ec234064d16758084b79da7625f0c34808ef6"
+    },
+    {
+      "path": "INSTRUCCION19.json",
+      "bytes": 393,
+      "sha256": "ea0463bcbaad1414c8662f117d20421429be18ca9369473694ec6bf97a04db75"
+    },
+    {
+      "path": "INSTRUCCION20.json",
+      "bytes": 639,
+      "sha256": "88681e2d776a7a1f7015624f28e134913de6cb3c30a09e35fb4a6831ff07a62c"
+    },
+    {
+      "path": "INSTRUCCION21.json",
+      "bytes": 586,
+      "sha256": "c4811fa9f2933fd10a8ad45d2a8f467c37ba666b47c9183b0c4f1cffdd60350f"
+    },
+    {
+      "path": "PLAN21.json",
+      "bytes": 88272,
+      "sha256": "8d65bf388b224f184da4a583cca43091bab84fdd30e2671618c8c8e2d656972f"
+    },
+    {
+      "path": "RECUPERACION-COMPROBADA.json",
+      "bytes": 1956,
+      "sha256": "b1a7ce0001207035fa430db88440ba03a13a87d29428c03876ac93b47013f2cc"
+    },
+    {
+      "path": "REVERSION-DESPUES19.json",
+      "bytes": 662,
+      "sha256": "96b8ee868255f4c3ed6f0713316be32ed829bb684aaba7f878d3b0799cceb41e"
+    },
+    {
+      "path": "REVERSION-DESPUES20.json",
+      "bytes": 662,
+      "sha256": "eb7fb13eb3bce4b68287914b995a7b692d6f7b86f952e321e9f38617a90d1cc3"
+    },
+    {
+      "path": "REVERSION19-A18-HTTP.json",
+      "bytes": 1155,
+      "sha256": "fddce2b70301e7818e5ca98733f1bf253ffbd790471aab033f1528e35e9ea3d0"
+    },
+    {
+      "path": "VERSION21-GUARDADA.json",
+      "bytes": 579,
+      "sha256": "b56c3570805bd486a4ed25bd8b22b0b6e5a0d7e0db538bdb32d136cb032cd14f"
+    },
+    {
+      "path": "autorizacion-21/RECUPERACION18.json",
+      "bytes": 1956,
+      "sha256": "b1a7ce0001207035fa430db88440ba03a13a87d29428c03876ac93b47013f2cc"
+    },
+    {
+      "path": "autorizacion-21/VERSION21.json",
+      "bytes": 579,
+      "sha256": "b56c3570805bd486a4ed25bd8b22b0b6e5a0d7e0db538bdb32d136cb032cd14f"
+    },
+    {
+      "path": "autorizacion-21/alojamiento.json",
+      "bytes": 904,
+      "sha256": "a98ed1d449e325924da9687b98d3b58126a0ca1efaff2c502f8548db831c6a7f"
+    },
+    {
+      "path": "autorizacion-21/autorizacion.json",
+      "bytes": 999,
+      "sha256": "c44ad4fdae49f9737366c1c738b776f7f31be41eba0f4b1b874ea852856ae1fb"
+    },
+    {
+      "path": "autorizacion-21/instruccion-publicacion.json",
+      "bytes": 586,
+      "sha256": "c4811fa9f2933fd10a8ad45d2a8f467c37ba666b47c9183b0c4f1cffdd60350f"
+    }
+  ]
+}

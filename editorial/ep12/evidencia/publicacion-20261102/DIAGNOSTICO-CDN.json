@@ -1,0 +1,14 @@
+{
+  "kind": "diagnostico-transformacion-cdn",
+  "reader": "/lecturas/articulo.html",
+  "expectedBytes": 73682,
+  "observedBytes": 74796,
+  "difference": "Una inserción de 1114 bytes antes del cierre del documento; el resto coincide byte a byte.",
+  "observedScriptFamily": "Cloudflare JavaScript Detections: /cdn-cgi/challenge-platform/scripts/jsd/main.js",
+  "source": "https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/",
+  "mitigation": "Cache-Control: no-cache, no-transform solo para los seis lectores",
+  "publicChecksPassed": 45,
+  "publicChecksTotal": 51,
+  "documentsSourceChanged": false,
+  "nativeVersion20Accepted": false
+}

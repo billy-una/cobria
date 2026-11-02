@@ -1,0 +1,40 @@
+{
+  "kind": "reversion-real-19-a-18-tras-fallo-publico",
+  "observedAt": "2026-11-02T22:16:36.371591+00:00",
+  "checks": [
+    {
+      "path": "/catalogo.json",
+      "passed": true,
+      "status": 200,
+      "sha256": "bd0d436181aa4a0b01832402960ba5bbb7947a852f8b5de61dcdbb64c059d537"
+    },
+    {
+      "path": "/styles.css",
+      "passed": true,
+      "status": 200,
+      "sha256": "53336d2c208a3aee3cea5cfaee7282a78092ef43d1dfc161bebc5be7cece2eab"
+    },
+    {
+      "path": "/app.js",
+      "passed": true,
+      "status": 200,
+      "sha256": "32b26d2284704f159f086b4f6e0306174887499e913abfbbc16ca6b6d1e8324f"
+    },
+    {
+      "path": "/cobria-canonical.json",
+      "passed": true,
+      "status": 200,
+      "sha256": "20261f20374871528ec57f4796ebc779be1783680f75dccae09ee4e650226270"
+    },
+    {
+      "path": "/",
+      "passed": true,
+      "status": 200,
+      "sha256": "8a2d3967d2094f1013ec275eee09d826d4fe5853d9ab7a35ce1f84b6d514f62b"
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "Cinco comprobaciones anónimas: cuatro recursos por SHA-256 y disponibilidad y título de portada; no se contrastó todo el archivo histórico."
+  ]
+}

@@ -79,7 +79,7 @@ no se convierten en un bloqueo artificial para divulgar resultados anteriores bi
 | EP7 | Bibliografía y procedencia trazables | EP0; acompaña EP3 y EP6 | Asistida y revisión humana |
 | EP8 | Evaluación nueva si el alcance la requiere | EP6–EP7, contratos congelados | Experimental; externa cuando corresponda |
 | EP9 | Edición y accesibilidad de la candidata | EP3–EP7; EP8 si aplica | Automática y visual/manual |
-| EP10 | Candidata final reproducible y CI observada | EP9 | Técnica; confirmación de cambios autorizada |
+| EP10 | Candidata documental reproducible y verificación local | EP9 | Técnica; confirmación de cambios autorizada |
 | EP11 | Recepción y aceptación de revisiones | EP10 | Personas y equipos externos |
 | EP12 | Publicación exacta y mantenimiento | EP10; EP11 según la meta | Autorización humana y comprobación pública |
 
@@ -329,27 +329,43 @@ no certifican accesibilidad ni comprensión. Teclado y tecnología de apoyo se p
 
 ## EP10 Construir una candidata realmente identificada
 
-**Preparación local del 28-10-2026:** [procedimiento EP10](editorial/ep10/ENTREGA.md)
-con inventario, instantánea sin historia y doble construcción. El resultado efectivo
-se consulta en `editorial/ep10/recibo.json`; no se presume aprobación, CI del SHA
-ni autorización para distribuir las fuentes. La consulta remota conservada en
-`editorial/ep10/ci-observada.json` no acredita esta candidata.
+**Política vigente del 29-10-2026:** el autor conserva el repositorio Git y solicita
+no usar GitHub Actions. [La política local](editorial/ep10/politica-local.json)
+sustituye el requisito de CI remota por evidencia local reproducible; no convierte
+una ejecución antigua fallida en una ejecución superada. Los recibos anteriores se
+conservan como historia, sin modificar cifras ni estados originales.
 
-**Trabajo:** revisar los cambios existentes sin descartarlos y confirmar un SHA final
-mediante el flujo autorizado. Instalar bloqueos, construir dos veces en clones limpios,
-ejecutar la puerta pública sin repositorios privados y observar CI remota del mismo SHA.
-Conservar inventarios, equivalencia declarada, SBOM, auditorías y recibos.
+**Trabajo:** fijar el SHA de la candidata, instalar desde lockfiles y construir dos
+veces en clones inicialmente limpios, sin repositorios de referencia vecinos.
+Comprobar lecturas HTML y servidor real, comparar contenido y apariencia de todos
+los PDF, conservar inventarios, SBOM, auditorías y manifiesto SHA-256 del paquete.
+`make cerrar-ep10-local` comprueba la evidencia preservada y el ZIP antes de generar
+el estado; falla si faltan archivos, cambian las huellas o los clones no coinciden.
 
-Crear un paquete público saneado; no redistribuir automáticamente el bundle interno
-con toda su historia. Revisar privacidad y derechos también en salidas y metadatos.
-Identificar versión, fecha, estado, autoridad, limitaciones y huellas de los seis PDF.
+**Alcance elegido:** candidata educativa y preprint documental de `10a1601`.
+El paquete incluye seis PDF públicos y seis lectores HTML, licencias y procedencia;
+excluye historia Git, respuestas y clave de coordinación, copia ciega y fuentes
+completas. La revisión de distribución de un archivo completo de fuentes permanece
+separada y pendiente. Los originales históricos no se reescriben ni eliminan.
 
-**Cierre:** los archivos entregables corresponden al SHA aprobado y sus construcciones;
-CI observada, reproducción pública comprobada y archivo revisado. No se reutiliza una
-aprobación de bytes distintos. Fechas y serialización PDF pueden variar: declarar
-criterios de equivalencia sin prometer identidad binaria no comprobada.
+**Cierre técnico:** evidencia local superada y paquete íntegro del SHA fijado.
+La equivalencia admite fechas e identificadores PDF distintos y exige las mismas
+páginas, texto normalizado, geometría e imágenes a 650 px. No acredita otro SHA ni
+el árbol de trabajo posterior. Los cambios de política del 29-10 no se presentan
+como una nueva compilación de los documentos.
+
+**Límites:** no implica revisión independiente, réplica externa, aceptación humana,
+PDF/UA, versión estable, despliegue ni autorización de publicación. Esas puertas
+siguen en EP9, EP11 y EP12 según el alcance. No se consulta ni ejecuta Actions, ni
+se envían cambios remotos que puedan activar los workflows existentes.
 
 ## EP11 Recibir y evaluar evidencia humana y externa
+
+**Preparación del 02-11-2026:** [entrega EP11](editorial/ep11/ENTREGA.md), paquete
+manual y flujo local de recepción, decisiones y aceptación de puertas. El estado se
+genera desde un buzón explícito. Cero participantes y cero revisiones recibidas en
+esta ronda; los fixtures de las pruebas no cuentan como evidencia humana. La
+aceptación real requiere originales y coordinación humana; la fase no está cerrada.
 
 **Trabajo:** entregar la candidata identificada a revisión técnica y editorial; medir
 comprensión con principiantes mediante tareas y criterios acordados. Cuando corresponda,
@@ -367,6 +383,22 @@ declarada con independencia demostrada. Un cambio material posterior invalida la
 aprobación afectada y vuelve a EP9–EP10; el responsable determina el alcance del nuevo retest.
 
 ## EP12 Publicar los mismos archivos y mantenerlos
+
+**Cerrada para candidata educativa y preprint (02-11-2026):** versión 21
+publicada y contrastada 51/51; recuperación ejercida a la 18. Los intentos 19 y
+20 fueron rechazados y revertidos. [Cierre vigente](editorial/ep12/CIERRE-PUBLICO.md).
+No es una versión estable ni completa las revisiones humanas de EP11.
+
+**Continuación 02-11-2026:** dependencia de PDF externos resuelta en un espejo
+autónomo; archivo nativo comprobado (415 archivos) y ensayo Workers local 51/51.
+Versión 19 guardada sin despliegue. Preparación nativa completa; cierre público
+pendiente de autorización, recuperación y contraste posterior. Véase la entrega EP12.
+
+**Preparación del 02-11-2026:** [entrega EP12](editorial/ep12/ENTREGA.md), inventario
+de carga, vínculo de seis PDF web con sus fuentes, ensayo local de 51 controles y
+comprobador HTTP anónimo para después del despliegue. La preparación no es
+publicación: EP11 sigue sin evidencia humana y no existe autorización nueva de
+alojamiento ni reversión verificada. GitHub Actions no se usa.
 
 **Entrada:** autorización humana explícita para la meta elegida. La candidata preliminar
 no se denomina estable ni evita sus advertencias. La etiqueta estable exige las puertas
@@ -423,7 +455,7 @@ condición técnica necesaria, no la aprobación del libro ni la autorización p
 | Artículo | Contribución delimitada, método y resultados consistentes, límites desde el resumen y réplica identificable |
 | Maestro | Una narración vigente, casos y cifras reconciliados, anexos históricos separados y edición sin defectos bloqueantes |
 | Web | Reflejo del contenido desarrollado, rutas y accesibilidad verificadas, una versión y descargas exactas |
-| Entrega común | Licencias, procedencia, SHA final, CI observada, revisión apropiada, autorización y recibo público |
+| Entrega común | Licencias, procedencia, SHA candidato, verificación local reproducible, revisión apropiada, autorización y recibo público |
 
 **Primer paso ejecutable:** EP0 y después EP1 para preparar la reparación de la
 divergencia pública. El desarrollo de contenido comienza por EP2; no se salta a

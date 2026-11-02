@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-02",
+  "scope": "consolidacion-local-y-preparacion-de-evaluacion",
+  "baseCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "remoteMainObserved": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "verificationCommand": "make verificar",
+  "exitCode": 0,
+  "verificationLog": "output/review/evaluacion-libro-web/verificacion-consolidacion-20261102.log",
+  "verificationLogSha256": "bb9aee82e64087a323b543e02d8cecb54dfb034a010d9cb0cb5ecb179fd72bc8",
+  "evaluationUnitTestsPassed": 4,
+  "ep12UnitTestsPassed": 40,
+  "packetManifestsVerified": true,
+  "participantPacketExtractedAndExecuted": true,
+  "initialOutput": "Colibríes observados: 3",
+  "modifiedOutput": "Tucanes observados: 5",
+  "introductoryTestPassed": true,
+  "oldEp10ReceiptPreservedByteForByte": true,
+  "sensitivePatternAudit": {
+    "filesReviewed": 122,
+    "findings": 0,
+    "exhaustivePrivacyGuarantee": false
+  },
+  "coreSha256": "9db3b0fffdee83ddf6c7ec8ede7e8f5d675d1e152e0614cadecba884eae1c179",
+  "coreChanged": false,
+  "githubActionsUsed": false,
+  "pushPerformed": false,
+  "participantsRecruited": 0,
+  "sessionsPerformed": 0,
+  "humanPlanApproved": false
+}

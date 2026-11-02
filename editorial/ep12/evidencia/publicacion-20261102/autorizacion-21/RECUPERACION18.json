@@ -1,0 +1,58 @@
+{
+  "kind": "reversion-comprobada-20-a-18",
+  "deployment": {
+    "id": "appgdep_6ae90dc090e4819199ab98faeeb9e45d",
+    "project_id": "appgprj_6a8c90f343608191bc81a55e0cc6cf34",
+    "title": "COBRIA · Patrones y manuales para construir software",
+    "version_id": "appgprj_6a8c90f343608191bc81a55e0cc6cf34~appgver_b12711e68f708191a2b03f714cfd5317",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://cobria-atlas.sectagpt.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": "sediment://file_00000000fdc48230af543e00207db8ee",
+    "provider_deployment_id": "site---6a8c90f343608191bc81a55e0cc6cf34",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-11-02T22:25:25.443551+00:00"
+  },
+  "http": {
+    "observedAt": "2026-11-02T22:27:56.764181+00:00",
+    "checks": [
+      {
+        "path": "/catalogo.json",
+        "status": 200,
+        "passed": true,
+        "sha256": "bd0d436181aa4a0b01832402960ba5bbb7947a852f8b5de61dcdbb64c059d537"
+      },
+      {
+        "path": "/styles.css",
+        "status": 200,
+        "passed": true,
+        "sha256": "53336d2c208a3aee3cea5cfaee7282a78092ef43d1dfc161bebc5be7cece2eab"
+      },
+      {
+        "path": "/app.js",
+        "status": 200,
+        "passed": true,
+        "sha256": "32b26d2284704f159f086b4f6e0306174887499e913abfbbc16ca6b6d1e8324f"
+      },
+      {
+        "path": "/cobria-canonical.json",
+        "status": 200,
+        "passed": true,
+        "sha256": "20261f20374871528ec57f4796ebc779be1783680f75dccae09ee4e650226270"
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "passed": true,
+        "sha256": "a45900bfb1bbcd5cc47fd9e862a8c44b03244d13446221fa4b77399f092b16f5"
+      }
+    ],
+    "passed": true
+  },
+  "archiveDownloadedAndVerified": false,
+  "limits": [
+    "Reversión real del archivo guardado de la 18; cinco controles anónimos, no comprobación de todos los recursos históricos."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "archivo-nativo-guardado-sin-despliegue",
+  "date": "2026-11-02",
+  "projectId": "appgprj_6a8c90f343608191bc81a55e0cc6cf34",
+  "siteSourceCommit": "2d0afbab5484cec67e49157f864ca27f329cc975",
+  "archivePath": "/Users/billitas/Documents/proyectos/COBRIA-paper/output/review/ep12/COBRIA-EP12-nativo-20261102-v2.tar.gz",
+  "savedVersion": {
+    "id": "appgprj_6a8c90f343608191bc81a55e0cc6cf34~appgver_bea51bd20fb881919c891002d65d0a34",
+    "project_id": "appgprj_6a8c90f343608191bc81a55e0cc6cf34",
+    "version_number": 19,
+    "source": {
+      "commit_sha": "2d0afbab5484cec67e49157f864ca27f329cc975"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000d700820d864e022525e8c2fa",
+      "content_hash": "sha256:184b2fac40267f1227a7aeb80671e99d60817de117e1b6b64c4570ce79770e2d",
+      "size_bytes": 106506240,
+      "file_count": 415
+    },
+    "screenshot_url": null,
+    "deployment_id": null
+  },
+  "githubActionsUsed": false,
+  "deploymentPerformed": false,
+  "note": "El archivo almacenado por Sites se declara en formato tar y tiene su propia huella; no se afirma identidad binaria con el archivo local comprimido."
+}

@@ -1,0 +1,25 @@
+{
+  "authorized": true,
+  "actorType": "human",
+  "approverCode": "autor-en-esta-conversacion",
+  "approvalReference": "respuesta-explicita-en-chat-2026-11-02-publicar-version20-corregida",
+  "approvalEvidencePath": "instruccion-publicacion.json",
+  "approvalEvidenceSha256": "88681e2d776a7a1f7015624f28e134913de6cb3c30a09e35fb4a6831ff07a62c",
+  "approvedAt": "2026-11-02T22:19:51+00:00",
+  "scope": "educational-candidate",
+  "candidateCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "payloadDigest": "8dc67852a2a727d73b09b28282b9bd86d3b8a795b1d51ea260868e95a34e8a9c",
+  "documentPackageSha256": "7a7f93b29b727bca669ad3905cb7beb0e3792da416c36709d25ace5e35138c65",
+  "projectId": "appgprj_6a8c90f343608191bc81a55e0cc6cf34",
+  "targetAudience": "public",
+  "pendingReviewsAcknowledged": [
+    "accesibilidad",
+    "doble-cribado",
+    "replica-externa",
+    "revision-editorial",
+    "revision-tecnica",
+    "transferencia-c2"
+  ],
+  "independentProposalDisclosed": true,
+  "nonStableDisclosed": true
+}

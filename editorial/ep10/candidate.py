@@ -143,7 +143,7 @@ def main():
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     output=ROOT/'output/review/ep10'/stamp;output.mkdir(parents=True,exist_ok=False)
     report={'phase':'EP10','kind':'instantanea-local-sin-historia-no-release','date':'2026-10-28','sourceHead':git(['rev-parse','HEAD']),
-            'sourceWorkingTreeClean':not git(['status','--porcelain']),'published':False,'approvedMainCommit':False,'remoteCiObserved':False,
+            'sourceWorkingTreeClean':not git(['status','--porcelain']),'published':False,'approvedMainCommit':False,'remoteCiObserved':False,'remoteCiRequired':False,'githubActionsUsed':False,
             'builds':[],'status':'preparando','output':str(output.relative_to(ROOT))}
     report['toolchain']={'python':sys.version.split()[0],
                          'node':subprocess.check_output(['node','--version'],text=True).strip(),
@@ -193,8 +193,8 @@ def main():
         report['documentPackage']=document_package(clones[0],output,report,products)
         current,_=inventory()
         if current!=rows:raise ValueError('Las entradas del checkout original cambiaron; no reutilizar esta candidata')
-        report['status']='verificada-localmente-pendiente-aprobacion-y-CI';report['sourceRedistributionApproved']=False
-        report['limitations']=['Instantánea local aislada; no es un commit aprobado de main.','Un equipo macOS ARM; no es réplica externa.','Comparación visual a 650 px; no sustituye evaluación con tecnología de apoyo.','Revisar datos históricos, rutas personales, dependencias y derechos antes de redistribuir las fuentes.','No se publica ni se inventa una ejecución de CI remota.']
+        report['status']='verificada-localmente-pendiente-revision-de-distribucion';report['sourceRedistributionApproved']=False
+        report['limitations']=['Instantánea local aislada; no es un commit aprobado de main.','Un equipo macOS ARM; no es réplica externa.','Comparación visual a 650 px; no sustituye evaluación con tecnología de apoyo.','Revisar datos históricos, rutas personales, dependencias y derechos antes de redistribuir las fuentes.','GitHub Actions no se usa; no se publica ni se declara réplica externa.']
     except KeyboardInterrupt:
         report['status']='interrumpida-sin-candidata-aprobada';report['error']='Interrupción durante preparación; no reutilizar como verificación completa';save();raise
     except Exception as error:

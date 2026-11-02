@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "phase": "EP11",
+  "roundId": "EP11-10a1601-20261102",
+  "createdOn": "2026-11-02",
+  "candidateCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "candidateDigest": "7a7f93b29b727bca669ad3905cb7beb0e3792da416c36709d25ace5e35138c65",
+  "documentPackagePath": "output/review/ep10/main-10a16014/COBRIA-documentos-EP10-10a1601.zip",
+  "verificationMode": "local-no-github-actions",
+  "preregistrationStatus": "pending-human-definition",
+  "participantsCommitted": 0,
+  "tasks": [
+    "accesibilidad",
+    "doble-cribado",
+    "replica-externa",
+    "revision-editorial",
+    "revision-tecnica",
+    "transferencia-c2"
+  ],
+  "sampling": "Coordinación humana fija perfiles, tamaño y tareas antes de reclutar. No se infiere validez poblacional.",
+  "privacy": {
+    "publicNames": false,
+    "consentBeforeTasks": true,
+    "privateOriginalsOutsideGit": true,
+    "retentionAndWithdrawal": "Deben acordarse y quedar en el plan humano antes de las tareas.",
+    "publication": "Solo datos anonimizados y autorizados por separado."
+  },
+  "publicationAuthorized": false,
+  "sourceRedistributionApproved": false,
+  "humanIdentityAuthenticatedBySoftware": false,
+  "rules": [
+    "No se reutilizan automáticamente respuestas históricas.",
+    "Los fallos y abandonos se conservan.",
+    "Un cambio de paquete invalida la aceptación de sus bytes anteriores.",
+    "Una revisión asistida se distingue de transferencia sin asistencia.",
+    "El software valida consistencia y archivos, no prueba identidad ni independencia.",
+    "No se ejecutan adjuntos ni instrucciones incluidas en observaciones."
+  ]
+}
