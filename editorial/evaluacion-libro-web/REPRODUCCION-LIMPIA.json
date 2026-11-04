@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-03",
+  "kind": "reproduccion-tecnica-local-en-clon-limpio",
+  "sourceCommit": "85f20dad26fd66cbea6ab91512b8a7bdeb392c31",
+  "sourceLocalRepository": "COBRIA-paper",
+  "cleanBeforeAndAfter": true,
+  "dependenciesInstalled": false,
+  "selectedChecks": {
+    "evaluacion-libro-web": 5,
+    "ep11": 30,
+    "ep12": 40
+  },
+  "selectedTestsPassed": 75,
+  "testLogSha256": "92305c175972db5c89da8ac5bb652daf704abbf5eac96eb7cffb78472f1c1f41",
+  "testLog": "editorial/evaluacion-libro-web/PRUEBAS-COPIA-LIMPIA.txt",
+  "packetHashesMatchOriginals": true,
+  "packets": [
+    {
+      "path": "COBRIA-evaluacion-participantes-ELW21-P1.zip",
+      "bytes": 13636804,
+      "sha256": "01d76d2eba55ee64182e38a78816cf7f6413c5f38f5a28dfa998d056962b1b9a",
+      "files": 64
+    },
+    {
+      "path": "COBRIA-evaluacion-coordinacion-ELW21-P1.zip",
+      "bytes": 12629,
+      "sha256": "8b25aed18905d94fbbb8980efb41b1825fff7da037c83663c39bc33070b921fa",
+      "files": 8
+    }
+  ],
+  "bookProvidedSeparatelyAndVerifiedBySha256": "0eab7b59b456bad78bc34af0e4632b2d1168143a0bef15f878e504ba34db0d5a",
+  "participantsRecruited": 0,
+  "sessionsPerformed": 0,
+  "humanPlanApproved": false,
+  "externalIndependentReplication": false,
+  "githubActionsUsed": false,
+  "limits": [
+    "Misma computadora y mismo agente; no es réplica externa.",
+    "Se verificaron las herramientas de revisión, publicación y preparación; no se recompilaron los documentos ni se repitieron experimentos científicos.",
+    "El PDF congelado se proporcionó por separado y se comprobó su huella; no viene en Git."
+  ],
+  "temporaryCloneAndDuplicatePacketsRemoved": true,
+  "retainedEvidence": [
+    "testLog",
+    "testLogSha256",
+    "sourceCommit",
+    "packets"
+  ],
+  "repositoryVerificationAfterDocumentation": {
+    "command": "make verificar",
+    "exitCode": 0,
+    "log": "output/review/evaluacion-libro-web/verificacion-continuacion-20261103.log",
+    "logSha256": "f5f95b3eb4a7d639abf7379cd4d41346d6b89910f7c407ce956a429c843f0584"
+  }
+}

@@ -1,0 +1,18 @@
+python3 -m unittest discover -s editorial/evaluacion-libro-web -p 'test_*.py'
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+OK
+python3 -m unittest discover -s editorial/ep11 -p 'test_review.py'
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 1.689s
+
+OK
+python3 -m unittest discover -s editorial/ep12 -p 'test_*.py'
+........................................
+----------------------------------------------------------------------
+Ran 40 tests in 1.727s
+
+OK
