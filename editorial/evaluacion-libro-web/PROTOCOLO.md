@@ -1,6 +1,6 @@
 # Evaluación formativa del libro y la web
 
-Estado: **propuesta preparada, sin aprobación humana ni participantes**. Complementa
+Estado: **propuesta ELW21-P2, sin aprobación humana ni participantes**. Complementa
 EP11; no sustituye sus puertas ni cambia la publicación educativa de EP12.
 
 ## Qué queremos averiguar
@@ -30,8 +30,8 @@ congelados; un arreglo durante una tarea se registra como incidencia y otra rond
 
 ## Muestra propuesta y alcance
 
-Primera ronda de conveniencia: **12 personas adultas**, todavía no reclutadas:
-8 que no hayan construido un programa por sí solas y 4 con experiencia inicial.
+Ronda piloto de conveniencia, propuesta: **6 personas adultas**, todavía no reclutadas:
+4 que no hayan construido un programa por sí solas y 2 con experiencia inicial.
 Registrar experiencia y familiaridad previa con COBRIA, sin convertirlas en notas.
 No se atribuye representatividad ni potencia estadística a ese tamaño.
 
@@ -43,7 +43,8 @@ por sí solas todas las discapacidades, dispositivos o tecnologías de apoyo.
 
 El número, perfiles y criterios deben aprobarse antes de reclutar. No participan
 menores en este protocolo. Nadie está obligado a terminar ni a justificar su retiro.
-No enviar invitaciones hasta que una persona responsable asuma coordinación y custodia.
+Billy Cordero fue designado para coordinar y custodiar. No enviar invitaciones hasta que
+exista su acta de aprobación del plan.
 
 ## Diseño y duración
 
@@ -52,7 +53,7 @@ lectura/navegación (15 cada uno), modificación de código (15), explicación f
 (10) y entrevista (10). Ofrecer pausas y detenerse si hay cansancio o incomodidad.
 La preparación del equipo se realiza antes y su tiempo se registra aparte.
 
-Asignar seis sesiones al orden libro→web y seis a web→libro antes de comenzar,
+Asignar tres sesiones al orden libro→web y tres a web→libro antes de comenzar,
 balanceando perfiles lo posible. Las tareas de ambos medios no son idénticas;
 se describe el efecto de aprendizaje y no se infiere que un medio sea superior.
 No repetir al final la misma pregunta enseñada por el moderador como si fuera

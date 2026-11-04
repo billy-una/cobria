@@ -1,19 +1,23 @@
 # Evaluación preparada del libro y la web
 
-Estado: propuesta, sin personas reclutadas ni resultados. Se preparan tareas
+Estado: propuesta ELW21-P2, sin aprobación, sin personas reclutadas ni resultados. Se preparan tareas
 para la candidata educativa publicada, no una certificación ni una revisión científica.
 
 - `PROTOCOLO.md`: objetivos, muestra propuesta, tiempos, medidas, análisis y límites.
 - `TARJETAS-PARTICIPANTES.md`: tareas sin respuestas esperadas.
+- `TARJETAS-ACCESIBILIDAD.md`: recorrido A1–A7, sin aprobar y sin usar con nadie.
 - `GUIA-COORDINACION.md`: preparación, rúbrica e integración con EP11.
 - `CONSENTIMIENTO-PROPUESTO.md`: información que debe completar y aprobar una persona.
 - `REGISTRO-SESION.md`: notas privadas sin datos rellenados.
 - `identidad.json`: libro y web exactos que se proponen evaluar.
 - `aprobacion-plan-plantilla.json`: campos humanos vacíos, no autorización real.
+- `historico/ELW21-P1/`: preparación anterior, conservada y no usada con participantes.
 
-Antes de reclutar, una persona responsable debe revisar y aprobar tamaño, perfiles,
-consentimiento, custodia, retiro y criterios. La propuesta de 12 sesiones principales
-y 2 de accesibilidad no indica que existan participantes. Nadie ha sido contactado.
+Billy Cordero fue designado para coordinar y custodiar. Antes de reclutar debe revisar y
+aprobar tamaño, perfiles, consentimiento, custodia, retiro y criterios, y conservar el acta
+privada. La propuesta de 6 sesiones principales y 2 de accesibilidad recoge sus preferencias
+del 4 de noviembre de 2026: no es aprobación ni indica que existan participantes.
+Nadie ha sido contactado.
 
 Los ZIP generados separan el material de participantes y el de coordinación.
 Incluyen el PDF del libro con su huella, la aplicación neutral completa del commit

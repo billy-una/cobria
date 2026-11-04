@@ -14,7 +14,7 @@ No completar con datos ficticios como si fueran una sesión. Guardar fuera de Gi
 - Preparación del equipo: duración e incidentes:
 - Ayuda de personas o IA y conflictos declarados:
 
-Repetir esta sección para L1, L2, W1, W2 y P1; para accesibilidad asignar tarjetas propias.
+Repetir esta sección para L1, L2, W1, W2 y P1; para accesibilidad, A1–A7.
 
 - Tarea:
 - Asignada / intentada / no intentada y motivo:
