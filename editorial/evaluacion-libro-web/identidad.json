@@ -1,8 +1,9 @@
 {
-  "supplementId": "ELW21-P1",
+  "supplementId": "ELW21-P2",
+  "supersedes": "ELW21-P1",
   "schemaVersion": "1.0.0",
   "status": "propuesta-sin-aprobacion-humana",
-  "preparedOn": "2026-11-02",
+  "preparedOn": "2026-11-04",
   "ep11RoundId": "EP11-10a1601-20261102",
   "candidateCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
   "documentPackageSha256": "7a7f93b29b727bca669ad3905cb7beb0e3792da416c36709d25ace5e35138c65",
@@ -31,9 +32,12 @@
     "downloadManifestSha256": "fed03e5d6a163a86f4c3a4034e4b4961b338a811e8056e22fc3f5a99922071b2"
   },
   "proposedSample": {
-    "mainSessions": 12,
-    "noPreviousIndependentProgram": 8,
-    "initialExperience": 4,
+    "status": "propuesta-pendiente-de-acta",
+    "mainSessions": 6,
+    "noPreviousIndependentProgram": 4,
+    "initialExperience": 2,
+    "sessionsBookFirst": 3,
+    "sessionsWebFirst": 3,
     "additionalAccessibilitySessions": 2
   },
   "participantsRecruited": 0,

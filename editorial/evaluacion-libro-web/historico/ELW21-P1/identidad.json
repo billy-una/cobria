@@ -1,0 +1,52 @@
+{
+  "supplementId": "ELW21-P1",
+  "schemaVersion": "1.0.0",
+  "status": "propuesta-sin-aprobacion-humana",
+  "preparedOn": "2026-11-02",
+  "ep11RoundId": "EP11-10a1601-20261102",
+  "candidateCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "documentPackageSha256": "7a7f93b29b727bca669ad3905cb7beb0e3792da416c36709d25ace5e35138c65",
+  "book": {
+    "id": "libro",
+    "title": "Libro pedagógico",
+    "authority": "educativa",
+    "mediaType": "application/pdf",
+    "version": "1.0.0-rc2",
+    "status": "candidate-non-stable",
+    "href": "/downloads/COBRIA-libro-web.pdf",
+    "source": "output/pdf/COBRIA-ecosistema-manual-completo.pdf",
+    "bytes": 16574147,
+    "sha256": "0eab7b59b456bad78bc34af0e4632b2d1168143a0bef15f878e504ba34db0d5a",
+    "sourceBytes": 44111332,
+    "sourceSha256": "0deeba3ddc53324a5653d279e968f64b89fd8550711bd67e807a97daf773c509",
+    "optimized": true,
+    "optimization": "jpeg-rgb-92-sin-remuestreo-texto-y-estructura-conservados"
+  },
+  "web": {
+    "baseUrl": "https://cobria-atlas.sectagpt.chatgpt.site",
+    "savedVersionNumber": 21,
+    "savedVersionId": "appgprj_6a8c90f343608191bc81a55e0cc6cf34~appgver_2c1d63f28a7081918c89fd2bc5256ff1",
+    "siteSourceCommit": "1df3c372f6cf0e7ac233460735ad735e1bb6e940",
+    "payloadDigest": "61360ed66226a24cc67db2960340abbab4038cf51ca55920a93f135bc25269d4",
+    "downloadManifestSha256": "fed03e5d6a163a86f4c3a4034e4b4961b338a811e8056e22fc3f5a99922071b2"
+  },
+  "proposedSample": {
+    "mainSessions": 12,
+    "noPreviousIndependentProgram": 8,
+    "initialExperience": 4,
+    "additionalAccessibilitySessions": 2
+  },
+  "participantsRecruited": 0,
+  "sessionsPerformed": 0,
+  "planApproved": false,
+  "scope": [
+    "revision-editorial",
+    "accesibilidad"
+  ],
+  "doesNotComplete": [
+    "transferencia-c2",
+    "replica-externa",
+    "doble-cribado",
+    "revision-tecnica"
+  ]
+}

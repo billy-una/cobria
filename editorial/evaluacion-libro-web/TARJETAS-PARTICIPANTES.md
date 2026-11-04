@@ -40,8 +40,8 @@ código que no comprendas ni pegues claves o datos personales.
 **P1. Cambia una salida sin romper el original.** En una copia nueva de `ejemplo/`,
 abre `taller-inicial/05-funcion.mjs`. Cambia el valor de entrada para representar
 5 colibríes y ejecuta el archivo desde la carpeta de la aplicación. Anota la salida.
-Después cambia la etiqueta del mensaje para hablar de tucanes, conserva el resultado
-y explica qué cambiaste. Si no sabes abrir una terminal, dilo y pide ayuda: se registra
+Después cambia la etiqueta del mensaje para hablar de tucanes, aunque para eso debas editar
+el texto dentro de la función, conserva el resultado y explica qué cambiaste. Si no sabes abrir una terminal, dilo y pide ayuda: se registra
 qué parte del material necesitas que explique mejor ese paso.
 
 No se necesita instalar paquetes. La coordinación debe haber preparado Node.js y

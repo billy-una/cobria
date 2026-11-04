@@ -1,5 +1,5 @@
 {
-  "supplementId": "ELW21-P1",
+  "supplementId": "ELW21-P2",
   "status": "preparado-no-ejecutado",
   "planApproved": false,
   "participantsRecruited": 0,
@@ -7,16 +7,16 @@
   "githubActionsUsed": false,
   "packets": [
     {
-      "path": "COBRIA-evaluacion-participantes-ELW21-P1.zip",
-      "bytes": 13636804,
-      "sha256": "01d76d2eba55ee64182e38a78816cf7f6413c5f38f5a28dfa998d056962b1b9a",
+      "path": "COBRIA-evaluacion-participantes-ELW21-P2.zip",
+      "bytes": 13636924,
+      "sha256": "ca2effcb1f054a136c101ff779ce221e7d49c5b56b4dfb8f9db1935c45d50659",
       "files": 64
     },
     {
-      "path": "COBRIA-evaluacion-coordinacion-ELW21-P1.zip",
-      "bytes": 12629,
-      "sha256": "8b25aed18905d94fbbb8980efb41b1825fff7da037c83663c39bc33070b921fa",
-      "files": 8
+      "path": "COBRIA-evaluacion-coordinacion-ELW21-P2.zip",
+      "bytes": 16566,
+      "sha256": "8d4f71dde911fb25555f583a9cc23d5db9213608711dcf70f598804289d2c50b",
+      "files": 10
     }
   ],
   "bookSha256": "0eab7b59b456bad78bc34af0e4632b2d1168143a0bef15f878e504ba34db0d5a",
