@@ -1,0 +1,34 @@
+{
+  "supplementId": "ELW21-P1",
+  "date": "2026-11-03",
+  "status": "responsable-designado-plan-pendiente",
+  "coordinatorDeclaredName": "Billy Cordero",
+  "roles": [
+    "coordinar-sesiones",
+    "custodiar-consentimientos"
+  ],
+  "confirmation": {
+    "source": "respuesta-explicita-del-usuario-en-esta-conversacion",
+    "question": "¿Quién coordinará las sesiones y custodiará los consentimientos de la evaluación del libro y la web?",
+    "answer": "Yo, Billy Cordero"
+  },
+  "authorCoordinates": true,
+  "independentReviewClaimed": false,
+  "identityAuthenticatedBySoftware": false,
+  "planApprovalRecorded": false,
+  "consentsRecorded": 0,
+  "registeredParticipants": 0,
+  "registeredSessions": 0,
+  "pending": [
+    "Revisar y aprobar el plan de evaluación.",
+    "Concretar custodia privada, canal de contacto, conservación y retiro.",
+    "Obtener consentimiento real antes de cada sesión."
+  ],
+  "githubActionsUsed": false,
+  "verification": {
+    "command": "make verificar",
+    "exitCode": 0,
+    "log": "output/review/evaluacion-libro-web/verificacion-coordinacion-20261103.log",
+    "logSha256": "cde2be62be0a6300012ae2658009b9d90de67dadd8178ea0ac94e146f3395afd"
+  }
+}

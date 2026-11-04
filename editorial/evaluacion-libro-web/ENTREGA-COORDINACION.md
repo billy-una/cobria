@@ -1,15 +1,18 @@
 # Cómo pasar de la preparación a la primera sesión
 
 Estado al 3 de noviembre de 2026: paquetes verificados y reproducidos desde un
-clon limpio. No hay participantes ni sesiones. La persona responsable de
-coordinación y custodia está por confirmar; no se deduce del nombre del autor.
+clon limpio. No hay participantes ni sesiones registrados. **Billy Cordero** confirmó
+expresamente que coordinará las sesiones y custodiará los consentimientos.
+[Registro de designación](COORDINACION.json). La aprobación del plan y los
+consentimientos individuales siguen pendientes. Como el autor coordina esta
+evaluación formativa, no se presenta como revisión independiente.
 
 ## Primero, revisar y asumir la coordinación
 
 La persona coordinadora recibe **ambos ZIP**: el de coordinación contiene la
 rúbrica y el protocolo; el de participantes contiene el libro y el ejemplo.
-Después de revisar el protocolo, confirma quién asume la custodia, el canal
-privado para dudas o retiro y las condiciones de conservación. Si decide cambiar
+Después de revisar el protocolo, Billy concreta el canal privado para dudas o
+retiro y las condiciones de custodia y conservación. Si decide cambiar
 la muestra, tareas o criterios, lo registra antes de reclutar y conserva la versión.
 
 El plan propone 12 sesiones principales y 2 de accesibilidad adicionales. Son
