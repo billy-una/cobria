@@ -2,7 +2,7 @@
 
 ## Estoy comenzando
 
-Fundamentos → Layers → Build en memoria → Data → Pattern Design.
+De una idea a tu primera prueba → Tu primer proyecto → Fundamentos → Layers → Build en memoria → Data → Pattern Design.
 
 **Salida:** caso de uso pequeño, repositorio en memoria, interfaz simple y pruebas.
 

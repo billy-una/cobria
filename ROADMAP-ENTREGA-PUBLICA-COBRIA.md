@@ -1,7 +1,7 @@
 # Roadmap de entrega pública de COBRIA
 
 **Fecha:** 19 de octubre de 2026  
-**Estado:** plan pendiente de ejecución, basado en la auditoría de productos y alojamiento  
+**Estado al 4 de noviembre de 2026:** EP0–EP10 ejecutadas para la candidata educativa y preprint; EP11 preparada sin evidencia humana; EP12 cerrada solo para esa publicación (versión 21). Lo pendiente se ordena en el [plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md)\
 **Responsable editorial:** Billy Jak Cordero Porras  
 **Repositorio:** <https://github.com/billy-una/cobria>  
 **Alcance:** libro, artículo, documento maestro, web y entrega reproducible  
@@ -457,6 +457,7 @@ condición técnica necesaria, no la aprobación del libro ni la autorización p
 | Web | Reflejo del contenido desarrollado, rutas y accesibilidad verificadas, una versión y descargas exactas |
 | Entrega común | Licencias, procedencia, SHA candidato, verificación local reproducible, revisión apropiada, autorización y recibo público |
 
-**Primer paso ejecutable:** EP0 y después EP1 para preparar la reparación de la
-divergencia pública. El desarrollo de contenido comienza por EP2; no se salta a
-rellenar las 85 lecciones antes de comprobar la calidad del recorrido piloto.
+**Paso siguiente:** las fases técnicas de esta secuencia ya se ejecutaron. Las tareas
+restantes, sus responsables y su evidencia de cierre están en el
+[plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md). Este roadmap conserva los
+criterios de aceptación; aquel plan no los relaja ni los da por cumplidos.

@@ -1,5 +1,9 @@
 # Roadmap de cierre del ecosistema COBRIA
 
+> **Antecedente conservado.** El plan vigente es [Entrega pública EP0–EP12](ROADMAP-ENTREGA-PUBLICA-COBRIA.md)
+> y lo pendiente está en el [plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md). Los estados
+> siguientes, incluido «C11 y C13–C15 siguen pendientes», describen su fecha de corte.
+
 El alcance de esta secuencia es completar una edición pública comprensible y práctica
 en las 17 áreas del currículo y separar su validación científica. Es una propuesta
 independiente; no promete software universalmente optimizado ni altera Core 1.0.

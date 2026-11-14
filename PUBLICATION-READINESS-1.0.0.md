@@ -1,8 +1,8 @@
 # Preparación de publicación de COBRIA Ecosistema 1.0.0
 
-**Decisión actual:** publicación y versión estable retenidas; revisión local de la instantánea interna de fase 16.
+**Decisión actual:** versión estable retenida. La candidata educativa y preprint se publicó como versión 21 el 2 de noviembre de 2026 ([cierre EP12](editorial/ep12/CIERRE-PUBLICO.md)); eso no cierra las puertas humanas de esta página.
 **Candidata:** `ecosistema-1.0.0-rc2`.
-**Fecha de corte:** 19 de octubre de 2026.
+**Fecha de corte:** 19 de octubre de 2026; estado de las puertas actualizado el 4 de noviembre de 2026.
 
 ## Evidencia local vigente y antecedentes
 
@@ -41,8 +41,8 @@ sin red están aprobadas; la comprobación contra el despliegue real permanece p
 
 | Puerta | Estado | Quién puede cerrarla |
 |---|---|---|
-| GitHub Actions con referencias autorizadas | configuración preparada; ejecución remota no verificada | responsable con acceso de lectura a las referencias |
-| publicación RC2 y comprobación de descargas públicas | pendiente; no se hizo push, despliegue ni release | persona autorizada y verificación contra artefactos públicos |
+| GitHub Actions con referencias autorizadas | retirada como puerta: el autor pidió no usar Actions ([política local EP10](editorial/ep10/politica-local.json)); no se afirma ninguna ejecución remota superada | no aplica mientras rija esa política |
+| publicación de la candidata y comprobación de descargas públicas | cerrada para la candidata educativa y preprint (versión 21, EP12); no existe release ni la etiqueta `ecosistema-1.0.0-rc2`, y `main` local no se ha enviado al remoto | persona autorizada para cualquier publicación posterior |
 | lectura técnica y editorial independiente | pendiente | personas externas identificables |
 | doble cribado bibliográfico | pendiente | dos personas trabajando independientemente |
 | transferencia con consentimiento | pendiente | participantes y responsable ético |

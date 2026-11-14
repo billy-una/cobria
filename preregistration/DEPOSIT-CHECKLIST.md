@@ -11,5 +11,5 @@
 - [ ] Subir preregistro y registrar URL/fecha.
 - [ ] Crear release público.
 - [ ] Depositar release en Zenodo.
-- [ ] Sustituir DOI_PENDING en CITATION.cff.
+- [ ] Añadir el DOI real a CITATION.cff cuando exista (hoy no hay ninguno declarado).
 - [ ] Añadir DOI al manuscrito.

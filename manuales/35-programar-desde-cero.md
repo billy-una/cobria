@@ -8,7 +8,7 @@ Necesitas una copia autorizada de COBRIA, un editor de texto y Node.js 22.13 o s
 
 La terminal es una ventana para dar órdenes. Ábrela en la carpeta raíz de COBRIA: contiene README.md y replication/. Comprueba node --version y npm --version. Si no se reconocen, instala Node desde nodejs.org y vuelve a abrir la terminal. No necesitas una cuenta de nube ni instalar una base de datos.
 
-Crea una carpeta nueva fuera de tu copia original, por ejemplo cobria-mi-inicio. Copia dentro TODO replication/examples/ecosistema-app, no solo taller-inicial. Abre esa copia en el editor y abre allí una terminal. Debes ver package.json, src/, test/, data/ y taller-inicial/. Conserva intacto el original para comparar y recuperar cambios.
+Crea una carpeta nueva fuera de tu copia original, por ejemplo cobria-mi-inicio. Copia dentro la carpeta completa replication/examples/ecosistema-app, no solo taller-inicial; obtendrás cobria-mi-inicio/ecosistema-app. Abre esa carpeta en el editor y abre allí una terminal. Debes ver package.json, src/, test/, data/ y taller-inicial/. Conserva intacto el original para comparar y recuperar cambios.
 
 En esa carpeta nueva no hace falta npm install: la aplicación inicial no tiene paquetes externos. Todos los comandos de las diez unidades parten de esa carpeta. Escribe solo el comando, sin copiar un símbolo $ o >. Guarda el archivo antes de ejecutarlo. El nombre .mjs identifica un archivo de JavaScript que puede compartir piezas con otros archivos.
 
@@ -642,7 +642,7 @@ Realiza una tarea sin mirar la solución: registra cinco colibríes, conserva un
 
 Si te atascas, registra unidad, paso, mensaje literal y qué entendías antes del fallo; no incluyas información personal. Compara con la recuperación de esa unidad. Puedes restaurar un archivo desde tu copia original sin borrar la carpeta de trabajo.
 
-Continúa con Tu primer proyecto con COBRIA y Datos desde cero. Este taller no demuestra que una persona principiante haya comprendido el material: esa comprobación requiere observar una tarea real con consentimiento apropiado.
+Continúa con Tu primer proyecto con COBRIA y Datos desde cero. Esos capítulos usan otra vez la carpeta raíz de COBRIA, la que contiene README.md y replication/: cambia de carpeta antes de seguir sus comandos. Este taller no demuestra que una persona principiante haya comprendido el material: esa comprobación requiere observar una tarea real con consentimiento apropiado.
 
 ## Continuar
 

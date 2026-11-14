@@ -1,0 +1,177 @@
+# Plan de cierre de la candidata COBRIA
+
+**Fecha:** 4 de noviembre de 2026. **Base auditada:** `3968ad0` en `main` local.\
+**Meta:** candidata educativa y preprint. COBRIA sigue siendo una propuesta independiente,
+no estable y sin validación oficial.\
+**Hallazgos y evidencia:** [auditoría del 4 de noviembre](AUDITORIA-20261104.md).
+
+Este es el documento único de tareas pendientes. No sustituye los criterios de aceptación
+de [EP0–EP12](../../ROADMAP-ENTREGA-PUBLICA-COBRIA.md) ni autoriza nada: una tarea marcada
+aquí no está aprobada ni ejecutada hasta que exista su evidencia de cierre.
+
+## Estado que puede afirmarse hoy
+
+| Afirmación | Estado | Respaldo |
+|---|---|---|
+| Web publicada como versión 21, candidata educativa y preprint | Cierto | [EP12](../ep12/CIERRE-PUBLICO.md); el 4-11-2026 un GET anónimo devolvió las huellas fijadas de manifiesto y libro |
+| Verificación técnica local de `10a1601` | Cierto, solo local | [EP10](../ep10/CIERRE-LOCAL.md). No es CI remota ni réplica externa |
+| Coordinación y custodia de la evaluación | Billy Cordero, designado | [COORDINACION.json](../evaluacion-libro-web/COORDINACION.json). El software no autentica la identidad |
+| Plan de evaluación aprobado | **No** | `aprobacion-plan-plantilla.json` sigue vacía; ELW21-P2 es una propuesta |
+| Participantes, consentimientos, sesiones, resultados | **Cero** | `identidad.json`, [EP11](../ep11/estado.json) |
+| Revisión técnica, editorial, accesibilidad, doble cribado, réplica, transferencia | **Pendientes** | Cero recibidas y cero aceptadas en EP11 |
+| Versión estable, certificación, validación oficial, PDF/UA, eficacia educativa | **No** | No hay evidencia ni autorización |
+| GitHub contiene el estado local | **No** | `origin/main` sigue en `10a1601`; `main` local va 4 commits por delante, más estos cambios sin confirmar |
+
+## 1. Trabajo que Claude puede completar en el repositorio
+
+Prioridad A: necesario antes de una nueva candidata. B: mejora de calidad. Ninguna tarea
+cambia cifras ni Core sin una decisión de la sección 2.
+
+| ID | Pri. | Tarea | Depende de | Evidencia de cierre |
+|---|---|---|---|---|
+| C1 | Hecha | Enmiendas E1–E9 aplicadas y paquete ELW21-P2 generado, sin confirmar en Git | D1 | [Registro](../evaluacion-libro-web/VERIFICACION-P2.json); ELW21-P1 conservado. Fuentes fijadas en el commit local `1716028`; ZIP reproducidos desde clon limpio, con el libro como insumo externo. Si cambia un documento empaquetado, se regenera con otra identidad |
+| C2 | A | Redactar las declaraciones finales del artículo | D11 | Compilación y `make verificar-ep6` |
+| C3 | A | Aplicar en artículo y maestro las propuestas aceptadas PC-1 a PC-7 | D10 | Regenerar con sus comandos; `make verificar-ep6` y `make revisar-edicion-ep6`; nueva tabla si cambia una cifra |
+| C12 | A | Aplicar las erratas E-TEX del [registro](AUDITORIA-20261104.md#erratas-sin-aplicar) en artículo y maestro | Decidir nueva candidata (D10) | `make generar-ep6`; lectores EP9 regenerados con Pandoc; `make verificar` |
+| C4 | A | Reconciliar la matriz pública con los 18 requisitos y hacer que `generate-traceability.mjs` escriba en `sitio/public`, no en `../COBRIA-atlas/public` fuera del repositorio | D12 | Script corregido y manifiesto de réplica regenerado con `make generar-manifiesto-paquete`; `npm run traceability` en `replication/` |
+| C5 | B | Retirar `C1`–`C3` como etapas del curso en los manuales 26–34; reservarlos a conformidad | — | Búsqueda sin usos de etapa; `make verificar-c1` a `verificar-c9` |
+| C6 | B | Definir «dominio», «infraestructura», «entidad», «Dater», «RTDB», «índice», «proyección» donde se usan por primera vez | — | `make verificar-ep2 verificar-c2`; lectura del recorrido |
+| C7 | B | Corregir módulo 15: dos prácticas piden LevelDB y `obs-c8-01`, pero su código usa `ecosistema-app` en memoria | — | `make verificar-curriculo`; práctica ejecutada |
+| C8 | B | Solución específica para la tarea final del taller y salidas esperadas en `27` | — | Prueba que ejecuta la solución |
+| C9 | B | Sincronizar `recovery` genérico de las 85 lecciones | D14 | Currículo regenerado |
+| C10 | B | Sincronizar estados de `specification/` y textos del sitio cuando se aprueben | D12, D13 | `make verificar`; ver [auditoría](AUDITORIA-20261104.md#sitio-y-especificación) |
+| C11 | B | Completar años en cuatro referencias `@online` sin año | — | `make verificar-ep7` |
+
+## 2. Decisiones de Billy
+
+### Antes de iniciar la evaluación
+
+Las cantidades de esta tabla son **propuestas del protocolo**, no una muestra real.
+
+| ID | Decisión | Propuesta vigente | Si no se decide |
+|---|---|---|---|
+| D1 | Versión exacta de los materiales | Libro y web v21 fijados en `identidad.json`. Recomendación: mantenerlos y regenerar solo el paquete con E1–E9 | No se puede entregar el paquete |
+| D2 | Perfil y cantidad final | 12 adultos (8 sin experiencia, 4 con experiencia inicial) + 2 de accesibilidad | No se puede reclutar |
+| D3 | Duración | 75 min principal; 60 min accesibilidad | Tarjetas sin validar |
+| D4 | Criterios de éxito | Cero críticos sin resolver; dificultad mayor repetida por 2 personas exige corrección o justificación; revisar tareas con menos de 80 % H0 | Los resultados no tendrían regla previa |
+| D5 | Privacidad | Seudónimos; sin grabación por defecto; sin datos reales | Consentimiento incompleto |
+| D6 | Retención y retiro | 90 días para originales seudonimizados; retiro hasta 30 días y antes de anonimizar irreversiblemente | Consentimiento incompleto |
+| D7 | Lugar seguro y acceso | Sin definir: ubicación fuera de Git, cifrado, quién accede; contactos y consentimientos separados de las notas | No se pueden recibir originales |
+| D8 | Procedimiento de consentimiento | Borrador sin aprobar. Faltan canal privado, institución o carácter independiente, uso, compensación, permisos de cita | No puede iniciarse ninguna sesión |
+| D9 | Moderación y requisitos éticos | Billy es autor y coordinador; debe declararse. ¿Modera Billy u otra persona? ¿Qué requisitos institucionales o legales aplican? | Sesgo no gestionado |
+
+**Preferencias indicadas por Billy el 4 de noviembre de 2026.** Se dieron en la conversación
+de trabajo y orientan la preparación. **No son la aprobación del plan:** siguen faltando el
+acta privada y los puntos abiertos, y `aprobacion-plan-plantilla.json` continúa vacía.
+
+| ID | Preferencia | Falta para cerrarla |
+|---|---|---|
+| D1 | Libro y web v21 sin cambios; paquete ELW21-P2 generado; ELW21-P1 se conserva | Revisar el paquete y aprobarlo en el acta |
+| D2 | Piloto de 6 sesiones (4 sin experiencia, 2 con experiencia inicial) + 2 de accesibilidad; 3 en cada orden. Planificación, no muestra real | Acta |
+| D3 | 75 minutos la principal y 60 accesibilidad, con pausas | Acta |
+| D4 | Criterios vigentes; el 80 % H0 solo avisa para revisar y siempre se informa n/N | Acta |
+| D5 | Seudónimos, sin audio ni video, sin capturas con identidad | Acta |
+| D6 | Originales hasta 90 días; retiro hasta 30 días y antes de anonimizar | Fecha prevista de eliminación por sesión |
+| D7 | Volumen cifrado local, copia cifrada aparte; consentimientos y contactos separados de las notas | Crearlo fuera de Git y comprobar la copia |
+| D8 | Hoja previa, conversación breve y firma guardada aparte; copia para la persona | Canal privado concreto; texto final revisado |
+| D9 | Modera Billy, declarado; evaluación independiente sin aval institucional; sin compensación | Revisar la normativa aplicable y dejarlo en el acta |
+
+**Lista operativa:** [decisiones pendientes y procedimiento del siguiente paquete](../evaluacion-libro-web/PENDIENTES-Y-SIGUIENTE-PAQUETE.md).
+
+**Cómo registrar la decisión.** Completar la aprobación fuera de Git, conservar el acta
+original privada y anotar su huella. Para aceptar después una puerta EP11 hace falta además
+el `plan.json` real de EP11; la plantilla de evaluación no lo sustituye. Rellenar un
+formulario no es aprobar: la aprobación es el acta humana.
+
+### Otras decisiones
+
+| ID | Decisión | Recomendación | Bloquea |
+|---|---|---|---|
+| D10 | Aceptar o rechazar las propuestas científicas PC-1 a PC-7 | Aceptarlas para la siguiente candidata; ninguna invalida R7 | C3 |
+| D11 | Datos de las declaraciones: financiación, conflictos, contribuciones, uso de IA | Solo Billy puede darlos | C2, envío a revista |
+| D12 | Alcance de la matriz pública: 16 filas frente a 18 requisitos y estados «cubierta» sin justificar | Mantener estados conservadores hasta justificar el cambio | C4, C10 |
+| D13 | Retirar o sincronizar 24 archivos de `downloads` fuera del manifiesto, incluido un borrador | Retirarlos en la siguiente versión; exige otra publicación | P2 |
+| D14 | Pedagogía: dividir la unidad 09; añadir lección corta sobre bases documentales; marcar `31` como avanzada | Sí a las tres; cambian libro y web | Nueva candidata |
+| D15 | Identidad: crear `ecosistema-1.0.0-rc2` sobre `10a1601`, o redefinir la identidad | Decidir antes de citar la candidata; rc2 fecha 23-09, los PDF son del 25-10 | Cita, P1 |
+| D16 | Cómo sincronizar GitHub sin activar `ci.yml` ni `portable.yml` | Decidir el mecanismo y probarlo antes del envío | P1 |
+| D17 | Inferencia SQL histórica: `replication/historical/sql-controls` sigue en `RELEASE-MANIFEST.json`; la especificación dice «controles históricos o alternativas» | Conservar marcado; retirar «o alternativas» si no se usan | Nada urgente |
+| D18 | Nombres: el maestro dice que se omiten, pero `PROVENANCE.md` y el anexo los publican | Decidir anonimizar o aceptar nombres (PC-6) | C3 |
+| D19 | Distribución de fuentes completas e historia Git | Revisión de privacidad y derechos antes | Archivo completo |
+
+## 3. Trabajo que requiere terceros o participantes
+
+Ninguna de estas tareas puede completarla Claude ni el autor por sí solo. Nadie ha sido
+contactado. Los perfiles son los propuestos en [TAREAS](../ep11/TAREAS.md).
+
+| ID | Tarea | Quién | Depende de | Evidencia de cierre (original privado, huella en EP11) |
+|---|---|---|---|---|
+| T1 | Sesiones de libro y web ELW | Adultos voluntarios; coordinación de Billy | D1–D9, C1 | Conteos n/N, ayuda H0–H3, abandonos, retests; aporta a editorial y accesibilidad |
+| T2 | Lectura con tecnología de apoyo y orden de lectura PDF | Personas que usan esa tecnología | T1 o sesión propia | `assistiveTechnology` registrada; barreras por tarea |
+| T3 | Revisión técnica independiente | Persona con experiencia en diseño y datos documentales, sin relación con el diseño | Plan EP11 | Requisitos ambiguos, ubicación, caso adverso, conflictos declarados |
+| T4 | Lectura editorial humana completa | Corrector o lector independiente | Plan EP11 | Informe por página, decisiones de cambio |
+| T5 | Doble cribado bibliográfico | **Dos personas** que decidan por separado | Criterios compartidos | Decisión por referencia, adjudicación de desacuerdos |
+| T6 | Réplica externa | Otra persona en otra computadora | Candidata identificada | Equipo, entorno, comandos, salidas y divergencias |
+| T7 | Transferencia con participantes | Equipo que no diseñó COBRIA, con consentimiento | Plan EP11 | Implementación propia, pruebas, consultas al autor, asistencia etiquetada |
+| T8 | Revisión de privacidad y derechos, si se distribuyen fuentes | Persona competente | D19 | Dictamen privado y autorización |
+
+El orden es T1 y T2 primero porque dependen solo de decisiones de Billy. T3–T7 pueden
+avanzar en paralelo y no se cierran con las sesiones T1. Todo cambio material posterior
+invalida la aprobación afectada y exige otra ronda (EP11).
+
+## 4. Publicación o despliegue: requiere autorización posterior
+
+Nada de esto se ha hecho ni está autorizado por este plan.
+
+| ID | Acción | Requiere | Evidencia de cierre |
+|---|---|---|---|
+| P1 | Enviar `main` a GitHub o crear etiquetas remotas | D15, D16 y orden expresa | SHA remoto; constancia de que no corrió ningún workflow |
+| P2 | Publicar otra versión de la web (v22 o posterior) | Candidata nueva, D13, autorización de alojamiento y reversión | Contraste anónimo completo como EP12 |
+| P3 | Depositar el preprint, DOI o preregistro | Decisión de Billy y cuenta propia | URL o DOI real; no se inventan |
+| P4 | Enviar a revista | C2, C3, D10, D11, plantilla de la revista | Acuse de recibo |
+| P5 | Etiquetar `ecosistema-1.0.0` estable | T3–T7 aceptadas y autorización específica | Matriz EP11 completa y recibo |
+
+## Orden recomendado
+
+1. Hecho: paquete ELW21-P2 generado con las preferencias registradas.
+2. Billy revisa el paquete, cierra los puntos abiertos de D1–D9 y conserva el acta privada.
+3. Billy recluta, obtiene consentimientos y realiza T1–T2.
+4. Billy decide D10–D13; Claude ejecuta C2–C4 y genera otra candidata con hallazgos de T1.
+5. Paralelamente, Billy busca revisores para T3–T7.
+6. Publicar (P1–P4) solo con autorización expresa y evidencia.
+
+## Enmiendas aplicadas en ELW21-P2
+
+Aplicadas el 4 de noviembre de 2026 como propuesta, pendiente del acta. Los ZIP y registros
+de ELW21-P1 se conservan: [histórico](../evaluacion-libro-web/historico/ELW21-P1/LEEME.md).
+
+| ID | Archivo | Cambio |
+|---|---|---|
+| E1 | `LEEME`, `PROTOCOLO`, `GUIA-COORDINACION` | Decir que Billy fue designado; el plan sigue sin aprobar |
+| E2 | `preparar.py` | Quitar `REGISTRO-SESION.md` del ZIP de participantes: es privado de coordinación |
+| E3 | `TARJETAS-PARTICIPANTES` P1 | Aclarar que aquí sí se cambia la etiqueta; la unidad 05 pide no tocar el cuerpo para cambiar cantidades |
+| E4 | `preparar.py` | Incluir las tarjetas de accesibilidad, sin aprobar aún |
+| E5 | `GUIA-COORDINACION` | Añadir los comandos de comprobación de abajo |
+| E6 | `CONSENTIMIENTO-PROPUESTO` | Declarar que el autor de COBRIA coordina y, si procede, modera |
+| E7 | `GUIA-COORDINACION` | Explicar que `ejemplo/` es `ecosistema-app` |
+| E8 | `identidad.json`, `PROTOCOLO`, `LEEME`, `ENTREGA-COORDINACION` | Si el acta confirma D2: 6 + 2, con 3 sesiones en cada orden; la identidad deja de ser ELW21-P1 |
+| E9 | `CONSENTIMIENTO-PROPUESTO`, `GUIA-COORDINACION` | Llevar D5–D9 a los campos; el canal privado sigue en blanco hasta que Billy lo defina; sigue siendo borrador |
+
+Comprobación antes y después de cada sesión (solo lectura). Compare con `web.downloadManifestSha256` y `book.sha256` de `identidad.json`:
+
+```bash
+curl -s https://cobria-atlas.sectagpt.chatgpt.site/downloads/manifest.json | shasum -a 256
+```
+
+```bash
+curl -s https://cobria-atlas.sectagpt.chatgpt.site/downloads/COBRIA-libro-web.pdf | shasum -a 256
+```
+
+Coincidir demuestra esos dos archivos, no toda la web. La versión de alojamiento se consulta
+aparte; si no puede demostrarse, la sesión no se atribuye a la versión 21.
+
+## Qué se guarda fuera de Git
+
+Consentimientos, contactos, firmas, actas originales, notas identificables, audio, video y
+la tabla que vincula seudónimos con personas. Accede solo Billy como custodio, o quien él
+autorice por escrito, conforme a D7. En Git solo pueden entrar huellas y datos anonimizados
+con autorización separada.
