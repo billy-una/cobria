@@ -1,5 +1,9 @@
 # Roadmap correctivo para completar COBRIA
 
+> **Antecedente conservado.** El plan vigente es [Entrega pública EP0–EP12](ROADMAP-ENTREGA-PUBLICA-COBRIA.md)
+> y lo pendiente está en el [plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md). «Primera tarea
+> ejecutable: PC0» y los requisitos de CI remota describen su fecha de corte, no el estado actual.
+
 Este plan convierte la revisión del 18 de octubre de 2026 en entregas verificables.
 Su objetivo es una candidata coherente, reproducible y útil para aprender, no una
 garantía de software perfecto ni una certificación. Abarca especificación, código,

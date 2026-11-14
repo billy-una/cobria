@@ -5,6 +5,18 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+- Cierre de la candidata (4 de noviembre de 2026): auditoría de preparación pública y
+  [plan único de cierre](editorial/cierre-candidata/PLAN-CIERRE.md). Se actualizan estados
+  obsoletos y la entrada para principiantes. No cambia cifras, Core, fuentes científicas
+  ni documentos publicados; las correcciones de fondo y las erratas quedan como propuesta.
+  Paquete de evaluación ELW21-P2, propuesta sin aprobar: piloto de 6 + 2 sesiones,
+  consentimiento completado parcialmente y tarjetas de accesibilidad. ELW21-P1 se conserva.
+
+- EP10–EP12 y preparación de evaluación (29 de octubre a 3 de noviembre de 2026):
+  verificación local sin GitHub Actions, flujo de recepción EP11 sin evidencia humana,
+  [publicación de la versión 21](editorial/ep12/CIERRE-PUBLICO.md) como candidata educativa
+  y preprint y paquetes ELW21-P1. Revisiones humanas pendientes; no hay versión estable.
+
 - Ecosistema 17–18: revisión de la candidata interna por huella, inventario del ZIP y
   restauración de fuentes verificadas; consulta completa de cuatro bloqueos npm.
   Decisión estable conservadora, regresiones contra evidencia de otra versión y

@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-04",
+  "kind": "auditoria-de-reproducibilidad-local",
+  "sameComputer": true,
+  "externalReplication": false,
+  "P1": {
+    "supplementId": "ELW21-P1",
+    "sourceCommit": "3968ad0890bcd9d44e4273bd7317c9f41282e6c9",
+    "method": "git clone --no-hardlinks en carpeta temporal; arbol sin cambios antes y despues",
+    "packetsByteIdentical": true,
+    "receiptByteIdentical": true,
+    "pythonVersions": [
+      "3.9.6",
+      "3.13.9"
+    ],
+    "zlibRuntime": "1.2.12"
+  },
+  "P2": {
+    "supplementId": "ELW21-P2",
+    "cleanCloneReproduction": "no-posible",
+    "blocker": "Las fuentes de P2 no estan en ningun commit: diez archivos comprobados con git hash-object no existen en la base de objetos.",
+    "workingTreeRegeneration": {
+      "packetsByteIdentical": true,
+      "notACleanClone": true,
+      "generatorChangedAfterP2": true
+    }
+  },
+  "bookNotInGit": true,
+  "localDownloadBookIsDifferent": true,
+  "zipsModified": false,
+  "commitsCreated": false,
+  "pushPerformed": false,
+  "githubActionsUsed": false,
+  "distributed": false,
+  "humanApprovalRecorded": false,
+  "consentRecorded": 0,
+  "participantsRecruited": 0,
+  "sessionsPerformed": 0,
+  "verification": {
+    "command": "make verificar",
+    "exitCode": 0,
+    "log": "output/review/evaluacion-libro-web/verificacion-pendientes-20261104.log",
+    "logSha256": "ab2f4b3b0c847b1a7c5ace0d7ab8d804be35ec4ddb52dc66432ba24d58c9f3dc",
+    "evaluationTests": 15
+  }
+}

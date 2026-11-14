@@ -1,5 +1,8 @@
 # EP1 — reparación web preparada, no publicada
 
+> Registro de la preparación del 19 de octubre. La publicación posterior y su contraste
+> público constan en el [cierre EP12](../ep12/CIERRE-PUBLICO.md).
+
 Fecha: 19 de octubre de 2026. Meta: candidata educativa y preprint.
 No constituye versión estable, revisión independiente ni autorización de despliegue.
 

@@ -13,6 +13,7 @@ Las revisiones humanas siguen pendientes; publicar no equivale a validarlas.
 - **Evaluar libro y web:** [protocolo y materiales preparados](editorial/evaluacion-libro-web/LEEME.md) · [entrega a coordinación](editorial/evaluacion-libro-web/ENTREGA-COORDINACION.md).
 - **Revisión independiente y ciencia:** [coordinación EP11](editorial/ep11/GUIA-COORDINACION.md).
 - **Entender las versiones y Git:** [consolidación del repositorio](CONSOLIDACION-20261102.md).
+- **Qué falta y en qué orden:** [plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md) · [auditoría del 4 de noviembre](editorial/cierre-candidata/AUDITORIA-20261104.md).
 
 GitHub Actions no se usa. La consolidación se verifica y confirma localmente;
 no se hace push mientras los workflows actuales puedan activarse con el envío.
@@ -25,9 +26,8 @@ Son identidades distintas: no se renombra una como si fuera la otra.
 
 Proyecto LaTeX del trabajo:
 
-> **COBRIA: diseño y evaluación de una arquitectura de datos canónicos y
-> proyecciones reconstruibles para sistemas NoSQL multiinquilino orientados a
-> minería de datos e inteligencia artificial**
+> **COBRIA: diseño y evaluación de contratos reconstruibles para sistemas NoSQL
+> documentales**
 
 ## Estructura
 
@@ -220,7 +220,7 @@ La [entrega EP2](editorial/ep2/ENTREGA.md) comparte diez unidades entre manual,
 libro y web (`/comenzar/desde-cero`). `make verificar-ep2` reproduce los cambios,
 fallos y recuperaciones desde una copia nueva; no equivale a validación con lectores.
 
-Para aprender desde cero, empieza por [Tu primer proyecto](manuales/26-primer-proyecto-paso-a-paso.md).
+Después de ese taller, continúa con [Tu primer proyecto](manuales/26-primer-proyecto-paso-a-paso.md).
 
 Para elegir un mecanismo sin confundir ejemplos con requisitos, consulta
 [Core y patrones en la práctica](manuales/29-core-y-patrones-en-la-practica.md).

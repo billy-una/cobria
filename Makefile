@@ -727,3 +727,7 @@ verificar-publico: verificar-ep12
 verificar-evaluacion-libro-web:
 	python3 -m unittest discover -s editorial/evaluacion-libro-web -p 'test_*.py'
 verificar: verificar-evaluacion-libro-web
+.PHONY: verificar-paquetes-evaluacion
+verificar-paquetes-evaluacion:
+	python3 editorial/evaluacion-libro-web/verificar_paquete.py --folder output/review/evaluacion-libro-web/ELW21-P1-20261102 --record editorial/evaluacion-libro-web/historico/ELW21-P1/paquete.json
+	python3 editorial/evaluacion-libro-web/verificar_paquete.py --folder output/review/evaluacion-libro-web/ELW21-P2-20261104 --record editorial/evaluacion-libro-web/paquete.json

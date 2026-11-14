@@ -1,5 +1,8 @@
 # Estado actual y roadmap integral de COBRIA
 
+> **Instantánea histórica del 20 de septiembre de 2026.** El estado vigente está en el
+> [plan de cierre](../editorial/cierre-candidata/PLAN-CIERRE.md).
+
 **Corte:** 20 de septiembre de 2026  
 **Repositorio canónico:** <https://github.com/billy-una/cobria>  
 **`main` observado:** `0c2b747`  

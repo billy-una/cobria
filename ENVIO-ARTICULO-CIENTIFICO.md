@@ -2,8 +2,8 @@
 
 ## Manuscrito principal
 
-`articulo-cobria.tex` mantiene estructura IMRyD, referencias APA, declaraciones de alcance,
-amenazas a la validez y disponibilidad del paquete reproducible. El PDF de distribución es
+`articulo-cobria.tex` mantiene estructura IMRyD, referencias APA, declaraciones de alcance
+y amenazas a la validez. Las declaraciones finales siguen sin redactar (véase la lista). El PDF de distribución es
 `output/pdf/COBRIA-articulo-cientifico-actualizado.pdf`.
 
 ## Contribución comunicada
@@ -21,7 +21,9 @@ procedencia, reconstrucción y operación responsable.
 - Declarar la repetición histórica, la confirmatoria y el incidente de plataforma por separado.
 - No afirmar superioridad universal: informar condiciones, costos y amenazas.
 - Incorporar la revisión independiente y el estudio humano cuando existan; no simularlos.
-- Registrar financiación, conflictos de interés, disponibilidad de datos y contribuciones del autor.
+- Redactar en el manuscrito las declaraciones que hoy faltan: financiación, conflictos de interés,
+  disponibilidad de datos y código, licencia, contribuciones del autor y uso de asistencia de IA
+  (`PROVENANCE.md`, `LICENSES.md`). Requieren datos que solo puede dar el autor.
 
 ## Texto base para carta editorial
 

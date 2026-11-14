@@ -1,12 +1,15 @@
 # Manuales del ecosistema COBRIA
 
-El plan de cierre pedagógico vigente es [C0 a C15](../ROADMAP-CIERRE-C0-C15.md).
+Lo pendiente se ordena en el [plan de cierre](../editorial/cierre-candidata/PLAN-CIERRE.md).
+El cierre pedagógico anterior es [C0 a C15](../ROADMAP-CIERRE-C0-C15.md).
 La [matriz C0](../editorial/c0/AUDITORIA-C0.md) distingue presencia de contenido,
 ejecución, pruebas y comprensión por lectores. El
 [roadmap anterior](../ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md) se conserva como antecedente.
 
-Para comenzar, use `01-fundamentos.md`, continúe con `02-layers.md` y seleccione una
-ruta en `14-rutas-de-aprendizaje.md` según su experiencia y objetivo.
+Si nunca ha programado, comience por [De una idea a tu primera prueba](35-programar-desde-cero.md)
+y continúe con [Tu primer proyecto](26-primer-proyecto-paso-a-paso.md). Si ya programa, use
+`01-fundamentos.md`, continúe con `02-layers.md` y seleccione una ruta en
+`14-rutas-de-aprendizaje.md` según su experiencia y objetivo.
 
 COBRIA enseña a pasar de una necesidad a software mantenible mediante fundamentos, capas, patrones, datos, calidad, operación, analítica e inteligencia artificial. COBRIA Core continúa siendo la especificación normativa para datos canónicos y proyecciones NoSQL reconstruibles.
 
@@ -15,7 +18,7 @@ Todos los manuales se interpretan conforme al [Manifiesto COBRIA](../MANIFESTO.m
 [glosario canónico](../editorial/GLOSARIO-CANONICO.md). Ningún manual amplía por sí solo
 los requisitos de conformidad de COBRIA Core.
 
-El estándar de documentación, comentarios, errores, idioma, fechas, monedas y unidades
+La guía de documentación, comentarios, errores, idioma, fechas, monedas y unidades
 se encuentra en `specification/phase-6/`.
 
 ## Rutas
