@@ -3,7 +3,7 @@
 Construya una entrada que ayude a la persona sin confiarle la seguridad. En este taller
 una brigada registra colibríes en `reserva-sur`: formulario → HTTP → controlador →
 caso de uso → autorización → repositorio → respuesta. La interfaz usa el mismo
-caso de uso de C3; no reimplementa sus reglas ni accede directamente al almacén.
+caso de uso del taller de capas; no reimplementa sus reglas ni accede directamente al almacén.
 
 ## Abrir y probar
 

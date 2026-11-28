@@ -1,6 +1,7 @@
 # Construir un registro por capas
 
-Vas a seguir el mismo hecho de C1 y C2: registrar tres colibríes en reserva-sur.
+Vas a seguir el mismo hecho de *Tu primer proyecto* y *Datos desde cero*: registrar tres
+colibríes en reserva-sur.
 Primero comprobarás la regla de cantidad; después, el caso de uso y el controlador;
 al final cambiarás la representación de almacenamiento sin cambiar esa intención.
 No necesitas comenzar con un servidor ni con cinco proyectos separados.
@@ -169,13 +170,13 @@ src/
 ```
 
 Catalog, Indexer y Connector nombran responsabilidades, no capas extra obligatorias.
-En este caso, la resolución de ediciones está en el taller de datos de C2; la
+En este caso, la resolución de ediciones está en el taller de *Datos desde cero*; la
 reconstrucción del resumen es un caso de uso; no existe un `MongoConnector` instanciado
 por la composición inicial. Tampoco hay un Registry global que todos puedan consultar.
 
 ## Conservar una decisión con alternativas
 
-Decisión local C3: admitir un repositorio inyectado y conservar memoria como valor
+Decisión local de este taller: admitir un repositorio inyectado y conservar memoria como valor
 predeterminado. Alternativas: mantener la dependencia fija, leer un motor desde el
 entorno en cada archivo o introducir un contenedor global. Se elige inyección explícita
 para mostrar el cambio sin introducir configuración oculta.

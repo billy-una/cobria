@@ -36,7 +36,8 @@ el artefacto. `validar` puede aceptar su estructura aunque esa decisión siga pe
 Abra el archivo generado `src/generated/entidad-reserva.mjs` dentro del directorio
 impreso. Su método solo rechaza entrada ausente y devuelve aceptación. **No registra
 observaciones, no autoriza usuarios ni persiste datos.** Complete esas responsabilidades
-con el dominio, los puertos y las pruebas de C3–C8; no lo copie como una solución final.
+con el dominio, los puertos y las pruebas de los talleres, desde el de capas hasta
+la aplicación integral; no lo copie como una solución final.
 Los quince nombres de generador producen actualmente esta misma clase genérica con
 metadatos diferentes. Un generador `adr` o `runbook` no inventa una decisión ni un plan operativo.
 
