@@ -36,7 +36,7 @@ cambia cifras ni Core sin una decisión de la sección 2.
 | C4 | A | Reconciliar la matriz pública con los 18 requisitos y hacer que `generate-traceability.mjs` escriba en `sitio/public`, no en `../COBRIA-atlas/public` fuera del repositorio | D12 | Script corregido y manifiesto de réplica regenerado con `make generar-manifiesto-paquete`; `npm run traceability` en `replication/` |
 | C5 | B | Retirar `C1`–`C3` como etapas del curso en los manuales 26–34; reservarlos a conformidad | — | Búsqueda sin usos de etapa; `make verificar-c1` a `verificar-c9` |
 | C6 | B | Definir «dominio», «infraestructura», «entidad», «Dater», «RTDB», «índice», «proyección» donde se usan por primera vez | — | `make verificar-ep2 verificar-c2`; lectura del recorrido |
-| C7 | B | Corregir módulo 15: dos prácticas piden LevelDB y `obs-c8-01`, pero su código usa `ecosistema-app` en memoria | — | `make verificar-curriculo`; práctica ejecutada |
+| C7 | Hecha (28-11, sin publicar) | Módulo 15 corregido: «Del caso de uso al adaptador» ejecuta `ecosistema-app` e `integral-c8` (46/46 y 17/17 pruebas); «Ejecutar el proyecto conductor» practica `obs-001` con la salida real y remite al manual 33 para la persistencia | — | `make verificar-curriculo`; práctica ejecutada |
 | C8 | B | Solución específica para la tarea final del taller y salidas esperadas en `27` | — | Prueba que ejecuta la solución |
 | C9 | B | Sincronizar `recovery` genérico de las 85 lecciones | D14 | Currículo regenerado |
 | C10 | B | Sincronizar estados de `specification/` y textos del sitio cuando se aprueben | D12, D13 | `make verificar`; ver [auditoría](AUDITORIA-20261104.md#sitio-y-especificación) |

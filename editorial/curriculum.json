@@ -5746,10 +5746,10 @@
             "Compare dos adaptadores.",
             "Ejecute el fallo."
           ],
-          "example": "RegistrarObservacion funciona con memoria y con adaptador documental.",
+          "example": "La misma regla de dominio, Observacion, se aplica con el repositorio en memoria de ecosistema-app y con PouchDB sobre LevelDB en integral-c8.",
           "mistake": "Leer primero todos los archivos en orden alfabético.",
-          "evidence": "La misma suite pasa con ambos adaptadores.",
-          "code": "cd replication/examples/ecosistema-app\nnpm test",
+          "evidence": "Pasan las pruebas de ecosistema-app y las de integral-c8; cada suite ejercita su propio adaptador.",
+          "code": "npm ci --prefix replication\ncd replication/examples/ecosistema-app\nnpm test\ncd ../integral-c8\nnpm test",
           "execution": null,
           "codeKind": "contrato-orientativo",
           "guide": "manuales/20-build-reference.md",
@@ -5791,13 +5791,13 @@
               "Ejecute el fallo."
             ],
             "exercise": "Trace el registro desde formulario hasta LevelDB y vuelva a la respuesta.",
-            "expected": "La misma suite pasa con ambos adaptadores.",
+            "expected": "Pasan las pruebas de ecosistema-app y las de integral-c8; cada suite ejercita su propio adaptador.",
             "frequentError": "Leer primero todos los archivos en orden alfabético.",
             "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
             "solution": "UI traduce, controlador valida protocolo, aplicación autoriza y orquesta, dominio decide, Dater traduce y repositorio confirma.",
             "rubric": [
               "Responde al ejercicio: Trace el registro desde formulario hasta LevelDB y vuelva a la respuesta.",
-              "Justifica la decisión con el ejemplo: RegistrarObservacion funciona con memoria y con adaptador documental.",
+              "Justifica la decisión con el ejemplo: La misma regla de dominio, Observacion, se aplica con el repositorio en memoria de ecosistema-app y con PouchDB sobre LevelDB en integral-c8.",
               "Detecta el error: Leer primero todos los archivos en orden alfabético.",
               "Distingue lo observado de lo propuesto; anota qué no ha ejecutado."
             ],
@@ -5926,13 +5926,13 @@
               "Ejecute la demostración.",
               "Siga obs-001 por las capas."
             ],
-            "exercise": "Siga obs-c8-01 y compruebe conteo 3 después de reabrir.",
+            "exercise": "Siga obs-001 por las capas y compare la salida de npm start con la guía.",
             "expected": "La salida coincide con la guía y las pruebas quedan verdes.",
             "frequentError": "Leer todo el código antes de ejecutar un comportamiento.",
             "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
-            "solution": "Use la guía integral, conserve ruta propia y obtenga nueva sesión al reiniciar; datos persistidos no implican sesiones persistidas.",
+            "solution": "La salida registra obs-001, repite sin duplicar, rechaza la cantidad cero y otra reserva y resume colibri = 3. Al cerrar se pierden los datos porque usa memoria; la persistencia tras reabrir se practica con integral-c8 en el manual 33.",
             "rubric": [
-              "Responde al ejercicio: Siga obs-c8-01 y compruebe conteo 3 después de reabrir.",
+              "Responde al ejercicio: Siga obs-001 por las capas y compare la salida de npm start con la guía.",
               "Justifica la decisión con el ejemplo: Registrar, repetir, listar, retirar y reconstruir el resumen.",
               "Detecta el error: Leer todo el código antes de ejecutar un comportamiento.",
               "Distingue lo observado de lo propuesto; anota qué no ha ejecutado."

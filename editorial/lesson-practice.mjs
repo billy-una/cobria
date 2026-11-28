@@ -66,7 +66,7 @@ const activities={
   construir:[
     ['Trace el registro desde formulario hasta LevelDB y vuelva a la respuesta.','UI traduce, controlador valida protocolo, aplicación autoriza y orquesta, dominio decide, Dater traduce y repositorio confirma.'],
     ['Proponga un campo nuevo sin modificar directamente el formato activo.','Actualice diccionario y versión, prepare lectura compatible, migración y copia; no reutilice una letra con otro significado.'],
-    ['Siga obs-c8-01 y compruebe conteo 3 después de reabrir.','Use la guía integral, conserve ruta propia y obtenga nueva sesión al reiniciar; datos persistidos no implican sesiones persistidas.'],
+    ['Siga obs-001 por las capas y compare la salida de npm start con la guía.','La salida registra obs-001, repite sin duplicar, rechaza la cantidad cero y otra reserva y resume colibri = 3. Al cerrar se pierden los datos porque usa memoria; la persistencia tras reabrir se practica con integral-c8 en el manual 33.'],
     ['Compare el puerto de memoria y registrarAtomico de C8.','No son intercambiables solo por tener guardar: declare capacidades y pruebas. MongoDB/CouchDB integrales no están entregados por este taller.'],
     ['Prepare una entrega sin afirmar revisión independiente no realizada.','Incluya SHA, pruebas, configuración y pendientes; un paquete reproducible local no reemplaza la ejecución por otra persona.']
   ],
