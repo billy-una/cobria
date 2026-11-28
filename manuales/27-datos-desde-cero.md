@@ -38,6 +38,9 @@ su función de consulta no reemplaza esa autorización.
 
 La fuente ejecutable de este taller está en
 `replication/examples/ecosistema-app/data/diccionario-observaciones.json`.
+La tabla traduce cada nombre lógico a una clave física corta. Esa traducción la hace solo el
+**Dater**, el adaptador de datos: el resto del programa usa los nombres lógicos y nunca ve
+las claves.
 
 | Nombre lógico | Clave física | Significado y regla |
 |---|---|---|
@@ -88,9 +91,11 @@ del taller ni cambies el número para aparentar compatibilidad.
 | `catalogos/especies/{version}` | Interpretar códigos de una edición | La edición debe sobrevivir a cambios de etiquetas |
 | `resumenPorEspecie/{ambito}` | Responder conteos derivados | Puede reconstruirse y retirarse sin modificar los hechos |
 
-Estos nombres describen responsabilidades, no tres colecciones desplegadas. El
-taller usa arreglos en memoria y un catálogo JSON. La aplicación inicial tiene un
-repositorio y un almacén de proyecciones en memoria. No crea rutas RTDB ni índices.
+Estos nombres describen responsabilidades, no tres colecciones desplegadas. Una
+**proyección** es una copia derivada de los hechos, como este resumen, que puede
+reconstruirse desde ellos. El taller usa arreglos en memoria y un catálogo JSON. La
+aplicación inicial tiene un repositorio y un almacén de proyecciones en memoria. No crea
+rutas de Firebase Realtime Database (RTDB) ni índices.
 
 Una cantidad pertenece al hecho y se guarda con él. Un catálogo compartido tiene
 ciclo de vida propio y se referencia con código y edición. Una ubicación capturada
@@ -134,7 +139,8 @@ pero este taller la rechaza y deja la decisión pendiente para el responsable.
 
 La consulta concreta es: «Hasta diez observaciones de colibríes de reserva-sur,
 más recientes primero y, si coinciden en tiempo, ordenadas por identidad».
-El diccionario declara filtros, orden, límite e índice documental candidato:
+Un **índice** es una estructura que el motor mantiene para encontrar documentos sin
+recorrerlos todos. El diccionario declara filtros, orden, límite e índice documental candidato:
 
 ```text
 Lógico: ambito, especie, observadaEn descendente, id ascendente
