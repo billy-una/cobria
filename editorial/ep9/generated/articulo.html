@@ -757,24 +757,33 @@ longitudinal también muestra reducción de accesos directos desde
 presentación hacia la capa documental.</p>
 <p>El conjunto histórico R7 contiene 270 corridas internas: tres
 motores, tres escalas y 30 repeticiones por celda. MongoDB 8.0.29 y
-CouchDB 3.4.3 se ejecutaron en contenedores amd64; OpenSearch 3.2.0 se
-ejecutó de forma nativa en arm64. Las 90 corridas de cada motor
-aprobaron los indicadores denominados P1, P2, R1, S1 y A1 por el arnés
-de esa versión, no todos los controles posteriores. Las huellas SHA-256
-de los eventos crudos y los manifiestos de entorno acompañan al
-análisis. Los antecedentes embebidos y el conjunto distribuido
-preliminar permanecen segregados; no se suman a R7 ni completan el
-conjunto PC3.</p>
-<p>En R7, P1 filtra en el cliente la lista de documentos canónicos y la
-compara con una colección derivada; no prueba que una consulta canónica
-nativa óptima sea inferior. P2 comprueba dos escrituras y convergencia,
-no su atomicidad. R1 verifica reconstrucción y rechazo de una candidata,
-pero no demuestra un alias persistido mediante CAS ni publicación
-linealizable. S1 ensaya ámbito en el adaptador, no un proveedor de
-identidad. A1 reconstruye un producto sintético y observa ausencia de
-evidencia tras retirarlo, no la respuesta de un LLM. Los nombres P1–A1
-identifican familias; compartir sus etiquetas con PC2 no hace
-equivalentes sus controles.</p>
+CouchDB 3.4.3 se ejecutaron en contenedores amd64 dentro de una máquina
+virtual x86_64 emulada sobre un equipo Apple silicon; OpenSearch 3.2.0
+se ejecutó en un contenedor arm64 dentro de una máquina virtual arm64
+del mismo equipo. La prueba distribuida preliminar había registrado un
+fallo de OpenSearch bajo la emulación x86_64 (<code>SIGILL</code>
+durante la carga), sin corrida válida. Esta diferencia de plataforma
+impide comparar tiempos entre motores: las comparaciones de R7 se hacen
+dentro de cada motor. Las 90 corridas de cada motor aprobaron los
+indicadores denominados P1, P2, R1, S1 y A1 por el arnés de esa versión,
+no todos los controles posteriores. Las huellas SHA-256 de los eventos
+crudos y los manifiestos de entorno acompañan al análisis. Los
+antecedentes embebidos y el conjunto distribuido preliminar permanecen
+segregados; no se suman a R7 ni completan el conjunto PC3.</p>
+<p>En R7, P1 lee todos los documentos canónicos del ámbito, filtra en el
+cliente y compara con una colección derivada que solo contiene los
+activos, un tercio del total (334 de 1 000 en la escala intermedia). La
+lectura canónica se mide siempre antes que la proyección, sin alternar
+el orden. La aprobación de P1 por corrida exige solo equivalencia de
+resultado; la diferencia de tiempo se evalúa aparte en el análisis
+estadístico. No prueba que una consulta canónica nativa óptima sea
+inferior. P2 comprueba dos escrituras y convergencia, no su atomicidad.
+R1 verifica reconstrucción y rechazo de una candidata, pero no demuestra
+un alias persistido mediante CAS ni publicación linealizable. S1 ensaya
+ámbito en el adaptador, no un proveedor de identidad. A1 reconstruye un
+producto sintético y observa ausencia de evidencia tras retirarlo, no la
+respuesta de un LLM. Los nombres P1–A1 identifican familias; compartir
+sus etiquetas con PC2 no hace equivalentes sus controles.</p>
 <table>
 <caption>Comparación pareada de lectura en R7. Una razón menor que uno
 favorece la proyección; la diferencia es proyección menos lectura
@@ -1132,9 +1141,10 @@ bibliográfico.</p>
 <h2 id="discusión">Discusión</h2>
 <p>La reconstruibilidad cambia la naturaleza de una copia: deja de ser
 un activo que debe protegerse manualmente y se convierte en un producto
-regenerable con contrato. El ámbito explícito evita que optimización y
-recuperación debiliten la autorización. La procedencia continua conecta
-operación, analítica e inteligencia artificial.</p>
+regenerable con contrato. El ámbito explícito obliga a comprobar la
+autorización también al optimizar y al recuperar; en R7, S1 lo ensayó en
+el adaptador, no frente a un proveedor de identidad. La procedencia
+continua conecta operación, analítica e inteligencia artificial.</p>
 <p>El costo es real: más metadatos, observabilidad, almacenamiento,
 eventos y disciplina. Por ello COBRIA incorpora un criterio de retiro.
 Una proyección sin objetivo, responsable, verificador o uso suficiente
