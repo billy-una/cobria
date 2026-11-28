@@ -97,6 +97,7 @@ verificar: verificar-c2
 
 verificar-c2: verificar-curriculo
 	node --test replication/tests/c2-data.test.mjs
+	node --test editorial/c2/rechazos-ejercicio.test.mjs
 	node replication/scripts/verify-c2-data.mjs
 
 .PHONY: verificar-c3
@@ -667,6 +668,7 @@ generar-ep2:
 	node editorial/ep2/build.mjs
 verificar-ep2:
 	node --test replication/tests/ep2-start.test.mjs
+	node --test editorial/ep2/tarea-final.test.mjs
 	node replication/scripts/verify-ep2-start.mjs
 verificar: verificar-ep1
 verificar-publico: verificar-ep1

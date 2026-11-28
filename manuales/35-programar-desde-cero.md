@@ -640,6 +640,8 @@ Ejecuta npm test desde la copia de ecosistema-app. Deben ejecutarse pruebas y te
 
 Realiza una tarea sin mirar la solución: registra cinco colibríes, conserva una sola observación al repetir y escribe una prueba que espere cinco. Explica cuál es el dato, cuál es su identidad, qué reserva lo limita y por qué cero debe rechazarse. Entrega el archivo cambiado, comando y salida, no solo una captura de un mensaje de éxito.
 
+Después de intentarlo, compara con esta solución. En 09-error.mjs cambia cantidad: 3 por cantidad: 5; node taller-inicial/09-error.mjs debe mostrar «Registrada: obs-taller-001; cantidad: 5» y «Tras repetir: 1 observación». En 10-prueba.test.mjs cambia a 5 la cantidad de entrada y la esperada; node --test taller-inicial/10-prueba.test.mjs debe terminar con pass 1 y fail 0. El dato es la cantidad 5; la identidad, obs-taller-001 dentro de reserva-sur; la reserva limita quién puede leer y escribir el registro; y cero se rechaza con OBS_QUANTITY_INVALID porque la regla del dominio exige un entero de al menos uno.
+
 Si te atascas, registra unidad, paso, mensaje literal y qué entendías antes del fallo; no incluyas información personal. Compara con la recuperación de esa unidad. Puedes restaurar un archivo desde tu copia original sin borrar la carpeta de trabajo.
 
 Continúa con Tu primer proyecto con COBRIA y Datos desde cero. Esos capítulos usan otra vez la carpeta raíz de COBRIA, la que contiene README.md y replication/: cambia de carpeta antes de seguir sus comandos. Este taller no demuestra que una persona principiante haya comprendido el material: esa comprobación requiere observar una tarea real con consentimiento apropiado.
