@@ -390,8 +390,10 @@ alias de compatibilidad pueden permanecer en el Mapeador mientras se estabiliza 
 
 Una segunda observación del repositorio, posterior al inventario inicial, permitió
 analizar cambio arquitectónico y no solo estructura estática. La evolución no se usa
-como un nuevo prueba comparativa de rendimiento; constituye evidencia de aplicabilidad de los
-principios de COBRIA en una migración real y gradual.
+como una nueva prueba comparativa de rendimiento; aporta evidencia de aplicabilidad de los
+principios de COBRIA en una migración real, observada en seis hitos de una misma jornada
+(22 de agosto de 2026, de 16:07 a 23:14, 66 commits). Las importaciones directas de
+presentación a datos pasaron de 143 a 136 en los tres primeros hitos y a 0 en el cuarto.
 
 \begin{table}[H]
 \centering
@@ -401,7 +403,7 @@ principios de COBRIA en una migración real y gradual.
 \toprule
 Propiedad observada & Evidencia & Interpretación COBRIA \\
 \midrule
-Frontera Presentación--Data & 0 importaciones directos & La dependencia se hace verificable
+Frontera Presentación--Data & 0 importaciones directas & La dependencia se hace verificable
 por CI, no solo convencional.\\
 Compatibilidad temporal & 134 consumidores inventariados & La deuda se congela y solo
 puede disminuir.\\
@@ -429,8 +431,8 @@ FinOps excluye valores no validados provenientes del cliente. Estas decisiones a
 COBRIA con dos reglas: \emph{la optimización puede fallar sin falsificar el canónico} y
 \emph{la atribución operacional debe proceder del ámbito autorizado}.
 
-La migración del interfaz aporta otra lección. Una frontera temporal puede conservar
-134 consumidores heredado sin permitir nuevos consumidores. El manifiesto y el límite
+La migración de la interfaz aporta otra lección. Una frontera temporal puede conservar
+134 consumidores heredados sin permitir nuevos consumidores. El manifiesto y el límite
 automático convierten el patrón estrangulador en una transición medible. COBRIA debe, por
 tanto, exigir a cada puente: propietario, inventario, fecha o condición de retiro,
 presupuesto que no crezca y pruebas de delegación.
@@ -441,8 +443,10 @@ La observación longitudinal fortalece H8 porque el mismo sistema evolucionó ha
 semánticas, servicios de aplicación, políticas separadas, proyecciones materializadas y
 controles automatizados arquitectónicos sin una reescritura total. No demuestra causalidad: los cambios
 fueron realizados por participantes conocedores de la propuesta y no se compararon
-contra un equipo de control. Sí proporciona evidencia concreta de que COBRIA puede
-funcionar como arquitectura evolutiva y no únicamente como taxonomía retrospectiva.
+contra un equipo de control, y la serie abarca una sola jornada de un solo sistema. Muestra
+que en ese caso los principios de COBRIA pudieron aplicarse de forma incremental y no solo
+como taxonomía retrospectiva; no basta para generalizar que funcionen como arquitectura
+evolutiva en otros sistemas o plazos.
 
 \chapter{Caso de estudio B: sistema empresarial multiinquilino}
 
@@ -641,7 +645,7 @@ La contribución COBRIA se ubica en la integración de estas ideas alrededor de:
   \item proyecciones con contrato, responsabilidad, consistencia y reconstrucción;
   \item metadatos que conectan modelo, esquema, relaciones y catálogos;
   \item continuidad de linaje desde operación hasta conjunto de datos, modelo y decisión;
-  \item una frontera que impide a derivados o agentes adquirir autoridad por accidente.
+  \item una frontera diseñada para que derivados o agentes no adquieran autoridad por accidente.
 \end{enumerate}
 
 \section{Patrones de diseño identificados}
@@ -772,7 +776,7 @@ coexistencia y reversión.
 \section{Presupuesto de deuda y retiro de puentes}
 
 Toda compatibilidad temporal se registra en un manifiesto reproducible. Sea \(L_t\) el
-conjunto de consumidores heredado permitidos en la versión \(t\). La regla de integración
+conjunto de consumidores heredados permitidos en la versión \(t\). La regla de integración
 continua exige:
 
 \[
@@ -790,7 +794,7 @@ Una entidad se considera migrada cuando: toda escritura autorizada atraviesa cas
 uso definidos; la fuente canónica es única; el ámbito es obligatorio; el ida y vuelta del
 Mapeador está probado; cada derivado posee contrato y responsable; una reconstrucción completa
 produce el resultado esperado; la telemetría permite medir costo y anomalías; y los
-controles automatizados impiden reintroducir rutas físicas, dependencias invertidas o consumidores heredado.
+controles automatizados impiden reintroducir rutas físicas, dependencias invertidas o consumidores heredados.
 
 \chapter{Reproducibilidad, limitaciones y síntesis de la Parte V}
 
@@ -839,8 +843,8 @@ una muestra de módulos.
 \section{Validez de la generalización}
 
 Los casos comparten lenguaje y almacenamiento NoSQL, por lo que no prueban adaptación a
-todos los ecosistemas. La contribución generalizable es el mecanismo y sus condiciones,
-no los nombres de carpetas ni las cantidades. Una réplica futura debe incluir otro
+todos los ecosistemas. Lo que podría generalizarse es el mecanismo y sus condiciones,
+no los nombres de carpetas ni las cantidades, y aún está por comprobar. Una réplica futura debe incluir otro
 lenguaje, otro motor documental y un equipo independiente.
 
 \section{Síntesis de la Parte V}
@@ -855,7 +859,7 @@ El análisis confirmó que ``Objeto--Dater--Servicio--Catálogo'' no constituye 
 un patrón nuevo. Es una composición local de Modelo de dominio, DAO/Repositorio, Mapeador de datos,
 Capa de servicios, Registro, Caché y vistas materializadas. COBRIA adquiere interés de
 investigación al convertir esa composición en una arquitectura explícita, formal y
-evaluada alrededor de autoridad canónica, proyecciones reconstruibles, ámbito y linaje
+con evaluación interna alrededor de autoridad canónica, proyecciones reconstruibles, ámbito y linaje
 hacia IA.
 
 También se definió una implementación neutral, un modelo de madurez y una estrategia de

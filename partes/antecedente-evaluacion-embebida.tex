@@ -3,7 +3,7 @@
 Este capítulo conserva separadamente las mediciones del arnés embebido inicial.
 No son resultados PC3, no se agregan a las 270 corridas R7 y no acreditan controles
 incorporados después. Su fuente es el conjunto
-\path{replication/results/nosql-core-1.0}. Las cantidades siguientes se conservan
+\texttt{replication/\allowbreak results/\allowbreak nosql-core-1.0}. Las cantidades siguientes se conservan
 como antecedente de su configuración, no como comparación universal de motores.
 
 La primera réplica local se ejecutó sobre PouchDB y LokiJS, con escalas de 100,
@@ -12,10 +12,14 @@ histórico registró aprobación de sus indicadores P1, P2, R1, S1 y A1, con dos
 escrituras lógicas por cambio proyectado y rechazo de ámbito ausente en ese arnés.
 La coincidencia de etiquetas no demuestra equivalencia con los oráculos PC2.
 
-En PouchDB las medianas de lectura canónica fueron 1,186; 13,589 y 69,291 ms, frente a
-0,440; 4,719 y 23,131 ms para la proyección. Las reconstrucciones medianas requirieron
-8,376; 89,301 y 500,070 ms. En LokiJS las lecturas canónicas fueron 0,145; 1,263 y
-7,026 ms, frente a 0,052; 0,409 y 2,220 ms; R1 requirió 0,663; 6,452 y 46,011 ms.
+En PouchDB las medianas de lectura canónica fueron 3,659; 24,803 y 125,400 ms, frente a
+1,421; 9,252 y 42,365 ms para la proyección. Las reconstrucciones medianas requirieron
+11,347; 79,907 y 361,921 ms. En LokiJS las lecturas canónicas fueron 0,471; 3,633 y
+15,894 ms, frente a 0,193; 1,307 y 5,595 ms; R1 requirió 1,083; 9,788 y 47,243 ms.
+Proceden de \texttt{summary.json} de ese conjunto, generado desde sus 180 corridas crudas;
+cada mediana es el valor central superior de una celda de treinta. Una corrida anterior,
+del 24 de agosto de 2026, de la que solo se conserva un resumen sin crudos, dio valores
+menores; esas cifras permanecen en los antecedentes históricos y no se usan aquí.
 
 Son tiempos del arnés local. No representan redes, regiones, concurrencia administrada,
 cuotas, facturación, transacciones entre documentos ni validación de las hipótesis

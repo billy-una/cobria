@@ -87,7 +87,7 @@ formulario no es aprobar: la aprobación es el acta humana.
 
 | ID | Decisión | Recomendación | Bloquea |
 |---|---|---|---|
-| D10 | Aceptar o rechazar las propuestas científicas PC-1 a PC-7 | Aceptarlas para la siguiente candidata; ninguna invalida R7 | C3 |
+| D10 | **Aceptada por Billy el 14 de noviembre de 2026:** PC-1 a PC-7 | Aplicarlas en la siguiente candidata. PC-1 a PC-6 aplicadas localmente; PC-7 apartada hasta reinstalar TeX Live | C3 |
 | D11 | Datos de las declaraciones: financiación, conflictos, contribuciones, uso de IA | Solo Billy puede darlos | C2, envío a revista |
 | D12 | Alcance de la matriz pública: 16 filas frente a 18 requisitos y estados «cubierta» sin justificar | Mantener estados conservadores hasta justificar el cambio | C4, C10 |
 | D13 | Retirar o sincronizar 24 archivos de `downloads` fuera del manifiesto, incluido un borrador | Retirarlos en la siguiente versión; exige otra publicación | P2 |
@@ -95,7 +95,7 @@ formulario no es aprobar: la aprobación es el acta humana.
 | D15 | Identidad: crear `ecosistema-1.0.0-rc2` sobre `10a1601`, o redefinir la identidad | Decidir antes de citar la candidata; rc2 fecha 23-09, los PDF son del 25-10 | Cita, P1 |
 | D16 | Cómo sincronizar GitHub sin activar `ci.yml` ni `portable.yml` | Decidir el mecanismo y probarlo antes del envío | P1 |
 | D17 | Inferencia SQL histórica: `replication/historical/sql-controls` sigue en `RELEASE-MANIFEST.json`; la especificación dice «controles históricos o alternativas» | Conservar marcado; retirar «o alternativas» si no se usan | Nada urgente |
-| D18 | Nombres: el maestro dice que se omiten, pero `PROVENANCE.md` y el anexo los publican | Decidir anonimizar o aceptar nombres (PC-6) | C3 |
+| D18 | Nombres: con PC-6 el maestro ya no promete anonimato, solo seudónimos editoriales. Queda decidir si se retiran los nombres de `PROVENANCE.md`, del anexo y de la revisión ciega | Mantenerlos si no hay razón para ocultarlos; para una revisión ciega real, decidirlo antes | Revisión ciega |
 | D19 | Distribución de fuentes completas e historia Git | Revisión de privacidad y derechos antes | Archivo completo |
 
 ## 3. Trabajo que requiere terceros o participantes

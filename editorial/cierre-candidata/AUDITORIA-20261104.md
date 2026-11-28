@@ -85,19 +85,121 @@ del artículo**; R7 se mantiene.
 
 | ID | Sev. | Ubicación | Hallazgo | Propuesta e impacto |
 |---|---|---|---|---|
-| PC-1 | **Alta** | `partes/antecedente-evaluacion-embebida.tex:5-18` | **[directo]** Cita `nosql-core-1.0` como fuente, pero publica 1,186; 13,589 y 69,291 ms, mientras esa fuente da 3,659; 24,803 y 125,400 ms. Otra corrida figura en `COBRIA-resultados-Core-1.0.json`; sin crudos localizados **[asistido]** | Citar la corrida real o regenerar la tabla. Afecta al maestro publicado; la dirección no cambia |
-| PC-2 | Media | `conformance.mjs:28,32,107` | **[asistido]** P1 mide primero la lectura canónica y aprueba por equivalencia, no por mejora | Ampliar `COBRIALimiteHistoricoRSeven` |
-| PC-3 | Media | `articulo-cobria.tex:254-256` | **[directo]** «Nativa en arm64»: OpenSearch corrió en contenedor arm64 sobre VM Colima; MongoDB y CouchDB, amd64 sobre VM x86_64. El incidente de plataforma no se declara | Precisar y advertir contra comparar motores |
-| PC-4 | Media | `parte-v:394,444-445` | **[asistido]** «Migración real y gradual»: el CSV pasa de 143 a 0 en un día | Retirar «gradual» y acotar |
-| PC-5 | Media | `articulo:434`, `parte-vii:22`, `parte-v:644,842,857` | **[asistido]** «Evita», «impide», «generalizable», aunque S1 solo ensaya el adaptador | «Busca», «obliga a comprobar» |
-| PC-6 | Media | `main.tex:93`, `parte-vi:22` | **[asistido]** Dice que los nombres se omiten, pero `PROVENANCE.md` y el anexo los publican | Reformular como anonimización editorial (D18) |
-| PC-7 | Media | `parte-vii:52-53` | **[asistido]** «Conclusiones vigentes se apoyan en R7» frente a «histórico» en EP6 | Etiquetar como histórico confirmatorio interno |
+| PC-1 (aplicada 14-11, sin publicar) | **Alta** | `partes/antecedente-evaluacion-embebida.tex:5-18` | **[directo]** Cita `nosql-core-1.0` como fuente, pero publica 1,186; 13,589 y 69,291 ms, mientras esa fuente da 3,659; 24,803 y 125,400 ms. Otra corrida figura en `COBRIA-resultados-Core-1.0.json`; sin crudos localizados **[asistido]** | Citar la corrida real o regenerar la tabla. Afecta al maestro publicado; la dirección no cambia |
+| PC-2 (aplicada 14-11, sin publicar) | Media | `conformance.mjs:28,32,107` | **[asistido]** P1 mide primero la lectura canónica y aprueba por equivalencia, no por mejora | Ampliar `COBRIALimiteHistoricoRSeven` |
+| PC-3 (aplicada 14-11, sin publicar) | Media | `articulo-cobria.tex:254-256` | **[directo]** «Nativa en arm64»: OpenSearch corrió en contenedor arm64 sobre VM Colima; MongoDB y CouchDB, amd64 sobre VM x86_64. El incidente de plataforma no se declara | Precisar y advertir contra comparar motores |
+| PC-4 (aplicada 14-11, sin publicar) | Media | `parte-v:394,444-445` | **[asistido]** «Migración real y gradual»: el CSV pasa de 143 a 0 en un día | Retirar «gradual» y acotar |
+| PC-5 (aplicada 14-11, sin publicar) | Media | `articulo:434`, `parte-vii:22`, `parte-v:644,842,857` | **[asistido]** «Evita», «impide», «generalizable», aunque S1 solo ensaya el adaptador | «Busca», «obliga a comprobar» |
+| PC-6 (aplicada 14-11, sin publicar) | Media | `main.tex:93`, `parte-vi:22` | **[asistido]** Dice que los nombres se omiten, pero `PROVENANCE.md` y el anexo los publican | Reformular como anonimización editorial (D18) |
+| PC-7 (redactada, apartada) | Media | `parte-vii:52-53` | **[asistido]** «Conclusiones vigentes se apoyan en R7» frente a «histórico» en EP6 | Etiquetar como histórico confirmatorio interno |
 
 Además faltan en el artículo las declaraciones de financiación, conflictos, disponibilidad,
 licencia, contribuciones y uso de IA **[directo]**: bloquean el envío a revista, no el preprint
 (D11, C2). `articulo:212-213` y `parte-vi:75-76` describen datos de ejecución que los
 manifiestos no contienen: aclarar que son requisitos de diseño **[asistido]**.
 `parte-v:863-865` promete una ejecución que la Parte VI no realiza **[asistido]**.
+
+### Aplicación de PC-1, 14 de noviembre de 2026
+
+- `partes/antecedente-evaluacion-embebida.tex`: las 18 cifras pasan a las de
+  `replication/results/nosql-core-1.0/summary.json`, recalculadas desde sus 180 corridas
+  crudas con la mediana superior del script. Se declara la corrida del 24 de agosto, de la
+  que solo queda un resumen sin crudos, y que no se usa.
+- Defecto previo corregido de paso: Pandoc descartaba `\path{}`, y el lector publicado mostraba
+  «Su fuente es el conjunto .». Se usa `\texttt{}` con `\allowbreak` en este capítulo y en
+  `parte-r8-evidencia-confirmatoria.tex`.
+- Derivados regenerados con Pandoc 3.12.1 oficial (SHA-256 `c2146cf3…`, sin instalar):
+  `maestro.html` y `scientific-manifest.json`. Con fuentes sin cambios la regeneración
+  reproducía los derivados byte a byte; una figura cambió una vez solo por el orden de sus
+  glifos y volvió a su huella al repetir.
+- Maestro compilado: 205 páginas y 0 cajas desbordadas, igual que la base.
+- No cambia R7, el artículo, la copia ciega ni los PDF publicados: queda para la siguiente candidata.
+
+### Aplicación de PC-2, 14 de noviembre de 2026
+
+- `\COBRIALimiteHistoricoRSeven`, en su fuente `editorial/ep6/build.mjs`, declara ahora tres
+  límites de P1 en R7. La lectura canónica abarca todo el ámbito frente a una proyección con
+  un tercio (334 de 1 000). Se mide siempre primero. Y la aprobación por corrida exige solo
+  equivalencia; el tiempo se evalúa en el análisis estadístico.
+- Comprobado en `replication/src/conformance.mjs`, sin cambios desde el 2 de septiembre, y en
+  `run-r7-confirmatory.mjs`, que lo usó el 23 de septiembre.
+- Regenerados con sus comandos: `synthesis.tex` (`make generar-ep6`) y los lectores de artículo,
+  maestro y copia ciega (Pandoc 3.12.1; dos ejecuciones idénticas).
+- Artículo y copia ciega pasan de 17 a 18 páginas; maestro, 205. Cero desbordes. No cambian
+  cifras ni la tabla de diseño, que ya se presenta como criterio de diseño.
+
+### Aplicación de PC-3, 14 de noviembre de 2026
+
+- Artículo (y con él la copia ciega) y capítulo R8 del maestro: MongoDB y CouchDB corrieron en
+  contenedores amd64 dentro de una VM x86_64 emulada sobre Apple silicon; OpenSearch, en un
+  contenedor arm64 dentro de una VM arm64. Se declara el fallo de OpenSearch bajo emulación
+  (`SIGILL`) de la prueba distribuida preliminar y que los tiempos no se comparan entre motores.
+- Fuentes: `environment.json` de cada motor en `core-r7-confirmatory` y
+  `core-1.3-distributed/opensearch-3.2.0-incident.md`.
+- El libro publicado no repite la frase. Una copia está en la plantilla `frontMatter` de
+  `libro-cobria/build-book.mjs`, que el generador no usa; no se tocó.
+- `manuales/14-auditoria-r7-evidencia.md` dice «ARM nativo» en el sentido de arquitectura sin
+  emulación, que es correcto; se conserva.
+- Lectores regenerados dos veces, idénticos. Artículo y copia ciega: 18 páginas; maestro: 205.
+  Cero desbordes.
+
+### Aplicación de PC-4, 14 de noviembre de 2026
+
+- `parte-v-implementacion-casos.tex`: «migración real y gradual» pasa a una migración real
+  observada en seis hitos de una misma jornada (22 de agosto de 2026, de 16:07 a 23:14,
+  66 commits): importaciones directas 143 → 136 en tres hitos y 0 en el cuarto.
+- «Evidencia concreta de que COBRIA puede funcionar como arquitectura evolutiva» pasa a un caso,
+  una jornada y un sistema, sin generalización a otros sistemas o plazos.
+- Fuente: `replication/historical/sql-controls/results/phase2/longitudinal/architecture-evolution.csv`.
+  La carpeta se llama `sql-controls`, pero estos datos son recuentos de Git, no SQL.
+- En el mismo pasaje se aplicó E-TEX-4 («una nueva prueba», «importaciones directas», «de la
+  interfaz», «consumidores heredados», dos veces).
+- `make generar-ep6` actualizó la huella de esta fuente en `traceability.json`. Lectores
+  regenerados dos veces, idénticos. Maestro: 205 páginas, cero desbordes.
+
+### Aplicación de PC-5, 14 de noviembre de 2026
+
+| Ubicación | Antes | Ahora |
+|---|---|---|
+| Artículo, Discusión (y copia ciega) | El ámbito explícito «evita que» optimización y recuperación debiliten la autorización | Obliga a comprobarla también al optimizar y recuperar; en R7, S1 lo ensayó en el adaptador, no frente a un proveedor de identidad |
+| `parte-vii`, síntesis | «evitar que» recuperación o agentes crucen fronteras | Comprobar que no las crucen |
+| `parte-v`, contribución | Una frontera que «impide» adquirir autoridad | Una frontera diseñada para que no se adquiera |
+| `parte-v`, generalización | «La contribución generalizable es el mecanismo» | Lo que podría generalizarse, y aún está por comprobar |
+| `parte-v`, síntesis | Arquitectura «evaluada» | Con evaluación interna |
+
+Se conservan, por describir el propósito de un método y no un resultado: los otros «evita» del
+artículo (modelo de costos, matriz de hipótesis y separación de productos) y el criterio de
+«entidad migrada» de `parte-v`. Se corrigió además otra «consumidores heredado» del mismo
+capítulo. Lectores regenerados dos veces, idénticos; artículo y copia ciega con 18 páginas,
+maestro con 205, cero desbordes.
+
+### Aplicación de PC-6, 14 de noviembre de 2026
+
+- `main.tex`, declaración inicial: «No se publicarán nombres comerciales… ni detalles que
+  permitan identificar organizaciones» pasa a decir que los seudónimos son una convención
+  editorial, no anonimato efectivo. Los repositorios son del autor, y la procedencia y el anexo
+  registran nombres y enlaces. No se publican su código, credenciales ni datos personales.
+- `parte-vi`: «Sus nombres se omiten» pasa a seudónimos editoriales que no garantizan anonimato.
+- Se conservan `parte-v:88` y `parte-i:580`, que son correctas.
+- No se retiró ningún nombre: eso es D18. La copia ciega sigue siendo reidentificable por su
+  dominio y por el nombre COBRIA.
+- Lectores regenerados dos veces, idénticos. Maestro con 205 páginas y cero desbordes.
+
+### PC-7, redactada y apartada
+
+Se apartó el 28 de noviembre de 2026 porque los lectores HTML no pueden regenerarse sin TeX
+(`latex` y `dvisvgm`). Reaplicar estos dos cambios, ejecutar `make generar-ep6`, regenerar los
+lectores con Pandoc 3.12.1 y verificar:
+
+- `partes/parte-vii-sintesis-nosql.tex`: «Las conclusiones vigentes se apoyan en R7:
+  \COBRIARSevenObservations{} observaciones confirmatorias internas sobre MongoDB…, CouchDB… y
+  OpenSearch….» pasa a «El conjunto histórico R7, confirmatorio interno según su protocolo y
+  obtenido con el arnés anterior a los contratos PC2, reúne \COBRIARSevenObservations{}
+  observaciones sobre MongoDB…, CouchDB… y OpenSearch…; no valida retrospectivamente esos
+  contratos.»
+- `editorial/ep6/build.mjs`, `\COBRIAAnalisisSeparado` (E-TEX-6): «intervalos puntuales de mediana
+  mediante 5000 remuestras» pasa a «intervalos de percentiles bootstrap de la mediana con 5000
+  remuestras», comprobado en `replication/analysis/statistics_r7.py`.
 
 ## Erratas sin aplicar
 
@@ -109,7 +211,7 @@ científicas y `make verificar` falló correctamente. Se aplican con otra candid
 | E-TEX-1 | `parte-i:421` | «dla organización» → «de la organización» |
 | E-TEX-2 | `parte-i:503` | «Servicios servicios internos» → «Servicios internos» |
 | E-TEX-3 | `parte-iv:597` | «característicass» → «características» |
-| E-TEX-4 | `parte-v:393,404,432,433` | «un nuevo prueba», «importaciones directos», «del interfaz», «consumidores heredado» (dos) |
+| E-TEX-4 (aplicada 14-11 con PC-4) | `parte-v:393,404,432,433,779` | «un nuevo prueba», «importaciones directos», «del interfaz», «consumidores heredado» (dos) |
 | E-TEX-5 | `articulo:157` | «.» → «;» en la enumeración |
 | E-TEX-6 | `editorial/ep6/synthesis.tex:6` | «intervalos puntuales» son intervalos bootstrap |
 

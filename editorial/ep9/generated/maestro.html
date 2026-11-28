@@ -449,9 +449,11 @@ independientes.</p>
 <p>Los inventarios originales se describen como <em>Sistema A</em> y
 <em>Sistema B</em>; el tercer perfil es una observación complementaria
 de alcance distinto. Los experimentos emplearon datos sintéticos o
-semirrealistas y configuraciones reproducibles. No se publicarán nombres
-comerciales, credenciales, datos personales ni detalles que permitan
-identificar organizaciones o personas.</p>
+semirrealistas y configuraciones reproducibles. Los seudónimos son una
+convención editorial, no anonimato efectivo: los tres repositorios son
+del autor, y la procedencia del repositorio de COBRIA y su anexo técnico
+registran sus nombres y enlaces. No se publican su código, credenciales
+ni datos personales.</p>
 <h3 class="unnumbered" id="resumen">Resumen</h3>
 <p>Los sistemas NoSQL documentales pueden mantener representaciones
 derivadas cuya autoridad, ámbito y reparación resultan difíciles de
@@ -4539,9 +4541,12 @@ el modelo.</p>
 longitudinal posterior del Sistema A</h4>
 <p>Una segunda observación del repositorio, posterior al inventario
 inicial, permitió analizar cambio arquitectónico y no solo estructura
-estática. La evolución no se usa como un nuevo prueba comparativa de
-rendimiento; constituye evidencia de aplicabilidad de los principios de
-COBRIA en una migración real y gradual.</p>
+estática. La evolución no se usa como una nueva prueba comparativa de
+rendimiento; aporta evidencia de aplicabilidad de los principios de
+COBRIA en una migración real, observada en seis hitos de una misma
+jornada (22 de agosto de 2026, de 16:07 a 23:14, 66 commits). Las
+importaciones directas de presentación a datos pasaron de 143 a 136 en
+los tres primeros hitos y a 0 en el cuarto.</p>
 <table id="tab:evolucion-sistema-a">
 <caption>Evidencia longitudinal neutral del Sistema A.</caption>
 <thead>
@@ -4554,7 +4559,7 @@ COBRIA en una migración real y gradual.</p>
 <tbody>
 <tr>
 <td style="text-align: left;">Frontera Presentación–Data</td>
-<td style="text-align: left;">0 importaciones directos</td>
+<td style="text-align: left;">0 importaciones directas</td>
 <td style="text-align: left;">La dependencia se hace verificable por CI,
 no solo convencional.</td>
 </tr>
@@ -4600,8 +4605,8 @@ excluye valores no validados provenientes del cliente. Estas decisiones
 amplían COBRIA con dos reglas: <em>la optimización puede fallar sin
 falsificar el canónico</em> y <em>la atribución operacional debe
 proceder del ámbito autorizado</em>.</p>
-<p>La migración del interfaz aporta otra lección. Una frontera temporal
-puede conservar 134 consumidores heredado sin permitir nuevos
+<p>La migración de la interfaz aporta otra lección. Una frontera
+temporal puede conservar 134 consumidores heredados sin permitir nuevos
 consumidores. El manifiesto y el límite automático convierten el patrón
 estrangulador en una transición medible. COBRIA debe, por tanto, exigir
 a cada puente: propietario, inventario, fecha o condición de retiro,
@@ -4613,9 +4618,11 @@ evolucionó hacia rutas semánticas, servicios de aplicación, políticas
 separadas, proyecciones materializadas y controles automatizados
 arquitectónicos sin una reescritura total. No demuestra causalidad: los
 cambios fueron realizados por participantes conocedores de la propuesta
-y no se compararon contra un equipo de control. Sí proporciona evidencia
-concreta de que COBRIA puede funcionar como arquitectura evolutiva y no
-únicamente como taxonomía retrospectiva.</p>
+y no se compararon contra un equipo de control, y la serie abarca una
+sola jornada de un solo sistema. Muestra que en ese caso los principios
+de COBRIA pudieron aplicarse de forma incremental y no solo como
+taxonomía retrospectiva; no basta para generalizar que funcionen como
+arquitectura evolutiva en otros sistemas o plazos.</p>
 <h3 id="caso-de-estudio-b-sistema-empresarial-multiinquilino">Caso de
 estudio B: sistema empresarial multiinquilino</h3>
 <h4 id="caracterización-estructural-1">Caracterización estructural</h4>
@@ -4901,8 +4908,8 @@ reconstrucción;</p></li>
 catálogos;</p></li>
 <li><p>continuidad de linaje desde operación hasta conjunto de datos,
 modelo y decisión;</p></li>
-<li><p>una frontera que impide a derivados o agentes adquirir autoridad
-por accidente.</p></li>
+<li><p>una frontera diseñada para que derivados o agentes no adquieran
+autoridad por accidente.</p></li>
 </ol>
 <h4 id="patrones-de-diseño-identificados">Patrones de diseño
 identificados</h4>
@@ -5116,7 +5123,7 @@ retiro de puentes</h4>
 <p>Toda compatibilidad temporal se registra en un manifiesto
 reproducible. Sea
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>t</mi></msub><annotation encoding="application/x-tex">L_t</annotation></semantics></math>
-el conjunto de consumidores heredado permitidos en la versión
+el conjunto de consumidores heredados permitidos en la versión
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
 La regla de integración continua exige:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>⊆</mo><msub><mi>L</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">L_{t+1}\subseteq L_t.</annotation></semantics></math></p>
@@ -5132,7 +5139,7 @@ es obligatorio; el ida y vuelta del Mapeador está probado; cada derivado
 posee contrato y responsable; una reconstrucción completa produce el
 resultado esperado; la telemetría permite medir costo y anomalías; y los
 controles automatizados impiden reintroducir rutas físicas, dependencias
-invertidas o consumidores heredado.</p>
+invertidas o consumidores heredados.</p>
 <h3
 id="reproducibilidad-limitaciones-y-síntesis-de-la-parte-v">Reproducibilidad,
 limitaciones y síntesis de la Parte V</h3>
@@ -5208,10 +5215,10 @@ posible, otro evaluador revisará la clasificación de una muestra de
 módulos.</p>
 <h4 id="validez-de-la-generalización">Validez de la generalización</h4>
 <p>Los casos comparten lenguaje y almacenamiento NoSQL, por lo que no
-prueban adaptación a todos los ecosistemas. La contribución
-generalizable es el mecanismo y sus condiciones, no los nombres de
-carpetas ni las cantidades. Una réplica futura debe incluir otro
-lenguaje, otro motor documental y un equipo independiente.</p>
+prueban adaptación a todos los ecosistemas. Lo que podría generalizarse
+es el mecanismo y sus condiciones, no los nombres de carpetas ni las
+cantidades, y aún está por comprobar. Una réplica futura debe incluir
+otro lenguaje, otro motor documental y un equipo independiente.</p>
 <h4 id="síntesis-de-la-parte-v">Síntesis de la Parte V</h4>
 <p>Esta parte conectó la formalización de COBRIA con evidencia
 estructural de dos sistemas reales y distintos. El Sistema A mostró
@@ -5225,8 +5232,9 @@ constituye por sí solo un patrón nuevo. Es una composición local de
 Modelo de dominio, DAO/Repositorio, Mapeador de datos, Capa de
 servicios, Registro, Caché y vistas materializadas. COBRIA adquiere
 interés de investigación al convertir esa composición en una
-arquitectura explícita, formal y evaluada alrededor de autoridad
-canónica, proyecciones reconstruibles, ámbito y linaje hacia IA.</p>
+arquitectura explícita, formal y con evaluación interna alrededor de
+autoridad canónica, proyecciones reconstruibles, ámbito y linaje hacia
+IA.</p>
 <p>También se definió una implementación neutral, un modelo de madurez y
 una estrategia de migración incremental. Los conteos estructurales
 sirven para caracterizar, no para celebrar tamaño. La siguiente parte
@@ -5257,8 +5265,10 @@ amplía la observación estructural con un corte posterior. La profundidad
 de observación es desigual y no constituye una muestra de equipos
 independientes.</p>
 <p>Los perfiles corresponden a tres aplicaciones con dominios distintos:
-eventos y multimedia, operación hotelera y operación comercial. Sus
-nombres se omiten. Las tres emplean documentos, colecciones,
+eventos y multimedia, operación hotelera y operación comercial. Este
+documento los designa con seudónimos; la procedencia del repositorio
+registra sus nombres, por lo que la designación es editorial y no
+garantiza anonimato. Las tres emplean documentos, colecciones,
 autenticación, funciones y almacenamiento administrado. Se buscan
 contratos repetidos sin revelar organizaciones, personas ni
 credenciales.</p>
@@ -5499,26 +5509,38 @@ réplica externa y el estudio de transferencia mantienen su identidad
 separada de las pruebas automáticas del autor.</p>
 <p>Este capítulo interpreta el conjunto histórico R7 sin mezclarlo con
 controles posteriores o mediciones preliminares. La fuente del análisis
-es ; sus entradas son los eventos crudos cuyos SHA-256 se registran por
-motor. El alcance es interno: un nodo por motor y configuraciones
-declaradas. No es una certificación ni una comparación universal.</p>
+es <code>replication/results/core-r7-statistics/summary.json</code>; sus
+entradas son los eventos crudos cuyos SHA-256 se registran por motor. El
+alcance es interno: un nodo por motor y configuraciones declaradas. No
+es una certificación ni una comparación universal.</p>
 <h4 id="diseño-y-conformidad">Diseño y conformidad</h4>
 <p>R7 reunió 270 corridas internas, distribuidas en partes iguales entre
 MongoDB 8.0.29, CouchDB 3.4.3 y OpenSearch 3.2.0. Cada motor se evaluó
 con tamaños 100, 1 000 y 5 000, dos calentamientos y 30 corridas válidas
-por celda en orden aleatorizado y reproducible. Las 90 corridas de cada
-motor aprobaron los indicadores P1, P2, R1, S1 y A1 del arnés histórico,
-no la totalidad de los controles PC2.</p>
-<p>En R7, P1 filtra en el cliente la lista de documentos canónicos y la
-compara con una colección derivada; no prueba que una consulta canónica
-nativa óptima sea inferior. P2 comprueba dos escrituras y convergencia,
-no su atomicidad. R1 verifica reconstrucción y rechazo de una candidata,
-pero no demuestra un alias persistido mediante CAS ni publicación
-linealizable. S1 ensaya ámbito en el adaptador, no un proveedor de
-identidad. A1 reconstruye un producto sintético y observa ausencia de
-evidencia tras retirarlo, no la respuesta de un LLM. Los nombres P1–A1
-identifican familias; compartir sus etiquetas con PC2 no hace
-equivalentes sus controles.</p>
+por celda en orden aleatorizado y reproducible. MongoDB y CouchDB se
+ejecutaron en contenedores amd64 dentro de una máquina virtual x86_64
+emulada sobre un equipo Apple silicon, y OpenSearch en un contenedor
+arm64 dentro de una máquina virtual arm64 del mismo equipo. La prueba
+distribuida preliminar había registrado un fallo de OpenSearch bajo esa
+emulación (<code>SIGILL</code> durante la carga), sin corrida válida.
+Por esa diferencia de plataforma, los tiempos no se comparan entre
+motores, solo dentro de cada uno. Las 90 corridas de cada motor
+aprobaron los indicadores P1, P2, R1, S1 y A1 del arnés histórico, no la
+totalidad de los controles PC2.</p>
+<p>En R7, P1 lee todos los documentos canónicos del ámbito, filtra en el
+cliente y compara con una colección derivada que solo contiene los
+activos, un tercio del total (334 de 1 000 en la escala intermedia). La
+lectura canónica se mide siempre antes que la proyección, sin alternar
+el orden. La aprobación de P1 por corrida exige solo equivalencia de
+resultado; la diferencia de tiempo se evalúa aparte en el análisis
+estadístico. No prueba que una consulta canónica nativa óptima sea
+inferior. P2 comprueba dos escrituras y convergencia, no su atomicidad.
+R1 verifica reconstrucción y rechazo de una candidata, pero no demuestra
+un alias persistido mediante CAS ni publicación linealizable. S1 ensaya
+ámbito en el adaptador, no un proveedor de identidad. A1 reconstruye un
+producto sintético y observa ausencia de evidencia tras retirarlo, no la
+respuesta de un LLM. Los nombres P1–A1 identifican familias; compartir
+sus etiquetas con PC2 no hace equivalentes sus controles.</p>
 <table>
 <caption>Resultados pareados de lectura de R7.</caption>
 <thead>
@@ -5665,8 +5687,8 @@ operacional.</p>
 <p>La adaptabilidad hacia minería de datos e inteligencia artificial
 procede del linaje: conjuntos, características, fragmentos e inferencias
 conservan fuente, tiempo, versión y ámbito. Esto permite reconstruir un
-corte, detectar deriva y evitar que recuperación o agentes crucen
-fronteras de autorización.</p>
+corte, detectar deriva y comprobar que la recuperación y los agentes no
+crucen fronteras de autorización.</p>
 <h3 id="guía-de-adopción">Guía de adopción</h3>
 <p>Considérese COBRIA cuando existen múltiples consumidores, documentos
 heterogéneos, aislamiento organizacional, evolución frecuente, derivados
@@ -6198,19 +6220,25 @@ motores embebidos</h3>
 <p>Este capítulo conserva separadamente las mediciones del arnés
 embebido inicial. No son resultados PC3, no se agregan a las 270
 corridas R7 y no acreditan controles incorporados después. Su fuente es
-el conjunto . Las cantidades siguientes se conservan como antecedente de
-su configuración, no como comparación universal de motores.</p>
+el conjunto <code>replication/results/nosql-core-1.0</code>. Las
+cantidades siguientes se conservan como antecedente de su configuración,
+no como comparación universal de motores.</p>
 <p>La primera réplica local se ejecutó sobre PouchDB y LokiJS, con
 escalas de 100, 1 000 y 5 000 documentos y treinta corridas por celda:
 180 corridas. El informe histórico registró aprobación de sus
 indicadores P1, P2, R1, S1 y A1, con dos escrituras lógicas por cambio
 proyectado y rechazo de ámbito ausente en ese arnés. La coincidencia de
 etiquetas no demuestra equivalencia con los oráculos PC2.</p>
-<p>En PouchDB las medianas de lectura canónica fueron 1,186; 13,589 y
-69,291 ms, frente a 0,440; 4,719 y 23,131 ms para la proyección. Las
-reconstrucciones medianas requirieron 8,376; 89,301 y 500,070 ms. En
-LokiJS las lecturas canónicas fueron 0,145; 1,263 y 7,026 ms, frente a
-0,052; 0,409 y 2,220 ms; R1 requirió 0,663; 6,452 y 46,011 ms.</p>
+<p>En PouchDB las medianas de lectura canónica fueron 3,659; 24,803 y
+125,400 ms, frente a 1,421; 9,252 y 42,365 ms para la proyección. Las
+reconstrucciones medianas requirieron 11,347; 79,907 y 361,921 ms. En
+LokiJS las lecturas canónicas fueron 0,471; 3,633 y 15,894 ms, frente a
+0,193; 1,307 y 5,595 ms; R1 requirió 1,083; 9,788 y 47,243 ms. Proceden
+de <code>summary.json</code> de ese conjunto, generado desde sus 180
+corridas crudas; cada mediana es el valor central superior de una celda
+de treinta. Una corrida anterior, del 24 de agosto de 2026, de la que
+solo se conserva un resumen sin crudos, dio valores menores; esas cifras
+permanecen en los antecedentes históricos y no se usan aquí.</p>
 <p>Son tiempos del arnés local. No representan redes, regiones,
 concurrencia administrada, cuotas, facturación, transacciones entre
 documentos ni validación de las hipótesis actuales en toda su extensión.
