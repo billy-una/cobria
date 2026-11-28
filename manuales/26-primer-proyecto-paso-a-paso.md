@@ -167,11 +167,11 @@ Una generación real escribe archivos y se explica por separado en C9.
 
 ## Terminar y continuar
 
-Conserva versión de Node, comando, salida y cualquier diferencia. C1 queda
-implementada técnicamente cuando el recorrido y sus rechazos se reproducen; no se
+Conserva versión de Node, comando, salida y cualquier diferencia. Este primer proyecto
+queda implementado técnicamente cuando el recorrido y sus rechazos se reproducen; no se
 declara que una persona nueva lo comprendió sin observar sus tareas.
 No necesitas ejecutar `make verificar` para dar este primer paso: esa orden verifica
 todo COBRIA y requiere herramientas adicionales.
 
-Continúa con C2 para diseñar diccionario y nodos desde cero. No añadas nube, IA ni
+Continúa con [Datos desde cero](27-datos-desde-cero.md) para diseñar diccionario y nodos. No añadas nube, IA ni
 todos los patrones a esta primera entrega solo porque existan capítulos sobre ellos.

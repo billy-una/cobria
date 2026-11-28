@@ -43,7 +43,7 @@ Los datos sí quedan en disco; no introduzca nombres, ubicaciones sensibles ni s
 
 Todos son relativos a `replication/examples/integral-c8/`. Se reutiliza el dominio y
 Dater del caso conductor y el transporte de C5, cuyas opciones originales conservan
-sus valores predeterminados. El caso C3 original conserva sus efectos separados;
+sus valores predeterminados. El caso original del taller de capas conserva sus efectos separados;
 C8 los sustituye por el puerto `registrarAtomico`, no afirma que antes fueran atómicos.
 
 ## Un documento como frontera de confirmación
