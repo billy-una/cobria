@@ -187,7 +187,7 @@ cantidad = cantidad + 2 toma el 3 anterior y calcula 5. No escribas cantidad = 2
 
 Una condición decide qué camino ejecutar. if significa si; else indica el camino alternativo. Entre llaves están las instrucciones de cada camino. const crea un nombre que no reasignaremos. Number.isInteger pregunta si un valor es entero; >= compara si es mayor o igual; && exige que se cumplan ambas comprobaciones.
 
-Una comparación devuelve true si se cumple y false si no. La regla es una cantidad entera de al menos uno. No basta con que sea positiva: 2.5 no representa nuestro conteo. Mostrar Corrige la cantidad no guarda nada ni sustituye la validación del dominio. Solo empezamos a explicar una decisión que la aplicación también tendrá que proteger.
+Una comparación devuelve true si se cumple y false si no. La regla es una cantidad entera de al menos uno. No basta con que sea positiva: 2.5 no representa nuestro conteo. Mostrar Corrige la cantidad no guarda nada ni sustituye la validación del dominio, que es la parte del programa donde viven las reglas del problema, como esta de la cantidad. Solo empezamos a explicar una decisión que la aplicación también tendrá que proteger.
 
 ### Ejemplo resuelto
 
@@ -303,7 +303,7 @@ describirCantidad(5) entrega el parámetro 5 a la misma plantilla. El nombre can
 
 Un objeto agrupa propiedades con nombre. En observacion, id identifica cuál observación es; ambito indica a qué reserva pertenece; especie y cantidad describen lo visto. revision identifica la versión del hecho y observadaEn conserva el instante en texto con zona UTC. La notación observacion.cantidad lee una propiedad.
 
-No confundas identidad con cantidad: cambiar 3 a 4 describe otro contenido, no otro identificador. El ámbito tampoco es una etiqueta decorativa: más adelante limitará el acceso. Este literal todavía no es una entidad validada ni está guardado; la construcción del dominio, en las últimas unidades, hará obligatorias sus reglas.
+No confundas identidad con cantidad: cambiar 3 a 4 describe otro contenido, no otro identificador. El ámbito tampoco es una etiqueta decorativa: más adelante limitará el acceso. Este literal todavía no es una entidad validada, es decir, un objeto del dominio con identidad propia que se conserva aunque cambien sus datos, ni está guardado; la construcción del dominio, en las últimas unidades, hará obligatorias sus reglas.
 
 ### Ejemplo resuelto
 
@@ -361,7 +361,7 @@ El objeto queda con cantidad: 4 y la lectura sigue siendo observacion.cantidad. 
 
 Un archivo conserva bytes fuera del programa. observacion.json contiene un documento de datos: JSON usa llaves, nombres entre comillas dobles y no admite comentarios ni comas finales. El archivo ya existe; esta unidad lo lee, no escribe una base de datos. Reiniciar el proceso no cambia su contenido.
 
-import incorpora una función existente. node:fs es el módulo de archivos que viene con Node y readFileSync lee texto de forma síncrona: espera hasta terminar. new URL localiza observacion.json junto al programa mediante import.meta.url, independientemente de la terminal. JSON.parse convierte el texto en un objeto. Son herramientas de infraestructura, no reglas del dominio.
+import incorpora una función existente. node:fs es el módulo de archivos que viene con Node y readFileSync lee texto de forma síncrona: espera hasta terminar. new URL localiza observacion.json junto al programa mediante import.meta.url, independientemente de la terminal. JSON.parse convierte el texto en un objeto. Son herramientas de infraestructura, el código que conecta el programa con archivos, red o bases de datos; no son reglas del dominio.
 
 ### Ejemplo resuelto
 
