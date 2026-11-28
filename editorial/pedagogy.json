@@ -927,10 +927,10 @@
             "Compare dos adaptadores.",
             "Ejecute el fallo."
           ],
-          "example": "RegistrarObservacion funciona con memoria y con adaptador documental.",
+          "example": "La misma regla de dominio, Observacion, se aplica con el repositorio en memoria de ecosistema-app y con PouchDB sobre LevelDB en integral-c8.",
           "mistake": "Leer primero todos los archivos en orden alfabético.",
-          "evidence": "La misma suite pasa con ambos adaptadores.",
-          "code": "cd replication/examples/ecosistema-app\nnpm test"
+          "evidence": "Pasan las pruebas de ecosistema-app y las de integral-c8; cada suite ejercita su propio adaptador.",
+          "code": "npm ci --prefix replication\ncd replication/examples/ecosistema-app\nnpm test\ncd ../integral-c8\nnpm test"
         },
         {
           "title": "Extender sin romper contratos",
