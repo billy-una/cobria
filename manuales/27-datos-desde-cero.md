@@ -196,6 +196,16 @@ Las nueve pruebas deben aprobar. Modifica una copia del ejemplo: cambia el códi
 a `tucan` con edición `2026.1`, omite el ámbito o intenta migrar cantidad cero.
 Relaciona cada rechazo con la regla del diccionario y luego restaura la muestra válida.
 
+Resultado esperado al cambiar `src/demo-datos.mjs`, después de intentarlo:
+
+| Cambio | Rechazo | Regla |
+|---|---|---|
+| `especie:'tucan'` | `CAT_CODE_UNKNOWN` en la migración | La edición `2026.1` no contiene `tucan`; solo la `2026.2` |
+| Sin `ambito` | `OBS_SCOPE_REQUIRED` en el dominio | `ambito`: reserva autorizada, texto no vacío |
+| `cantidad:0` | `OBS_QUANTITY_INVALID` en el dominio | `cantidad`: entero desde 1. El dominio rechaza antes de migrar; un documento físico con `g: 0` recibe el mismo código |
+
+Node termina con el error y muestra su `codigo`.
+
 Si aparece `ERR_MODULE_NOT_FOUND`, comprueba la raíz y la ruta del archivo. Si aparece
 un error al importar JSON, comprueba la versión de Node. Si falta una edición, no la
 inventes para obtener verde: revisa la clasificación declarada. Estas prácticas se
