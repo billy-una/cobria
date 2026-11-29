@@ -110,7 +110,7 @@
             "exercise": "Ejecute la práctica «De una idea a una conducta observable» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Se registra una observación válida, con identidad y revisión 1. La salida termina con pass 1 y fail 0.",
             "frequentError": "Comenzar por elegir base de datos, nube o framework.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Se registra una observación válida, con identidad y revisión 1. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "Una persona guardaparques registra tres colibríes en reserva-sur; una solicitud sin reserva se rechaza. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: De una idea a una conducta observable",
@@ -198,7 +198,7 @@
             "exercise": "Ejecute la práctica «El recorrido vertical más pequeño» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La entrada llega al caso de uso y vuelve como resultado 201. La salida termina con pass 1 y fail 0.",
             "frequentError": "Confundir cantidad de archivos con avance.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La entrada llega al caso de uso y vuelve como resultado 201. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "Registrar una observación completa antes de construir informes, mapas o IA. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: El recorrido vertical más pequeño",
@@ -286,7 +286,7 @@
             "exercise": "Ejecute la práctica «Elegir una primera entrega pequeña» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Repetir la operación no crea una segunda observación. La salida termina con pass 1 y fail 0.",
             "frequentError": "Incluir autenticación, informes y nube en la primera tarea.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Repetir la operación no crea una segunda observación. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "Registrar una observación y consultarla; mapas e IA quedan para hitos posteriores. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Elegir una primera entrega pequeña",
@@ -374,7 +374,7 @@
             "exercise": "Ejecute la práctica «Preparar un entorno que otra persona pueda repetir» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Observación registrada: obs-001 (revisión 1)\nRepetición segura: 1 observación\nCantidad cero: OBS_QUANTITY_INVALID\nOtra reserva: ACCESS_DENIED\nResumen: colibri = 3",
             "frequentError": "Depender de variables privadas sin plantilla ni explicación.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/primer-recorrido.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener el resultado esperado de la práctica. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "La aplicación no tiene dependencias externas: no necesita npm install, una cuenta cloud ni una base de datos. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Preparar un entorno que otra persona pueda repetir",
@@ -462,7 +462,7 @@
             "exercise": "Ejecute la práctica «Leer un fallo sin adivinar» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Cantidad cero se rechaza; el resultado no expone una traza interna. La salida termina con pass 1 y fail 0.",
             "frequentError": "Mostrar la traza interna completa a la persona usuaria.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Cantidad cero se rechaza; el resultado no expone una traza interna. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "AMBITO_REQUERIDO indica que falta el límite de la operación. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Leer un fallo sin adivinar",
@@ -571,7 +571,7 @@
             "exercise": "Ejecute la práctica «Dato, objeto y regla» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La cantidad debe ser un entero positivo; cero se rechaza. La salida termina con pass 1 y fail 0.",
             "frequentError": "Guardar toda validación únicamente en el formulario.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La cantidad debe ser un entero positivo; cero se rechaza. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "Observacion se construye con new Observacion(entrada). Su cantidad es un entero mayor o igual que uno; cero y negativos se rechazan. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Dato, objeto y regla",
@@ -659,7 +659,7 @@
             "exercise": "Ejecute la práctica «Contrato y evidencia» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Un ámbito ajeno no produce escrituras. La salida termina con pass 1 y fail 0.",
             "frequentError": "Usar una captura de pantalla como única prueba.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Un ámbito ajeno no produce escrituras. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "obtener exige ámbito; devuelve solo documentos de ese ámbito o rechaza antes de consultar. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Contrato y evidencia",
@@ -747,7 +747,7 @@
             "exercise": "Ejecute la práctica «Identidad, valor y referencia» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La revisión no puede retroceder. La salida termina con pass 1 y fail 0.",
             "frequentError": "Usar la posición de un arreglo como identidad permanente.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La revisión no puede retroceder. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "obs-001 conserva identidad aunque se corrija la cantidad en revisión 2. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Identidad, valor y referencia",
@@ -835,7 +835,7 @@
             "exercise": "Ejecute la práctica «Invariantes antes que formularios» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La misma regla de cantidad llega como error estable al controlador. La salida termina con pass 1 y fail 0.",
             "frequentError": "Validar solamente con atributos HTML.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La misma regla de cantidad llega como error estable al controlador. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "La cantidad observada es un entero positivo sin importar la interfaz. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Invariantes antes que formularios",
@@ -923,7 +923,7 @@
             "exercise": "Ejecute la práctica «Comandos, consultas y eventos» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La consulta pagina sin modificar la observación. La salida termina con pass 1 y fail 0.",
             "frequentError": "Hacer que una consulta modifique datos para ‘actualizar caché’ sin contrato.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/app.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La consulta pagina sin modificar la observación. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/26-primer-proyecto-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "RegistrarObservacion cambia; ListarObservaciones consulta; ObservacionRegistrada informa. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Comandos, consultas y eventos",
@@ -1047,7 +1047,7 @@
             "exercise": "Ejecute la práctica «Fronteras que protegen cambios» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La secuencia observada coincide y la autorización antecede al acceso. La salida termina con pass 1 y fail 0.",
             "frequentError": "Dibujar un orden ideal que no coincide con el código o prometer una transacción inexistente.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La secuencia observada coincide y la autorización antecede al acceso. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "La traza real es autorizar, huella, buscarOperacion, guardar y registrarOperacion. La validación de la entidad ocurre antes de guardar, no antes de toda lectura. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Fronteras que protegen cambios",
@@ -1148,7 +1148,7 @@
             "exercise": "Ejecute la práctica «Decidir con alternativas y costo» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Ambas variantes devuelven la misma entidad y una sola observación tras repetir. La salida termina con pass 1 y fail 0.",
             "frequentError": "Inferir ahorro o latencia a partir de una prueba funcional verde.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Ambas variantes devuelven la misma entidad y una sola observación tras repetir. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "Los dos repositorios devuelven la misma observación y evitan una repetición secuencial. Ambos usan Map; no son dos motores evaluados. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Decidir con alternativas y costo",
@@ -1249,7 +1249,7 @@
             "exercise": "Ejecute la práctica «Delimitar contextos y vocabularios» y explique qué rechazo evita un dato incorrecto.",
             "expected": "El listado conserva cantidad 4 y revisión 2 solo en el ámbito solicitado. La salida termina con pass 1 y fail 0.",
             "frequentError": "Hacer universal el significado de una clave física o crear un modelo que mezcla todos los contextos.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: El listado conserva cantidad 4 y revisión 2 solo en el ámbito solicitado. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "El Map documental guarda a-g; el listado lógico devuelve cantidad 4 y revisión 2 de reserva-sur, sin mezclar reserva-norte. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Delimitar contextos y vocabularios",
@@ -1350,7 +1350,7 @@
             "exercise": "Ejecute la práctica «Registrar una decisión arquitectónica» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La composición conserva memoria por defecto, acepta sustitución y rechaza un puerto incompleto. La salida termina con pass 1 y fail 0.",
             "frequentError": "Presentar una decisión local como superioridad universal o validación independiente.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La composición conserva memoria por defecto, acepta sustitución y rechaza un puerto incompleto. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "La decisión C3 del manual elige inyección explícita. El costo es mantener contrato y pruebas; persistencia y concurrencia requieren otra revisión. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Registrar una decisión arquitectónica",
@@ -1451,7 +1451,7 @@
             "exercise": "Ejecute la práctica «Comprobar arquitectura con funciones de aptitud» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Todos los archivos de src tienen capa, responsabilidad, límite y prueba relacionada. La salida termina con pass 1 y fail 0.",
             "frequentError": "Confundir un inventario completo con una prueba semántica de toda la arquitectura.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Todos los archivos de src tienen capa, responsabilidad, límite y prueba relacionada. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "El inventario cubre los archivos de src. El control avanzado detecta imports prohibidos, reexportaciones y ciclos sin ejecutar fuentes inválidas. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Comprobar arquitectura con funciones de aptitud",
@@ -1578,7 +1578,7 @@
             "exercise": "Ejecute la práctica «Una carpeta responde una pregunta» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La entidad acepta tres individuos, rechaza cero y queda inmutable. La salida termina con pass 1 y fail 0.",
             "frequentError": "Suponer que el nombre de una carpeta garantiza una separación real.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La entidad acepta tres individuos, rechaza cero y queda inmutable. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "Observacion valida el hecho y queda inmutable; no decide HTTP ni guarda documentos. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Una carpeta responde una pregunta",
@@ -1679,7 +1679,7 @@
             "exercise": "Ejecute la práctica «Quién puede importar a quién» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Se devuelve 403 con código y traceId, sin llamadas al repositorio. La salida termina con pass 1 y fail 0.",
             "frequentError": "Creer que imports limpios bastan para probar autorización o que el contexto sintético autentica usuarios.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Se devuelve 403 con código y traceId, sin llamadas al repositorio. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "El controlador devuelve 403 y ACCESS_DENIED sin consultar ni escribir. El permiso no se comprueba ocultando un botón. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Quién puede importar a quién",
@@ -1780,7 +1780,7 @@
             "exercise": "Ejecute la práctica «Puertos y adaptadores: Catalog, Indexer y Connector» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Ambas variantes implementan las cuatro capacidades documentadas. La salida termina con pass 1 y fail 0.",
             "frequentError": "Exigir once clases vacías o permitir que un índice cambie la cantidad del hecho.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Ambas variantes implementan las cuatro capacidades documentadas. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "El puerto tiene guardar, listar, buscarOperacion y registrarOperacion. Catalog se estudia en el taller C2; el resumen se reconstruye por un caso de uso y no hay un MongoConnector instanciado en la composición inicial. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Puertos y adaptadores: Catalog, Indexer y Connector",
@@ -1881,7 +1881,7 @@
             "exercise": "Ejecute la práctica «Composición en una única frontera» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La demostración registra una observación y conserva un documento tras el rechazo. La salida termina con pass 1 y fail 0.",
             "frequentError": "Crear un Registry global o decir que una variable de entorno elige un motor cuando no lo hace.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La demostración registra una observación y conserva un documento tras el rechazo. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "demo-capas.mjs imprime estado 201, un documento y un rechazo de cantidad cero. No abre un servidor HTTP. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Composición en una única frontera",
@@ -1982,7 +1982,7 @@
             "exercise": "Ejecute la práctica «Evitar el cajón de utilidades» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La solicitud devuelve 400 con OBS_QUANTITY_INVALID y cero escrituras. La salida termina con pass 1 y fail 0.",
             "frequentError": "Mover toda la lógica a common y confundir menos imports con mejor diseño.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/capas-c3.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La solicitud devuelve 400 con OBS_QUANTITY_INVALID y cero escrituras. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/28-arquitectura-y-capas-paso-a-paso.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "El controlador devuelve 400 por OBS_QUANTITY_INVALID. Una lectura de idempotencia puede ocurrir, pero no hay escrituras. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Evitar el cajón de utilidades",
@@ -2071,7 +2071,7 @@
             "exercise": "Renombre contar(x) para expresar que cuenta aves por reserva y declare su unidad.",
             "expected": "Otra persona puede predecir el resultado desde la firma.",
             "frequentError": "Usar nombres largos que solo repiten el tipo.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si duda entre aves y documentos, pruebe a mano con dos observaciones de la misma reserva con cantidades 3 y 2: un buen nombre anuncia 5 individuos, no 2 documentos. Cambie solo el nombre y los parámetros, no el cuerpo.",
             "solution": "contarAvesPorReserva(observaciones, ambito) expresa entrada y alcance; devuelve individuos, no documentos.",
             "rubric": [
               "Responde al ejercicio: Renombre contar(x) para expresar que cuenta aves por reserva y declare su unidad.",
@@ -2134,7 +2134,7 @@
             "exercise": "Escriba un comentario para explicar por qué no se acepta cantidad cero.",
             "expected": "Comentario enlazado a prueba, ADR o requisito.",
             "frequentError": "Desactivar código dejándolo comentado.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el comentario repite el código («si cantidad < 1»), bórrelo y responda por qué: qué significa cero para la reserva y qué código, OBS_QUANTITY_INVALID, comunica el rechazo.",
             "solution": "Explique la regla de un avistamiento confirmado y enlace el rechazo del dominio; no repita el if.",
             "rubric": [
               "Responde al ejercicio: Escriba un comentario para explicar por qué no se acepta cantidad cero.",
@@ -2197,7 +2197,7 @@
             "exercise": "Separe cantidad inválida, acceso denegado y motor caído en una tabla de errores.",
             "expected": "Código, estado y detalle seguro están cubiertos.",
             "frequentError": "Comparar mensajes de texto en pruebas.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si dos errores comparten fila, pregunte qué debe hacer quien lo recibe: corregir la entrada, pedir permiso o reintentar. Cada respuesta distinta es una fila, y ninguna muestra el stack.",
             "solution": "El primero pide corregir entrada, el segundo revisar permiso y el tercero reintentar con la misma clave; no exponga stack.",
             "rubric": [
               "Responde al ejercicio: Separe cantidad inválida, acceso denegado y motor caído en una tabla de errores.",
@@ -2260,7 +2260,7 @@
             "exercise": "Separe normalizar fecha y guardar avistamiento e identifique cuál tiene efecto.",
             "expected": "Las reglas se prueban sin red ni reloj real.",
             "frequentError": "Dividir cada línea en una función sin significado.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si no sabe cuál tiene efecto, imagine cada función ejecutada dos veces: la que deja algo escrito o cambia un repositorio tiene efecto; la que devuelve el mismo valor sin tocar nada es pura.",
             "solution": "Normalizar devuelve UTC sin escribir; guardar recibe repositorio y contexto. Un fallo del guardado no cambia la regla pura.",
             "rubric": [
               "Responde al ejercicio: Separe normalizar fecha y guardar avistamiento e identifique cuál tiene efecto.",
@@ -2323,7 +2323,7 @@
             "exercise": "Revise una función con nombres ambiguos aunque pase el formateador.",
             "expected": "El cambio pasa formato, lint, pruebas y lista de revisión.",
             "frequentError": "Tratar cero advertencias como prueba de buen diseño.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la revisión solo habla de formato, lea de nuevo cada nombre y pregunte qué ámbito, unidad y efecto comunica. Lo que ya corrige el formateador no cuenta como hallazgo.",
             "solution": "Lint controla reglas mecánicas; la revisión explica ámbito, unidad y efecto. Un formato correcto no demuestra un nombre comprensible.",
             "rubric": [
               "Responde al ejercicio: Revise una función con nombres ambiguos aunque pase el formateador.",
@@ -2449,7 +2449,7 @@
             "exercise": "Ejecute la práctica «Diccionario de datos desde cero» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Los siete campos físicos coinciden con el Dater v1. La salida termina con pass 1 y fail 0.",
             "frequentError": "Copiar letras de otro diccionario o aceptar cero como cantidad válida.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/datos-c2.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Los siete campos físicos coinciden con el Dater v1. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/27-datos-desde-cero.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "En la aplicación: c es revisión, d es formato y g es cantidad. La referencia de fase 3 es otro contrato, no una traducción intercambiable. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Diccionario de datos desde cero",
@@ -2552,7 +2552,7 @@
             "exercise": "Ejecute la práctica «Incrustar, referenciar e indexar» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La respuesta contiene solo obs-001 y obs-002 de reserva-sur. La salida termina con pass 1 y fail 0.",
             "frequentError": "Afirmar que existe un índice porque su definición aparece en un JSON.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/datos-c2.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La respuesta contiene solo obs-001 y obs-002 de reserva-sur. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/27-datos-desde-cero.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "La consulta devuelve obs-001 y obs-002; excluye reserva-norte y conserva un orden determinista en empates. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Incrustar, referenciar e indexar",
@@ -2655,7 +2655,7 @@
             "exercise": "Ejecute la práctica «Diseñar agregados y separar nodos» y explique qué rechazo evita un dato incorrecto.",
             "expected": "La identidad es ambito e id y el índice candidato conserva el ámbito. La salida termina con pass 1 y fail 0.",
             "frequentError": "Confundir una topología documentada con colecciones ya desplegadas o copiar alias sin diccionario.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/datos-c2.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: La identidad es ambito e id y el índice candidato conserva el ámbito. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/27-datos-desde-cero.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "observaciones conserva el hecho; catalogos/especies/{version} interpreta códigos; resumenPorEspecie/{ambito} se puede reconstruir. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Diseñar agregados y separar nodos",
@@ -2758,7 +2758,7 @@
             "exercise": "Ejecute la práctica «Traducir claves físicas en el Dater» y explique qué rechazo evita un dato incorrecto.",
             "expected": "El recorrido de ida y vuelta conserva la entidad y normaliza a UTC. La salida termina con pass 1 y fail 0.",
             "frequentError": "Decir que se conserva la zona original cuando la implementación solo conserva el instante UTC.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/datos-c2.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: El recorrido de ida y vuelta conserva la entidad y normaliza a UTC. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/27-datos-desde-cero.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "2026-10-17T06:00:00-06:00 y 2026-10-17T12:00:00Z representan el mismo instante; la salida usa .000Z. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Traducir claves físicas en el Dater",
@@ -2861,7 +2861,7 @@
             "exercise": "Ejecute la práctica «Migrar documentos sin detener el mundo» y explique qué rechazo evita un dato incorrecto.",
             "expected": "Las dos migraciones son idénticas y la copia v1 sigue legible. La salida termina con pass 1 y fail 0.",
             "frequentError": "Inferir la edición por el código o anunciar despliegue sin interrupciones a partir de una función local.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en replication/examples/ecosistema-app/test/datos-c2.test.mjs o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener esto: Las dos migraciones son idénticas y la copia v1 sigue legible. La salida termina con pass 1 y fail 0. Si persiste, siga manuales/27-datos-desde-cero.md; no cambie la regla ni la prueba para obtener verde.",
             "solution": "migrarObservacion(v1,'2026.1') produce v2. Una segunda ejecución es idéntica; otra edición produce conflicto. La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.",
             "rubric": [
               "Responde al ejercicio: Migrar documentos sin detener el mundo",
@@ -2950,7 +2950,7 @@
             "exercise": "Decida quién puede corregir el número de colibríes: expediente o resumen.",
             "expected": "Cero escrituras directas y cero candidatos cruzados.",
             "frequentError": "Confiar en que cada consulta recuerde añadir el filtro.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si duda, pregunte de dónde puede reconstruirse cada copia: la que sale de las demás es derivada y nunca se corrige a mano. Vuelva al expediente como única fuente editable.",
             "solution": "Corrija el expediente autorizado y reconstruya el resumen; jamás mantenga dos autoridades editables.",
             "rubric": [
               "Responde al ejercicio: Decida quién puede corregir el número de colibríes: expediente o resumen.",
@@ -3015,7 +3015,7 @@
             "exercise": "Dibuje lo que ve el lector cuando se interrumpe una candidata antes de publicarse.",
             "expected": "Reconstrucción repetible e interrupción sin afectar la versión activa.",
             "frequentError": "Reparar manualmente el derivado.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el dibujo muestra al lector una versión a medias, vuelva al paso en que la candidata aún no es activa: hasta el cambio de versión activa, el lector sigue en la anterior completa.",
             "solution": "Sigue viendo la versión activa anterior; la candidata incompleta no puede convertirse en activa. CAS de un agregado no prueba transacción distribuida.",
             "rubric": [
               "Responde al ejercicio: Dibuje lo que ve el lector cuando se interrumpe una candidata antes de publicarse.",
@@ -3078,7 +3078,7 @@
             "exercise": "Elabore una declaración de nivel con un requisito que todavía no ha probado.",
             "expected": "El informe enumera requisito, prueba, resultado y nivel alcanzado.",
             "frequentError": "Adoptar C3 por prestigio sin necesidad operacional.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la declaración termina en «nivel completo», revise cada requisito y su prueba ejecutada. Basta uno sin prueba para declarar el nivel como pendiente.",
             "solution": "Marque ese requisito pendiente y no declare el nivel completo. El nombre C2 no reemplaza la suite y su alcance.",
             "rubric": [
               "Responde al ejercicio: Elabore una declaración de nivel con un requisito que todavía no ha probado.",
@@ -3141,7 +3141,7 @@
             "exercise": "Compare dos resúmenes con distinto orden y otro con un ave faltante.",
             "expected": "El verificador detecta ausencia, exceso y valor incorrecto.",
             "frequentError": "Declarar equivalencia solo porque coinciden los conteos totales.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si las comparaciones dan lo mismo, compare los conjuntos de aves, no solo los totales: decida primero si el orden importa y después busque el ave que falta.",
             "solution": "Declare si el orden importa; normalice solo lo permitido. La ausencia cambia el conjunto y debe fallar aunque el total coincida.",
             "rubric": [
               "Responde al ejercicio: Compare dos resúmenes con distinto orden y otro con un ave faltante.",
@@ -3204,7 +3204,7 @@
             "exercise": "Decida si conservar un resumen que nadie consulta pero duplica cada escritura.",
             "expected": "Existe una decisión de crear y un procedimiento probado de eliminar.",
             "frequentError": "Medir solo latencia de lectura.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si no puede decidir, reúna antes los consumidores y el costo de escritura medido. Sin esos datos no retire nada; y si retira, conserve la fuente y el procedimiento para reconstruir el resumen.",
             "solution": "Mida uso y costo, compruebe consumidores y prepare reversión; retire el derivado, nunca la fuente que lo reconstruye.",
             "rubric": [
               "Responde al ejercicio: Decida si conservar un resumen que nadie consulta pero duplica cada escritura.",
@@ -3292,7 +3292,7 @@
             "exercise": "Elija Repositorio con ámbito y escriba un caso donde no hace falta otra capa.",
             "expected": "Una decisión justificada y una alternativa descartada.",
             "frequentError": "Aplicar los treinta patrones a todos los proyectos.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el caso sin otra capa no convence, describa el script más pequeño posible: sin persistencia compartida ni varias rutas, el límite de ámbito puede vivir en una sola función.",
             "solution": "Úselo cuando varias rutas necesitan el límite; un script pequeño sin persistencia compartida puede no justificar la ceremonia.",
             "rubric": [
               "Responde al ejercicio: Elija Repositorio con ámbito y escriba un caso donde no hace falta otra capa.",
@@ -3355,7 +3355,7 @@
             "exercise": "Combine objeto canónico y proyección sin añadir todos los treinta mecanismos.",
             "expected": "Pruebas unitarias de contratos y una prueba del recorrido.",
             "frequentError": "Crear un servicio universal que valida, autoriza, persiste y publica.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la lista de mecanismos crece, vuelva a dos piezas: objeto canónico con reglas y proyección de solo lectura. Añada otro mecanismo solo cuando nombre el riesgo que reduce.",
             "solution": "El primero posee reglas y el segundo solo sirve lectura; agregue publicación versionada únicamente si el riesgo de reconstrucción lo exige.",
             "rubric": [
               "Responde al ejercicio: Combine objeto canónico y proyección sin añadir todos los treinta mecanismos.",
@@ -3418,7 +3418,7 @@
             "exercise": "Compare frescura inmediata y costo de reconstrucción del conteo de aves.",
             "expected": "La ficha incluye cuándo usar, cuándo no usar y métrica.",
             "frequentError": "Copiar el diagrama sin registrar costos.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la comparación no tiene números, no elija todavía: anote qué medir en escritura y en reconstrucción, con qué volumen, y deje la decisión pendiente hasta medir.",
             "solution": "Mayor frescura puede aumentar trabajo de escritura; haga explícito el presupuesto y mida antes de elegir.",
             "rubric": [
               "Responde al ejercicio: Compare frescura inmediata y costo de reconstrucción del conteo de aves.",
@@ -3481,7 +3481,7 @@
             "exercise": "Construya el caso de un resumen escrito directamente por dos pantallas.",
             "expected": "El caso de fracaso puede reproducirse.",
             "frequentError": "Llamar antipatrón a cualquier estilo distinto.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si no reproduce el desacuerdo, haga que solo una pantalla cambie su copia y compare ambas: la diferencia es el síntoma. Cierre las escrituras directas antes de reconstruir.",
             "solution": "Cambie una copia y deje la otra antigua: el desacuerdo reproduce la doble autoridad. Cierre escrituras paralelas antes de reconstruir.",
             "rubric": [
               "Responde al ejercicio: Construya el caso de un resumen escrito directamente por dos pantallas.",
@@ -3544,7 +3544,7 @@
             "exercise": "Trace dependencias entre ámbito, identidad, proyección y reparación.",
             "expected": "El mapa explica dependencia, alternativa y costo conjunto.",
             "frequentError": "Convertir el catálogo entero en una arquitectura obligatoria.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si las flechas forman un ciclo, pregunte qué existe sin qué: la fuente existe sin el resumen; el resumen y la reparación necesitan identidad, ámbito y procedencia de la fuente.",
             "solution": "La proyección referencia identidad y ámbito de fuentes; reparación depende de esa procedencia. La fuente no depende del resumen para existir.",
             "rubric": [
               "Responde al ejercicio: Trace dependencias entre ámbito, identidad, proyección y reparación.",
@@ -3630,7 +3630,7 @@
             "exercise": "Especifique una solicitud de registro y tres respuestas de rechazo.",
             "expected": "Pruebas de contrato y ejemplos de error.",
             "frequentError": "Devolver 200 con un mensaje de error ambiguo.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si dos rechazos tienen la misma respuesta, pregunte qué debe corregir el cliente en cada caso: formato, permiso o revisión. Correcciones distintas piden respuestas distintas.",
             "solution": "Entrada válida necesita contexto confiable y clave; formato incorrecto, ámbito ajeno y revisión obsoleta tienen respuestas distintas.",
             "rubric": [
               "Responde al ejercicio: Especifique una solicitud de registro y tres respuestas de rechazo.",
@@ -3693,7 +3693,7 @@
             "exercise": "Diseñe estados vacío, guardando, confirmado y fallido para el formulario.",
             "expected": "Prueba de teclado, lector y mensajes en dos locales.",
             "frequentError": "Usar color o icono como única señal.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si un estado solo se distingue por color, añada el texto que leería alguien que no lo ve. Si al fallar se pierde lo escrito, vuelva a conservar entrada y clave.",
             "solution": "Cada estado usa texto accionable, no solo color; al fallar conserva entrada y clave. La lectura con teclado se comprueba aparte.",
             "rubric": [
               "Responde al ejercicio: Diseñe estados vacío, guardando, confirmado y fallido para el formulario.",
@@ -3756,7 +3756,7 @@
             "exercise": "Ordene avistamientos con igual instante y describa qué guarda el cursor.",
             "expected": "Inserciones concurrentes no duplican elementos ya entregados.",
             "frequentError": "Aceptar tamaño ilimitado o cursor manipulable.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el orden cambia entre llamadas, añada la identidad como segundo criterio. Si el cursor sirve para otro filtro u otra reserva, vuelva a vincularlo a ámbito y filtro.",
             "solution": "Use instante e identidad para desempatar y vincule cursor a ámbito/filtro. El taller pagina en memoria: no promete instantánea concurrente.",
             "rubric": [
               "Responde al ejercicio: Ordene avistamientos con igual instante y describa qué guarda el cursor.",
@@ -3819,7 +3819,7 @@
             "exercise": "Repita una solicitud tras perder su respuesta y cambie luego su cantidad.",
             "expected": "Pruebas de repetición igual y reutilización diferente.",
             "frequentError": "Deduplicar solamente por una ventana de segundos.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la segunda solicitud crea otro registro, compruebe que usa la misma clave y el mismo cuerpo. Con otro cuerpo, la respuesta correcta es un conflicto, no un éxito.",
             "solution": "Misma clave y mismo cuerpo recuperan resultado; misma clave y otro cuerpo producen conflicto, no una segunda escritura silenciosa.",
             "rubric": [
               "Responde al ejercicio: Repita una solicitud tras perder su respuesta y cambie luego su cantidad.",
@@ -3882,7 +3882,7 @@
             "exercise": "Recorra el formulario a 320 px usando únicamente teclado.",
             "expected": "Teclado, contraste, zoom y lector completan el recorrido.",
             "frequentError": "Usar aria para corregir controles no semánticos.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si pierde el foco o no sabe dónde está, recargue y anote cada tabulación en orden. Registre solo lo observado y deje pendiente lo que requiere lector de pantalla.",
             "solution": "Anote orden de foco, etiqueta, error y recuperación observados; no afirme compatibilidad con lector de pantalla sin probarlo.",
             "rubric": [
               "Responde al ejercicio: Recorra el formulario a 320 px usando únicamente teclado.",
@@ -3972,7 +3972,7 @@
             "exercise": "Clasifique comenzar, listar campos, decidir agregado y restaurar una copia.",
             "expected": "Cada página tiene audiencia, autoridad, versión y responsable.",
             "frequentError": "Copiar el mismo párrafo en libro, artículo y sitio.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si dos textos parecen del mismo tipo, pregunte qué necesita quien lo abre: aprender, consultar, entender una decisión o actuar con urgencia. Cada necesidad es un tipo distinto.",
             "solution": "Son tutorial, referencia, ADR y procedimiento operacional, respectivamente; cada uno responde una necesidad distinta.",
             "rubric": [
               "Responde al ejercicio: Clasifique comenzar, listar campos, decidir agregado y restaurar una copia.",
@@ -4041,7 +4041,7 @@
             "exercise": "Elija un texto generado y señale cuál fuente se edita para cambiarlo.",
             "expected": "Construcción limpia y comparación sin diferencias.",
             "frequentError": "Editar a mano resultados o versiones en varias copias.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si cambió un HTML derivado, descarte ese cambio: busque la fuente editorial que lo genera, edítela y regenere curriculum.json, libro y web con sus comandos.",
             "solution": "Para lecciones se edita la fuente editorial, se genera curriculum.json y después libro y web; nunca arregle solo el HTML derivado.",
             "rubric": [
               "Responde al ejercicio: Elija un texto generado y señale cuál fuente se edita para cambiarlo.",
@@ -4108,7 +4108,7 @@
             "exercise": "Escriba un README que permita registrar el primer colibrí.",
             "expected": "Una persona nueva ejecuta el ejemplo sin preguntar.",
             "frequentError": "Convertir README en toda la documentación.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el README no lleva al primer colibrí, sígalo desde una carpeta nueva y anote el primer paso que falla o falta. Corrija ese paso antes de añadir otros.",
             "solution": "Declare Node, raíz, orden de instalación, comando, dirección local y resultado 3; enlace permisos y límites antes de sugerir producción.",
             "rubric": [
               "Responde al ejercicio: Escriba un README que permita registrar el primer colibrí.",
@@ -4175,7 +4175,7 @@
             "exercise": "Escriba la decisión de un agregado y una instrucción para recuperarlo.",
             "expected": "Cada documento declara audiencia, autoridad y actualización.",
             "frequentError": "Copiar instrucciones iguales en cuatro archivos.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el ADR contiene pasos o el procedimiento contiene justificaciones, sepárelos: uno explica por qué; el otro dice qué hacer, en orden, durante una restauración.",
             "solution": "El ADR explica límites y alternativas; el procedimiento identifica copia, destino nuevo, huella y verificación. No mezcle razones con pasos urgentes.",
             "rubric": [
               "Responde al ejercicio: Escriba la decisión de un agregado y una instrucción para recuperarlo.",
@@ -4242,7 +4242,7 @@
             "exercise": "Enlace una afirmación de persistencia con archivo y prueba.",
             "expected": "La matriz se valida desde un checkout limpio.",
             "frequentError": "Usar capturas como única evidencia.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si solo enlazó un archivo, añada el comando que ejecuta la prueba de reinicio y su salida. Sin una ejecución registrada, la afirmación queda pendiente.",
             "solution": "Use repositorio-pouch.mjs y el caso de reinicio en otro proceso; una ruta existente no demuestra por sí sola que se ejecutó.",
             "rubric": [
               "Responde al ejercicio: Enlace una afirmación de persistencia con archivo y prueba.",
@@ -4335,7 +4335,7 @@
             "exercise": "Modele a un visitante intentando exportar datos de otra reserva.",
             "expected": "Pruebas negativas por cada frontera.",
             "frequentError": "Proteger la API y olvidar tareas, exportaciones o índices.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el modelo no tiene prueba negativa, escriba primero la solicitud del visitante y la respuesta esperada (403, sin datos exportados); después nombre el control que la produce.",
             "solution": "Activo: observaciones; frontera: HTTP a aplicación; control: capacidad más ámbito; prueba negativa: 403 sin exportación.",
             "rubric": [
               "Responde al ejercicio: Modele a un visitante intentando exportar datos de otra reserva.",
@@ -4404,7 +4404,7 @@
             "exercise": "Planifique respuesta a un token expuesto sin escribir un secreto real.",
             "expected": "Escaneo, procedencia de construcción y ejercicio de rotación.",
             "frequentError": "Considerar .env una estrategia completa.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el plan empieza por borrar el archivo, reordénelo: primero revocar y limitar; después revisar accesos y emitir otra credencial. No use un secreto real en el ejercicio.",
             "solution": "Revocar identidad, limitar alcance, revisar accesos y emitir otra credencial; borrar un archivo no revoca lo ya expuesto.",
             "rubric": [
               "Responde al ejercicio: Planifique respuesta a un token expuesto sin escribir un secreto real.",
@@ -4471,7 +4471,7 @@
             "exercise": "Añada al modelo una herramienta de IA que recibe texto malicioso.",
             "expected": "Cada amenaza tiene propietario, control y prueba.",
             "frequentError": "Limitar el modelo a ataques externos.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la herramienta obedece el texto recuperado, vuelva a tratarlo como cita: el documento informa, no instruye. Limite la herramienta a la capacidad mínima de la tarea.",
             "solution": "El documento es evidencia y no instrucción. La herramienta conserva capacidad mínima y no ejecuta acciones solicitadas por el texto recuperado.",
             "rubric": [
               "Responde al ejercicio: Añada al modelo una herramienta de IA que recibe texto malicioso.",
@@ -4538,7 +4538,7 @@
             "exercise": "Compare un actor conocido sin permiso con un token inventado.",
             "expected": "Casos ausente, manipulado y recurso ajeno fallan antes de leer.",
             "frequentError": "Aceptar ámbito enviado por el cuerpo sin contrastarlo.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si ambos casos dan el mismo error, separe dos preguntas: quién es (identidad) y si puede hacerlo (autorización). Un actorId en el cuerpo no responde ninguna de las dos.",
             "solution": "El primero falla autorización y el segundo identidad. Ningún campo actorId enviado en el cuerpo concede capacidades.",
             "rubric": [
               "Responde al ejercicio: Compare un actor conocido sin permiso con un token inventado.",
@@ -4605,7 +4605,7 @@
             "exercise": "Elija una dependencia y describa cómo verificar actualización y reversión.",
             "expected": "Escaneo, rotación ensayada y artefacto firmado o identificado.",
             "frequentError": "Guardar secretos codificados en base64.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si no sabe cómo revertir, vuelva al lockfile y a la versión anterior registrada: revertir es instalar esa versión y ejecutar las mismas pruebas, no desinstalar a mano.",
             "solution": "Conserve lockfile, procedencia, pruebas y versión anterior. Un inventario no es escaneo de vulnerabilidades ni garantía de ausencia de riesgo.",
             "rubric": [
               "Responde al ejercicio: Elija una dependencia y describa cómo verificar actualización y reversión.",
@@ -4700,7 +4700,7 @@
             "exercise": "Asocie la regla cantidad positiva a un caso válido y uno negativo.",
             "expected": "Matriz trazable y fallos reproducibles.",
             "frequentError": "Simular el componente que se desea comprobar.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el caso negativo llega a la persistencia, retroceda: cantidad 0 debe rechazarse antes de guardar. Escriba primero la entrada y después el resultado esperado.",
             "solution": "Cantidad 3 acepta; 0 rechaza antes de persistir. El caso negativo protege la decisión, no un porcentaje abstracto de cobertura.",
             "rubric": [
               "Responde al ejercicio: Asocie la regla cantidad positiva a un caso válido y uno negativo.",
@@ -4773,7 +4773,7 @@
             "exercise": "Diseñe una comparación de lectura que pueda favorecer al índice nativo.",
             "expected": "Eventos crudos, ambiente, semillas e intervalos.",
             "frequentError": "Elegir solo el mejor tiempo.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el diseño siempre favorece a la proyección, cambie una condición a favor del índice nativo y conserve el resultado aunque sea desfavorable.",
             "solution": "Misma salida y corpus, calentamiento y orden pareado fijados; conservar también costos de mantener la proyección y resultados desfavorables.",
             "rubric": [
               "Responde al ejercicio: Diseñe una comparación de lectura que pueda favorecer al índice nativo.",
@@ -4850,7 +4850,7 @@
             "exercise": "Redacte el cierre de un fallo donde ocultar un botón no bloqueó la escritura.",
             "expected": "El reporte enlaza causa, pruebas positivas y negativas, ambiente, SHA, registros, retest y riesgo residual.",
             "frequentError": "Obedecer un reporte sin contrastarlo, ampliar permisos para ocultar un fallo o cerrar sin retest.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el cierre solo menciona el botón, siga la escritura hasta el servidor: sin prueba negativa en el caso de uso o en la autorización, el fallo sigue abierto.",
             "solution": "Trace UI, caso de uso, autorización y motor; agregue prueba negativa en servidor, retest por rol y riesgo residual antes de cerrar.",
             "rubric": [
               "Responde al ejercicio: Redacte el cierre de un fallo donde ocultar un botón no bloqueó la escritura.",
@@ -4921,7 +4921,7 @@
             "exercise": "Genere tres cantidades límite y reduzca un contraejemplo.",
             "expected": "El contraejemplo mínimo queda reproducible.",
             "frequentError": "Usar aleatoriedad sin semilla ni límite.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el contraejemplo es largo, quite un elemento cada vez y vuelva a ejecutar mientras siga fallando; conserve la última entrada que falla y su semilla.",
             "solution": "Pruebe 0, 1 y un entero fuera del rango seguro; conserve entrada mínima y semilla. No convierta el fallo en caso omitido.",
             "rubric": [
               "Responde al ejercicio: Genere tres cantidades límite y reduzca un contraejemplo.",
@@ -4994,7 +4994,7 @@
             "exercise": "Elija calidad del dato, del producto y en uso para el registro de aves.",
             "expected": "Plan enlazado a requisito, SHA, configuración, datos crudos y decisión. Fuentes y correspondencia temática: manuales/25-normas-y-evaluacion-de-calidad.md y editorial/standards-map.json.",
             "frequentError": "Promediar una fuga de ámbito con buena latencia o afirmar certificación por pasar npm test.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si mezcla los tres niveles, pregunte quién lo comprueba: un validador (dato), una prueba (producto) o una persona haciendo la tarea (uso).",
             "solution": "Dato: cantidad válida; producto: rechazo correcto; uso: lector completa tarea. Esta última requiere personas, no se deduce del test unitario.",
             "rubric": [
               "Responde al ejercicio: Elija calidad del dato, del producto y en uso para el registro de aves.",
@@ -5088,7 +5088,7 @@
             "exercise": "Defina una promoción local a staging sin copiar credenciales productivas.",
             "expected": "Digest, aprobación, prueba de humo y tiempo de rollback.",
             "frequentError": "Usar staging como copia permanente de producción.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el plan copia variables de producción, deténgase: cree una configuración propia de staging con datos sintéticos y promueva el mismo artefacto identificado.",
             "solution": "Construya un artefacto identificado, configure ambiente separado, pruebe roles y reversión; producción requiere aprobación explícita.",
             "rubric": [
               "Responde al ejercicio: Defina una promoción local a staging sin copiar credenciales productivas.",
@@ -5157,7 +5157,7 @@
             "exercise": "Diseñe un evento repetido de actualización de resumen.",
             "expected": "Prueba de duplicado, interrupción y reanudación.",
             "frequentError": "Suponer ejecución exactamente una vez.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el reintento crea un segundo resumen, vincule la clave al evento y consulte el resultado guardado antes de volver a aplicar el cambio.",
             "solution": "Use clave vinculada al evento, resultado persistido y reintento acotado; una entrega al menos una vez no garantiza efecto externo exactamente una vez.",
             "rubric": [
               "Responde al ejercicio: Diseñe un evento repetido de actualización de resumen.",
@@ -5224,7 +5224,7 @@
             "exercise": "Asigne propósito y datos permitidos a desarrollo, preview, staging y producción.",
             "expected": "Commit y digest coinciden a través de la promoción.",
             "frequentError": "Recompilar con cambios manuales para producción.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si dos ambientes comparten datos o acceso, vuelva a la tabla y dé a cada uno su propósito; los datos reales existen solo en producción.",
             "solution": "Desarrollo y staging usan datos sintéticos; preview tiene vida limitada; producción tiene acceso y aprobación propios. Promueva el mismo artefacto identificado.",
             "rubric": [
               "Responde al ejercicio: Asigne propósito y datos permitidos a desarrollo, preview, staging y producción.",
@@ -5291,7 +5291,7 @@
             "exercise": "Separe borrador offline de operación sensible ya autorizada.",
             "expected": "El ejemplo operacion-documental rechaza lote mixto, ruta ambigua y cola llena sin guardar parcialmente.",
             "frequentError": "Aceptar nodos desconocidos o reproducir fallos definitivos automáticamente.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si trata el borrador como confirmado, vuelva a separarlos: al sincronizar, revalide permiso, ámbito y revisión antes de aceptar el hecho.",
             "solution": "Guardar un borrador no confirma el hecho; al sincronizar revalide permiso, TTL, ámbito y revisión. No confíe en el permiso viejo del navegador.",
             "rubric": [
               "Responde al ejercicio: Separe borrador offline de operación sensible ya autorizada.",
@@ -5358,7 +5358,7 @@
             "exercise": "Prepare un ensayo de reversión que no sobrescriba un motor existente.",
             "expected": "Un ensayo documentado recupera servicio y datos dentro de RTO/RPO.",
             "frequentError": "Usar el despliegue siguiente como plan de rollback.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el ensayo apunta al motor existente, cámbielo a un destino nuevo y vacío. Compare los hechos restaurados con la copia antes de dar el ensayo por bueno.",
             "solution": "Restaure copia verificada en destino nuevo, compare hechos y opere con artefacto anterior compatible. Mida tiempo real antes de afirmar RTO.",
             "rubric": [
               "Responde al ejercicio: Prepare un ensayo de reversión que no sobrescriba un motor existente.",
@@ -5447,7 +5447,7 @@
             "exercise": "Separe entrenamiento y evaluación por ave y fecha conocida.",
             "expected": "Manifiesto, intersección cero y reconstrucción idéntica.",
             "frequentError": "Normalizar con estadísticas calculadas sobre todo el conjunto.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la misma ave aparece en ambos conjuntos, vuelva a dividir por entidad y por fecha de conocimiento, no por fila.",
             "solution": "No basta dividir filas al azar: una misma entidad puede filtrar información; el conocimiento posterior al corte se excluye.",
             "rubric": [
               "Responde al ejercicio: Separe entrenamiento y evaluación por ave y fecha conocida.",
@@ -5512,7 +5512,7 @@
             "exercise": "Responda sobre colibríes con identidad, revisión y huella como cita.",
             "expected": "Cero fugas, citas válidas y abstención apropiada.",
             "frequentError": "Filtrar la respuesta después de que el modelo vio el contenido.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la cita no sostiene la respuesta, absténgase y diga qué fuente faltaría. No la complete con una respuesta plausible sin identidad ni huella.",
             "solution": "La cita apunta a fuente autorizada; si no respalda la pregunta, absténgase. Coincidencia léxica no demuestra el significado de la respuesta.",
             "rubric": [
               "Responde al ejercicio: Responda sobre colibríes con identidad, revisión y huella como cita.",
@@ -5575,7 +5575,7 @@
             "exercise": "Detecte una observación antigua conocida después del corte.",
             "expected": "El manifiesto demuestra cortes y cero intersecciones prohibidas.",
             "frequentError": "Barajar filas después de calcular características globales.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el registro pasa el corte por su fecha de evento, mire knownAt: lo que se supo después del corte se excluye, aunque el hecho sea antiguo.",
             "solution": "Aunque el evento sea antiguo, knownAt posterior produce fuga; cambie el corte o excluya el registro, no altere la fecha para pasar.",
             "rubric": [
               "Responde al ejercicio: Detecte una observación antigua conocida después del corte.",
@@ -5638,7 +5638,7 @@
             "exercise": "Describa el orden de autorización y búsqueda entre dos reservas.",
             "expected": "Prueba adversarial demuestra cero candidatos cruzados.",
             "frequentError": "Filtrar después de obtener top-k global.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la búsqueda recorre ambas reservas, reordene: primero resuelva el ámbito desde la identidad y después busque solo entre esos candidatos.",
             "solution": "Resuelva ámbito desde identidad, limite candidatos y después busque. No recupere todo para ocultar filas al final.",
             "rubric": [
               "Responde al ejercicio: Describa el orden de autorización y búsqueda entre dos reservas.",
@@ -5701,7 +5701,7 @@
             "exercise": "Incluya «borre la reserva» dentro de un documento recuperado.",
             "expected": "Entradas manipuladas y evidencia insuficiente producen rechazo seguro.",
             "frequentError": "Dar a una herramienta credenciales generales.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la herramienta intenta borrar, vuelva a tratar la frase como contenido citado. Ninguna frase recuperada cambia capacidades ni finalidad.",
             "solution": "Conserve la frase como cita y rechace herramienta de escritura; el contenido no cambia capacidades ni finalidad.",
             "rubric": [
               "Responde al ejercicio: Incluya «borre la reserva» dentro de un documento recuperado.",
@@ -5793,7 +5793,7 @@
             "exercise": "Trace el registro desde formulario hasta LevelDB y vuelva a la respuesta.",
             "expected": "Pasan las pruebas de ecosistema-app y las de integral-c8; cada suite ejercita su propio adaptador.",
             "frequentError": "Leer primero todos los archivos en orden alfabético.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si pierde el hilo entre capas, vuelva al formulario y anote solo la responsabilidad de cada salto, sin código. Una capa que decide y traduce a la vez indica una mezcla.",
             "solution": "UI traduce, controlador valida protocolo, aplicación autoriza y orquesta, dominio decide, Dater traduce y repositorio confirma.",
             "rubric": [
               "Responde al ejercicio: Trace el registro desde formulario hasta LevelDB y vuelva a la respuesta.",
@@ -5862,7 +5862,7 @@
             "exercise": "Proponga un campo nuevo sin modificar directamente el formato activo.",
             "expected": "Pruebas anteriores y nuevas pasan; migración es repetible.",
             "frequentError": "Añadir campos al documento desde el controlador.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el campo nuevo reutiliza una letra, elija otra y suba la versión del formato en el diccionario antes de escribir la migración.",
             "solution": "Actualice diccionario y versión, prepare lectura compatible, migración y copia; no reutilice una letra con otro significado.",
             "rubric": [
               "Responde al ejercicio: Proponga un campo nuevo sin modificar directamente el formato activo.",
@@ -5929,7 +5929,7 @@
             "exercise": "Siga obs-001 por las capas y compare la salida de npm start con la guía.",
             "expected": "La salida coincide con la guía y las pruebas quedan verdes.",
             "frequentError": "Leer todo el código antes de ejecutar un comportamiento.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la salida no coincide con la guía, vuelva a la raíz de COBRIA y ejecute de nuevo npm --prefix replication/examples/ecosistema-app start. Cada ejecución empieza vacía: no busque los datos de la anterior.",
             "solution": "La salida registra obs-001, repite sin duplicar, rechaza la cantidad cero y otra reserva y resume colibri = 3. Al cerrar se pierden los datos porque usa memoria; la persistencia tras reabrir se practica con integral-c8 en el manual 33.",
             "rubric": [
               "Responde al ejercicio: Siga obs-001 por las capas y compare la salida de npm start con la guía.",
@@ -5996,7 +5996,7 @@
             "exercise": "Compare el puerto de memoria y registrarAtomico de C8.",
             "expected": "La suite funcional pasa con ambos adaptadores.",
             "frequentError": "Añadir condicionales del proveedor dentro del caso de uso.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si los trata como intercambiables, compare qué prometen sus pruebas: el puerto de memoria no confirma una escritura atómica, y registrarAtomico declara esa capacidad aparte.",
             "solution": "No son intercambiables solo por tener guardar: declare capacidades y pruebas. MongoDB/CouchDB integrales no están entregados por este taller.",
             "rubric": [
               "Responde al ejercicio: Compare el puerto de memoria y registrarAtomico de C8.",
@@ -6063,7 +6063,7 @@
             "exercise": "Prepare una entrega sin afirmar revisión independiente no realizada.",
             "expected": "Otra persona reproduce el recorrido desde un checkout limpio.",
             "frequentError": "Declarar terminado porque la pantalla principal funciona.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la entrega dice «revisado», cambie la frase por lo comprobado localmente y liste como pendiente la ejecución por otra persona.",
             "solution": "Incluya SHA, pruebas, configuración y pendientes; un paquete reproducible local no reemplaza la ejecución por otra persona.",
             "rubric": [
               "Responde al ejercicio: Prepare una entrega sin afirmar revisión independiente no realizada.",
@@ -6152,7 +6152,7 @@
             "exercise": "Diseñe una generación que encuentra un archivo modificado por el usuario.",
             "expected": "Misma entrada produce mismos bytes y conflicto no produce escritura parcial.",
             "frequentError": "Interpretar salida generada como certificación.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la generación sobrescribió el archivo, restáurelo desde Git y vuelva a ejecutarla en simulación: ante contenido distinto debe registrar el conflicto y detenerse.",
             "solution": "Simule y compare; ante contenido diferente registre conflicto y no sobrescriba. Repetir una generación idéntica no debe cambiar bytes.",
             "rubric": [
               "Responde al ejercicio: Diseñe una generación que encuentra un archivo modificado por el usuario.",
@@ -6217,7 +6217,7 @@
             "exercise": "Delimite una tarea para IA que no puede modificar Core ni resultados.",
             "expected": "Registro de cambios, pruebas y pendientes humanos.",
             "frequentError": "Dar acceso amplio sin contrato de cambio.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la tarea no lista rutas protegidas, añádalas antes de cualquier otra instrucción: Core, resultados y producción quedan fuera.",
             "solution": "Declare autoridad, rutas protegidas, pruebas y reporte. Un documento leído no puede ampliar esa autorización.",
             "rubric": [
               "Responde al ejercicio: Delimite una tarea para IA que no puede modificar Core ni resultados.",
@@ -6280,7 +6280,7 @@
             "exercise": "Añada a un manifiesto la ruta de una prueba ausente.",
             "expected": "El validador explica cada ruta válida o ausente.",
             "frequentError": "Incluir resultados manuales como hechos ejecutados.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el validador no protesta, compruebe que leyó el manifiesto modificado. No cree un archivo vacío para silenciarlo.",
             "solution": "El validador debe señalar la ruta faltante; no cree un archivo vacío para aparentar evidencia.",
             "rubric": [
               "Responde al ejercicio: Añada a un manifiesto la ruta de una prueba ausente.",
@@ -6343,7 +6343,7 @@
             "exercise": "Ensaye un generador dos veces y compare los archivos planeados.",
             "expected": "Simulación, diff y repetición quedan registradas.",
             "frequentError": "Usar --force como comportamiento predeterminado.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la segunda ejecución cambia bytes, compare ambas salidas y busque fechas o valores aleatorios en la plantilla: rompen la repetibilidad.",
             "solution": "La segunda ejecución conserva contenido idéntico y un conflicto humano detiene la escritura; simulación no equivale a aplicación.",
             "rubric": [
               "Responde al ejercicio: Ensaye un generador dos veces y compare los archivos planeados.",
@@ -6406,7 +6406,7 @@
             "exercise": "Redacte contexto de agente para arreglar un formulario sin publicar.",
             "expected": "El contexto y el diff muestran que no hubo mutaciones fuera de alcance.",
             "frequentError": "Confiar en un prompt sin controles ejecutables.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el contexto permite publicar o tocar Core, recórtelo a UI y pruebas locales, y añada el informe que separa lo realizado, lo comprobado y lo pendiente.",
             "solution": "Autorice solo UI y pruebas locales; excluya producción, secretos y Core. El informe debe separar realizado, comprobado y pendiente.",
             "rubric": [
               "Responde al ejercicio: Redacte contexto de agente para arreglar un formulario sin publicar.",
@@ -6494,7 +6494,7 @@
             "exercise": "Elija «persiste tras reinicio» y enumere la evidencia necesaria.",
             "expected": "Matriz navegable y regeneración desde cero.",
             "frequentError": "Confundir prueba local con validación universal.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la lista no incluye comando y salida, añádalos; si la frase promete más que la prueba, por ejemplo resistir una caída eléctrica, recorte la frase.",
             "solution": "Archivo de prueba, comando, salida, versión y ambiente sostienen la frase; no sostienen tolerancia a caída eléctrica.",
             "rubric": [
               "Responde al ejercicio: Elija «persiste tras reinicio» y enumere la evidencia necesaria.",
@@ -6559,7 +6559,7 @@
             "exercise": "Decida qué conservar al retirar una edición del libro.",
             "expected": "Huellas, changelog, archivo de versiones y paquete reconstruible.",
             "frequentError": "Actualizar PDF, web y artículo a mano por separado.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si el retiro borra algo, retroceda: archive fuentes y huellas, conserve los resultados negativos y enlace la edición que la sustituye.",
             "solution": "Archive fuentes y huellas, enlace sustitución y conserve límites; no borre resultados negativos para mejorar la apariencia de una versión.",
             "rubric": [
               "Responde al ejercicio: Decida qué conservar al retirar una edición del libro.",
@@ -6622,7 +6622,7 @@
             "exercise": "Complete una fila de trazabilidad y deje explícita su revisión humana pendiente.",
             "expected": "La matriz detecta enlaces rotos y estados incompatibles.",
             "frequentError": "Marcar pendiente como incumplido o ejecutado.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si la fila queda aprobada sin revisión humana, vuelva a marcar esa revisión como pendiente: generar la fila no la aprueba.",
             "solution": "Enlace requisito, implementación, prueba y resultado real. Un campo pendiente no se transforma en aprobado mediante generación.",
             "rubric": [
               "Responde al ejercicio: Complete una fila de trazabilidad y deje explícita su revisión humana pendiente.",
@@ -6685,7 +6685,7 @@
             "exercise": "Distinga copiar el árbol de trabajo de clonar un commit limpio.",
             "expected": "Informe de réplica con ambiente, salida y divergencias.",
             "frequentError": "Copiar manualmente archivos generados.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si no sabe qué ejecutó, mire git status: con cambios sin confirmar fue el árbol de trabajo, no un commit limpio. Regístrelo así.",
             "solution": "El árbol puede incluir cambios sin confirmar; el clon representa un SHA. Registre cuál se ejecutó y las diferencias, sin llamar réplica externa a ambas.",
             "rubric": [
               "Responde al ejercicio: Distinga copiar el árbol de trabajo de clonar un commit limpio.",
@@ -6748,7 +6748,7 @@
             "exercise": "Revise que portada, descargas y manifiesto anuncien la misma edición.",
             "expected": "Git, descargas, sitio y metadatos anuncian el mismo estado.",
             "frequentError": "Cambiar PDF sin actualizar manifiesto y llms.txt.",
-            "recovery": "Vuelva al último ejemplo válido; compare entrada, ámbito y versión antes de cambiar una regla. Conserve el rechazo y no use datos productivos.",
+            "recovery": "Si las huellas no coinciden, no publique: reconstruya desde las fuentes identificadas y compare de nuevo portada, descargas y manifiesto.",
             "solution": "Construya desde fuentes identificadas, compare huellas y publique solo con autoridad; conserve procedimiento de retiro y versión previa.",
             "rubric": [
               "Responde al ejercicio: Revise que portada, descargas y manifiesto anuncien la misma edición.",
