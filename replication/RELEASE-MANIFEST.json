@@ -420,11 +420,16 @@
     },
     {
       "path": "examples/ecosistema-app/taller-inicial/09-error.mjs",
+      "bytes": 462,
+      "sha256": "c832c687bfc0af85217b72661d34c923bdb8af8d109121c3923c6fffe507f1d1"
+    },
+    {
+      "path": "examples/ecosistema-app/taller-inicial/10-registro.mjs",
       "bytes": 966,
       "sha256": "7b695a40462fe8bbe4ecc012d595f4a96495df17f22e9622296a6e9e4508e9cd"
     },
     {
-      "path": "examples/ecosistema-app/taller-inicial/10-prueba.test.mjs",
+      "path": "examples/ecosistema-app/taller-inicial/11-prueba.test.mjs",
       "bytes": 406,
       "sha256": "ed36ddfbdc018500d1ef9d571c6854e2b1d24cc4b9f7cf255ece3bbda289534b"
     },
@@ -1611,7 +1616,7 @@
     {
       "path": "scripts/audit-ep2-browser.mjs",
       "bytes": 2551,
-      "sha256": "ccb907b16fea65cd9828f07ed2850bcb557680b276b6b2800d4a452b899e9441"
+      "sha256": "90a2daf7cb0739487a694c9267f57bea3e53fe9fd37c4b5446b7e36b634b286e"
     },
     {
       "path": "scripts/audit-ep3-browser.mjs",
@@ -2320,8 +2325,8 @@
     },
     {
       "path": "scripts/verify-ep2-start.mjs",
-      "bytes": 5574,
-      "sha256": "3978de53b22783ccf9a5517241d36227d15e14ed9dcda7fd341e25bbe32ac564"
+      "bytes": 5657,
+      "sha256": "5d872f0b11613af7cbac0132ab4986232b06795a80b84ba48402a1eb5dcbabe7"
     },
     {
       "path": "scripts/verify-ep3-areas.mjs",
@@ -2625,8 +2630,8 @@
     },
     {
       "path": "tests/ep2-start.test.mjs",
-      "bytes": 1900,
-      "sha256": "1aa844e8cdd5e4a33c28b4339ff28cccb599e5a9322956f934785e80c9db4c63"
+      "bytes": 1954,
+      "sha256": "7ddbca7c261933bf4c420ce1e175defc6eab03f16faf16c0e0cfee3da7a3e196"
     },
     {
       "path": "tests/ep3-areas.test.mjs",
@@ -2651,7 +2656,7 @@
     {
       "path": "tests/ep5-learning.test.mjs",
       "bytes": 2529,
-      "sha256": "431d8cc2b94a4773f9f84a967c86749012e747b519f0e6ef9155fca3d12ee0e4"
+      "sha256": "884701c2cd2caf2dc708c6ff5b752bdf15a6c462943870d92221abc1eaee073f"
     },
     {
       "path": "tests/ep6-scientific.test.mjs",

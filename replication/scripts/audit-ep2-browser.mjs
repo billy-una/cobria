@@ -4,11 +4,11 @@ import path from 'node:path';
 export async function auditEp2Browser(page,base,check,output){
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(base+'/comenzar',{waitUntil:'networkidle'});
-  await page.getByRole('link',{name:'Abrir el taller desde cero: diez unidades',exact:true}).click();
+  await page.getByRole('link',{name:'Abrir el taller desde cero: once unidades',exact:true}).click();
   await page.waitForURL('**/comenzar/desde-cero');
   await page.waitForLoadState('networkidle');
   check('EP2 entrada desde la guía',await page.getByRole('heading',{level:1,name:'De una idea a tu primera prueba'}).count()===1);
-  check('EP2 diez unidades navegables',await page.locator('section[id^="unidad-"]').count()===10);
+  check('EP2 once unidades navegables',await page.locator('section[id^="unidad-"]').count()===11);
   await page.getByRole('link',{name:'Error y registro con controles',exact:true}).click();
   check('EP2 índice lleva al registro',new URL(page.url()).hash==='#unidad-09');
   const section=page.locator('#unidad-09');

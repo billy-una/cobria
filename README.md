@@ -216,7 +216,7 @@ La [entrega EP3](editorial/ep3/ENTREGA.md) desarrolla un caso completo por cada 
 de las 17 áreas, comparte sus fuentes con libro y web y revisa la clasificación de
 las treinta fichas. `make verificar-ep3` ejecuta ejemplos y rechazos en una copia
 nueva; las decisiones de diseño se entregan con rúbrica, no como validación humana.
-La [entrega EP2](editorial/ep2/ENTREGA.md) comparte diez unidades entre manual,
+La [entrega EP2](editorial/ep2/ENTREGA.md) comparte once unidades entre manual,
 libro y web (`/comenzar/desde-cero`). `make verificar-ep2` reproduce los cambios,
 fallos y recuperaciones desde una copia nueva; no equivale a validación con lectores.
 

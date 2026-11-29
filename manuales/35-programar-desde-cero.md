@@ -1,6 +1,6 @@
 # De una idea a tu primera prueba
 
-Vas a contar colibríes en una reserva ficticia. Primero aprenderás a expresar la tarea; después cambiarás datos y escribirás una prueba. No necesitas conocer arquitectura. Los primeros ocho ejemplos calculan o leen valores: no autorizan ni guardan registros. El noveno conecta con la aplicación existente y mantiene sus controles.
+Vas a contar colibríes en una reserva ficticia. Primero aprenderás a expresar la tarea; después cambiarás datos y escribirás una prueba. No necesitas conocer arquitectura. Los primeros ocho ejemplos calculan o leen valores: no autorizan ni guardan registros. El noveno usa la regla del dominio para rechazar un dato inválido, y el décimo conecta con la aplicación existente y mantiene sus controles.
 
 ## Preparar tu copia de trabajo
 
@@ -10,7 +10,7 @@ La terminal es una ventana para dar órdenes. Ábrela en la carpeta raíz de COB
 
 Crea una carpeta nueva fuera de tu copia original, por ejemplo cobria-mi-inicio. Copia dentro la carpeta completa replication/examples/ecosistema-app, no solo taller-inicial; obtendrás cobria-mi-inicio/ecosistema-app. Abre esa carpeta en el editor y abre allí una terminal. Debes ver package.json, src/, test/, data/ y taller-inicial/. Conserva intacto el original para comparar y recuperar cambios.
 
-En esa carpeta nueva no hace falta npm install: la aplicación inicial no tiene paquetes externos. Todos los comandos de las diez unidades parten de esa carpeta. Escribe solo el comando, sin copiar un símbolo $ o >. Guarda el archivo antes de ejecutarlo. El nombre .mjs identifica un archivo de JavaScript que puede compartir piezas con otros archivos.
+En esa carpeta nueva no hace falta npm install: la aplicación inicial no tiene paquetes externos. Todos los comandos de las once unidades parten de esa carpeta. Escribe solo el comando, sin copiar un símbolo $ o >. Guarda el archivo antes de ejecutarlo. El nombre .mjs identifica un archivo de JavaScript que puede compartir piezas con otros archivos.
 
 Si aparece MODULE_NOT_FOUND o no se encuentra un archivo, comprueba la carpeta actual y el nombre completo, incluida su extensión. Si el comando no termina, puedes detenerlo con Ctrl+C. Ningún paso necesita datos personales, contraseñas o acceso a producción.
 
@@ -489,17 +489,82 @@ ERR_MODULE_NOT_FOUND
 
 cantidadPermitida(0) devuelve false porque 0 no cumple >= 1. El archivo consumidor no necesita conocer cómo está escrita la comparación para usar su resultado.
 
-## 09 Error y registro con controles
+## 09 Error y rechazo de un dato
 
-Un error interrumpe una operación que no puede cumplir su contrato. try intenta ejecutar un bloque; catch recibe el error y permite explicarlo. await espera el resultado de una operación asíncrona antes de seguir. crearAplicacion conecta piezas ya escritas: todavía no necesitas reconstruir cada capa para usar esta entrada.
+Un error interrumpe una operación que no puede cumplir su contrato. try intenta ejecutar un bloque; si algo falla dentro, catch recibe el error y permite explicarlo en lugar de detener el programa con un mensaje técnico.
 
-Ahora sí registramos un objeto en memoria. El contexto indica actor, finalidad, reservas permitidas, capacidades y claveIdempotencia. Los corchetes [] forman una lista de valores; lista.items.length cuenta los elementos devueltos. Autorizar significa comprobar si ese actor puede realizar esa acción en esa reserva. La identidad es sintética para aprender: en un servidor los permisos deben proceder de una sesión confiable, nunca de un formulario editable.
+Observacion es la entidad del dominio de la aplicación: import la trae desde src/domain. new Observacion(entrada) construye la entidad y aplica sus reglas, como la cantidad entera de al menos uno que viste en la unidad 04. Si la entrada no las cumple, lanza un error cuya propiedad codigo nombra la regla. process.exitCode = 1 comunica a otras herramientas que la ejecución no fue exitosa. Aquí no se guarda nada: solo se comprueba el dato.
+
+### Ejemplo resuelto
+
+Abre `taller-inicial/09-error.mjs` en tu copia. Lee cada línea antes de ejecutar.
+
+```js
+import { Observacion } from '../src/domain/observacion.mjs';
+const entrada = {
+  id: 'obs-taller-001', ambito: 'reserva-sur', especie: 'colibri',
+  cantidad: 3, revision: 1, observadaEn: '2026-10-19T12:00:00Z'
+};
+try {
+  const observacion = new Observacion(entrada);
+  console.log(`Observación válida: ${observacion.id}; cantidad: ${observacion.cantidad}`);
+} catch (error) {
+  console.log(`Observación rechazada: ${error.codigo}`);
+  process.exitCode = 1;
+}
+```
+
+Desde la carpeta de la aplicación:
+
+```sh
+node taller-inicial/09-error.mjs
+```
+
+Resultado esperado:
+
+```text
+Observación válida: obs-taller-001; cantidad: 3
+```
+
+### Tu cambio
+
+Cambia cantidad a 4 y ejecuta. Antes, predice si el dominio la acepta y qué línea mostrará.
+
+Resultado del cambio:
+
+```text
+Observación válida: obs-taller-001; cantidad: 4
+```
+
+### Provocar y reparar un fallo
+
+Antes de esta parte restaura el ejemplo original desde la copia conservada, para no mezclar dos cambios.
+
+Prueba una cantidad cero. El dominio rechaza la entidad, catch muestra su código y el proceso termina con salida 1.
+
+Texto que debes encontrar en la salida:
+
+```text
+Observación rechazada: OBS_QUANTITY_INVALID
+```
+
+**Recuperación:** Restaura cantidad: 3. No quites try ni catch para ocultar el rechazo, ni cambies la regla del dominio para aceptar cero.
+
+### Solución razonada
+
+Con cantidad: 4 la entidad es válida y aparece Observación válida: obs-taller-001; cantidad: 4. Con 0 o con 2.5 aparece OBS_QUANTITY_INVALID: el dominio, no la pantalla, decide qué cantidad es válida.
+
+## 10 Registro con controles e idempotencia
+
+Ahora sí registramos la observación, en memoria. crearAplicacion conecta piezas ya escritas: todavía no necesitas reconstruir cada capa para usar esta entrada. await espera el resultado de una operación asíncrona, que puede tardar, antes de seguir con la línea siguiente. El mismo try y catch de la unidad 09 recoge cualquier rechazo.
+
+El contexto indica actor, finalidad, reservas permitidas, capacidades y claveIdempotencia. Los corchetes [] forman una lista de valores; lista.items.length cuenta los elementos devueltos. Autorizar significa comprobar si ese actor puede realizar esa acción en esa reserva. La identidad es sintética para aprender: en un servidor los permisos deben proceder de una sesión confiable, nunca de un formulario editable.
 
 Idempotencia significa que repetir la misma intención con la misma clave y contenido no crea un segundo efecto. Aquí se llama dos veces y se lista una observación. La clave no sirve para enviar contenido distinto: eso se rechaza como IDEMPOTENCY_CONFLICT. El ejemplo es secuencial y en memoria: no demuestra atomicidad, autenticación real ni seguridad frente a solicitudes simultáneas.
 
 ### Ejemplo resuelto
 
-Abre `taller-inicial/09-error.mjs` en tu copia. Lee cada línea antes de ejecutar.
+Abre `taller-inicial/10-registro.mjs` en tu copia. Lee cada línea antes de ejecutar.
 
 ```js
 import { crearAplicacion } from '../src/composition.mjs';
@@ -529,7 +594,7 @@ try {
 Desde la carpeta de la aplicación:
 
 ```sh
-node taller-inicial/09-error.mjs
+node taller-inicial/10-registro.mjs
 ```
 
 Resultado esperado:
@@ -554,29 +619,29 @@ Tras repetir: 1 observación
 
 Antes de esta parte restaura el ejemplo original desde la copia conservada, para no mezclar dos cambios.
 
-Prueba una cantidad cero. El dominio rechaza el registro y catch muestra su código; process.exitCode = 1 comunica a otras herramientas que no fue exitoso.
+En la segunda llamada, cambia entrada por {...entrada, cantidad: 4}: la misma clave con otro contenido. La aplicación rechaza la repetición con IDEMPOTENCY_CONFLICT y catch muestra su código.
 
 Texto que debes encontrar en la salida:
 
 ```text
-Registro rechazado: OBS_QUANTITY_INVALID
+Registro rechazado: IDEMPOTENCY_CONFLICT
 ```
 
-**Recuperación:** Restaura cantidad: 3. Si aparece ACCESS_DENIED, revisa el ámbito y la capacidad del contexto; nunca retires el autorizador para forzar éxito.
+**Recuperación:** Restaura la segunda llamada a app.registrar.ejecutar(entrada, contexto). Si aparece ACCESS_DENIED, revisa el ámbito y la capacidad del contexto; nunca retires el autorizador para forzar éxito.
 
 ### Solución razonada
 
 Con cantidad: 4 y el mismo contenido en ambas llamadas aparecen cantidad: 4 y Tras repetir: 1 observación. Cada ejecución crea una memoria nueva: repetir el proceso no demuestra persistencia entre reinicios.
 
-## 10 Prueba propia y recuperación de una regresión
+## 11 Prueba propia y recuperación de una regresión
 
-Una prueba ejecuta una conducta y compara lo obtenido con lo esperado. node:test ofrece test para nombrar el caso. assert.equal compara dos valores y falla cuando son distintos. new Observacion construye la entidad que valida el registro; no llama al servicio ni guarda nada. () => { ... } escribe una función sin nombre que test ejecutará; entre sus llaves están los pasos del caso.
+Una prueba ejecuta una conducta y compara lo obtenido con lo esperado. node:test ofrece test para nombrar el caso. assert.equal compara dos valores y falla cuando son distintos. new Observacion construye la misma entidad de la unidad 09; no llama al servicio ni guarda nada. () => { ... } escribe una función sin nombre que test ejecutará; entre sus llaves están los pasos del caso.
 
 El caso prepara una entrada de cantidad 3, construye el objeto y comprueba que la cantidad sigue siendo 3. Si cambias una entrada válida a 4 y mantienes la expectativa 3, la prueba falla: has observado una discrepancia real. Revisa primero cuál de las dos representa el requisito antes de cambiar código o expectativa. No cambies una prueba de seguridad para permitir una operación prohibida.
 
 ### Ejemplo resuelto
 
-Abre `taller-inicial/10-prueba.test.mjs` en tu copia. Lee cada línea antes de ejecutar.
+Abre `taller-inicial/11-prueba.test.mjs` en tu copia. Lee cada línea antes de ejecutar.
 
 ```js
 import test from 'node:test';
@@ -595,7 +660,7 @@ test('conserva la cantidad observada', () => {
 Desde la carpeta de la aplicación:
 
 ```sh
-node --test --test-reporter=tap taller-inicial/10-prueba.test.mjs
+node --test --test-reporter=tap taller-inicial/11-prueba.test.mjs
 ```
 
 Resultado esperado (el informe también incluye nombres y duración):
@@ -636,11 +701,11 @@ La solución tiene cantidad: 4 en la entrada y assert.equal(observacion.cantidad
 
 ## Tu tarea final
 
-Ejecuta npm test desde la copia de ecosistema-app. Deben ejecutarse pruebas y terminar con fail 0. No memorices una cifra total histórica: el proyecto sigue creciendo. El comando de la unidad 10 selecciona una sola prueba; npm test comprueba la aplicación y el taller.
+Ejecuta npm test desde la copia de ecosistema-app. Deben ejecutarse pruebas y terminar con fail 0. No memorices una cifra total histórica: el proyecto sigue creciendo. El comando de la unidad 11 selecciona una sola prueba; npm test comprueba la aplicación y el taller.
 
 Realiza una tarea sin mirar la solución: registra cinco colibríes, conserva una sola observación al repetir y escribe una prueba que espere cinco. Explica cuál es el dato, cuál es su identidad, qué reserva lo limita y por qué cero debe rechazarse. Entrega el archivo cambiado, comando y salida, no solo una captura de un mensaje de éxito.
 
-Después de intentarlo, compara con esta solución. En 09-error.mjs cambia cantidad: 3 por cantidad: 5; node taller-inicial/09-error.mjs debe mostrar «Registrada: obs-taller-001; cantidad: 5» y «Tras repetir: 1 observación». En 10-prueba.test.mjs cambia a 5 la cantidad de entrada y la esperada; node --test taller-inicial/10-prueba.test.mjs debe terminar con pass 1 y fail 0. El dato es la cantidad 5; la identidad, obs-taller-001 dentro de reserva-sur; la reserva limita quién puede leer y escribir el registro; y cero se rechaza con OBS_QUANTITY_INVALID porque la regla del dominio exige un entero de al menos uno.
+Después de intentarlo, compara con esta solución. En 10-registro.mjs cambia cantidad: 3 por cantidad: 5; node taller-inicial/10-registro.mjs debe mostrar «Registrada: obs-taller-001; cantidad: 5» y «Tras repetir: 1 observación». En 11-prueba.test.mjs cambia a 5 la cantidad de entrada y la esperada; node --test taller-inicial/11-prueba.test.mjs debe terminar con pass 1 y fail 0. El dato es la cantidad 5; la identidad, obs-taller-001 dentro de reserva-sur; la reserva limita quién puede leer y escribir el registro; y cero se rechaza con OBS_QUANTITY_INVALID porque la regla del dominio exige un entero de al menos uno.
 
 Si te atascas, registra unidad, paso, mensaje literal y qué entendías antes del fallo; no incluyas información personal. Compara con la recuperación de esa unidad. Puedes restaurar un archivo desde tu copia original sin borrar la carpeta de trabajo.
 

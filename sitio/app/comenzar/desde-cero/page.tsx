@@ -7,7 +7,7 @@ import workshop from '../../../../editorial/ep2/recorrido.json';
 export const metadata:Metadata={title:'Programar desde cero · COBRIA',description:workshop.introduction,alternates:{canonical:'/comenzar/desde-cero'}};
 export default function FirstSteps(){
   return <SiteFrame><div className="page-shell lesson-page ep2-workshop"><article>
-    <header><p className="eyebrow">Taller para principiantes · diez unidades</p><h1>{workshop.title}</h1><p className="lead">{workshop.introduction}</p></header>
+    <header><p className="eyebrow">Taller para principiantes · once unidades</p><h1>{workshop.title}</h1><p className="lead">{workshop.introduction}</p></header>
     <section><h2>Preparar tu copia de trabajo</h2>{workshop.preparation.map(text=><p key={text}>{text}</p>)}<CopyCode code={'node --version\nnpm --version'}/></section>
     <nav aria-label="Unidades del taller"><h2>El camino</h2><ol>{workshop.units.map(unit=><li key={unit.id}><a href={`#unidad-${unit.id}`}>{unit.title}</a></li>)}</ol></nav>
     {workshop.units.map(unit=><section className="manual-lesson" id={`unidad-${unit.id}`} key={unit.id}>

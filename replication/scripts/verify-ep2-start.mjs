@@ -37,12 +37,12 @@ export function verifyEp2(){
   function edit(file,from,to){fs.writeFileSync(target(file),editOnce(fs.readFileSync(target(file),'utf8'),from,to));}
   const executions=[];
   function run(unit,stage,expected,exit=0,marker=null){
-    const args=unit.id==='10'?['--test','--test-reporter=tap',`taller-inicial/${unit.file}`]:[`taller-inicial/${unit.file}`];
+    const args=unit.file.endsWith('.test.mjs')?['--test','--test-reporter=tap',`taller-inicial/${unit.file}`]:[`taller-inicial/${unit.file}`];
     const result=spawnSync(process.execPath,args,{cwd:application,encoding:'utf8',timeout:15000});
     const output=result.stdout.trim();const combined=output+'\n'+result.stderr;
     if(result.error||result.status!==exit)throw new Error(`${unit.id}/${stage}: salida ${result.status}: ${combined}`);
     if(marker){if(!combined.includes(marker))throw new Error(`${unit.id}/${stage}: falta ${marker}`);}
-    else if(unit.id==='10'){
+    else if(unit.file.endsWith('.test.mjs')){
       if(!/^# pass 1$/m.test(output)||!/^# fail 0$/m.test(output))throw new Error('La prueba debe ejecutar un caso y aprobarlo');
     }else if(output!==expected)throw new Error(`${unit.id}/${stage}: ${JSON.stringify(output)} != ${JSON.stringify(expected)}`);
     executions.push({unit:unit.id,stage,args,exitCode:result.status,stdout:result.stdout,stderr:result.stderr});
@@ -54,10 +54,10 @@ export function verifyEp2(){
     restore();edit(unit.failure.file,unit.failure.from,unit.failure.to);
     run(unit,'fallo-provocado',null,unit.failure.exit,unit.failure.marker);
     restore();
-    if(unit.id==='10')for(const editSpec of unit.edits)edit(...editSpec);
-    run(unit,'recuperacion',unit.id==='10'?unit.changed:unit.expected);
+    if(unit.file.endsWith('.test.mjs'))for(const editSpec of unit.edits)edit(...editSpec);
+    run(unit,'recuperacion',unit.file.endsWith('.test.mjs')?unit.changed:unit.expected);
   }
-  const record=workshop.units.find(unit=>unit.id==='09');
+  const record=workshop.units.find(unit=>unit.file==='10-registro.mjs');
   const negatives=[
     ['ambito-ajeno',"id: 'obs-taller-001', ambito: 'reserva-sur'","id: 'obs-taller-001', ambito: 'reserva-norte'",'ACCESS_DENIED'],
     ['capacidad-ausente',"['observaciones:escribir', 'observaciones:leer']","['observaciones:leer']",'ACCESS_DENIED'],

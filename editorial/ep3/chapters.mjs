@@ -2,14 +2,14 @@
 export const chapters=[
   {
     key:'inicio',title:'Preparar una entrega pequeña que puedas explicar',caseKey:null,
-    prerequisites:'Completa las diez unidades de De una idea a tu primera prueba. Usa la copia de ecosistema-app, no una base de datos personal.',
+    prerequisites:'Completa las once unidades de De una idea a tu primera prueba. Usa la copia de ecosistema-app, no una base de datos personal.',
     vocabulary:[['Entrega','Resultado observable que otra persona puede repetir.'],['Memoria','Datos que desaparecen al terminar el proceso.'],['Requisito','Conducta pedida y su condición de aceptación.']],
     problem:'Una brigada quiere registrar tres colibríes y contar una sola visita aunque alguien pulse dos veces. Si el primer objetivo es instalar nube, autenticación e IA, será difícil saber qué parte está fallando. La primera entrega debe ser más pequeña que el sistema deseado, pero conservar una regla de cantidad y un límite de reserva.',
     reasoning:[
       'Escribe primero una frase comprobable: al enviar la misma visita dos veces, queda una observación con cantidad tres. Una segunda frase cubre el rechazo: cero no se guarda. Una tercera separa las reservas. Esas frases son requisitos, no nombres de carpetas ni promesas de una tecnología.',
       'Guarda una copia intacta y trabaja en otra carpeta. Abre package.json para distinguir las tareas disponibles y ejecuta start desde la aplicación. Mira el archivo que produce la salida antes de buscar una pantalla. Este inicio termina en la terminal; no tiene un servidor HTTP oculto ni conserva sesiones entre procesos.'
     ],
-    trace:['Ejecuta las diez unidades del taller inicial en orden y conserva un cambio propio.','Ejecuta npm --prefix replication/examples/ecosistema-app start desde la raíz de COBRIA.','Comprueba la cantidad, la repetición y los dos rechazos en la misma ejecución.'],
+    trace:['Ejecuta las once unidades del taller inicial en orden y conserva un cambio propio.','Ejecuta npm --prefix replication/examples/ecosistema-app start desde la raíz de COBRIA.','Comprueba la cantidad, la repetición y los dos rechazos en la misma ejecución.'],
     artifact:{requisito:'La misma visita no se cuenta dos veces',entrada:{id:'obs-001',ambito:'reserva-sur',cantidad:3,revision:1},esperado:{observaciones:1,colibries:3},rechazos:['cantidad cero','reserva no autorizada']},
     alternative:'Una hoja de cálculo puede bastar para un recuento personal sin colaboración ni controles de acceso. No construyas todas las capas solo para justificar el uso del manual.',
     cost:'La copia de aprendizaje evita riesgo, pero no conserva información al cerrar. Anota esa limitación como una decisión de esta entrega, no como un defecto que se corrige escondiendo archivos.',
@@ -39,7 +39,7 @@ export const chapters=[
     exercise:'Ejecuta el caso con cantidad cuatro y luego con cero. Escribe una prueba que espere OBS_QUANTITY_INVALID para cero y conserva el caso válido.',
     solution:'Con cuatro se conserva cantidad cuatro y revisión uno. Con cero falla antes de producir un resultado válido. La prueba usa assert.throws al construir Observacion; no comprueba solamente un mensaje de consola. La revisión no debe aumentar por crear otra variable local con la misma entrada.',
     rubric:['El caso positivo conserva su cantidad.','Cero produce el código del dominio.','Se distinguen congelación local y control de concurrencia.'],
-    sources:['replication/examples/ecosistema-app/src/domain/observacion.mjs','replication/examples/ecosistema-app/taller-inicial/10-prueba.test.mjs'],
+    sources:['replication/examples/ecosistema-app/src/domain/observacion.mjs','replication/examples/ecosistema-app/taller-inicial/11-prueba.test.mjs'],
     next:'La regla ya tiene un lugar; ahora decide quién coordina guardarla sin conocer el motor.'
   },
   {
