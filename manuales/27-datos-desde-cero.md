@@ -34,6 +34,33 @@ La aplicación inicial comprueba actor, finalidad, capacidad y ámbitos autoriza
 El taller de datos que sigue trabaja con documentos sintéticos ya seleccionados;
 su función de consulta no reemplaza esa autorización.
 
+## Qué es una base de datos documental
+
+Una base de datos documental guarda cada hecho como un documento completo, con sus
+atributos juntos, en lugar de repartirlo en las filas y columnas fijas de varias tablas.
+El documento `entrada` anterior es un ejemplo: identidad, ámbito, revisión, especie,
+cantidad e instante viajan juntos y se leen juntos.
+
+| Concepto | En una base documental | En este capítulo |
+|---|---|---|
+| Documento | Registro con atributos con nombre, en un formato parecido a JSON | Una observación |
+| Colección | Grupo de documentos con una responsabilidad común; Firebase Realtime Database la llama nodo o ruta | `observaciones` |
+| Clave | Lo que distingue un documento dentro de su colección | El par `ambito` e `id` |
+| Consulta | Pide documentos por el valor de sus atributos, con filtro, orden y límite | Colibríes de reserva-sur |
+| Índice | Ayuda al motor a responder una consulta sin recorrer todo; se define más abajo | El índice candidato del diccionario |
+
+Que un motor acepte documentos de formas distintas no significa que la aplicación deba
+aceptarlos: el contrato sigue en el diccionario, el dominio y las pruebas. Por eso este
+capítulo escribe el diccionario antes de guardar nada. La forma del documento se decide
+pensando en qué se lee junto: un dato pequeño puede ir dentro del documento; uno con vida
+propia, como el catálogo, se referencia con código y edición; y un resumen se mantiene
+como copia derivada. Las secciones siguientes toman esas tres decisiones.
+
+MongoDB, CouchDB, PouchDB y Firebase Realtime Database son motores documentales, cada uno
+con sus propias reglas de consulta, índices y transacciones. Este capítulo no usa ninguno:
+los documentos viven en memoria y en archivos JSON. La primera práctica con un motor real
+es [El cuaderno que permanece](33-aplicacion-integral-neutral.md), con PouchDB.
+
 ## Escribir el diccionario antes de abreviar
 
 La fuente ejecutable de este taller está en

@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import {workshop} from '../../editorial/ep2/recorrido.mjs';
 import {buildEp2,chapterHtml} from '../../editorial/ep2/build.mjs';
 import {editOnce} from '../scripts/verify-ep2-start.mjs';
-test('EP2 enseña los diez términos en orden y pide modificar código',()=>{
-  assert.deepEqual(workshop.units.map(unit=>unit.term),['problema','dato','variable','condición','función','objeto','archivo','módulo','error','prueba']);
+test('EP2 enseña los once términos en orden y pide modificar código',()=>{
+  assert.deepEqual(workshop.units.map(unit=>unit.term),['problema','dato','variable','condición','función','objeto','archivo','módulo','error','idempotencia','prueba']);
   for(const unit of workshop.units){
     assert.ok(unit.paragraphs.length>=2);assert.ok(unit.exercise);assert.ok(unit.edits.length);
     assert.ok(unit.failure.description);assert.ok(unit.failure.recovery);assert.ok(unit.solution);assert.ok(unit.expected);assert.ok(unit.changed);
@@ -27,7 +27,7 @@ test('EP2 los cambios son selectivos y rechazan un fragmento ambiguo',()=>{
   assert.throws(()=>editOnce('3','','4'));
 });
 test('EP2 conserva controles y no declara comprensión humana',()=>{
-  const unit=workshop.units[8];
+  const unit=workshop.units.find(unit=>unit.file==='10-registro.mjs');
   assert.match(unit.paragraphs.join(' '),/sesión confiable/);
   assert.match(unit.paragraphs.join(' '),/IDEMPOTENCY_CONFLICT/);
   assert.match(workshop.finish.join(' '),/consentimiento/);

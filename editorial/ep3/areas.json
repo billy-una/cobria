@@ -8,7 +8,7 @@
       "key": "inicio",
       "title": "Preparar una entrega pequeña que puedas explicar",
       "caseKey": null,
-      "prerequisites": "Completa las diez unidades de De una idea a tu primera prueba. Usa la copia de ecosistema-app, no una base de datos personal.",
+      "prerequisites": "Completa las once unidades de De una idea a tu primera prueba. Usa la copia de ecosistema-app, no una base de datos personal.",
       "vocabulary": [
         [
           "Entrega",
@@ -29,7 +29,7 @@
         "Guarda una copia intacta y trabaja en otra carpeta. Abre package.json para distinguir las tareas disponibles y ejecuta start desde la aplicación. Mira el archivo que produce la salida antes de buscar una pantalla. Este inicio termina en la terminal; no tiene un servidor HTTP oculto ni conserva sesiones entre procesos."
       ],
       "trace": [
-        "Ejecuta las diez unidades del taller inicial en orden y conserva un cambio propio.",
+        "Ejecuta las once unidades del taller inicial en orden y conserva un cambio propio.",
         "Ejecuta npm --prefix replication/examples/ecosistema-app start desde la raíz de COBRIA.",
         "Comprueba la cantidad, la repetición y los dos rechazos en la misma ejecución."
       ],
@@ -119,7 +119,7 @@
       ],
       "sources": [
         "replication/examples/ecosistema-app/src/domain/observacion.mjs",
-        "replication/examples/ecosistema-app/taller-inicial/10-prueba.test.mjs"
+        "replication/examples/ecosistema-app/taller-inicial/11-prueba.test.mjs"
       ],
       "next": "La regla ya tiene un lugar; ahora decide quién coordina guardarla sin conocer el motor.",
       "kind": "código-ejecutable",

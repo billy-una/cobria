@@ -93,5 +93,5 @@ La regla ya tiene un lugar; ahora decide quién coordina guardarla sin conocer e
 Fuentes del proyecto:
 
 - [observacion.mjs](../../replication/examples/ecosistema-app/src/domain/observacion.mjs)
-- [10-prueba.test.mjs](../../replication/examples/ecosistema-app/taller-inicial/10-prueba.test.mjs)
+- [11-prueba.test.mjs](../../replication/examples/ecosistema-app/taller-inicial/11-prueba.test.mjs)
 

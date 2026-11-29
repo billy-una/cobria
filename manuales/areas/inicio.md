@@ -4,7 +4,7 @@ Una brigada quiere registrar tres colibríes y contar una sola visita aunque alg
 
 ## Antes de empezar
 
-Completa las diez unidades de De una idea a tu primera prueba. Usa la copia de ecosistema-app, no una base de datos personal.
+Completa las once unidades de De una idea a tu primera prueba. Usa la copia de ecosistema-app, no una base de datos personal.
 
 ## Vocabulario
 
@@ -20,7 +20,7 @@ Guarda una copia intacta y trabaja en otra carpeta. Abre package.json para disti
 
 ## Seguir el ejemplo
 
-1. Ejecuta las diez unidades del taller inicial en orden y conserva un cambio propio.
+1. Ejecuta las once unidades del taller inicial en orden y conserva un cambio propio.
 2. Ejecuta npm --prefix replication/examples/ecosistema-app start desde la raíz de COBRIA.
 3. Comprueba la cantidad, la repetición y los dos rechazos en la misma ejecución.
 

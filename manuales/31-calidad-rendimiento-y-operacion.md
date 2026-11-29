@@ -1,5 +1,11 @@
 # Detectar medir y recuperar sin improvisar
 
+> **Nivel avanzado.** Este manual supone [Arquitectura y capas paso a paso](28-arquitectura-y-capas-paso-a-paso.md)
+> y [API, experiencia, seguridad y privacidad](30-api-ux-seguridad-y-privacidad.md): usa casos de uso,
+> ámbitos y autorización sin volver a explicarlos. En una primera lectura puedes saltarlo y
+> continuar con [Analítica e IA con procedencia](32-analitica-e-ia-con-procedencia.md); los manuales
+> 32 y 33 no dependen de él.
+
 Un programa útil también debe permitir encontrar errores, medir sus costos y recuperar
 información. El taller sigue una reserva digital: primero reproduce un defecto, después
 comprueba la corrección y por último ensaya una recuperación y una entrega local.

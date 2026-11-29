@@ -106,14 +106,14 @@ test('EP3 las diecisiete áreas publican su caso desarrollado y solución',async
   }
 });
 
-test('EP2 el taller desde cero contiene diez cambios, fallos y soluciones',async()=>{
+test('EP2 el taller desde cero contiene once cambios, fallos y soluciones',async()=>{
   const worker=await loadWorker('ep2');
   const response=await worker.fetch(new Request('https://cobria.test/comenzar/desde-cero'),env,ctx);
   assert.equal(response.status,200);const html=await response.text();
-  for(let number=1;number<=10;number++)assert.ok(html.includes(`id="unidad-${String(number).padStart(2,'0')}"`));
-  assert.equal((html.match(/<summary>Ver la solución razonada<\/summary>/g)||[]).length,10);
-  assert.equal((html.match(/<h3>Provocar y reparar un fallo<\/h3>/g)||[]).length,10);
-  for(const text of ['taller-inicial/09-error.mjs','OBS_QUANTITY_INVALID','IDEMPOTENCY_CONFLICT','sesión confiable','node --test --test-reporter=tap'])assert.ok(html.includes(text),text);
+  for(let number=1;number<=11;number++)assert.ok(html.includes(`id="unidad-${String(number).padStart(2,'0')}"`));
+  assert.equal((html.match(/<summary>Ver la solución razonada<\/summary>/g)||[]).length,11);
+  assert.equal((html.match(/<h3>Provocar y reparar un fallo<\/h3>/g)||[]).length,11);
+  for(const text of ['taller-inicial/09-error.mjs','taller-inicial/10-registro.mjs','OBS_QUANTITY_INVALID','IDEMPOTENCY_CONFLICT','sesión confiable','node --test --test-reporter=tap'])assert.ok(html.includes(text),text);
   const start=await worker.fetch(new Request('https://cobria.test/comenzar'),env,ctx);
   assert.match(await start.text(),/href="\/comenzar\/desde-cero"/);
 });
