@@ -40,7 +40,7 @@ cambia cifras ni Core sin una decisión de la sección 2.
 | C8 | Hecha (28-11, sin publicar) | Solución de la tarea final del taller, con salida exacta, y resultados esperados de los tres cambios del manual 27 | — | `editorial/ep2/tarea-final.test.mjs` ejecuta la solución en copia nueva y `editorial/c2/rechazos-ejercicio.test.mjs` comprueba los tres rechazos; fuera de `replication/` para no alterar su manifiesto sellado |
 | C9 | B | Sincronizar `recovery` genérico de las 85 lecciones | D14 | Currículo regenerado |
 | C10 | B | Sincronizar estados de `specification/` y textos del sitio cuando se aprueben | D12, D13 | `make verificar`; ver [auditoría](AUDITORIA-20261104.md#sitio-y-especificación) |
-| C11 | B | Completar años en cuatro referencias `@online` sin año | — | `make verificar-ep7` |
+| C11 | No requiere cambio (comprobado 28-11) | Las cuatro referencias `@online` ya tienen `urldate` (19 y 23 de octubre de 2026); artículo y maestro imprimen «(s.f.)… Consultado el…», la convención APA. `mongodbTenancy` no se cita en ninguno. El hallazgo «sin año» de la auditoría era erróneo | — | PDF compilados; `editorial/ep7/references.json` y `link-check.json` |
 
 ## 2. Decisiones de Billy
 
