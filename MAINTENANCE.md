@@ -1,6 +1,6 @@
 # Política de mantenimiento de COBRIA
 
-**Estado:** vigente para la candidata pública 1.0.0-rc2
+**Estado:** vigente para la candidata pública 1.0.0-rc3
 **Naturaleza:** propuesta independiente; no constituye estándar ni certificación.
 
 ## Versiones mantenidas
@@ -8,7 +8,8 @@
 | Línea | Estado | Alcance |
 |---|---|---|
 | Core 1.0 | congelada | correcciones editoriales que no cambien requisitos |
-| Ecosistema 1.0.0-rc2 | candidata pública | correcciones, reproducción y revisión externa |
+| Ecosistema 1.0.0-rc3 | candidata pública | correcciones, reproducción y revisión externa |
+| Ecosistema 1.0.0-rc2 | candidata anterior | sustituida por rc3; se conserva su etiqueta y la versión 21 publicada |
 | Ecosistema 1.0.0 | bloqueada | requiere las puertas humanas y externas declaradas |
 | Core 1.1/1.2 | experimental | no sustituye Core 1.0 |
 
