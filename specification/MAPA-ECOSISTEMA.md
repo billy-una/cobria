@@ -11,11 +11,11 @@
 | COBRIA Layers | capas, fronteras, puertos, adaptadores y composición | manual | `manuales/02-layers.md` |
 | COBRIA Pattern Design | patrones, mecanismos, relaciones y costos | catálogo pedagógico | manual de patrones y libro |
 | COBRIA Build | recorrido para construir un proyecto | manual | `manuales/07-build.md` |
-| COBRIA Documentation | README, ADR, comentarios, lenguaje y vigencia | manual planificado | roadmap, fase 6 |
+| COBRIA Documentation | README, ADR, comentarios, lenguaje y vigencia | manual | `manuales/34-documentacion-y-herramientas-practicas.md` |
 | COBRIA Security | seguridad, privacidad, capacidades y suministro | manual y controles | roadmap, fase 7 |
-| COBRIA Cloud & Operations | ambientes, Functions, despliegue y recuperación | manual planificado | roadmap, fases 8–9 |
+| COBRIA Cloud & Operations | ambientes, Functions, despliegue y recuperación | manual | `manuales/18-cloud-operations.md` |
 | COBRIA Quality | pruebas, conformidad, observabilidad y resiliencia | método y herramientas | `replication/` |
-| COBRIA API & UX | integración, interfaz, accesibilidad e i18n | manual planificado | roadmap, fase 10 |
+| COBRIA API & UX | integración, interfaz, accesibilidad e i18n | manual | `manuales/15-api-ux.md` |
 | COBRIA Performance | medición, costo y optimización responsable | método experimental | artículo y `replication/` |
 | COBRIA Analytics & AI | datos reproducibles, procedencia, abstención y agentes | manual y experimento | `manuales/06-analitica-ia.md` |
 | COBRIA Toolkit | esquemas, CLI, generadores, auditor y plantillas | herramientas | roadmap, fases 11–14 |

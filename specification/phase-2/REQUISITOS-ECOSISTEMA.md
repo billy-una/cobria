@@ -15,7 +15,7 @@ Cada requisito contiene una aceptación observable. Las pruebas marcadas como
 **Amenaza:** solución guiada por tecnología.  
 **Aceptación:** dado un proyecto nuevo, se puede rastrear al menos una necesidad hasta
 un caso de uso y un requisito con criterio de aceptación.  
-**Prueba:** inspección de trazabilidad (planificada).
+**Prueba:** inspección de trazabilidad (ejecutada con `validate-phase2.py`).
 
 ### ECO-RF-002 — Seleccionar adopción mínima
 **Actor:** ACT-03.  
@@ -42,7 +42,7 @@ y requisito asociado.
 **Amenaza:** claves físicas sin significado o cambios incompatibles.  
 **Aceptación:** cada dato publicado declara significado, tipo, obligatoriedad, ámbito,
 versión y responsable.  
-**Prueba:** fase 3 (planificada).
+**Prueba:** fase 3 (ejecutada con `validate-phase3.py`).
 
 ### ECO-RF-005 — Separar autoridad y derivados
 **Actor:** ACT-04.  
@@ -60,7 +60,7 @@ perfil de conformidad declarado.
 **Amenaza:** decisión irreversible sin motivo.  
 **Aceptación:** toda decisión que cambie una frontera, contrato o dependencia estructural
 tiene ADR enlazado al requisito que la originó.  
-**Prueba:** auditoría de ADR (planificada).
+**Prueba:** auditoría de ADR (parcial: existe un ADR, sin auditoría sistemática).
 
 ### ECO-RF-007 — Relacionar requisito y prueba
 **Actor:** ACT-06.  
@@ -78,7 +78,7 @@ marcada explícitamente como planificada.
 **Amenaza:** despliegue o datos en destino incorrecto.  
 **Aceptación:** local, pruebas, preview, staging y producción pueden distinguirse sin
 credenciales incrustadas y con reglas de promoción.  
-**Prueba:** fase 8 (planificada).
+**Prueba:** fase 8 (ejecutada en simulación).
 
 ### ECO-RF-009 — Verificar seguridad por flujo
 **Actor:** ACT-05.  
@@ -86,7 +86,7 @@ credenciales incrustadas y con reglas de promoción.
 **Dato:** actor, capacidad, ámbito, finalidad, control y auditoría.  
 **Amenaza:** acceso cruzado o privilegio excesivo.  
 **Aceptación:** cada operación sensible posee al menos un caso permitido y uno rechazado.  
-**Prueba:** fase 7 (planificada); S1 cubre el aislamiento lógico Core.
+**Prueba:** fase 7 (ejecutada localmente); S1 cubre el aislamiento lógico Core.
 
 ### ECO-RF-010 — Observar y recuperar
 **Actor:** ACT-07.  
@@ -95,7 +95,7 @@ credenciales incrustadas y con reglas de promoción.
 **Amenaza:** fallo silencioso o recuperación improvisada.  
 **Aceptación:** cada servicio operativo declara señal de salud, responsable, degradación
 y procedimiento de recuperación o retiro.  
-**Prueba:** fase 9 (planificada).
+**Prueba:** fase 9 (ejecutada localmente).
 
 ### ECO-RF-011 — Medir alternativas
 **Actor:** ACT-06.  
@@ -158,7 +158,7 @@ menos dos adaptadores pueden aplicar el mismo perfil cuando corresponda.
 ### ECO-RNF-005 — Seguridad por defecto
 **Aceptación:** ejemplos no contienen secretos, rechazan ausencia de ámbito cuando aplica
 y usan capacidades mínimas.  
-**Prueba:** auditoría de fase 7 (planificada).
+**Prueba:** auditoría de fase 7 (ejecutada localmente).
 
 ### ECO-RNF-006 — Accesibilidad
 **Aceptación:** documentación y sitio permiten teclado, ampliación al 200 %, contraste
