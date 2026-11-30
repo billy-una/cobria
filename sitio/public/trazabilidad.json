@@ -1,24 +1,31 @@
 {
-  "version": "1.3",
-  "generadoEn": "2026-09-04T15:12:26.615Z",
+  "version": "1.4",
+  "fuente": "replication/traceability/traceability.json",
+  "fuenteSha256": "6f17520b264999ab5db3495576c4cde64306fa22b2381456d9b9bd3bd2a630b8",
+  "requisitosNormativos": 18,
+  "controlesComplementarios": 2,
   "filas": [
     {
       "requisito": "AUT-001",
       "patron": "Objeto canónico",
       "implementacion": "RepositorioCobria",
       "prueba": "frontera de escritura",
-      "resultado": "cubierta local",
+      "resultado": "parcial",
       "amenaza": "escritura paralela externa",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "nota": "Rebajada a parcial por D12 (30-11-2026): el paso de parcial a cubierta en 84d8396 no tiene justificación registrada.",
+      "alcance": "normativo"
     },
     {
       "requisito": "ID-001",
       "patron": "Identidad documental estable",
       "implementacion": "documentoCobria",
       "prueba": "identidad requerida",
-      "resultado": "cubierta local",
+      "resultado": "parcial",
       "amenaza": "migración entre proveedores",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "nota": "Rebajada a parcial por D12 (30-11-2026): el paso de parcial a cubierta en 84d8396 no tiene justificación registrada.",
+      "alcance": "normativo"
     },
     {
       "requisito": "SCP-001",
@@ -27,7 +34,8 @@
       "prueba": "S1 y mutante con fuga",
       "resultado": "cubierta funcional",
       "amenaza": "ACL y canales laterales",
-      "documento": "Core 1.1; modelo de amenazas"
+      "documento": "Core 1.1; modelo de amenazas",
+      "alcance": "normativo"
     },
     {
       "requisito": "REV-001",
@@ -36,25 +44,30 @@
       "prueba": "entrega fuera de orden",
       "resultado": "30/30 local",
       "amenaza": "escritura distribuida",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "alcance": "normativo"
     },
     {
-      "requisito": "VSN-001",
-      "patron": "Catálogo versionado",
-      "implementacion": "PublicadorVersionado",
-      "prueba": "publicación y reversión",
-      "resultado": "cubierta local",
-      "amenaza": "lectura multiversión real",
-      "documento": "Core 1.1"
+      "requisito": "WRT-001",
+      "patron": "Frontera única de escritura",
+      "implementacion": "casos de uso y repositorio; reglas de dependencia de fase 5",
+      "prueba": "auditoría de dependencias y prueba negativa de acceso directo",
+      "resultado": "pendiente de evaluar",
+      "amenaza": "Una excepción operacional puede convertirse en ruta permanente sin controles.",
+      "documento": "COBRIA-CORE-1.0.md §5 C1",
+      "nota": "Añadida por D12 (30-11-2026) desde specification/requirements-1.0.json; su estado no se ha evaluado.",
+      "alcance": "normativo"
     },
     {
-      "requisito": "PRV-001",
-      "patron": "Manifiesto de procedencia",
-      "implementacion": "manifiesto A1",
-      "prueba": "integridad de fuentes",
-      "resultado": "cubierta funcional",
-      "amenaza": "custodia y firma externa",
-      "documento": "Core 1.1"
+      "requisito": "TRN-001",
+      "patron": "Transformación versionada",
+      "implementacion": "manifiesto de transformación de cobria.mjs",
+      "prueba": "reconstrucción con catálogo y cambio de esquema",
+      "resultado": "pendiente de evaluar",
+      "amenaza": "Dependencias ambientales no registradas pueden volver no determinista el resultado.",
+      "documento": "COBRIA-CORE-1.0.md §2",
+      "nota": "Añadida por D12 (30-11-2026) desde specification/requirements-1.0.json; su estado no se ha evaluado.",
+      "alcance": "normativo"
     },
     {
       "requisito": "IDM-001",
@@ -63,16 +76,8 @@
       "prueba": "entrega duplicada",
       "resultado": "30/30 local",
       "amenaza": "entrega de red al menos una vez",
-      "documento": "Core 1.1"
-    },
-    {
-      "requisito": "REC-001",
-      "patron": "Reconstrucción total",
-      "implementacion": "candidata separada",
-      "prueba": "R1 y eliminación total",
-      "resultado": "cubierta funcional",
-      "amenaza": "recuperación física",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "alcance": "normativo"
     },
     {
       "requisito": "EQV-001",
@@ -81,7 +86,18 @@
       "prueba": "candidata corrupta",
       "resultado": "cubierta funcional",
       "amenaza": "oráculo incompleto",
-      "documento": "Modelo formal 1.2"
+      "documento": "Modelo formal 1.2",
+      "alcance": "normativo"
+    },
+    {
+      "requisito": "REC-001",
+      "patron": "Reconstrucción total",
+      "implementacion": "candidata separada",
+      "prueba": "R1 y eliminación total",
+      "resultado": "cubierta funcional",
+      "amenaza": "recuperación física",
+      "documento": "Core 1.1",
+      "alcance": "normativo"
     },
     {
       "requisito": "PUB-001",
@@ -90,7 +106,30 @@
       "prueba": "fallo antes del intercambio",
       "resultado": "cubierta local bajo fallo",
       "amenaza": "atomicidad distribuida",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "alcance": "normativo"
+    },
+    {
+      "requisito": "PRV-001",
+      "patron": "Manifiesto de procedencia",
+      "implementacion": "manifiesto A1",
+      "prueba": "integridad de fuentes",
+      "resultado": "parcial",
+      "amenaza": "custodia y firma externa",
+      "documento": "Core 1.1",
+      "nota": "Rebajada a parcial por D12 (30-11-2026): el paso de parcial a cubierta en 84d8396 no tiene justificación registrada.",
+      "alcance": "normativo"
+    },
+    {
+      "requisito": "FRS-001",
+      "patron": "Presupuesto de frescura y costo",
+      "implementacion": "presupuestos de fase 15",
+      "prueba": "evaluación de presupuesto con caso conforme y excedido",
+      "resultado": "pendiente de evaluar",
+      "amenaza": "Un presupuesto sin medición se convierte en documentación decorativa.",
+      "documento": "COBRIA-CORE-1.0.md §2 y §3.9",
+      "nota": "Añadida por D12 (30-11-2026) desde specification/requirements-1.0.json; su estado no se ha evaluado.",
+      "alcance": "normativo"
     },
     {
       "requisito": "OBS-001",
@@ -99,7 +138,19 @@
       "prueba": "presencia de métricas",
       "resultado": "parcial",
       "amenaza": "alertas operativas reales",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "alcance": "normativo"
+    },
+    {
+      "requisito": "OWN-001",
+      "patron": "Propiedad operacional",
+      "implementacion": "arquitectura de fase 11 y plantilla de runbook",
+      "prueba": "inspección de manifiesto y runbook",
+      "resultado": "pendiente de evaluar",
+      "amenaza": "Un nombre desactualizado puede simular propiedad sin capacidad real de respuesta.",
+      "documento": "COBRIA-CORE-1.0.md §2 y §3.9",
+      "nota": "Añadida por D12 (30-11-2026) desde specification/requirements-1.0.json; su estado no se ha evaluado.",
+      "alcance": "normativo"
     },
     {
       "requisito": "RET-001",
@@ -108,7 +159,8 @@
       "prueba": "eliminación y reconstrucción",
       "resultado": "parcial",
       "amenaza": "retención y borrado legal",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "alcance": "normativo"
     },
     {
       "requisito": "ANA-001",
@@ -117,7 +169,8 @@
       "prueba": "reconstrucción analítica",
       "resultado": "cubierta funcional",
       "amenaza": "fuente externa mutable",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "alcance": "normativo"
     },
     {
       "requisito": "AI-001",
@@ -126,7 +179,8 @@
       "prueba": "ausencia de evidencia",
       "resultado": "parcial",
       "amenaza": "evaluación humana y daño",
-      "documento": "Core 1.1"
+      "documento": "Core 1.1",
+      "alcance": "normativo"
     },
     {
       "requisito": "SEC-001",
@@ -135,7 +189,18 @@
       "prueba": "S1 y permisos",
       "resultado": "cubierta lógica local",
       "amenaza": "autorización del motor",
-      "documento": "Modelo de amenazas 1.1"
+      "documento": "Modelo de amenazas 1.1",
+      "alcance": "normativo"
+    },
+    {
+      "requisito": "VSN-001",
+      "patron": "Catálogo versionado",
+      "implementacion": "PublicadorVersionado",
+      "prueba": "publicación y reversión",
+      "resultado": "cubierta local",
+      "amenaza": "lectura multiversión real",
+      "documento": "Core 1.1",
+      "alcance": "complementario-no-normativo"
     },
     {
       "requisito": "CON-001",
@@ -144,7 +209,8 @@
       "prueba": "carrera reconstrucción/escritura",
       "resultado": "30/30 local",
       "amenaza": "clúster, consenso y red",
-      "documento": "Modelo formal 1.2"
+      "documento": "Modelo formal 1.2",
+      "alcance": "complementario-no-normativo"
     }
   ]
 }
