@@ -14,6 +14,7 @@ aquí no está aprobada ni ejecutada hasta que exista su evidencia de cierre.
 | Afirmación | Estado | Respaldo |
 |---|---|---|
 | Web publicada como versión 21, candidata educativa y preprint | Cierto | [EP12](../ep12/CIERRE-PUBLICO.md); el 4-11-2026 un GET anónimo devolvió las huellas fijadas de manifiesto y libro |
+| Candidata rc3 preparada (30-11-2026) | Cierto, solo local | Identidad 1.0.0-rc3 en `editorial/canonical.json` y citas; productos reconstruidos con TeX Live 2026; inspección macro de 790 páginas (registro EP9 actualizado por Billy); `make verificar` código 0. Etiqueta, envío y publicación (P1, P2) pendientes de Billy |
 | Verificación técnica local de `10a1601` | Cierto, solo local | [EP10](../ep10/CIERRE-LOCAL.md). No es CI remota ni réplica externa |
 | Coordinación y custodia de la evaluación | Billy Cordero, designado | [COORDINACION.json](../evaluacion-libro-web/COORDINACION.json). El software no autentica la identidad |
 | Plan de evaluación aprobado | **No** | `aprobacion-plan-plantilla.json` sigue vacía; ELW21-P2 es una propuesta |

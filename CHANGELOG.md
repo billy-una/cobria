@@ -5,6 +5,28 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+Nada todavía.
+
+## 1.0.0-rc3 — 2026-11-30
+
+### Incorporado
+
+- correcciones científicas PC-1 a PC-8 y erratas E-TEX-1 a 7 en artículo, maestro y
+  especificación; declaraciones finales del artículo;
+- matriz pública con los 18 requisitos normativos y estados conservadores (D12);
+- descargas limitadas a su manifiesto (D13); taller con once unidades, sección de bases
+  documentales y recuperación propia en las 85 lecciones (D14, C9);
+- compilación con TeX Live 2026.
+
+### Estado
+
+- candidata preparada localmente, no estable y no certificada; sustituye a rc2
+  (`10a1601`, fuente de la versión 21 publicada);
+- publicación del sitio y envío de la etiqueta reservados a autorización de Billy;
+- revisión humana, transferencia y réplica externa siguen pendientes.
+
+### Detalle de los cambios incluidos
+
 - Cierre de la candidata (4 de noviembre de 2026): auditoría de preparación pública y
   [plan único de cierre](editorial/cierre-candidata/PLAN-CIERRE.md). Se actualizan estados
   obsoletos y la entrada para principiantes. No cambia cifras, Core, fuentes científicas
