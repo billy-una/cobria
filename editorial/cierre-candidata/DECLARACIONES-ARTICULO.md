@@ -13,7 +13,8 @@ puntos marcados **[confirmar]** requieren una respuesta de Billy antes del enví
   propios del autor. El de operación comercial lo programó el autor por encargo de un cliente; el cliente es el titular, el autor no tiene
   su autoría, la relación contractual terminó y el permiso para estudiarlo y citarlo es
   verbal o implícito, no escrito.
-- **Uso de IA:** redacción y edición; código y pruebas; auditoría y verificación. No se
+- **Uso de IA:** Claude (Anthropic) y Codex (OpenAI), en redacción y edición; código y
+  pruebas; auditoría y verificación. El artículo no lleva ilustraciones generadas. No se
   declaró uso de IA para el diseño, el análisis de datos ni la interpretación de resultados.
 
 ## Texto propuesto
@@ -35,13 +36,12 @@ metodología, software, validación, análisis formal, investigación, curación
 redacción del borrador original, redacción (revisión y edición) y visualización.
 
 **Uso de asistencia de inteligencia artificial.** Durante la preparación de este trabajo el
-autor utilizó asistentes de inteligencia artificial generativa **[confirmar herramientas;
-en las sesiones registradas aparecen Claude, de Anthropic, y Codex, de OpenAI]** para apoyar
+autor utilizó asistentes de inteligencia artificial generativa (Claude, de Anthropic, y Codex, de OpenAI) para apoyar
 la redacción y edición de textos, la escritura y revisión de código y pruebas, y la auditoría
 y verificación de coherencia del paquete. No se usaron para el diseño del estudio, el análisis
 de datos ni la interpretación de resultados. El autor revisó y editó todo el contenido y asume
-plena responsabilidad por la publicación. **[confirmar: si el artículo incluye ilustraciones
-generadas, añadir esa frase; `PROVENANCE.md` registra ilustraciones generativas para el libro.]**
+plena responsabilidad por la publicación. El artículo no contiene ilustraciones generadas
+con inteligencia artificial.
 
 **Disponibilidad de datos y código.** La especificación, el arnés de réplica, los datos
 derivados y los manifiestos están en <https://github.com/billy-una/cobria>, etiqueta
@@ -55,7 +55,9 @@ observaciones analíticas.
 1. **Permiso escrito del cliente** para estudiar y citar el sistema de operación comercial,
    incluido el enlace público a su repositorio y el commit congelado. Hoy es verbal o
    implícito. Es una tarea de Billy; la autorización no se guarda en este repositorio.
-2. Confirmar la lista de herramientas de IA y la frase sobre ilustraciones.
+2. ~~Confirmar la lista de herramientas de IA y la frase sobre ilustraciones.~~ Confirmado por
+   Billy el 30 de noviembre de 2026: solo Claude y Codex; el artículo no lleva ilustraciones
+   generadas.
 3. Confirmar qué candidata se cita.
 4. Aplicar PC-8 (registrada en la auditoría), que corrige «los tres repositorios son del autor»
    en `main.tex`.
