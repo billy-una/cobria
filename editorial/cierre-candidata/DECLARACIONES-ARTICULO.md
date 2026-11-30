@@ -54,7 +54,8 @@ observaciones analíticas.
 
 1. **Permiso escrito del cliente** para estudiar y citar el sistema de operación comercial,
    incluido el enlace público a su repositorio y el commit congelado. Hoy es verbal o
-   implícito. Es una tarea de Billy; la autorización no se guarda en este repositorio.
+   implícito; Billy lo reconfirmó de palabra el 30 de noviembre de 2026. Es una tarea de Billy;
+   la autorización no se guarda en este repositorio ni se nombra al cliente.
 2. ~~Confirmar la lista de herramientas de IA y la frase sobre ilustraciones.~~ Confirmado por
    Billy el 30 de noviembre de 2026: solo Claude y Codex; el artículo no lleva ilustraciones
    generadas.
