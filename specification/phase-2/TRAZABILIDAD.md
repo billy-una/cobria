@@ -2,12 +2,12 @@
 
 | Requisito | Objetivo | Caso | Componente | Prueba o gate | Estado |
 |---|---|---|---|---|---|
-| ECO-RF-001 | OBJ-01 | CU-01 | Build | inspección documental | planificada |
+| ECO-RF-001 | OBJ-01 | CU-01 | Build | inspección documental | ejecutada |
 | ECO-RF-002 | OBJ-06 | CU-01 | Manifesto | escenario pequeño | planificada |
 | ECO-RF-003 | OBJ-02 | CU-03 | Layers | validador fase 2 | ejecutada |
-| ECO-RF-004 | OBJ-03, OBJ-04 | CU-02 | Data | gate fase 3 | planificada |
+| ECO-RF-004 | OBJ-03, OBJ-04 | CU-02 | Data | gate fase 3 | ejecutada |
 | ECO-RF-005 | OBJ-03 | CU-05, CU-06 | Core | P1/P2/R1/S1/A1 | parcial por perfil |
-| ECO-RF-006 | OBJ-01, OBJ-04 | CU-04 | Documentation | auditoría ADR | planificada |
+| ECO-RF-006 | OBJ-01, OBJ-04 | CU-04 | Documentation | auditoría ADR | parcial |
 | ECO-RF-007 | OBJ-05, OBJ-08 | CU-06 | Quality/Evidence | validador fase 2 | ejecutada |
 | ECO-RF-008 | OBJ-05 | CU-07 | Cloud/Operations | gate fase 8 | ejecutada en simulación |
 | ECO-RF-009 | OBJ-05 | CU-08 | Security | gate fase 7 y S1 | ejecutada localmente |
