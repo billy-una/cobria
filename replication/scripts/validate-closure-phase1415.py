@@ -22,9 +22,10 @@ EXPECTED = {
     # C8 añade una página de integración real, comprobada estructuralmente por R5.
     # C9 añade una página documental, comprobada estructuralmente por R5.
     # C10 añade guía de lectura y tres páginas para separar lenguajes, sin reducir fuente.
-    # Edición EP9 inspeccionada: 469 páginas; el conteo no sustituye la paridad
+    # D14 divide la unidad 09 del taller: dos páginas más.
+    # Edición rc3 inspeccionada: 471 páginas; el conteo no sustituye la paridad
     # de las 85 lecciones, verificada por review-pc7-pdf.py.
-    "COBRIA-ecosistema-manual-completo.pdf": (469, 469, "COBRIA: patrones, capas, datos y software verificable"),
+    "COBRIA-ecosistema-manual-completo.pdf": (471, 471, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),
