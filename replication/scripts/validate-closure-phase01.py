@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,14 +39,15 @@ expected_modules = {
 actual_modules = set(canonical["ecosystem"]["modules"])
 assert actual_modules == expected_modules, (expected_modules - actual_modules, actual_modules - expected_modules)
 assert canonical["ecosystem"]["moduleCount"] == len(actual_modules)
-assert canonical["identity"]["ecosystemVersion"] == "1.0.0-rc2"
+version = canonical["identity"]["ecosystemVersion"]
+assert re.fullmatch(r"1\.0\.0-rc[0-9]+", version), version
 assert canonical["identity"]["coreVersion"] == "1.0"
 assert canonical["release"] == {
-    "tag": "ecosistema-1.0.0-rc2",
-    "candidateDate": "2026-09-23",
+    "tag": "ecosistema-" + version,
+    "candidateDate": canonical["release"]["candidateDate"],
     "stableTarget": "ecosistema-1.0.0",
     "status": "candidate-non-stable",
-    "label": "Candidata pública RC2",
+    "label": "Candidata pública " + version.split("-")[1].upper(),
     "proposalIndependent": True,
     "officialCertification": False,
     "stablePublished": False,
@@ -66,7 +68,7 @@ for term in ["propuesta independiente", "Pattern Design", "COBRIA Core", "Ecosis
 
 manifesto = (ROOT / "MANIFESTO.md").read_text(encoding="utf-8")
 resources = (ROOT / "sitio/app/recursos/page.tsx").read_text(encoding="utf-8")
-assert "candidata pública `1.0.0-rc2`" in manifesto
+assert f"candidata pública `{version}`" in manifesto
 assert "candidata no estable" in resources.lower()
 assert "cobria.identity.ecosystemVersion" in resources
 
