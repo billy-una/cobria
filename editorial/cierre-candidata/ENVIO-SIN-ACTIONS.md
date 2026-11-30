@@ -80,8 +80,8 @@ Tomada el 30 de noviembre de 2026.
 
 - **Mecanismo:** opción B. Billy deshabilita GitHub Actions en el repositorio (Settings →
   Actions → General → «Actions permissions») y confirma en la conversación que lo hizo. Claude no
-  consulta ni cambia ese ajuste. Volver a habilitarlo queda a decisión de Billy; si se habilita,
-  el siguiente envío vuelve a ejecutar `ci.yml` con el secreto.
+  consulta ni cambia ese ajuste. Billy confirmó el 30 de noviembre de 2026 que GitHub se usa
+  solo como repositorio: Actions permanece deshabilitado y no se vuelve a habilitar.
 - **Contenido:** Billy acepta que lo enviado sea público: plan de cierre, auditoría, preferencias
   D1–D9, designación como coordinador y su correo institucional como autor, que ya figura en
   commits públicos. No hay datos de participantes.
