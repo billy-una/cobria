@@ -201,14 +201,14 @@ lectores con Pandoc 3.12.1 y verificar:
   mediante 5000 remuestras» pasa a «intervalos de percentiles bootstrap de la mediana con 5000
   remuestras», comprobado en `replication/analysis/statistics_r7.py`.
 
-### PC-8, propuesta el 30 de noviembre de 2026, no aprobada
+### PC-8, aprobada por Billy el 30 de noviembre de 2026, pendiente de TeX Live
 
 Billy aclaró al dar los datos de D11 que el sistema de operación comercial lo programó por encargo de un cliente,
 que es su titular, y que él no tiene su autoría. `main.tex:93-94` (texto de PC-6) dice que
 «los tres repositorios son del autor». Propuesta: «los tres repositorios fueron programados
 por el autor; dos son proyectos propios y el tercero es titularidad de un cliente, con
 permiso de estudio y cita». Cambia una afirmación del maestro y está sellado por los lectores
-EP9: se aplica con C12, cuando vuelva TeX Live y si Billy la aprueba. `PROVENANCE.md`, que no
+EP9: se aplica con C12 cuando vuelva TeX Live. `PROVENANCE.md`, que no
 está sellado, ya se corrigió.
 
 ## Erratas sin aplicar
