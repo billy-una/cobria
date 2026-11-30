@@ -214,6 +214,7 @@ científicas y `make verificar` falló correctamente. Se aplican con otra candid
 | E-TEX-4 (aplicada 14-11 con PC-4) | `parte-v:393,404,432,433,779` | «un nuevo prueba», «importaciones directos», «del interfaz», «consumidores heredado» (dos) |
 | E-TEX-5 | `articulo:157` | «.» → «;» en la enumeración |
 | E-TEX-6 | `editorial/ep6/synthesis.tex:6` | «intervalos puntuales» son intervalos bootstrap |
+| E-TEX-7 (D17, 30-11) | `specification/COBRIA-ECOSISTEMA-1.0.tex:160` | «como controles históricos o alternativas,» → «como controles históricos,». Ningún código vigente usa SQL como alternativa |
 
 ## Sitio y especificación
 
