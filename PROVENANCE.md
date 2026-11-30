@@ -35,7 +35,9 @@ interpretarse como representación científica exacta de especies o lugares.
 ## Repositorios de referencia
 
 COBRIA estudia estructura, responsabilidades y tensiones de ingeniería en tres
-repositorios del mismo autor. Los commits se congelan para reproducibilidad. La ausencia
+repositorios programados por el autor. Dos son proyectos propios; el de operación comercial
+se desarrolló por encargo de un cliente, que es su titular, y el autor no tiene su autoría.
+Su estudio y cita cuentan con permiso verbal del cliente; el permiso escrito está pendiente. Los commits se congelan para reproducibilidad. La ausencia
 de una licencia raíz en el commit observado se registra como `sin licencia pública
 declarada`; por ello COBRIA no presume permiso de copia y conserva únicamente enlaces,
 huellas, rutas y observaciones analíticas.
