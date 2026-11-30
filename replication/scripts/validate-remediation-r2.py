@@ -57,8 +57,10 @@ except Exception as exc:
     fail(f"inventario de procedencia inválido: {exc}")
     inventory = {}
 
-if inventory.get("release") != "1.0.0-rc2":
-    fail("procedencia no corresponde a 1.0.0-rc2")
+# La versión vigente procede de editorial/canonical.json, no se fija aquí.
+CURRENT = json.loads((ROOT / "editorial/canonical.json").read_text(encoding="utf-8"))["identity"]["ecosystemVersion"]
+if inventory.get("release") != CURRENT:
+    fail(f"procedencia no corresponde a {CURRENT}")
 if inventory.get("status") != "candidate-non-stable":
     fail("procedencia no declara estado candidato")
 if inventory.get("licenses", {}).get("code") != "Apache-2.0":

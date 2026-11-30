@@ -54,8 +54,10 @@ conformance = load_json(CONFORMANCE)
 requirements = registry.get("requirements", [])
 ids = [item.get("id") for item in requirements]
 
-if registry.get("release") != "1.0.0-rc2":
-    fail("el registro no corresponde a 1.0.0-rc2")
+# La versión vigente procede de editorial/canonical.json, no se fija aquí.
+CURRENT = json.loads((ROOT / "editorial/canonical.json").read_text(encoding="utf-8"))["identity"]["ecosystemVersion"]
+if registry.get("release") != CURRENT:
+    fail(f"el registro no corresponde a {CURRENT}")
 if registry.get("status") != "candidate-non-stable":
     fail("el registro no declara candidata no estable")
 if registry.get("coreSha256") != FROZEN_CORE_SHA256:
