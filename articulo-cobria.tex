@@ -1,6 +1,6 @@
 \documentclass[12pt]{article}
 \providecommand{\blindreview}{0}
-\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[spanish,es-nodecimaldot,es-noquoting]{babel}
 \usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath,microtype}
 \setlength{\emergencystretch}{2em}
@@ -154,7 +154,7 @@ Core 1.0 declara diez invariantes; el artículo los resume sin sustituir la norm
 \item \textbf{idempotencia}: repetir una entrega lógica no duplica efectos;
 \item \textbf{monotonicidad}: una revisión obsoleta no reduce la revisión visible;
 \item \textbf{publicación segura}: la candidata se verifica antes de sustituir la activa;
-\item \textbf{operabilidad}: existen responsable, métricas, alerta y criterio de retiro.
+\item \textbf{operabilidad}: existen responsable, métricas, alerta y criterio de retiro;
 \item \textbf{fallo cerrado}: se rechaza ausencia de ámbito, versión o autorización
 antes del acceso sensible.
 \end{enumerate}
@@ -484,6 +484,37 @@ independiente y estudio con desarrolladores ajenos a los casos.
 \section{Conclusión}
 
 \COBRIAConclusionCientifica
+
+\section*{Declaraciones}
+
+\paragraph{Financiación.} Este trabajo no recibió financiación específica de organismos
+públicos, comerciales ni sin fines de lucro.
+
+\paragraph{Conflictos de interés.} El autor declara no tener conflictos de interés
+financieros. Los sistemas de operación hotelera y de eventos y multimedia son proyectos
+propios del autor. El sistema de operación comercial fue desarrollado por el autor por
+encargo de un cliente, que es su titular; la relación contractual había terminado cuando se
+realizó este estudio. Que el autor haya participado en el desarrollo de los tres sistemas se
+trata como amenaza a la validez y se mitiga con commits congelados, criterios declarados y
+evidencia reproducible.
+
+\paragraph{Contribuciones del autor (CRediT).} \ifnum\blindreview=1 Autor anonimizado\else\COBRIAAutor\fi: conceptualización,
+metodología, software, validación, análisis formal, investigación, curación de datos,
+redacción del borrador original, redacción (revisión y edición) y visualización.
+
+\paragraph{Uso de asistencia de inteligencia artificial.} Durante la preparación de este
+trabajo el autor utilizó asistentes de inteligencia artificial generativa (Claude, de
+Anthropic, y Codex, de OpenAI) para apoyar la redacción y edición de textos, la escritura y
+revisión de código y pruebas, y la auditoría y verificación de coherencia del paquete. No se
+usaron para el diseño del estudio, el análisis de datos ni la interpretación de resultados.
+El autor revisó y editó todo el contenido y asume plena responsabilidad por la publicación.
+El artículo no contiene ilustraciones generadas con inteligencia artificial.
+
+\paragraph{Disponibilidad de datos y código.} La especificación, el arnés de réplica, los
+datos derivados y los manifiestos están en \ifnum\blindreview=1 un repositorio público omitido para la revisión ciega\else\url{https://github.com/billy-una/cobria}\fi; la
+candidata citada se identifica por su etiqueta y su commit. El código propio se distribuye
+con licencia Apache-2.0 y el contenido con CC BY 4.0. Los repositorios estudiados no se
+redistribuyen: se conservan enlaces, huellas, rutas y observaciones analíticas.
 
 \printbibliography
 \end{document}
