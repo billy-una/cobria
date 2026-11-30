@@ -59,5 +59,5 @@ observaciones analíticas.
    Billy el 30 de noviembre de 2026: solo Claude y Codex; el artículo no lleva ilustraciones
    generadas.
 3. Confirmar qué candidata se cita.
-4. Aplicar PC-8 (registrada en la auditoría), que corrige «los tres repositorios son del autor»
+4. Aplicar PC-8 (aprobada por Billy el 30-11; se aplica con C12), que corrige «los tres repositorios son del autor»
    en `main.tex`.
