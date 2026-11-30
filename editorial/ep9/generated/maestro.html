@@ -450,10 +450,12 @@ independientes.</p>
 <em>Sistema B</em>; el tercer perfil es una observación complementaria
 de alcance distinto. Los experimentos emplearon datos sintéticos o
 semirrealistas y configuraciones reproducibles. Los seudónimos son una
-convención editorial, no anonimato efectivo: los tres repositorios son
-del autor, y la procedencia del repositorio de COBRIA y su anexo técnico
-registran sus nombres y enlaces. No se publican su código, credenciales
-ni datos personales.</p>
+convención editorial, no anonimato efectivo: los tres repositorios
+fueron programados por el autor; dos son proyectos propios y el tercero
+es titularidad de un cliente, con permiso de estudio y cita. La
+procedencia del repositorio de COBRIA y su anexo técnico registran sus
+nombres y enlaces. No se publican su código, credenciales ni datos
+personales.</p>
 <h3 class="unnumbered" id="resumen">Resumen</h3>
 <p>Los sistemas NoSQL documentales pueden mantener representaciones
 derivadas cuya autoridad, ámbito y reparación resultan difíciles de
@@ -1005,7 +1007,7 @@ contrato.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>H6</strong></td>
-<td style="text-align: left;">La incorporación obligatoria dla
+<td style="text-align: left;">La incorporación obligatoria de la
 organización en rutas, consultas y autorización reduce la superficie de
 exposición cruzada.</td>
 <td style="text-align: left;">Pruebas negativas, consultas fuera de
@@ -1120,8 +1122,8 @@ configurables, de auditoría e integración.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Procesamiento</strong></td>
-<td style="text-align: left;">Servicios servicios internos, colas,
-procesos de trabajo y generación de artefactos.</td>
+<td style="text-align: left;">Servicios internos, colas, procesos de
+trabajo y generación de artefactos.</td>
 <td style="text-align: left;">Operaciones autorizadas, índices, procesos
 de trabajo, políticas y generación por metadatos.</td>
 </tr>
@@ -3933,7 +3935,7 @@ texto y recursos multimedia sintéticos. Permitirá evaluar ventanas,
 extracción, embeddings, recuperación y cadenas de procesamiento de IA.
 El Sistema B utilizará entidades empresariales, catálogos,
 configuraciones, documentos y operaciones multiinquilino sintéticas.
-Permitirá evaluar Conjunto de característicass, aislamiento, RAG
+Permitirá evaluar Conjunto de características, aislamiento, RAG
 autorizado y herramientas de agentes.</p>
 <p>La comparación no exige las mismas proyecciones en ambos sistemas. La
 adaptabilidad se apoya si los principios y contratos permanecen,
@@ -5652,19 +5654,19 @@ bibliográfico.</p>
 <h4 id="análisis-histórico-y-diseño-posterior">Análisis histórico y
 diseño posterior</h4>
 <p>R7 conserva su análisis histórico: treinta corridas por celda,
-intervalos puntuales de mediana mediante 5000 remuestras, diferencias
-pareadas, permutación de signos con 20000 remuestras y ajuste de Holm
-para nueve celdas. Su interpretación depende de comparabilidad de las
-parejas y de los supuestos de independencia e intercambiabilidad; no es
-una inferencia poblacional sobre todos los motores. El diseño posterior
-PC2, destinado a PC3, fija cinco parejas de calentamiento y diez
-consultas por ruta dentro de cada corrida; su adenda establece como
-primaria la prueba exacta bilateral de signos, no la prueba histórica de
-R7. La permutación queda como sensibilidad bajo sus supuestos. Es una
-planificación congelada localmente, no prerregistro independiente ni
-resultado nuevo. Las consultas internas no son unidades inferenciales
-independientes y las tablas R7 no se recalculan con el protocolo
-posterior.</p>
+intervalos de percentiles bootstrap de la mediana con 5000 remuestras,
+diferencias pareadas, permutación de signos con 20000 remuestras y
+ajuste de Holm para nueve celdas. Su interpretación depende de
+comparabilidad de las parejas y de los supuestos de independencia e
+intercambiabilidad; no es una inferencia poblacional sobre todos los
+motores. El diseño posterior PC2, destinado a PC3, fija cinco parejas de
+calentamiento y diez consultas por ruta dentro de cada corrida; su
+adenda establece como primaria la prueba exacta bilateral de signos, no
+la prueba histórica de R7. La permutación queda como sensibilidad bajo
+sus supuestos. Es una planificación congelada localmente, no
+prerregistro independiente ni resultado nuevo. Las consultas internas no
+son unidades inferenciales independientes y las tablas R7 no se
+recalculan con el protocolo posterior.</p>
 <h2 id="síntesis-adopción-y-conclusiones">Síntesis, adopción y
 conclusiones</h2>
 <h3 id="síntesis-integral-de-cobria">Síntesis integral de COBRIA</h3>
@@ -5716,12 +5718,14 @@ desde documentos hasta productos de IA. La práctica es un catálogo,
 listas de comprobación y protocolo reproducible.</p>
 <p>La contribución empírica conserva estratos separados. Las 180
 corridas locales sobre PouchDB y LokiJS y el conjunto distribuido
-original permanecen como evidencia histórica. Las conclusiones vigentes
-se apoyan en R7: 270 observaciones confirmatorias internas sobre MongoDB
-8.0.29, CouchDB 3.4.3 y OpenSearch 3.2.0. Las 90 observaciones de cada
-motor aprobaron los indicadores P1, P2, R1, S1 y A1 del arnés histórico,
-no todos los controles posteriores. Ocho de nueve celdas favorecieron la
-lectura proyectada después del ajuste de Holm; OpenSearch con
+original permanecen como evidencia histórica. El conjunto histórico R7,
+confirmatorio interno según su protocolo y obtenido con el arnés
+anterior a los contratos PC2, reúne 270 observaciones sobre MongoDB
+8.0.29, CouchDB 3.4.3 y OpenSearch 3.2.0; no valida retrospectivamente
+esos contratos. Las 90 observaciones de cada motor aprobaron los
+indicadores P1, P2, R1, S1 y A1 del arnés histórico, no todos los
+controles posteriores. Ocho de nueve celdas favorecieron la lectura
+proyectada después del ajuste de Holm; OpenSearch con
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n=100</annotation></semantics></math>
 fue no concluyente y se publica como tal.</p>
 <p>Falta una réplica externa independiente, completar el doble cribado

@@ -1,8 +1,9 @@
 # Declaraciones finales del artículo (C2)
 
 **Estado:** borrador redactado el 30 de noviembre de 2026 con los datos que dio Billy (D11).
-Todavía no está en `articulo-cobria.tex`. Ese archivo está sellado por los lectores EP9, así que
-se insertará con C12 cuando vuelva TeX Live, y entonces se recompilará y verificará. Los
+Insertado en `articulo-cobria.tex` el 30 de noviembre de 2026 con C12, como sección
+«Declaraciones» antes de las referencias; la copia ciega anonimiza autor y enlace. La
+disponibilidad remite a «la candidata citada»; la etiqueta concreta se fija con rc3. Los
 puntos marcados **[confirmar]** requieren una respuesta de Billy antes del envío a una revista.
 
 ## Datos aportados por Billy

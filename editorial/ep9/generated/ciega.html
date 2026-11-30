@@ -295,6 +295,8 @@ resultado científico</a></li>
 <li><a href="#amenazas-a-la-validez"
 id="toc-amenazas-a-la-validez">Amenazas a la validez</a></li>
 <li><a href="#conclusión" id="toc-conclusión">Conclusión</a></li>
+<li><a href="#declaraciones"
+id="toc-declaraciones">Declaraciones</a></li>
 </ul>
 </nav>
 <p><strong>Palabras clave:</strong> NoSQL documental; datos canónicos;
@@ -545,7 +547,7 @@ la revisión visible;</p></li>
 <li><p><strong>publicación segura</strong>: la candidata se verifica
 antes de sustituir la activa;</p></li>
 <li><p><strong>operabilidad</strong>: existen responsable, métricas,
-alerta y criterio de retiro.</p></li>
+alerta y criterio de retiro;</p></li>
 <li><p><strong>fallo cerrado</strong>: se rechaza ausencia de ámbito,
 versión o autorización antes del acceso sensible.</p></li>
 </ol>
@@ -1112,19 +1114,19 @@ candidato contenía material prohibido.</p>
 <h2 id="plan-de-análisis-y-ciencia-abierta">Plan de análisis y ciencia
 abierta</h2>
 <p>R7 conserva su análisis histórico: treinta corridas por celda,
-intervalos puntuales de mediana mediante 5000 remuestras, diferencias
-pareadas, permutación de signos con 20000 remuestras y ajuste de Holm
-para nueve celdas. Su interpretación depende de comparabilidad de las
-parejas y de los supuestos de independencia e intercambiabilidad; no es
-una inferencia poblacional sobre todos los motores. El diseño posterior
-PC2, destinado a PC3, fija cinco parejas de calentamiento y diez
-consultas por ruta dentro de cada corrida; su adenda establece como
-primaria la prueba exacta bilateral de signos, no la prueba histórica de
-R7. La permutación queda como sensibilidad bajo sus supuestos. Es una
-planificación congelada localmente, no prerregistro independiente ni
-resultado nuevo. Las consultas internas no son unidades inferenciales
-independientes y las tablas R7 no se recalculan con el protocolo
-posterior.</p>
+intervalos de percentiles bootstrap de la mediana con 5000 remuestras,
+diferencias pareadas, permutación de signos con 20000 remuestras y
+ajuste de Holm para nueve celdas. Su interpretación depende de
+comparabilidad de las parejas y de los supuestos de independencia e
+intercambiabilidad; no es una inferencia poblacional sobre todos los
+motores. El diseño posterior PC2, destinado a PC3, fija cinco parejas de
+calentamiento y diez consultas por ruta dentro de cada corrida; su
+adenda establece como primaria la prueba exacta bilateral de signos, no
+la prueba histórica de R7. La permutación queda como sensibilidad bajo
+sus supuestos. Es una planificación congelada localmente, no
+prerregistro independiente ni resultado nuevo. Las consultas internas no
+son unidades inferenciales independientes y las tablas R7 no se
+recalculan con el protocolo posterior.</p>
 <p>El paquete de réplica debe incluir protocolo, enmiendas, generador,
 adaptadores, manifiestos, eventos crudos, análisis, tablas y entorno.
 Las huellas enlazan cada figura con sus entradas. Una corrida se
@@ -1209,6 +1211,44 @@ observaciones confirmatorias nuevas. La evidencia disponible no
 demuestra productividad humana, seguridad exhaustiva, eficacia
 pedagógica ni calidad generativa. La propuesta permanece independiente y
 no certificada.</p>
+<h2 class="unnumbered" id="declaraciones">Declaraciones</h2>
+<h5 id="financiación.">Financiación.</h5>
+<p>Este trabajo no recibió financiación específica de organismos
+públicos, comerciales ni sin fines de lucro.</p>
+<h5 id="conflictos-de-interés.">Conflictos de interés.</h5>
+<p>El autor declara no tener conflictos de interés financieros. Los
+sistemas de operación hotelera y de eventos y multimedia son proyectos
+propios del autor. El sistema de operación comercial fue desarrollado
+por el autor por encargo de un cliente, que es su titular; la relación
+contractual había terminado cuando se realizó este estudio. Que el autor
+haya participado en el desarrollo de los tres sistemas se trata como
+amenaza a la validez y se mitiga con commits congelados, criterios
+declarados y evidencia reproducible.</p>
+<h5 id="contribuciones-del-autor-credit.">Contribuciones del autor
+(CRediT).</h5>
+<p>Autor anonimizado: conceptualización, metodología, software,
+validación, análisis formal, investigación, curación de datos, redacción
+del borrador original, redacción (revisión y edición) y
+visualización.</p>
+<h5 id="uso-de-asistencia-de-inteligencia-artificial.">Uso de asistencia
+de inteligencia artificial.</h5>
+<p>Durante la preparación de este trabajo el autor utilizó asistentes de
+inteligencia artificial generativa (Claude, de Anthropic, y Codex, de
+OpenAI) para apoyar la redacción y edición de textos, la escritura y
+revisión de código y pruebas, y la auditoría y verificación de
+coherencia del paquete. No se usaron para el diseño del estudio, el
+análisis de datos ni la interpretación de resultados. El autor revisó y
+editó todo el contenido y asume plena responsabilidad por la
+publicación. El artículo no contiene ilustraciones generadas con
+inteligencia artificial.</p>
+<h5 id="disponibilidad-de-datos-y-código.">Disponibilidad de datos y
+código.</h5>
+<p>La especificación, el arnés de réplica, los datos derivados y los
+manifiestos están en un repositorio público omitido para la revisión
+ciega; la candidata citada se identifica por su etiqueta y su commit. El
+código propio se distribuye con licencia Apache-2.0 y el contenido con
+CC BY 4.0. Los repositorios estudiados no se redistribuyen: se conservan
+enlaces, huellas, rutas y observaciones analíticas.</p>
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
 <div id="ref-apacheCouchDocumentApi" class="csl-entry" role="listitem">

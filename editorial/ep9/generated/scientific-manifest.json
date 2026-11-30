@@ -7,9 +7,9 @@
       "id": "articulo",
       "html": "editorial/ep9/generated/articulo.html",
       "sourceSha256": {
-        "articulo-cobria.tex": "2921b81b9643e6d34b4f4d25b54c8389f4b3326d3f8958d5be948885d2e683c5",
+        "articulo-cobria.tex": "47554910a0d0e7ccc2bbb1e0d2f1012b4c1b53e2f8073a1a9d1789a750ca1c1b",
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
-        "editorial/ep6/synthesis.tex": "647cd0e2b2e5b6b0493ef9e6e4d8afeda90b26099bcca9e9fa1e69ead898803f",
+        "editorial/ep6/synthesis.tex": "43bff74f644352a4ffdba481f2d841560b3f94095abccd128f99f8a4926e6425",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
         "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
@@ -18,13 +18,13 @@
         "editorial/generated/identity.tex": "a491018f6c1eef2755f75c5570f6cf3889ddce0fb1d8cec7ebf405ff9cb8cb0d",
         "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51"
       },
-      "htmlSha256": "fdd99bb375291202840887e7d5992656c59a3606149b411147ff3554ffad1232",
+      "htmlSha256": "36710785561a685334adeb6ffc7b2e99035e1cb3aed0d60968c9b4faf9bd9500",
       "diagrams": [
         {
           "id": "articulo-01",
           "sourceSha256": "b3310440314acd1d07f0964040aea699541a645ea640d8339d2b09c70156e0a9",
           "svg": "editorial/ep9/generated/figuras/articulo-01.svg",
-          "svgSha256": "1333b063a11eb1631ddb7d3087a4921478ffc136de4f744eaac7e006b297175c",
+          "svgSha256": "3c692c9485878e87c58dc10427a63ad76e0b4c5fe78adf0b9e8c1fedfc402359",
           "nodes": {
             "u": "Caso de uso",
             "c": "Documento canónico",
@@ -86,36 +86,36 @@
       "html": "editorial/ep9/generated/maestro.html",
       "sourceSha256": {
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
-        "editorial/ep6/synthesis.tex": "647cd0e2b2e5b6b0493ef9e6e4d8afeda90b26099bcca9e9fa1e69ead898803f",
+        "editorial/ep6/synthesis.tex": "43bff74f644352a4ffdba481f2d841560b3f94095abccd128f99f8a4926e6425",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
         "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
         "editorial/generated/ecosistema-13-14/interpretacion.tex": "8047d1526642d2aa7d8538c4a4a0aeedf3f938efabe3f2434711bcfe1e13e4db",
         "editorial/generated/evidence-r7.tex": "613c433665c62cae20246884279650e10e48f405eed209fe525d6a8f348bc939",
         "editorial/generated/identity.tex": "a491018f6c1eef2755f75c5570f6cf3889ddce0fb1d8cec7ebf405ff9cb8cb0d",
-        "main.tex": "0fa0787921078fb9772c4ffa5600157395a2d36e436c210740c5bb6d3246f9cd",
+        "main.tex": "99fe1708d939db003746988d3f34e8dc560f08ae7be70b83a0140b3f92ca066f",
         "partes/antecedente-evaluacion-embebida.tex": "00209c6205feb9c4519c6f7746defc2ed907d1ce4479754a3270bc84f7179173",
-        "partes/parte-i-fundamentos.tex": "a19658582f632ef5cb047ef1582a39360751a9246680470b3dec52167fdcb36c",
+        "partes/parte-i-fundamentos.tex": "7964804c0bf34b21a6c9a484953c67ea2bca942e74b59f04968e0e40ea4c825d",
         "partes/parte-ii-diseno-formalizacion.tex": "19f5b03bdf98fa7f4722db02c0555801a2684afcadee7d8ddd7e1dbdbe5e5940",
         "partes/parte-iii-rendimiento-optimizacion.tex": "2dbdb35db3d6a233aa8177f73cf74c73042ce955e0b4fe3ebd481a9ee34efa36",
-        "partes/parte-iv-analitica-ia.tex": "c4b6624f478edd0cb47b97a595a5d7f6e9e3729d0e0bdf5f3044bf3b1f8e6639",
+        "partes/parte-iv-analitica-ia.tex": "dac916f67e44de23b883424e04f08f8d3027e55eeed27832a7bdedcdeb3958f1",
         "partes/parte-r8-evidencia-confirmatoria.tex": "2dacd9cd3e52b764d3e673c2292761154a520e262385858bdbb613d695bbeff4",
         "partes/parte-v-implementacion-casos.tex": "46b30de1daab57a5f5282b0ca3591f88d05925d271cc29895230db1fdddc6f65",
         "partes/parte-vi-evaluacion-nosql.tex": "eaa06bc77359099e714fbac09b201b6820f316cc401b6c668eb67d6fd5a03f76",
-        "partes/parte-vii-sintesis-nosql.tex": "2945903099800a9c2b02b4c4183b73ea4db187006cf986eb809b8e10f5e5ace8",
+        "partes/parte-vii-sintesis-nosql.tex": "40b467ae0a5dc89f3811cb0eb22bd4ab57c6f2647754a28a94ab19b63cc9b9b9",
         "partes/parte-viii-anexos-reproducibilidad.tex": "22494bdaa23be7f33a832fed6f4508c8f02c114428e5711f028ad2108c8380b2",
         "partes/parte-viii-manual-replica-nosql.tex": "d7a22fc7bcffafce852fec2df740ac4e449e187f3f179569c71666dc9e810d45",
         "portada.tex": "439404da5c1a7e277ce48dee5555efd836219bfeec4676b137fad651eb6a895b",
         "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
         "replication/results/context-figures/contratos-ia.tex": "e0035c10add9bb5b5a6aa63c3ea28f92080895ca9a33ee66bab9595c91df48fd"
       },
-      "htmlSha256": "93c2d44bdb6c730dbc39a71fc91b1d96e5545a9ca7d210608c611fc2d7a5c491",
+      "htmlSha256": "cc417bb07458c2d32074d160387e980319cb33f71862cf0c4a0adac7796989f2",
       "diagrams": [
         {
           "id": "maestro-01",
           "sourceSha256": "ba9154583fbe7f87c1566217b3a29976b7afe15c7a3450a493bbb3d06c71cb77",
           "svg": "editorial/ep9/generated/figuras/maestro-01.svg",
-          "svgSha256": "8f1ca9052be06fa1c7aaaccc3d585f0eec4afdaa7940d5936568c4e65adea2fb",
+          "svgSha256": "79bd8678aa3a41b458f1a261d5bd4b8890c669e860d009901b6d6b09d1d34fbd",
           "nodes": {
             "ui": "Interfaces y consumidores",
             "uc": "Casos de uso y autorización",
@@ -181,7 +181,7 @@
           "id": "maestro-02",
           "sourceSha256": "91d784addfbd3dcd21c8a1de1c778ac96d45163ac6472a3f869995201c1754bf",
           "svg": "editorial/ep9/generated/figuras/maestro-02.svg",
-          "svgSha256": "24768e2d71ae99d4bc0c88ab3111c4acb44419c1c4176d51a6d1d1bc82735a18",
+          "svgSha256": "250f233f63a412a1611d9d44edc3c4f6f9c422950178f2322e65f8af102347d6",
           "nodes": {
             "present": "Presentación, API y consumidores",
             "use": "Casos de uso: intención, autorización e idempotencia",
@@ -255,7 +255,7 @@
           "id": "maestro-03",
           "sourceSha256": "59fd7a66d52feb9c6af7886d114bed8d1fbd4d8b8eb06f9051d31ec3ced53795",
           "svg": "editorial/ep9/generated/figuras/maestro-03.svg",
-          "svgSha256": "af7e0939bd075f7ae4735b07d150a1db860d259d96063133830a0d7c69d244c0",
+          "svgSha256": "53ca24d410ed59b0b0f6661f34283cb9811392b106e6994cfcbe314ebe572f85",
           "nodes": {
             "e1": "Entidad canónica A",
             "e2": "Entidad canónica B",
@@ -295,7 +295,7 @@
           "id": "maestro-04",
           "sourceSha256": "b7727d9ace12f37d014cef17f4f9b7300426dc94926612b89e89f0147d787a07",
           "svg": "editorial/ep9/generated/figuras/maestro-04.svg",
-          "svgSha256": "403d20b368fa7244422b8e8a7a3e9d6150f2aeeb74caa79cc337045ed5eafb7d",
+          "svgSha256": "247fd035c37613d625f742acdeda3b64505c174f3a476c906a61c26d95fc68c5",
           "nodes": {
             "observe": "Observar telemetría",
             "analyze": "Analizar costo y carga",
@@ -348,7 +348,7 @@
           "id": "maestro-05",
           "sourceSha256": "517278b9b62bac0df5c69f5c44b809768370bb954951640bfef122aee1e07a3d",
           "svg": "editorial/ep9/generated/figuras/maestro-05.svg",
-          "svgSha256": "ffafdcd96be64ac41ba425d0ee5dba5c3adb796e0eef5e3bb83e7f8f262eae60",
+          "svgSha256": "fe4b8ddfde43b040de1488a99ea8137f9591d9cf5c1422082d54723c41742832",
           "nodes": {
             "canonical": "Datos canónicos y eventos",
             "builder": "Constructor de conjuntos de datos versionado",
@@ -401,7 +401,7 @@
           "id": "maestro-06",
           "sourceSha256": "ba56cc12d47c957bcaa470a2fe15ebd61010d6090b570984819dc871febcaf4a",
           "svg": "editorial/ep9/generated/figuras/maestro-06.svg",
-          "svgSha256": "4f6f365194952bd82eec3c42c6e8376e13aa4e6f2954e177b186f30613382cde",
+          "svgSha256": "c091696c23bd7ed0d892c81954fbb7c32214e47e9c4c25c5334c9b6d6e56f9bc",
           "nodes": {
             "core": "Núcleo y eventos",
             "datosNodo": "Constructor de conjuntos de datos",
@@ -467,7 +467,7 @@
           "id": "maestro-07",
           "sourceSha256": "0295e4f17b26f534980363e0a6930dbb39c65dd64f69919f8b3c15eb961744a5",
           "svg": "editorial/ep9/generated/figuras/maestro-07.svg",
-          "svgSha256": "2e5ad5054c7cd7c78cbe38717e1067c0c1f5d5865b1cfd9594c2e24c534be18b",
+          "svgSha256": "a0f2fddfe6ef9cd2282e0dead453de250943f1b94652d49dc8ae31ad5c5193ca",
           "nodes": {
             "punto-1": "Precisión: 1.0",
             "punto-2": "Exhaustividad: 1.0",
@@ -480,7 +480,7 @@
           "id": "maestro-08",
           "sourceSha256": "8a8d64414af2101e13a4c99ac174cca30ba83d02dd88fc76fc29795a2d7cf598",
           "svg": "editorial/ep9/generated/figuras/maestro-08.svg",
-          "svgSha256": "fa909e9ddb7817b235329d0a0a3389267c1bfd0199702f1e571b1dce19aab179",
+          "svgSha256": "3d1542245f5b2819cc9c0c996635614b860e943497f9301bb3aa01ceaeff046e",
           "nodes": {
             "asset": "Recurso y metadatos",
             "extract": "Extractor versionado",
@@ -527,7 +527,7 @@
           "id": "maestro-09",
           "sourceSha256": "9051af56655d78da57c421661693698dd2dc728f0b72596a2ef121700bea2509",
           "svg": "editorial/ep9/generated/figuras/maestro-09.svg",
-          "svgSha256": "8a9909ed381c2ecb94456c42de4f96c1de656ae1c1623b13444eaf692de9ab4e",
+          "svgSha256": "a68c0af4e1110ef9d7b6f5b6d0e6f0bec2dd463701237d289a32896ca9f102df",
           "nodes": {
             "object": "Objeto de dominio",
             "dater": "Dater",
@@ -574,7 +574,7 @@
           "id": "maestro-10",
           "sourceSha256": "0409aff0e96fecc486d2c6e5e277d27fa7cbcd645990c47238f47845cd783872",
           "svg": "editorial/ep9/generated/figuras/maestro-10.svg",
-          "svgSha256": "12dbbc40cf725d06016da5134744a2d142cc9c0dbd511577d1d01271486e6a9a",
+          "svgSha256": "c9849a2fa44a7f72682e067a36a310abe493bc081845fa091241b321257ad9a8",
           "nodes": {
             "service": "Servicio / caso de uso",
             "dater": "Dater base especializado",
@@ -621,7 +621,7 @@
           "id": "maestro-11",
           "sourceSha256": "dd4066a1d9601f33aac64f91bb924886f049dc60e331e85bf908d627debd3d7f",
           "svg": "editorial/ep9/generated/figuras/maestro-11.svg",
-          "svgSha256": "db4d688f3b4ec5e803b9f2edd47c3cc8e5109b3d48d456f7ebce0fcb6c022de8",
+          "svgSha256": "fad3fa7a033755fb9dec778118f66c9c7086d799aa5fd5d3fa7d9d8596a7b786",
           "nodes": {
             "heredado": "Consumidor existente",
             "facade": "Fachada compatible",
@@ -672,17 +672,17 @@
       "html": "editorial/ep9/generated/especificacion.html",
       "sourceSha256": {
         "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
-        "specification/COBRIA-ECOSISTEMA-1.0.tex": "031a0ee459dd4b9e313427ed516224a1821870104eb8ea4ecefb101c98b7fd4b",
+        "specification/COBRIA-ECOSISTEMA-1.0.tex": "ce71dd70aabd7051910d50c358e5324b3d47bfec70f3a71354bff03677095753",
         "specification/generated/requirements-1.0.tex": "e1ae1cee72b735100cdeb27aba9474a2117bd8401afce477741357b5cd8fed53",
         "specification/generated/traceability-1.0.tex": "3fd6caa6b0d974fc3590cffe5101112cb85cb3023a1ae997c09421fc0f5d3a83"
       },
-      "htmlSha256": "fc633034571fa92e9ef983b3544d9ab98a303dc7b849b03b069d85c6861261a7",
+      "htmlSha256": "77aa34dbd00a939afac3d878d6c857b76b530f8110796b21d11c1ed08c65748a",
       "diagrams": [
         {
           "id": "especificacion-01",
           "sourceSha256": "84e43677c7a2ef08e9d42a9686d69bc793d6f46400cf5ffb7de825d493f2e143",
           "svg": "editorial/ep9/generated/figuras/especificacion-01.svg",
-          "svgSha256": "785d1aa197af4e41e0fe12f962022145023e354315532a5fdd2a936e00d5ca92",
+          "svgSha256": "a250b027554c9585fb2ffc68a38af68fae9fcf42b9d854e93eaab0d5c958b989",
           "nodes": {
             "ausente": "AUSENTE",
             "construyendo": "CONSTRUYENDO",
@@ -758,9 +758,9 @@
       "id": "ciega",
       "html": "editorial/ep9/generated/ciega.html",
       "sourceSha256": {
-        "articulo-cobria.tex": "2921b81b9643e6d34b4f4d25b54c8389f4b3326d3f8958d5be948885d2e683c5",
+        "articulo-cobria.tex": "47554910a0d0e7ccc2bbb1e0d2f1012b4c1b53e2f8073a1a9d1789a750ca1c1b",
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
-        "editorial/ep6/synthesis.tex": "647cd0e2b2e5b6b0493ef9e6e4d8afeda90b26099bcca9e9fa1e69ead898803f",
+        "editorial/ep6/synthesis.tex": "43bff74f644352a4ffdba481f2d841560b3f94095abccd128f99f8a4926e6425",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
         "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
@@ -770,13 +770,13 @@
         "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
         "review/blind-article.tex": "1b4692b19f8cbd43f2a527d173ce36f49aff1a883076782bdf28d597deb18509"
       },
-      "htmlSha256": "3079a2f5394aa44043956cc13d325201f0aa376c670f33ff32c97256e417e198",
+      "htmlSha256": "19a45c7cbb916cd7f1959eb7162e803319e61441ea378026b16d6fb96a8f68a0",
       "diagrams": [
         {
           "id": "ciega-01",
           "sourceSha256": "b3310440314acd1d07f0964040aea699541a645ea640d8339d2b09c70156e0a9",
           "svg": "editorial/ep9/generated/figuras/ciega-01.svg",
-          "svgSha256": "1333b063a11eb1631ddb7d3087a4921478ffc136de4f744eaac7e006b297175c",
+          "svgSha256": "3c692c9485878e87c58dc10427a63ad76e0b4c5fe78adf0b9e8c1fedfc402359",
           "nodes": {
             "u": "Caso de uso",
             "c": "Documento canónico",

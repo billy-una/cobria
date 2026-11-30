@@ -185,7 +185,7 @@ maestro con 205, cero desbordes.
   dominio y por el nombre COBRIA.
 - Lectores regenerados dos veces, idénticos. Maestro con 205 páginas y cero desbordes.
 
-### PC-7, redactada y apartada
+### PC-7, aplicada el 30 de noviembre de 2026 con C12
 
 Se apartó el 28 de noviembre de 2026 porque los lectores HTML no pueden regenerarse sin TeX
 (`latex` y `dvisvgm`). Reaplicar estos dos cambios, ejecutar `make generar-ep6`, regenerar los
@@ -201,7 +201,7 @@ lectores con Pandoc 3.12.1 y verificar:
   mediante 5000 remuestras» pasa a «intervalos de percentiles bootstrap de la mediana con 5000
   remuestras», comprobado en `replication/analysis/statistics_r7.py`.
 
-### PC-8, aprobada por Billy el 30 de noviembre de 2026, pendiente de TeX Live
+### PC-8, aprobada por Billy y aplicada el 30 de noviembre de 2026 con C12
 
 Billy aclaró al dar los datos de D11 que el sistema de operación comercial lo programó por encargo de un cliente,
 que es su titular, y que él no tiene su autoría. `main.tex:93-94` (texto de PC-6) dice que
@@ -211,7 +211,7 @@ permiso de estudio y cita». Cambia una afirmación del maestro y está sellado 
 EP9: se aplica con C12 cuando vuelva TeX Live. `PROVENANCE.md`, que no
 está sellado, ya se corrigió.
 
-## Erratas sin aplicar
+## Erratas (aplicadas el 30 de noviembre de 2026 con C12)
 
 Se aplicaron y se **revirtieron**: los lectores EP9 sellan la huella de las fuentes
 científicas y `make verificar` falló correctamente. Se aplican con otra candidata (C12).
