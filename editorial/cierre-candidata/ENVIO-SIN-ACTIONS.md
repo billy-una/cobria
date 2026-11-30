@@ -1,8 +1,7 @@
 # Análisis: enviar a GitHub sin disparar los workflows (D16)
 
-**Fecha:** 28 de noviembre de 2026. **Estado:** análisis para decisión de Billy. No se ha
-enviado nada ni se ha consultado o cambiado ningún ajuste de GitHub Actions. Tampoco autoriza
-ningún envío.
+**Fecha:** 28 de noviembre de 2026. **Estado:** decidido por Billy el 30 de noviembre de 2026 (ver [Decisión de Billy](#decisión-de-billy)).
+No se ha enviado nada ni se ha consultado o cambiado ningún ajuste de GitHub Actions.
 
 ## Situación comprobada
 
@@ -74,3 +73,37 @@ workflow, ajustes de Actions del repositorio y eventos `push`.
 `git ls-remote origin` confirma que los SHA del remoto coinciden con los locales. Saber si
 alguna ejecución llegó a lanzarse exigiría mirar la pestaña Actions; eso queda a decisión de
 Billy, porque la política actual pide no consultarla.
+
+## Decisión de Billy
+
+Tomada el 30 de noviembre de 2026.
+
+- **Mecanismo:** opción B. Billy deshabilita GitHub Actions en el repositorio (Settings →
+  Actions → General → «Actions permissions») y confirma en la conversación que lo hizo. Claude no
+  consulta ni cambia ese ajuste. Volver a habilitarlo queda a decisión de Billy; si se habilita,
+  el siguiente envío vuelve a ejecutar `ci.yml` con el secreto.
+- **Contenido:** Billy acepta que lo enviado sea público: plan de cierre, auditoría, preferencias
+  D1–D9, designación como coordinador y su correo institucional como autor, que ya figura en
+  commits públicos. No hay datos de participantes.
+- **Referencias que se envían**, siempre con refspecs explícitos y nunca con `--all`, `--tags` ni
+  `--force`:
+  - `main`, tras avanzar en rápido hasta `elw21-p2-fuentes`;
+  - `elw21-p2-fuentes`;
+  - `respaldo/antes-consolidacion-20261102`, `respaldo/ep10-licencia-20261028` y
+    `respaldo/ep10-local-20261028`;
+  - la etiqueta `ecosistema-1.0.0-rc2`.
+- **No se envían** las ramas `claude/*`.
+
+### Procedimiento tras la confirmación
+
+1. Comprobar que el árbol está limpio y que `origin/main` sigue en `10a1601`
+   (`git ls-remote origin`); si cambió, detenerse.
+2. Avanzar `main` sin reescribir: `git fetch . elw21-p2-fuentes:main`, que rechaza lo que no sea
+   avance rápido.
+3. Enviar en una sola orden:
+   `git push origin main elw21-p2-fuentes respaldo/antes-consolidacion-20261102 respaldo/ep10-licencia-20261028 respaldo/ep10-local-20261028 refs/tags/ecosistema-1.0.0-rc2`.
+   Si GitHub rechaza una referencia (por ejemplo, por protección de rama), detenerse e informar;
+   no reintentar con otras opciones.
+4. Comprobar con `git ls-remote origin` que cada SHA remoto coincide con el local.
+5. Registrar el resultado en el plan. Saber si alguna ejecución llegó a lanzarse exige mirar la
+   pestaña Actions, y eso queda en manos de Billy.
