@@ -17,6 +17,11 @@ procedencia, reconstrucción y operación responsable.
 
 - Elegir una revista o conferencia y aplicar exclusivamente su plantilla oficial.
 - Ajustar extensión, anonimización, taxonomía de temas y estilo bibliográfico.
+- La copia de revisión ciega actual (`review/blind-article.tex`) no es anónima: el nombre
+  COBRIA, el dominio y los repositorios públicos del autor permiten identificarlo. Los
+  seudónimos de los casos son una convención editorial (decisión D18, 30-11-2026). Si la
+  revista exige doble ciego, preparar entonces una copia sin el nombre COBRIA, sin dominio,
+  sin enlaces ni autor, y declarar el riesgo residual de reidentificación.
 - Adjuntar especificación normativa, arnés, datos derivados y manifiesto de versiones.
 - Declarar la repetición histórica, la confirmatoria y el incidente de plataforma por separado.
 - No afirmar superioridad universal: informar condiciones, costos y amenazas.
