@@ -12,7 +12,7 @@ BASE=Path(__file__).resolve().parent
 class LocalClosure(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.policy=json.loads((BASE/'politica-local.json').read_text());evidence=BASE/'evidencia/10a1601'
+        cls.policy=json.loads((BASE/'politica-local.json').read_text());evidence=BASE.parents[1]/cls.policy['evidenceRoot']
         cls.original=json.loads((evidence/'RECIBO.json').read_text())
         cls.details={key:json.loads((evidence/'raster'/f'{key}-comparacion.json').read_text()) for key in cls.policy['pdfPages']}
     def setUp(self):self.receipt=copy.deepcopy(self.original);self.rasters=copy.deepcopy(self.details);self.config=copy.deepcopy(self.policy)

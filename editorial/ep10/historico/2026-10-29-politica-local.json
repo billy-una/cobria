@@ -1,0 +1,36 @@
+{
+  "phase": "EP10",
+  "policyVersion": "2.0-local",
+  "date": "2026-10-29",
+  "authorization": "Instrucción directa del autor: el repositorio sí; GitHub Actions no se usa.",
+  "verificationMode": "local-reproducible",
+  "githubActionsAllowed": false,
+  "remoteCiRequired": false,
+  "scope": "candidata-educativa-y-preprint-documental",
+  "candidateCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "candidateTree": "9db38cf39a52641bcf736ad37cd1dac86904aa76",
+  "coreSha256": "9db3b0fffdee83ddf6c7ec8ede7e8f5d675d1e152e0614cadecba884eae1c179",
+  "evidenceRoot": "editorial/ep10/evidencia/10a1601",
+  "packagePath": "output/review/ep10/main-10a16014/COBRIA-documentos-EP10-10a1601.zip",
+  "packageSha256": "7a7f93b29b727bca669ad3905cb7beb0e3792da416c36709d25ace5e35138c65",
+  "pdfPages": {
+    "articulo": 17,
+    "maestro": 205,
+    "ciega": 17,
+    "especificacion": 23,
+    "libro": 469,
+    "cuaderno": 35,
+    "anexo": 16
+  },
+  "sourceRedistributionApproved": false,
+  "publicationAuthorized": false,
+  "deploymentAuthorized": false,
+  "humanReviewsRequiredForEp11": true,
+  "limits": [
+    "Dos clones del mismo equipo, no réplica externa.",
+    "La comparación visual a 650 px no acredita PDF/UA.",
+    "Los registros antiguos de CI se conservan, pero no son una puerta vigente.",
+    "Este cierre no acredita otros commits ni el árbol de trabajo posterior.",
+    "No se envían cambios remotos mientras ese envío pueda activar workflows existentes."
+  ]
+}
