@@ -1,7 +1,7 @@
 {
   "package": "Paquete de reproducci\u00f3n COBRIA",
-  "version": "1.0.0-rc4",
-  "release": "ecosistema-1.0.0-rc4",
+  "version": "1.0.0-rc5",
+  "release": "ecosistema-1.0.0-rc5",
   "status": "candidate-non-stable",
   "proposalIndependent": true,
   "manifestFormat": "cobria-release-manifest-1",
@@ -11,7 +11,7 @@
     {
       "path": ".zenodo.json",
       "bytes": 655,
-      "sha256": "95b4a90b86f25145823d379c6af11aede29d18918d58756cfdab99483d60fc10"
+      "sha256": "7164fd08bd3aff03f409c10b39576fbbcf8783f27a631e8d19f4566212bd91cd"
     },
     {
       "path": "AGENTS.md",
@@ -21,7 +21,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 612,
-      "sha256": "1f8c2ec88cd14138eacfb7251e2dbc54e98fe91719f54ed94ff89be9f4039e00"
+      "sha256": "7d47c3341751f2508e987a96fa1332548b0f994272faf5daeceeb46db08df343"
     },
     {
       "path": "DATA-LICENSE",
@@ -716,7 +716,7 @@
     {
       "path": "examples/patterns-r4/package.json",
       "bytes": 271,
-      "sha256": "9222afd9855deff2ace72d713f4f7203b65eb4f2d8a15408a37c3bbd2f026db3"
+      "sha256": "3685923e5697355b46245bb8a139193d71a1f95713eb7cf16cd60530a6768cd3"
     },
     {
       "path": "examples/patterns-r4/src/patrones.ts",
