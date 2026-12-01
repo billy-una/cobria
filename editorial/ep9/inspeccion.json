@@ -4,7 +4,7 @@
     {
       "id": "articulo",
       "pdf": "output/pdf/COBRIA-articulo-cientifico-actualizado.pdf",
-      "sha256": "aa6650f4f27f453790c52ea4512411d88fab0c8d88d388614e8256c15369561c",
+      "sha256": "a20784c058eaa42b66bd5e330c55cfdf8149ed136fc8732c344ca886cd2287d8",
       "pages": [
         {
           "page": 1,
@@ -128,7 +128,7 @@
     {
       "id": "maestro",
       "pdf": "output/pdf/COBRIA-documento-maestro-ecosistema.pdf",
-      "sha256": "d4012ec9898b9e2d38ac0b561c5337eccd6e881f87fea6ec9cafda5bbe883e33",
+      "sha256": "f74a3c4ddab74bf42ae20bb71128859c39d4c4a94d5c733b32be5679208f4f43",
       "pages": [
         {
           "page": 1,
@@ -1374,7 +1374,7 @@
     {
       "id": "ciega",
       "pdf": "output/pdf/COBRIA-articulo-revision-ciega.pdf",
-      "sha256": "0bf157be7b71cf1ad8654bd7d0505bbdcff07d77f7c8d205d44652e964d3e781",
+      "sha256": "52219ff75bf1606001209b3868ce6b24b5476909b04c394b2e107d9ee83bee2a",
       "pages": [
         {
           "page": 1,
@@ -1498,144 +1498,144 @@
     {
       "id": "especificacion",
       "pdf": "output/pdf/COBRIA-especificacion-ecosistema-1.0.pdf",
-      "sha256": "ce4b96cfde3a360d8ccf97444df985bfb57963c8e801d42b126551b5c74ccf54",
+      "sha256": "a852a1d66eccc99ce3dcb04c373a83ec7a88ffd5100149ec0a0cbce0a6073ed7",
       "pages": [
         {
           "page": 1,
           "render": "output/review/ep9/render/especificacion/pagina-01.png",
-          "sha256": "3643511943a5b92da80d1d4456f3ccdc14f7c37f17bc6cb5e346ee62925de295",
+          "sha256": "fe3b87bde2bbc1d211fe7d91cc3b6e418911bf163d47811e27f0db7708e158a1",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 2,
           "render": "output/review/ep9/render/especificacion/pagina-02.png",
-          "sha256": "03e72239311a0e0b834f9a35d71410d3dd364cdb3654e4e9713365b058af2d8c",
+          "sha256": "ad59ff1651759f435c0a518517fad013c115c5648f43f925e09873ca4ba07618",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 3,
           "render": "output/review/ep9/render/especificacion/pagina-03.png",
-          "sha256": "8921902daf160459c52d7e8ba67327e498ec3f8b8495789ac4f3cc1a55d3be9f",
+          "sha256": "2f38e3936da9fa34cdd01742b930d5ae5d5cfa461a04011e0133e75367cb3be3",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 4,
           "render": "output/review/ep9/render/especificacion/pagina-04.png",
-          "sha256": "f235574484d20672f041ac63c9e0c10837746628652032cfb8caf877799d0ad9",
+          "sha256": "d9975a56ed22594015faa82004dd376ac7f153383934291bcb51ceade218f29d",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 5,
           "render": "output/review/ep9/render/especificacion/pagina-05.png",
-          "sha256": "711a0e8aa8cdf610d5d7d2e0fddeea4497b079576ba71c430128184dd9daeb61",
+          "sha256": "3905728f7ef78bbd39dbbba9ec9e4d0b8aba261813e364328166659564095a03",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 6,
           "render": "output/review/ep9/render/especificacion/pagina-06.png",
-          "sha256": "0ad0aae5f22d2bd828a7b587aa99b5400d88a5f0b718e22560bef5ac6aa7ebf8",
+          "sha256": "bc255e024edf8e5c3bdd2f84eaa81cd680671b963a58ac2f532b3f7ff6b7b119",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 7,
           "render": "output/review/ep9/render/especificacion/pagina-07.png",
-          "sha256": "c3d0ec01f42e051b7f640083860152def610d1fa259b7db7486d1fe3a849b349",
+          "sha256": "21abcb68495f2254c225ea564339e02b993e287f4cdf206fddb9889d77613d73",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 8,
           "render": "output/review/ep9/render/especificacion/pagina-08.png",
-          "sha256": "470da9243b4e011188d40adb2edb832bda6612d23b5286ddff10a58feac4eb7b",
+          "sha256": "2a732801b6de661e22a09a9c0ff3a3d799be90d7c7e22844cc11a7b2d80c0993",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 9,
           "render": "output/review/ep9/render/especificacion/pagina-09.png",
-          "sha256": "5bd5a5f944447fd11488909e8a5a1d1d6f27f40a7e43764d55b70720f4aa3096",
+          "sha256": "55d75003f1ed4640d69ada37e993e956b6ef457a9b9e755f28904ee169a6c0c1",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 10,
           "render": "output/review/ep9/render/especificacion/pagina-10.png",
-          "sha256": "3baf4afd1b30adf78d8ec386e0a0708ad6d07e0f8854d2e7d4d8dd6a254f57a7",
+          "sha256": "6428df923304fad85641bb538bf475245e3e64574e2a12568f83cd99c9bf7024",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 11,
           "render": "output/review/ep9/render/especificacion/pagina-11.png",
-          "sha256": "72c9f1adc2e576af73fa378484b9167d5c8f7948e5f8a0ca60c077408eb57d4d",
+          "sha256": "1b6f278043ef0674fbecba242b50c8dcf275dfa9eae432b9a98a1b08b49c8361",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 12,
           "render": "output/review/ep9/render/especificacion/pagina-12.png",
-          "sha256": "31c944e540adecb01f22fb40e762297596074a57353a8517818af6ae73b97286",
+          "sha256": "a8ba55c64cdb0d461ed5d9d0281faacc416e5ee33fd1aa9594a021ea0f030d01",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 13,
           "render": "output/review/ep9/render/especificacion/pagina-13.png",
-          "sha256": "c6adc9d84138d974f5e28ebfed6ba8f090a2f6ae9d035b766703cb0a20307671",
+          "sha256": "f554c105510fc8bb389414a263f1392557c3240cfd788d1529bb4265d664f4b5",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 14,
           "render": "output/review/ep9/render/especificacion/pagina-14.png",
-          "sha256": "3f4c38511e5f8d3dd8267e4b84a087b4691c527ebb61edfdd589b857b0d13c9b",
+          "sha256": "fbc97ac25272314105533b0bc1b7e5a5a2b3915a5cb3d28b8a6a44daa78569eb",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 15,
           "render": "output/review/ep9/render/especificacion/pagina-15.png",
-          "sha256": "b9d59d773db2ecb9466b00bc3f5412daf82cae3350ffb8cfe8ceb6b2a61943fa",
+          "sha256": "ac241c3ecde421d2fb6bf035ea9a7add4dbee1d3d3feac6bc5a585caa544f80f",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 16,
           "render": "output/review/ep9/render/especificacion/pagina-16.png",
-          "sha256": "d7d327951990a3743a4943a03e29d513690399a88cd6fbdb294b2558115fad89",
+          "sha256": "136cb7ce5f6a4748c4d48bc4efe8017bb4700f8719b32b69edaa5c3b11d4a598",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 17,
           "render": "output/review/ep9/render/especificacion/pagina-17.png",
-          "sha256": "c28c1c56a068664a5d3e20f369bba51ddaeb7a430ae429d0a6f6d04d72d65cde",
+          "sha256": "02cc875c7615ff2dcbcf4aea8a007d633aa50c21df8fe521c67461d6fa373bff",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 18,
           "render": "output/review/ep9/render/especificacion/pagina-18.png",
-          "sha256": "592a8596c1907738d907f123abdac9d766ae2acde56034c014984b31fac2d473",
+          "sha256": "932bffdc2e62d758e73a37b895dee09b9db162657a1b8f5c30fb2eb26ba7d2cc",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 19,
           "render": "output/review/ep9/render/especificacion/pagina-19.png",
-          "sha256": "f9cd89965bdd3d63987c936662603f611382587b998728a186616786842d58e9",
+          "sha256": "9e80b6201ac9c601312a7daf20992c106b11731ec386de65d7143f72ea5ec5e4",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 20,
           "render": "output/review/ep9/render/especificacion/pagina-20.png",
-          "sha256": "9902d95515dc5f845f2e5ae3454e88e866bcf814bc9c01145b438e2ae421abff",
+          "sha256": "cb85a14d210f86a43b0bebdb58c59ca56f038b282c97e65901f9218e196741cc",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 21,
           "render": "output/review/ep9/render/especificacion/pagina-21.png",
-          "sha256": "a9351c626d04d1248c95df7558e5de337f87d11b7a301c804fd46f4417c63884",
+          "sha256": "839b2490634b98f336e49460c9b17a8742eb35e59de86fb26ef51de999c8f57c",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 22,
           "render": "output/review/ep9/render/especificacion/pagina-22.png",
-          "sha256": "40cf026606b02d00ee7fcf0f11832e234a36cbc0ab908813254089867ea5c5c3",
+          "sha256": "a5701a6f97eead81132aefb823c7e3c662bd4ca476ec34ecef855e2b1e374075",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 23,
           "render": "output/review/ep9/render/especificacion/pagina-23.png",
-          "sha256": "fec43b0e136977b3a154d374e044950c7dc3acbfb48d56ed332a3db86b3018c4",
+          "sha256": "d26f5d1ff0a3a5d4e765c1be48e143685eea4633371f8b20247bf30c0813ccad",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         }
       ],
@@ -1646,24 +1646,24 @@
     {
       "id": "libro",
       "pdf": "output/pdf/COBRIA-ecosistema-manual-completo.pdf",
-      "sha256": "d75321ab9e33005feca1b86af8747366c8e8bbf77d1bb8421b088f377ad9a64b",
+      "sha256": "b5e53049e6939dfdb00eef9053100c954bd6dc2268c351eecd37902d9a24719d",
       "pages": [
         {
           "page": 1,
           "render": "output/review/ep9/render/libro/pagina-001.png",
-          "sha256": "e1fbe904a37148e74c6e15ccb0bd5839adc6e59d1bd8d27ef0354a8f399f8c46",
+          "sha256": "61005579ee5ec333ffae9b5db9306b73010c6c1a4a7e73b86c43f0bd9d245da0",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 2,
           "render": "output/review/ep9/render/libro/pagina-002.png",
-          "sha256": "44bfa3725e2b6d95cabbd18348a8096f948420b98d4792065330bfca100d40c3",
+          "sha256": "fbb87e8379d3b067a688d815ae315a9f0ca8f767b0f003df291dd808ed0a9aa3",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
           "page": 3,
           "render": "output/review/ep9/render/libro/pagina-003.png",
-          "sha256": "de87be99fe1ecae2da69acf6eb7326073a133b670f4f124a9264c367086cd899",
+          "sha256": "b27cc9aa88d2461f6f7f026370f7937bdcdd12e81204d52ae10a0250e8d50dc2",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
@@ -4497,12 +4497,12 @@
     {
       "id": "cuaderno",
       "pdf": "output/pdf/COBRIA-cuaderno-de-trabajo.pdf",
-      "sha256": "dd902407b377774ff77d55b3e7be2f14c629806813b979da514657ac22ab8317",
+      "sha256": "d29fff32d4d937c740b52fb57da5dd8ea8b8724afe62eca918224e3cc998d9c1",
       "pages": [
         {
           "page": 1,
           "render": "output/review/ep9/render/cuaderno/pagina-01.png",
-          "sha256": "dcca6364fbd3f96f3403783f85154308630350a37560ce436c727471236bedaa",
+          "sha256": "91645186bb0a6fee71c908f544e3b6a1e66970f52ad2437d027f8ab437f29398",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {
@@ -4718,12 +4718,12 @@
     {
       "id": "anexo",
       "pdf": "output/pdf/COBRIA-anexo-tecnico.pdf",
-      "sha256": "c7169acd58a83a9bd5482c000af6a97520634ce7b9f7df9127c6e52830985711",
+      "sha256": "cbaf8c002ad6f5c84fe86a413786ac55441ceb15c8e33cdb6ef066c02aa712bd",
       "pages": [
         {
           "page": 1,
           "render": "output/review/ep9/render/anexo/pagina-01.png",
-          "sha256": "f7a8375951bc8d1ce2baff7d6fc778ef23c8dda97f9de954c46a68713b7b0097",
+          "sha256": "4d9f224971382546654bf8d93d677de6ee9c47c0ebd7f2d873e76053690e75b5",
           "inspection": "inspeccion-macro-en-hoja-de-contacto-por-asistente"
         },
         {

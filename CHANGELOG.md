@@ -7,6 +7,21 @@ semántico y distingue candidatas de versiones estables.
 
 Nada todavía.
 
+## 1.0.0-rc4 — 2026-11-30
+
+### Corregido
+
+- dependencias del sitio: `react`, `react-dom` y `react-server-dom-webpack` 19.3.1, que
+  corrige una vulnerabilidad crítica de React Server Components, y `typescript-eslint` 8.74.0;
+- validadores de la construcción pública que exigían la identidad rc2 o 469 páginas;
+- reconstrucción EP10 desde clones reales del commit y evidencia reproducible.
+
+### Estado
+
+- candidata preparada localmente, no estable y no certificada; sustituye a rc3, cuya etiqueta
+  (`931ce76`) conserva la dependencia vulnerable y no supera la construcción pública;
+- publicación del sitio reservada a autorización de Billy.
+
 ## 1.0.0-rc3 — 2026-11-30
 
 ### Incorporado
