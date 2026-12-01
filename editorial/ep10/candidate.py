@@ -125,7 +125,8 @@ def document_package(clone,output,report,products):
            "Las fuentes deben pasar una revisión de privacidad y derechos antes de su distribución.\n\n"
            "No se afirma PDF/UA, revisión independiente ni aprobación de CI. Consulte LICENSES.md y PROVENANCE.md.\n")
     (output/'LEAME-DOCUMENTOS.md').write_text(notes);members['LEAME.md']=output/'LEAME-DOCUMENTOS.md'
-    manifest={'kind':'documentos-candidata-local-no-publicada','snapshotCommit':report['snapshotCommit'],'approvedMainCommit':False,'published':False,'date':report.get('date','2026-10-28'),
+    manifest={'kind':'documentos-candidata-local-no-publicada','snapshotCommit':report['snapshotCommit'],
+              **({'sourceCommit':report['sourceCommit'],'sourceTree':report['sourceTree']} if report.get('sourceTree') else {}),'approvedMainCommit':False,'published':False,'date':report.get('date','2026-10-28'),
               'completeSourceReplica':False,'files':[{'path':name,'bytes':file.stat().st_size,'sha256':sha(file)} for name,file in sorted(members.items())]}
     archive=output/'COBRIA-documentos-candidata-local.zip'
     with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as target:
@@ -173,6 +174,7 @@ def main():
         if not commit:git(['init','--quiet','--initial-branch=instantanea-ep10'],source);git(['add','--all'],source)
         if not commit:subprocess.run(['git','-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false','-c','user.name=COBRIA Verificación Local','-c','user.email=local-build@invalid','commit','--quiet','-m','Instantánea EP10 sin historia; no aprobación de publicación'],cwd=source,check=True,
                        env={**os.environ,'GIT_AUTHOR_DATE':'2026-10-28T12:00:00Z','GIT_COMMITTER_DATE':'2026-10-28T12:00:00Z'})
+        if commit:report.update(sourceCommit=commit,sourceTree=git(['rev-parse',commit+'^{tree}']))
         report.update(snapshotCommit=git(['rev-parse','HEAD'],source),sourceFiles=len(rows),sourceInventorySha256=sha(output/'FUENTES.json'),privacyFindings=len(findings),status='instantanea-preparada');save()
         json_write(output/'SBOM.cdx.json',sbom(source))
         if args.prepare_only:return

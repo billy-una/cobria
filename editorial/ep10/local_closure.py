@@ -85,7 +85,7 @@ def verify(root,policy,archive=None):
     core=subprocess.check_output(['git','show',policy['candidateCommit']+':specification/COBRIA-CORE-1.0.md'],cwd=root)
     if tree!=policy['candidateTree'] or digest(core)!=policy['coreSha256'] or digest((root/'specification/COBRIA-CORE-1.0.md').read_bytes())!=policy['coreSha256']:raise ValueError('Commit, árbol o núcleo congelado divergente.')
     for project in PROJECTS:
-        audit=load(evidence/'auditorias-20261029'/(project.replace('/','-')+'.json'))
+        audit=load(evidence/policy.get('auditDirectory','auditorias-20261029')/(project.replace('/','-')+'.json'))
         if audit.get('error') or audit.get('metadata',{}).get('vulnerabilities',{}).get('total')!=0:raise ValueError('Auditoría actual fallida: '+project)
         path=project+'/package-lock.json';original=subprocess.check_output(['git','show',policy['candidateCommit']+':'+path],cwd=root)
         if digest(original)!=digest((root/path).read_bytes()):raise ValueError('Lockfile distinto de la candidata: '+project)
