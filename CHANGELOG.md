@@ -7,6 +7,22 @@ semántico y distingue candidatas de versiones estables.
 
 Nada todavía.
 
+## 1.0.0-rc5 — 2026-12-01
+
+### Cambiado
+
+- PC-9 (D20): un tercer sistema estudiado, de terceros, se retira del estudio y no se menciona.
+  La observación estructural pasa de tres perfiles a dos; las fases 23 a 30 usan dos proyectos
+  (48 decisiones, 96 juicios); la fase 19 conserva una nota anónima de origen y la fase 21
+  queda retirada. Sin cambios en cifras experimentales (R7, PC2, PC3).
+- `make verificar` comprueba con `verificar-retiro-pc9` que el árbol vigente no contiene
+  identificadores del sistema retirado.
+
+### Estado
+
+- candidata preparada localmente, no estable y no certificada; sustituye a rc4. Las
+  candidatas anteriores y la versión 21 publicada siguen conteniendo lo ya publicado.
+
 ## 1.0.0-rc4 — 2026-11-30
 
 ### Corregido
