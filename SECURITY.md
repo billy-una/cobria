@@ -2,7 +2,7 @@
 
 ## Versiones cubiertas
 
-La candidata `ecosistema-1.0.0-rc3` recibe correcciones de seguridad mientras se evalúa.
+La candidata `ecosistema-1.0.0-rc4` recibe correcciones de seguridad mientras se evalúa.
 No existe todavía una versión estable del ecosistema. Los borradores y materiales
 históricos no reciben soporte operativo.
 

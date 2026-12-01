@@ -1,6 +1,6 @@
 # Manifiesto COBRIA 1.0
 
-**Estado:** candidata pública `1.0.0-rc3`; propuesta independiente, no estable y no certificada
+**Estado:** candidata pública `1.0.0-rc4`; propuesta independiente, no estable y no certificada
 **Autor:** Billy Jak Cordero Porras  
 **Repositorio canónico:** <https://github.com/billy-una/cobria>  
 **Relación normativa:** este manifiesto no sustituye ni amplía COBRIA Core 1.0
