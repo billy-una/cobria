@@ -4,7 +4,8 @@ const decisions = new Set(['supported', 'unsupported', 'insufficient']);
 
 export function buildDimensionalReviewForms({ rubric, samples, reviewers = ['R-A', 'R-B'] }) {
   if (!Array.isArray(rubric?.contracts) || rubric.contracts.length !== 8) throw new Error('rúbrica incompleta');
-  if (!Array.isArray(samples) || samples.length !== 3) throw new Error('se requieren tres muestras');
+  // PC-9 retiró la muestra M-01 (sistema de terceros); quedan M-02 y M-03.
+  if (!Array.isArray(samples) || samples.length !== 2) throw new Error('se requieren dos muestras');
   if (new Set(reviewers).size !== 2) throw new Error('se requieren dos revisores distintos');
   return reviewers.map(reviewer => ({
     schemaVersion: '1.0.0',
@@ -38,10 +39,10 @@ export function validateBlankDimensionalReviewForm(form) {
   if (form?.phase !== 28 || form?.status !== 'blank-independent-review') errors.push('formulario o estado inválido');
   if (form?.type !== null || form?.independentWork !== null || form?.attestation !== null) errors.push('la atestación debe permanecer vacía');
   const dimensions = (form?.samples ?? []).flatMap(sample => (sample.contracts ?? []).flatMap(contract => contract.dimensions ?? []));
-  if ((form?.samples ?? []).length !== 3 || dimensions.length !== 72) errors.push('se requieren tres muestras y 72 dimensiones');
+  if ((form?.samples ?? []).length !== 2 || dimensions.length !== 48) errors.push('se requieren dos muestras y 48 dimensiones');
   if (dimensions.some(item => item.decision !== null || item.confidence !== null || item.rationale !== '')) errors.push('el formulario contiene respuestas precargadas');
   const serialized = JSON.stringify(form);
-  if (/github\.com|posguapiles|crmhotel|bshandball|expectedCommit|remote/i.test(serialized)) errors.push('el formulario filtra identidad de proyecto');
+  if (/github\.com|crmhotel|bshandball|expectedCommit|remote/i.test(serialized)) errors.push('el formulario filtra identidad de proyecto');
   return { valid: errors.length === 0, errors, summary: { dimensions: dimensions.length } };
 }
 

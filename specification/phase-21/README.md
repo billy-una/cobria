@@ -1,42 +1,22 @@
-# Fase 21 — Piloto de adopción COBRIA Engineering
+# Fase 21 — Piloto de adopción COBRIA Engineering (retirado)
 
-**Estado:** ejecutado como evaluación estructural local  
-**Proyecto observado:** POS Guápiles  
+**Estado:** retirado del estudio el 1 de diciembre de 2026 (decisión D20, PC-9)  
 **Impacto sobre Core:** ninguno
 
-## Pregunta
+## Qué fue
 
-¿Puede una persona aplicar los ocho contratos Engineering a un proyecto existente y
-obtener una matriz trazable sin modificar el sistema ni confundir archivos con evidencia
-de producción?
+Un piloto estructural local que aplicó los ocho contratos Engineering a un sistema de terceros,
+con reglas escritas para su estructura. Comprobó que las ocho áreas podían rastrearse a archivos
+concretos, ligadas a un commit y a huellas, sin confundir evidencia estructural con validación
+operacional.
 
-## Método
+## Por qué se retiró
 
-El evaluador `assess-engineering-adoption.mjs` recibe un checkout Git, congela remoto,
-rama, commit y estado del árbol, comprueba dos fuentes y términos mínimos por contrato,
-calcula huellas SHA-256 y genera JSON. Las reglas del piloto son explícitas y todavía
-están adaptadas a la estructura de POS Guápiles.
+El sistema pertenece a un tercero y no se volverá a mencionar. Su informe, su evaluador
+específico y sus datos se retiraron del repositorio vigente; no se resumen sus resultados.
 
-El piloto quedó fijado en `303890830433f5019818a1b4fd696b9e33b45392`. Cambios locales
-posteriores del proyecto observado se excluyen; el gate reconstruye ese commit en un
-checkout temporal limpio para repetir la evaluación sin alterar el árbol de trabajo.
+## Qué continúa
 
-```bash
-node replication/scripts/assess-engineering-adoption.mjs \
-  --project ../POSGUAPILES-1 \
-  --output specification/phase-21/pilot-posguapiles.json
-make verificar-fase-21
-```
-
-## Interpretación
-
-`implemented-local` significa que existen artefactos coherentes de implementación o
-prueba en el commit inspeccionado. `not-assessed` significa que este piloto no ejecutó
-staging, producción, respaldo, rollback, accesibilidad ni transferencia humana. No
-significa incumplimiento y tampoco permite declarar validación operacional.
-
-## Resultado esperado
-
-La fase se cierra localmente si los ocho contratos poseen evidencia estructural con
-huellas, el repositorio está limpio, el commit coincide con la procedencia de fase 19 y
-el informe conserva cero contratos presentados como validados operacionalmente.
+- `RUBRICA-DE-ADOPCION.md`, que es general y no depende del sistema retirado.
+- La generalización que el piloto motivó: la fase 22 sustituye las reglas fijas por un manifiesto
+  de adopción, y la fase 23 lo aplica a los dos sistemas propios del autor.

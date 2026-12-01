@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const comparison=JSON.parse(fs.readFileSync('../specification/phase-23/comparison.json','utf8'));
-test('compara tres commits y conserva cero validaciones operacionales',()=>{
-  assert.equal(comparison.summary.projects,3);
-  assert.equal(new Set(comparison.projects.map(item=>item.commit)).size,3);
+test('compara dos commits (PC-9 retiró el tercero) y conserva cero validaciones operacionales',()=>{
+  assert.equal(comparison.summary.projects,2);
+  assert.equal(new Set(comparison.projects.map(item=>item.commit)).size,2);
   assert.equal(comparison.summary.operationallyValidated,0);
 });
 test('cubre ENG-001..ENG-008 sin convertir cobertura en ranking',()=>{

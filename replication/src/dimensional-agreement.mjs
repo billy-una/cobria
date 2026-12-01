@@ -20,7 +20,7 @@ export function computeDimensionalAgreement(formA, formB) {
   }
   if (formA.reviewer === formB.reviewer) throw new Error('se requieren dos revisores distintos');
   const a = flatten(formA); const b = flatten(formB);
-  if (a.size !== 72 || b.size !== 72 || [...a.keys()].some(key => !b.has(key))) throw new Error('los formularios no contienen las mismas 72 dimensiones');
+  if (a.size !== 48 || b.size !== 48 || [...a.keys()].some(key => !b.has(key))) throw new Error('los formularios no contienen las mismas 48 dimensiones');
 
   const countsA = Object.fromEntries(categories.map(category => [category, 0]));
   const countsB = Object.fromEntries(categories.map(category => [category, 0]));

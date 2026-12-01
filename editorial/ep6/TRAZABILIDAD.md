@@ -12,9 +12,9 @@ Límite: La composición no acredita novedad absoluta ni superioridad universal.
 
 ## EP6-C02 observación-estructural
 
-Se consideran tres perfiles; A/N1 y B/N2 tienen inventario original detallado, N3 una observación posterior de alcance distinto.
+Se consideran dos perfiles, A/N1 y B/N2, con inventario original detallado; una observación complementaria de un tercer sistema se retiró del estudio.
 
-Fuentes: `partes/parte-v-implementacion-casos.tex`, `editorial/sources/posguapiles-2026-10-08.json`.
+Fuentes: `partes/parte-v-implementacion-casos.tex`.
 
 Límite: Misma autoría, selección por disponibilidad y profundidad desigual; no muestra de equipos independientes.
 

@@ -6,22 +6,16 @@
     "R-QAOPS"
   ],
   "samples": [
-    "M-01",
     "M-02",
     "M-03"
   ],
+  "retiredSamples": [
+    "M-01"
+  ],
+  "retirement": "PC-9: muestra de un sistema de terceros retirada el 2026-12-01",
   "attestationBasis": "self-declared-human-and-coordinator-confirmed-correction",
   "identityVerification": "not-stored-in-public-repository",
   "comparisons": [
-    {
-      "sample": "M-01",
-      "decisions": 8,
-      "agreement": 0.875,
-      "cohenKappa": 0.75,
-      "disagreements": [
-        "ENG-007"
-      ]
-    },
     {
       "sample": "M-02",
       "decisions": 8,
@@ -42,11 +36,10 @@
     }
   ],
   "global": {
-    "decisions": 24,
+    "decisions": 16,
     "agreement": 0.875,
-    "cohenKappa": 0.771,
+    "cohenKappa": 0.778,
     "disagreements": [
-      "M-01-ENG-007",
       "M-02-ENG-007",
       "M-03-ENG-007"
     ]

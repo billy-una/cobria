@@ -6,7 +6,8 @@ validación oficial ni certificación externa. Su hallazgo útil fue que una pal
 
 El nuevo evaluador exige tres dimensiones independientes: frontera explícita, control
 verificable contra crecimiento y condición o ruta de retiro. Lee únicamente objetos Git,
-conserva huellas y clasifica `supported-structural` solo cuando las tres aparecen.
+conserva huellas y clasifica `supported-structural` solo cuando las tres aparecen. Se aplica
+a los dos sistemas activos; el tercero se retiró por PC-9 el 1 de diciembre de 2026.
 
 ```bash
 make verificar-fase-25

@@ -42,7 +42,7 @@ Se distinguen tres estados:
 ### Fase 0 — Inventario, procedencia y alcance
 
 Congelar qué se observó y con qué límites. Inventariar COBRIA, BSHandball, CRMHotel,
-POS Guápiles y BIOSVA con URL, commit, archivo, licencia,
+un sistema de terceros (retirado por PC-9) y BIOSVA con URL, commit, archivo, licencia,
 patrón y grado de generalización.
 
 **Entregables:** inventario, mapa de evidencia, declaración de originalidad y material
@@ -209,7 +209,7 @@ promoción ligada al artefacto, telemetría privada, optimización con presupues
 verificable de legado e incidentes como conocimiento.
 
 **Entregables:** ocho contratos `ENG-001..ENG-008`, catálogo legible por máquinas,
-procedencia congelada de POS Guápiles, modelo de adopción, manual, página web, capítulo
+procedencia anónima (PC-9), modelo de adopción, manual, página web, capítulo
 pedagógico y gate automático. **Gate:** cada patrón declara problema, contrato, evidencia,
 costo, retiro y responsable; Core 1.0 permanece intacto. **Estado:** implementado y
 verificable localmente; infraestructura real, rollback, transferencia y revisión humana
@@ -225,11 +225,12 @@ infraestructura productiva ni sustituye validación humana.
 
 ### Fase 21 — Piloto de adopción COBRIA Engineering
 
-Aplicar la rúbrica a la franja operativa de POS Guápiles sin modificar el proyecto.
+Aplicar la rúbrica a la franja operativa de un sistema de terceros sin modificar el proyecto
+(retirado por PC-9 el 1 de diciembre de 2026).
 **Entregables:** evaluador reproducible, commit y huellas congeladas, matriz de ocho
 contratos, rúbrica y brechas. **Gate:** 8/8 contratos poseen evidencia estructural,
 el checkout está limpio y cero se presentan como validados operacionalmente. **Estado:**
-ejecutado como piloto estructural local sobre `303890830433f5019818a1b4fd696b9e33b45392`;
+ejecutado como piloto estructural local y retirado después por PC-9;
 staging, producción, rollback, accesibilidad y transferencia humana no fueron evaluados.
 
 ### Fase 22 — Evaluación Engineering dirigida por manifiesto
@@ -238,13 +239,14 @@ Separar las reglas de adopción del motor de evaluación. Cada proyecto declara 
 commit, alcance, responsables, evidencias y términos; el motor lee objetos Git sin ejecutar
 el proyecto ni depender de su árbol actual. **Entregables:** esquema JSON, manifiesto de
 referencia, motor genérico, CLI, informe y casos de seguridad. **Gate:** el motor no contiene
-rutas de POS Guápiles, rechaza rutas inseguras, conserva los ocho contratos y reproduce
-8/8 estructurales con cero afirmaciones operacionales. **Estado:** implementado y ejecutado
+rutas del sistema del piloto, rechaza rutas inseguras, conserva los ocho contratos y
+reproduce el informe de un sistema propio con cero afirmaciones operacionales. **Estado:** implementado y ejecutado
 localmente; revisión semántica y transferencia a un segundo proyecto siguen pendientes.
 
 ### Fase 23 — Comparación de transferencia entre proyectos
 
-Aplicar exactamente el mismo motor a POS Guápiles, CRMHotel y BSHandball mediante tres
+Aplicar exactamente el mismo motor a CRMHotel y BSHandball (el tercer sistema se retiró por
+PC-9) mediante sus
 manifiestos y commits congelados. **Entregables:** informes individuales, matriz por
 contrato, comparación JSON, pruebas y gate reproducible. **Resultado:** 8/8, 5/8 y 4/8
 evidencias estructurales, respectivamente, y cero validaciones operacionales. Las cifras
@@ -255,18 +257,18 @@ preparados por equipos externos.
 ### Fase 24 — Revisión semántica independiente
 
 Someter las coincidencias estructurales a dos revisores humanos independientes mediante
-tres muestras seudónimas. **Entregables:** paquete ciego con fragmentos, rúbrica de tres
+dos muestras seudónimas activas tras PC-9. **Entregables:** paquete ciego con fragmentos, rúbrica de tres
 decisiones, esquema de respuesta, declaración de conflictos, acuerdo bruto, kappa de Cohen
 y protocolo de adjudicación. **Gate técnico:** tres paquetes con ocho contratos, huellas
 reproducibles y ninguna respuesta precargada. **Estado:** preparación técnica terminada;
-0/6 respuestas humanas, acuerdo y adjudicación pendientes. Revisores sintéticos solo se
+0/4 respuestas humanas (dos muestras activas tras PC-9), acuerdo y adjudicación pendientes. Revisores sintéticos solo se
 permiten como fixtures de software y nunca como evidencia científica.
 
 ### Fase 25 — Calibración dimensional de evidencia
 
 Transformar el desacuerdo de ENG-007 en una regla verificable. La evidencia se separa en
 tres dimensiones obligatorias: frontera explícita, control automático contra crecimiento y
-ruta de retiro. **Resultado:** POS Guápiles 3/3, CRMHotel 2/3 y BSHandball 3/3 sobre sus
+ruta de retiro. **Resultado:** CRMHotel 2/3 y BSHandball 3/3 sobre sus
 commits congelados. **Estado:** implementado como evaluación estructural de la propuesta;
 no constituye certificación, conformidad oficial ni validación operacional.
 
@@ -280,9 +282,9 @@ cero certificación oficial.
 
 ### Fase 27 — Expediente dimensional comparativo
 
-Cruzar la rúbrica general con la evidencia candidata de POS Guápiles, CRMHotel y
+Cruzar la rúbrica general con la evidencia candidata de CRMHotel y
 BSHandball sin convertir coincidencias estructurales en cumplimiento. **Entregables:**
-matriz reproducible de 3 proyectos, 24 contratos observados y 72 decisiones dimensionales,
+matriz reproducible de 2 proyectos, 16 contratos observados y 48 decisiones dimensionales,
 con commit, ruta, huella y términos encontrados. **Gate:** todas las decisiones permanecen
 `pending-semantic-review`, no existen rankings y las afirmaciones de certificación y
 validación operacional son cero. **Estado:** implementado como cola de revisión de la
@@ -291,8 +293,8 @@ evidencia operacional externa.
 
 ### Fase 28 — Revisión dimensional ciega
 
-Preparar dos formularios independientes sobre tres muestras seudónimas, ocho contratos y
-tres dimensiones. **Entregables:** 144 juicios esperados, fragmentos con huellas,
+Preparar dos formularios independientes sobre dos muestras seudónimas, ocho contratos y
+tres dimensiones. **Entregables:** 96 juicios esperados, fragmentos con huellas,
 instrucciones, protocolo, esquema de respuesta, clave de coordinación excluida y gate de
 atestación. **Gate:** formularios sin respuestas, identidad ni atestaciones precargadas;
 cero acuerdo, certificación o validación humana declarados. **Estado:** infraestructura

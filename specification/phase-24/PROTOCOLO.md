@@ -7,7 +7,7 @@ ENG-001..ENG-008 está semánticamente respaldado en tres sistemas distintos?
 
 ## Diseño
 
-Dos revisores trabajan por separado sobre las muestras M-01, M-02 y M-03. No reciben la
+Dos revisores trabajan por separado sobre las muestras activas M-02 y M-03 (M-01 se retiró por PC-9). No reciben la
 clave de identidad ni los resultados automáticos de la fase 23. Cada decisión usa una de
 tres categorías: `supported`, `unsupported` o `insufficient`, confianza de 1 a 5 y una
 justificación. Después de cerrar ambas respuestas se calcula acuerdo bruto y kappa de
@@ -23,7 +23,7 @@ los proyectos. El cegamiento es parcial: fragmentos técnicos pueden revelar el 
 ## Criterios de cierre
 
 La fase solo cambia a `externally-reviewed` cuando existen seis respuestas válidas
-(dos revisores por tres muestras), identidad humana atestiguada, matriz de acuerdo y
+(dos revisores por dos muestras activas), identidad humana atestiguada, matriz de acuerdo y
 registro de adjudicación. Hasta entonces permanece `prepared-not-externally-reviewed`.
 
 ## Privacidad

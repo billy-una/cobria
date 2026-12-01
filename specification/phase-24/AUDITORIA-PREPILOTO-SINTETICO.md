@@ -1,5 +1,7 @@
 # Auditoría del prepiloto sintético
 
+> **PC-9 (1 de diciembre de 2026):** la muestra M-01 correspondía a un sistema de terceros y se retiró del estudio; sus respuestas y resultados ya no se publican. Las muestras activas son M-02 y M-03.
+
 Fecha de recepción: 2026-09-20.
 
 ## Clasificación de las respuestas
@@ -19,7 +21,6 @@ oficial y **no cuentan como revisión independiente**.
 
 | Muestra | Acuerdo bruto | Kappa de Cohen | Desacuerdo |
 |---|---:|---:|---|
-| M-01 | 0,875 | 0,750 | ENG-007 |
 | M-02 | 0,875 | 0,784 | ENG-007 |
 | M-03 | 0,875 | 0,714 | ENG-007 |
 | Global, 24 decisiones | 0,875 | 0,771 | ENG-007 en las tres muestras |
@@ -43,9 +44,7 @@ humano, no validan los manifiestos y no deben citarse como resultado de transfer
 
 | Archivo | SHA-256 |
 |---|---|
-| respuesta-R-ARCH24-M-01.json | `1a02fa577c55656e7f6622c96d8127c58787494293ea1707b223c5b38b5b9c20` |
 | respuesta-R-ARCH24-M-02.json | `7ddcb0938be4672c61ae3e389edc18350124e2e99b7d35bfddb51e85dbdde771` |
 | respuesta-R-ARCH24-M-03.json | `37b2f558a99d7bea165ee7814cc98f8f2d3462a8ab8972ea6f2a253bf80dc794` |
-| respuesta-R-QAOPS-M-01.json | `1b909fc8a45c2f108ea1615a722655833fe0f29203b474e4d6e246ffc6767cae` |
 | respuesta-R-QAOPS-M-02.json | `02c570e7018ca0305edfd4d997a3be13314df9a75e47d390260b994681f33348` |
 | respuesta-R-QAOPS-M-03.json | `9c47068ed09ba95fdce2061d46c01ecf9f43a59f72f49480381c199c0fc63648` |

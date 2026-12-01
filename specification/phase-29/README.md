@@ -10,7 +10,7 @@ produce certificación, aprobación o verdad automática.
 1. `prepared-awaiting-human-responses`: existen menos de dos formularios completos; las
    métricas permanecen en `null`.
 2. `proposal-review-pair-processed`: dos respuestas auténticas, completas, distintas y sin
-   conflicto declarado fueron pareadas en sus 72 dimensiones.
+   conflicto declarado fueron pareadas en sus 48 dimensiones (dos muestras activas; M-01 se retiró por PC-9).
 
 ## Reglas
 

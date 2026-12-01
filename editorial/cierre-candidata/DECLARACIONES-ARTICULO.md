@@ -10,10 +10,9 @@ puntos marcados **[confirmar]** requieren una respuesta de Billy antes del enví
 
 - **Financiación:** ninguna.
 - **Autoría:** autor único.
-- **Sistemas estudiados:** el de operación hotelera y el de eventos y multimedia son proyectos
-  propios del autor. El de operación comercial lo programó el autor por encargo de un cliente; el cliente es el titular, el autor no tiene
-  su autoría, la relación contractual terminó y el permiso para estudiarlo y citarlo es
-  verbal o implícito, no escrito.
+- **Sistemas estudiados:** el de operación hotelera y el de eventos y multimedia, ambos
+  proyectos propios del autor. Un tercer sistema, de terceros, se retiró del estudio el 1 de
+  diciembre de 2026 (D20, PC-9) y no se menciona; por eso no hace falta su permiso.
 - **Uso de IA:** Claude (Anthropic) y Codex (OpenAI), en redacción y edición; código y
   pruebas; auditoría y verificación. El artículo no lleva ilustraciones generadas. No se
   declaró uso de IA para el diseño, el análisis de datos ni la interpretación de resultados.
@@ -25,11 +24,9 @@ El artículo designa los sistemas por dominio y seudónimo, no por nombre (PC-6 
 **Financiación.** Este trabajo no recibió financiación específica de organismos públicos,
 comerciales ni sin fines de lucro.
 
-**Conflictos de interés.** El autor declara no tener conflictos de interés financieros. Los
-sistemas de operación hotelera y de eventos y multimedia son proyectos propios del autor. El
-sistema de operación comercial fue desarrollado por el autor por encargo de un cliente, que es
-su titular; la relación contractual había terminado cuando se realizó este estudio. Que el
-autor haya participado en el desarrollo de los tres sistemas se trata como amenaza a la
+**Conflictos de interés.** El autor declara no tener conflictos de interés financieros. Los dos
+sistemas estudiados, de operación hotelera y de eventos y multimedia, son proyectos propios del
+autor. Que el autor haya participado en su desarrollo se trata como amenaza a la
 validez y se mitiga con commits congelados, criterios declarados y evidencia reproducible.
 
 **Contribuciones del autor (CRediT).** Billy Jak Cordero Porras: conceptualización,
@@ -53,13 +50,10 @@ observaciones analíticas.
 
 ## Pendientes antes del envío
 
-1. **Permiso escrito del cliente** para estudiar y citar el sistema de operación comercial,
-   incluido el enlace público a su repositorio y el commit congelado. Hoy es verbal o
-   implícito; Billy lo reconfirmó de palabra el 30 de noviembre de 2026. Es una tarea de Billy;
-   la autorización no se guarda en este repositorio ni se nombra al cliente.
+1. ~~Permiso escrito del cliente.~~ Ya no hace falta: el sistema de terceros se retiró del
+   estudio (D20, PC-9, 1 de diciembre de 2026).
 2. ~~Confirmar la lista de herramientas de IA y la frase sobre ilustraciones.~~ Confirmado por
    Billy el 30 de noviembre de 2026: solo Claude y Codex; el artículo no lleva ilustraciones
    generadas.
 3. Confirmar qué candidata se cita.
-4. Aplicar PC-8 (aprobada por Billy el 30-11; se aplica con C12), que corrige «los tres repositorios son del autor»
-   en `main.tex`.
+4. PC-8 se aplicó con C12 y PC-9 la sustituyó: el maestro habla ahora de dos repositorios propios.

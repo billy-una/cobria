@@ -21,7 +21,8 @@ python3 replication/scripts/validate-remediation-r9.py \
   --output output/release/rc2-mi-ejecucion
 ```
 
-La carpeta de referencias contiene `POSGUAPILES-1`, `CRMHOTEL_NUEVO` y `BSHandball`,
+La carpeta de referencias contiene `CRMHOTEL_NUEVO` y `BSHandball` (el tercer sistema se
+retiró por PC-9),
 cada uno con su historia Git necesaria. También puede exportar `COBRIA_REFERENCE_ROOT`
 al ejecutar las verificaciones directamente. Los validadores materializan la revisión
 congelada y verifican sus resultados; no ejecutan código de esos proyectos.

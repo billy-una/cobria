@@ -791,16 +791,16 @@
           "code": "cobria engineering evaluar --manifiesto adoption-manifest.json"
         },
         {
-          "title": "Tres proyectos, una misma rúbrica",
+          "title": "Dos proyectos, una misma rúbrica",
           "situation": "Una rúbrica aplicada a un solo caso puede estar adaptada accidentalmente a ese proyecto.",
           "simple": "Use el mismo contrato y conserve diferencias sin convertirlas en ranking.",
           "steps": [
-            "Congele tres muestras.",
+            "Congele las muestras de cada proyecto.",
             "Aplique criterios idénticos.",
             "Registre evidencia faltante.",
             "Declare límites."
           ],
-          "example": "Se observaron 8/8, 5/8 y 4/8 contratos estructurales en muestras distintas.",
+          "example": "Se observaron 5/8 y 4/8 contratos estructurales en muestras distintas.",
           "mistake": "Interpretar menos coincidencias como menor calidad general.",
           "evidence": "Resultados trazables y cero validaciones operacionales implícitas.",
           "code": "make verificar-fase-23"

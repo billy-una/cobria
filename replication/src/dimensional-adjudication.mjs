@@ -11,7 +11,7 @@ export function awaitingDimensionalAdjudication(agreement) {
 }
 
 export function buildDimensionalAdjudicationForm(agreement, adjudicator = 'A-01') {
-  if (agreement?.status !== 'proposal-review-pair-processed' || agreement?.pairedJudgments !== 72) throw new Error('se requiere un acuerdo completo de la Fase 29');
+  if (agreement?.status !== 'proposal-review-pair-processed' || agreement?.pairedJudgments !== 48) throw new Error('se requiere un acuerdo completo de la Fase 29');
   if (!Array.isArray(agreement.disagreements)) throw new Error('faltan desacuerdos trazables');
   return {
     schemaVersion: '1.0.0', phase: 30, status: agreement.disagreements.length ? 'blank-adjudication' : 'no-adjudication-required',

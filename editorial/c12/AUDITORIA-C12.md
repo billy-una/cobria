@@ -50,7 +50,6 @@ forman parte del commit clonado indicado arriba.
 El workflow histórico `ci.yml` necesita TeX, Python, Java, Go, Chromium y acceso
 autorizado de lectura mediante `COBRIA_REFERENCE_TOKEN` a estas referencias:
 
-- https://github.com/billy-una/posguapiles
 - https://github.com/billy-una/CRMHOTEL
 - https://github.com/billy-una/BSHandball
 

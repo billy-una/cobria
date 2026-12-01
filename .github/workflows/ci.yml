@@ -82,15 +82,6 @@ jobs:
             echo "::error::Falta COBRIA_REFERENCE_TOKEN de solo lectura para los repositorios de referencia; no se omiten las fases 21–25."
             exit 1
           fi
-      - name: Referencia POS Guápiles (solo inspección)
-        uses: actions/checkout@v4
-        with:
-          repository: billy-una/posguapiles
-          ref: ae8d63ce535ecff40059b49d8b8c9f050c353d96
-          path: references/POSGUAPILES-1
-          token: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
-          fetch-depth: 0
-          persist-credentials: false
       - name: Referencia CRM hotel (solo inspección)
         uses: actions/checkout@v4
         with:

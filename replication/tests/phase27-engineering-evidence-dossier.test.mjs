@@ -5,11 +5,11 @@ import { buildEngineeringEvidenceDossier, validateEngineeringEvidenceDossier } f
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const rubric = read('../specification/phase-26/engineering-dimensional-rubric.json');
-const projects = ['posguapiles', 'crmhotel', 'bshandball'].map(id => ({ id, report: read(`../specification/phase-23/report.${id}.json`) }));
+const projects = ['crmhotel', 'bshandball'].map(id => ({ id, report: read(`../specification/phase-23/report.${id}.json`) }));
 
-test('genera 72 decisiones dimensionales pendientes', () => {
+test('genera 48 decisiones dimensionales pendientes', () => {
   const dossier = buildEngineeringEvidenceDossier(rubric, projects);
-  assert.deepEqual(dossier.summary, { projects: 3, contractsPerProject: 8, decisions: 72, pendingSemanticReview: 72, supported: 0, operationallyValidated: 0 });
+  assert.deepEqual(dossier.summary, { projects: 2, contractsPerProject: 8, decisions: 48, pendingSemanticReview: 48, supported: 0, operationallyValidated: 0 });
   assert.equal(validateEngineeringEvidenceDossier(dossier).valid, true);
 });
 

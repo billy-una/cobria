@@ -11,7 +11,7 @@ test('PC8 CI pública no requiere secretos y referencias congeladas son optativa
   const publicJob=workflow.split('  public-build:')[1].split('  publication-candidate:')[0];
   assert.ok(publicJob.includes('make construir-publico'));assert.doesNotMatch(publicJob,/secrets\.|REFERENCE_TOKEN|repository: billy-una/);
   assert.ok(workflow.includes("github.event_name == 'workflow_dispatch' && inputs.verify_references"));
-  for(const name of ['posguapiles','crmhotel','bshandball']){
+  for(const name of ['crmhotel','bshandball']){
     const manifest=JSON.parse(fs.readFileSync(new URL(`specification/phase-23/adoption-manifest.${name}.json`,root)));
     assert.ok(workflow.includes(`ref: ${manifest.project.expectedCommit}`));
   }

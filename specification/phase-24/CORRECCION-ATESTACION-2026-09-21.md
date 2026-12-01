@@ -14,4 +14,4 @@ nuevas huellas se conservan en `responses/MANIFEST.json`.
 
 La atestación se clasifica como autodeclarada y confirmada por el coordinador. El repositorio
 no almacena nombres ni documentos de identidad de los revisores. Esta corrección no resuelve
-los desacuerdos: ENG-007 requiere adjudicación en las tres muestras.
+los desacuerdos: ENG-007 requiere adjudicación en las tres muestras (hoy dos activas: M-01 se retiró por PC-9).

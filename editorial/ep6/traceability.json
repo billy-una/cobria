@@ -18,10 +18,9 @@
     {
       "id": "EP6-C02",
       "kind": "observación-estructural",
-      "statement": "Se consideran tres perfiles; A/N1 y B/N2 tienen inventario original detallado, N3 una observación posterior de alcance distinto.",
+      "statement": "Se consideran dos perfiles, A/N1 y B/N2, con inventario original detallado; una observación complementaria de un tercer sistema se retiró del estudio.",
       "sources": [
-        "partes/parte-v-implementacion-casos.tex",
-        "editorial/sources/posguapiles-2026-10-08.json"
+        "partes/parte-v-implementacion-casos.tex"
       ],
       "threat": "Misma autoría, selección por disponibilidad y profundidad desigual; no muestra de equipos independientes.",
       "products": [
@@ -155,8 +154,7 @@
   ],
   "sourceSha256": {
     "specification/COBRIA-CORE-1.0.md": "9db3b0fffdee83ddf6c7ec8ede7e8f5d675d1e152e0614cadecba884eae1c179",
-    "partes/parte-v-implementacion-casos.tex": "46b30de1daab57a5f5282b0ca3591f88d05925d271cc29895230db1fdddc6f65",
-    "editorial/sources/posguapiles-2026-10-08.json": "0793695c7567d015d84df974c2f6aabc07128bef582b203e9e95bd764355dd39",
+    "partes/parte-v-implementacion-casos.tex": "b4d0dc7aaa75159c2b88fff2730e6c77ecf18ea98708707264dbbb5fdc5ae7df",
     "replication/protocol/r7-confirmatory.json": "85da60d1e275d6aed7abf63afcc981c7ae8deca6b6c310cd8a1d4d73fafd4b7c",
     "replication/src/conformance.mjs": "895f7b76ef0b824deec23063df4212fe9bb247751e71025bf450ac09d91b6154",
     "replication/results/core-r7-statistics/summary.json": "c57c8a794f35a159e90df02190b75850d353f7b5efe2042cda8effad501a1e6f",

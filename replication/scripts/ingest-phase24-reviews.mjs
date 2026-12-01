@@ -2,11 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {validateSemanticReview,agreement} from '../src/semantic-review.mjs';
+import {validateSemanticReview,agreement,ACTIVE_SAMPLES,RETIRED_SAMPLES} from '../src/semantic-review.mjs';
 
 const root=path.resolve(import.meta.dirname,'../..');
 const files=process.argv.slice(2).map(file=>path.resolve(file));
-if (files.length!==6) throw new Error('Se requieren exactamente seis respuestas.');
+if (files.length!==2*ACTIVE_SAMPLES.length) throw new Error(`Se requieren exactamente ${2*ACTIVE_SAMPLES.length} respuestas.`);
 const records=files.map(file=>({file,record:JSON.parse(fs.readFileSync(file,'utf8'))}));
 for (const {file,record} of records) {
   const validation=validateSemanticReview(record);
@@ -15,8 +15,8 @@ for (const {file,record} of records) {
 }
 const reviewerCodes=[...new Set(records.map(item=>item.record.reviewerCode))];
 const samples=[...new Set(records.map(item=>item.record.sample))].sort();
-if (reviewerCodes.length!==2||samples.join(',')!=='M-01,M-02,M-03') throw new Error('Se requieren dos revisores y tres muestras.');
-for (const reviewer of reviewerCodes) if (records.filter(item=>item.record.reviewerCode===reviewer).length!==3) throw new Error(`${reviewer}: debe entregar tres respuestas.`);
+if (reviewerCodes.length!==2||samples.join(',')!==ACTIVE_SAMPLES.join(',')) throw new Error('Se requieren dos revisores y las muestras activas.');
+for (const reviewer of reviewerCodes) if (records.filter(item=>item.record.reviewerCode===reviewer).length!==ACTIVE_SAMPLES.length) throw new Error(`${reviewer}: debe entregar una respuesta por muestra activa.`);
 
 const output=path.join(root,'specification/phase-24/responses');
 fs.mkdirSync(output,{recursive:true});
@@ -39,7 +39,7 @@ const ids=[...decisionsA.keys()]; const labels=['supported','unsupported','insuf
 const observed=ids.filter(id=>decisionsA.get(id)===decisionsB.get(id)).length/ids.length;
 const expected=labels.reduce((sum,label)=>sum+(ids.filter(id=>decisionsA.get(id)===label).length/ids.length)*(ids.filter(id=>decisionsB.get(id)===label).length/ids.length),0);
 const global={decisions:ids.length,agreement:Number(observed.toFixed(3)),cohenKappa:Number(((observed-expected)/(1-expected)).toFixed(3)),disagreements:ids.filter(id=>decisionsA.get(id)!==decisionsB.get(id))};
-const report={schemaVersion:'1.0.0',state:'received-pending-adjudication',reviewers:reviewerCodes,samples,attestationBasis:'self-declared-human-and-coordinator-confirmed-correction',identityVerification:'not-stored-in-public-repository',comparisons,global,adjudicationRequired:global.disagreements.length>0};
+const report={schemaVersion:'1.0.0',state:'received-pending-adjudication',reviewers:reviewerCodes,samples,retiredSamples:RETIRED_SAMPLES,retirement:'PC-9: muestra de un sistema de terceros retirada el 2026-12-01',attestationBasis:'self-declared-human-and-coordinator-confirmed-correction',identityVerification:'not-stored-in-public-repository',comparisons,global,adjudicationRequired:global.disagreements.length>0};
 fs.writeFileSync(path.join(output,'MANIFEST.json'),`${JSON.stringify({schemaVersion:'1.0.0',responses:manifest},null,2)}\n`);
 fs.writeFileSync(path.join(output,'AGREEMENT.json'),`${JSON.stringify(report,null,2)}\n`);
-console.log(`Respuestas ingresadas: 6; acuerdo global ${global.agreement}; kappa ${global.cohenKappa}; desacuerdos ${global.disagreements.length}.`);
+console.log(`Respuestas ingresadas: ${records.length}; acuerdo global ${global.agreement}; kappa ${global.cohenKappa}; desacuerdos ${global.disagreements.length}.`);

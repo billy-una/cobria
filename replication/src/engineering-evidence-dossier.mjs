@@ -1,3 +1,4 @@
+export const PROJECTS = 2;
 import { validateEngineeringRubric } from './engineering-rubric.mjs';
 
 const allowedStructural = new Set(['implemented-local', 'gap']);
@@ -5,7 +6,8 @@ const allowedStructural = new Set(['implemented-local', 'gap']);
 export function buildEngineeringEvidenceDossier(rubric, projects) {
   const rubricValidation = validateEngineeringRubric(rubric);
   if (!rubricValidation.valid) throw new Error(rubricValidation.errors.join('; '));
-  if (!Array.isArray(projects) || projects.length !== 3) throw new Error('se requieren exactamente tres proyectos');
+  // PC-9 retiró el tercer proyecto (de terceros); quedan los dos sistemas propios.
+  if (!Array.isArray(projects) || projects.length !== PROJECTS) throw new Error(`se requieren exactamente ${PROJECTS} proyectos`);
 
   const seen = new Set();
   const assessments = projects.map(({ id, report }) => {
@@ -64,10 +66,10 @@ export function validateEngineeringEvidenceDossier(dossier) {
   if (dossier?.schemaVersion !== '1.0.0' || dossier?.phase !== 27) errors.push('identidad de formato inválida');
   if (dossier?.status !== 'proposal-evidence-dossier' || dossier?.officialCertification !== false) errors.push('el expediente debe ser una propuesta no oficial');
   const projects = dossier?.assessments ?? [];
-  if (projects.length !== 3 || new Set(projects.map(item => item.id)).size !== 3) errors.push('se requieren tres proyectos únicos');
+  if (projects.length !== PROJECTS || new Set(projects.map(item => item.id)).size !== PROJECTS) errors.push(`se requieren ${PROJECTS} proyectos únicos`);
   const dimensions = projects.flatMap(project => (project.contracts ?? []).flatMap(contract => contract.dimensions ?? []));
   if (projects.some(project => (project.contracts ?? []).length !== 8)) errors.push('cada proyecto requiere ocho contratos');
-  if (dimensions.length !== 72) errors.push('se requieren 72 decisiones dimensionales');
+  if (dimensions.length !== PROJECTS * 24) errors.push(`se requieren ${PROJECTS * 24} decisiones dimensionales`);
   if (dimensions.some(item => item.decision !== 'pending-semantic-review')) errors.push('ninguna decisión puede resolverse automáticamente');
   if (dossier?.summary?.supported !== 0 || dossier?.summary?.operationallyValidated !== 0) errors.push('no se permiten afirmaciones de cumplimiento u operación');
   if (!/no certifica/i.test(dossier?.interpretation ?? '')) errors.push('falta límite explícito contra certificación');

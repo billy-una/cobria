@@ -69,10 +69,9 @@ de este manual permanecen neutrales.
 
 ## Piloto de adopción
 
-La fase 21 aplicó la rúbrica al commit
-`303890830433f5019818a1b4fd696b9e33b45392` de POS Guápiles. Los ocho contratos
-encontraron evidencia estructural reproducible, pero ninguno se presentó como validado
-operacionalmente. Esta separación evita confundir archivos y pruebas locales con staging,
+La fase 21 aplicó la rúbrica a un sistema de terceros, retirado del estudio por PC-9 el 1 de
+diciembre de 2026. Las fases siguientes aplican el mismo motor a los dos sistemas propios del
+autor, sin presentar ningún contrato como validado operacionalmente. Esta separación evita confundir archivos y pruebas locales con staging,
 producción, rollback, accesibilidad o transferencia humana.
 
 ## Evaluación dirigida por manifiesto
