@@ -7,7 +7,7 @@ const root=path.resolve(import.meta.dirname,'../..');
 const extracted=path.resolve(process.argv[2]);
 const output=path.resolve(process.argv[3]);
 const plan=path.resolve(process.argv[4]);
-const wrangler=path.join(root,'output/review/ep10/main-10a16014/clone-1/sitio/node_modules/wrangler/bin/wrangler.js');
+const wrangler=process.env.COBRIA_WRANGLER??path.join(root,'output/review/ep10/main-10a16014/clone-1/sitio/node_modules/wrangler/bin/wrangler.js');
 const python=path.join(root,'output/tools/ep10-python/bin/python3');
 await fs.access(path.join(extracted,'dist/server/index.js'));
 await fs.mkdir(output,{recursive:false});
