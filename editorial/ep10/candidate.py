@@ -116,15 +116,16 @@ def document_package(clone,output,report,products):
         members[name]=clone/name
     members['SBOM.cdx.json']=output/'SBOM.cdx.json'
     notes=("# COBRIA: documentos de candidata local\n\nPropuesta independiente, no estable ni certificada. "
-           "Preparada el 28 de octubre de 2026, sin publicación ni aprobación humana del SHA.\n\n"
-           "Instantánea de fuentes sin historia: "+report['snapshotCommit']+". No es el HEAD aprobado de main.\n\n"
+           "Preparada el "+report.get('date','2026-10-28')+", sin publicación ni aprobación humana del SHA.\n\n"
+           +(("Reconstrucción de clones limpios del commit "+report['snapshotCommit']+". No es una versión estable.\n\n") if report.get('commitMode') else
+             ("Instantánea de fuentes sin historia: "+report['snapshotCommit']+". No es el HEAD aprobado de main.\n\n"))+
            "Incluye seis PDF y seis lecturas HTML. La copia ciega y las respuestas de revisores están excluidas. "
            "Las rutas de navegación del sitio requieren su alojamiento; el ZIP no instala ni despliega una web.\n\n"
            "Este paquete es documental: no incluye las fuentes ejecutables ni se presenta como réplica completa. "
            "Las fuentes deben pasar una revisión de privacidad y derechos antes de su distribución.\n\n"
            "No se afirma PDF/UA, revisión independiente ni aprobación de CI. Consulte LICENSES.md y PROVENANCE.md.\n")
     (output/'LEAME-DOCUMENTOS.md').write_text(notes);members['LEAME.md']=output/'LEAME-DOCUMENTOS.md'
-    manifest={'kind':'documentos-candidata-local-no-publicada','snapshotCommit':report['snapshotCommit'],'approvedMainCommit':False,'published':False,'date':'2026-10-28',
+    manifest={'kind':'documentos-candidata-local-no-publicada','snapshotCommit':report['snapshotCommit'],'approvedMainCommit':False,'published':False,'date':report.get('date','2026-10-28'),
               'completeSourceReplica':False,'files':[{'path':name,'bytes':file.stat().st_size,'sha256':sha(file)} for name,file in sorted(members.items())]}
     archive=output/'COBRIA-documentos-candidata-local.zip'
     with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as target:
@@ -139,10 +140,13 @@ def document_package(clone,output,report,products):
     return {'path':str(archive.relative_to(ROOT)),'sha256':sha(archive),'bytes':archive.stat().st_size,'files':len(members),'published':False,'completeSourceReplica':False}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--prepare-only',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--prepare-only',action='store_true')
+    parser.add_argument('--commit',help='Reconstruye clones limpios de este commit en lugar de una instantánea sin historia.');args=parser.parse_args()
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     output=ROOT/'output/review/ep10'/stamp;output.mkdir(parents=True,exist_ok=False)
-    report={'phase':'EP10','kind':'instantanea-local-sin-historia-no-release','date':'2026-10-28','sourceHead':git(['rev-parse','HEAD']),
+    commit=git(['rev-parse',args.commit+'^{commit}']) if args.commit else None
+    report={'phase':'EP10','kind':'reconstruccion-local-del-commit-no-release' if commit else 'instantanea-local-sin-historia-no-release',
+            'date':datetime.now(timezone.utc).strftime('%Y-%m-%d') if commit else '2026-10-28','commitMode':bool(commit),'sourceHead':git(['rev-parse','HEAD']),
             'sourceWorkingTreeClean':not git(['status','--porcelain']),'published':False,'approvedMainCommit':False,'remoteCiObserved':False,'remoteCiRequired':False,'githubActionsUsed':False,
             'builds':[],'status':'preparando','output':str(output.relative_to(ROOT))}
     report['toolchain']={'python':sys.version.split()[0],
@@ -155,12 +159,19 @@ def main():
     try:
         if shutil.disk_usage(ROOT).free<10*1024**3:raise ValueError('Se requieren 10 GiB libres; no se borran datos')
         run(['node','editorial/ep7/build.mjs','--check'],ROOT,output,'preflight-procedencia')
-        rows,findings=inventory();json_write(output/'FUENTES.json',rows);json_write(output/'PRIVACIDAD.json',{'automaticReviewOnly':True,'secretPatternsFound':0,'findings':findings,'sourceRedistributionApproved':False})
-        source=output/'source';source.mkdir()
-        for row in rows:
+        source=output/'source'
+        if commit:
+            # Clon real del commit: el SHA construido es el del repositorio, no uno sintético.
+            git(['clone','--quiet','--no-local','--no-checkout',str(ROOT),str(source)]);git(['checkout','--quiet','--detach',commit],source)
+            rows,findings=inventory(source)
+        else:
+            rows,findings=inventory()
+        json_write(output/'FUENTES.json',rows);json_write(output/'PRIVACIDAD.json',{'automaticReviewOnly':True,'secretPatternsFound':0,'findings':findings,'sourceRedistributionApproved':False})
+        if not commit:source.mkdir()
+        for row in ([] if commit else rows):
             target=source/row['path'];target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/row['path'],target);target.chmod(row['mode'])
-        git(['init','--quiet','--initial-branch=instantanea-ep10'],source);git(['add','--all'],source)
-        subprocess.run(['git','-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false','-c','user.name=COBRIA Verificación Local','-c','user.email=local-build@invalid','commit','--quiet','-m','Instantánea EP10 sin historia; no aprobación de publicación'],cwd=source,check=True,
+        if not commit:git(['init','--quiet','--initial-branch=instantanea-ep10'],source);git(['add','--all'],source)
+        if not commit:subprocess.run(['git','-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false','-c','user.name=COBRIA Verificación Local','-c','user.email=local-build@invalid','commit','--quiet','-m','Instantánea EP10 sin historia; no aprobación de publicación'],cwd=source,check=True,
                        env={**os.environ,'GIT_AUTHOR_DATE':'2026-10-28T12:00:00Z','GIT_COMMITTER_DATE':'2026-10-28T12:00:00Z'})
         report.update(snapshotCommit=git(['rev-parse','HEAD'],source),sourceFiles=len(rows),sourceInventorySha256=sha(output/'FUENTES.json'),privacyFindings=len(findings),status='instantanea-preparada');save()
         json_write(output/'SBOM.cdx.json',sbom(source))
@@ -168,7 +179,9 @@ def main():
         products=json.loads((source/'editorial/ep9/products.json').read_text())['products']
         clones=[]
         for index in [1,2]:
-            clone=output/('clone-'+str(index));git(['clone','--quiet','--no-local',str(source),str(clone)]);clones.append(clone)
+            clone=output/('clone-'+str(index));git(['clone','--quiet','--no-local',str(source),str(clone)])
+            if commit:git(['checkout','--quiet','--detach',commit],clone)
+            clones.append(clone)
             item={'index':index,'commit':git(['rev-parse','HEAD'],clone),'cleanBeforeInstall':not git(['status','--porcelain'],clone),'referenceRepositoriesAvailable':False,'status':'instalando'}
             if not item['cleanBeforeInstall']:raise ValueError('Clon inicial no limpio')
             report['builds'].append(item);save()
@@ -191,7 +204,7 @@ def main():
             audit=json.loads((output/('audit-'+project.replace('/','-')+'.log')).read_text())
             report['audits'].append({'project':project,'exitCode':code,'vulnerabilities':audit.get('metadata',{}).get('vulnerabilities'),'error':audit.get('error')})
         report['documentPackage']=document_package(clones[0],output,report,products)
-        current,_=inventory()
+        current,_=inventory(source) if commit else inventory()
         if current!=rows:raise ValueError('Las entradas del checkout original cambiaron; no reutilizar esta candidata')
         report['status']='verificada-localmente-pendiente-revision-de-distribucion';report['sourceRedistributionApproved']=False
         report['limitations']=['Instantánea local aislada; no es un commit aprobado de main.','Un equipo macOS ARM; no es réplica externa.','Comparación visual a 650 px; no sustituye evaluación con tecnología de apoyo.','Revisar datos históricos, rutas personales, dependencias y derechos antes de redistribuir las fuentes.','GitHub Actions no se usa; no se publica ni se declara réplica externa.']
