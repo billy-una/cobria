@@ -10,7 +10,6 @@ const args=process.argv.slice(2);
 const value=flag=>args[args.indexOf(flag)+1];
 const output=path.resolve(value('--salida')??path.join(root,'output/review/phase24'));
 const sources=[
-  {code:'M-01',repo:path.resolve(root,'../POSGUAPILES-1'),manifest:'posguapiles'},
   {code:'M-02',repo:path.resolve(root,'../CRMHOTEL_NUEVO'),manifest:'crmhotel'},
   {code:'M-03',repo:path.resolve(root,'../BSHandball'),manifest:'bshandball'}
 ];

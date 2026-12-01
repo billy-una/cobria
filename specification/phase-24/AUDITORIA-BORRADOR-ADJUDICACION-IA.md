@@ -1,5 +1,7 @@
 # Auditoría del borrador de adjudicación generado por IA
 
+> **PC-9 (1 de diciembre de 2026):** la muestra M-01 correspondía a un sistema de terceros y se retiró del estudio; sus respuestas y resultados ya no se publican. Las muestras activas son M-02 y M-03.
+
 Fecha de recepción: 2026-09-21.
 
 Archivo recibido: `respuesta-adjudicacion-borrador-IA.json`.

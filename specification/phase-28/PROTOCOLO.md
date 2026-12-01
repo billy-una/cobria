@@ -1,6 +1,6 @@
 # Protocolo dimensional
 
-El coordinador entrega el mismo material a dos personas. Cada una completa 72 decisiones
+El coordinador entrega el mismo material a dos personas. Cada una completa 48 decisiones
 sin comunicación entre ellas. Después del cierre se validan los archivos, se calcula
 acuerdo por dimensión y se conservan todos los desacuerdos. Una eventual adjudicación debe
 ser posterior, separada y trazable; nunca se altera una respuesta original.

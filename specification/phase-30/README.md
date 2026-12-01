@@ -6,7 +6,7 @@ proyecto, no convierte acuerdo en verdad y no autoriza alterar respuestas origin
 
 ## Reglas
 
-- La adjudicación solo comienza después de 72 juicios pareados válidos.
+- La adjudicación solo comienza después de 48 juicios pareados válidos.
 - Participa una tercera persona distinta de los dos revisores originales.
 - Se revisan únicamente desacuerdos; los acuerdos no se reescriben.
 - Cada elemento conserva ambas decisiones originales, resolución y justificación.

@@ -52,16 +52,16 @@ ayuda:
 	@echo "  make verificar-fase-18      Valida preparación y pendientes externos"
 	@echo "  make verificar-fase-19      Valida COBRIA Engineering e integración editorial"
 	@echo "  make verificar-fase-20      Ejecuta el laboratorio neutral Engineering"
-	@echo "  make verificar-fase-21      Repite el piloto estructural en POS Guápiles"
+	@echo "  make verificar-fase-21      Comprueba que el piloto de la fase 21 está retirado (PC-9)"
 	@echo "  make verificar-fase-22      Valida evaluación Engineering por manifiesto"
 	@echo "  make verificar-fase-23      Compara transferencia Engineering en tres repositorios"
 	@echo "  make preparar-revision-fase-24 Genera el paquete ciego de revisión semántica"
 	@echo "  make verificar-fase-24      Valida preparación sin simular revisores humanos"
 	@echo "  make verificar-fase-25      Valida evidencia dimensional de ENG-007"
 	@echo "  make verificar-fase-26      Valida rúbrica Engineering de 24 dimensiones"
-	@echo "  make verificar-fase-27      Valida expediente comparativo de 72 decisiones"
+	@echo "  make verificar-fase-27      Valida expediente comparativo de 48 decisiones"
 	@echo "  make preparar-revision-fase-28 Prepara dos formularios dimensionales ciegos"
-	@echo "  make verificar-fase-28      Valida 144 juicios vacíos sin atestación simulada"
+	@echo "  make verificar-fase-28      Valida 96 juicios vacíos sin atestación simulada"
 	@echo "  make procesar-respuestas-fase-29 Procesa dos respuestas humanas completas"
 	@echo "  make verificar-fase-29      Mantiene acuerdo nulo mientras no existan respuestas"
 	@echo "  make procesar-adjudicacion-fase-30 Procesa solo desacuerdos humanos auténticos"
@@ -733,3 +733,8 @@ verificar: verificar-evaluacion-libro-web
 verificar-paquetes-evaluacion:
 	python3 editorial/evaluacion-libro-web/verificar_paquete.py --folder output/review/evaluacion-libro-web/ELW21-P1-20261102 --record editorial/evaluacion-libro-web/historico/ELW21-P1/paquete.json
 	python3 editorial/evaluacion-libro-web/verificar_paquete.py --folder output/review/evaluacion-libro-web/ELW21-P2-20261104 --record editorial/evaluacion-libro-web/paquete.json
+
+.PHONY: verificar-retiro-pc9
+verificar: verificar-retiro-pc9
+verificar-retiro-pc9:
+	python3 editorial/pc9/check.py --strict

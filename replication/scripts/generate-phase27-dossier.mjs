@@ -6,7 +6,6 @@ const root = path.resolve(import.meta.dirname, '../..');
 const read = relative => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
 const rubric = read('specification/phase-26/engineering-dimensional-rubric.json');
 const projects = [
-  ['posguapiles', 'specification/phase-23/report.posguapiles.json'],
   ['crmhotel', 'specification/phase-23/report.crmhotel.json'],
   ['bshandball', 'specification/phase-23/report.bshandball.json']
 ].map(([id, file]) => ({ id, report: read(file) }));

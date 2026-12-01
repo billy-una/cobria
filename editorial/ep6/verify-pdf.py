@@ -5,6 +5,11 @@ import re
 import unicodedata
 from pathlib import Path
 from pypdf import PdfReader
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'pc9'))
+from check import hits as retired_hits  # noqa: E402
+RETIRED = set(__import__('json').loads((__import__('pathlib').Path(__file__).resolve().parents[1] / 'pc9/huellas.json').read_text())['sha256'])
+
 
 root = Path(__file__).resolve().parents[2]
 def normalize(text):
@@ -25,7 +30,7 @@ for name in paths:
     for marker in ['270', '630', 'PC2', 'PC3', 'Holm', 'Estratos de evidencia', 'contrato explícito y refutable', 'no el efecto causal aislado del contrato']:
         if re.sub(r'\s+', '', marker) not in compact:
             raise ValueError(f'{name}: falta {marker}')
-    if re.search(r'bshandball|crmhotel|posguapiles|/Users/', text, re.I):
+    if re.search(r'bshandball|crmhotel|/Users/', text, re.I) or retired_hits(text, RETIRED):
         raise ValueError(f'{name}: identidad de caso o ruta local expuesta')
     if 'ciega' in name:
         metadata = str(reader.metadata)

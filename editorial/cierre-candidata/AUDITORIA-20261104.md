@@ -245,8 +245,8 @@ Requieren otra versión o tocan la fuente normativa: no se editaron.
 | Menor | `sitio/app`, `/privacidad` | **[asistido]** No dice «versión 21» ni «preprint»; no nombra las licencias |
 
 Enlaces a repositorios de referencia, tomados solo de `PROVENANCE.md:43-47`, sin comprobar
-remotamente: `github.com/billy-una/BSHandball`, `github.com/billy-una/CRMHOTEL` y
-`github.com/billy-una/posguapiles`. No se modificaron.
+remotamente: `github.com/billy-una/BSHandball` y `github.com/billy-una/CRMHOTEL`; un tercer
+enlace, de un sistema de terceros, se retiró por PC-9. No se modificaron.
 
 ## Pedagogía
 

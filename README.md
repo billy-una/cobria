@@ -147,7 +147,7 @@ equivale a comprensión por lectores ni a una edición terminada.
 - `specification/phase-18/`: réplica externa, revisión, transferencia y publicación responsable.
 - `specification/phase-19/`: COBRIA Engineering, operación, resiliencia, entrega, rendimiento y evolución.
 - `specification/phase-20/`: laboratorio ejecutable de los contratos COBRIA Engineering.
-- `specification/phase-21/`: piloto reproducible de adopción estructural en POS Guápiles.
+- `specification/phase-21/`: piloto de adopción estructural, retirado por PC-9.
 - `specification/phase-22/`: manifiesto y motor genérico para evaluar adopción Engineering desde Git.
 - `specification/phase-23/`: comparación reproducible de transferencia Engineering en tres repositorios.
 - `specification/phase-24/`: protocolo ciego de revisión semántica independiente y acuerdo entre revisores.

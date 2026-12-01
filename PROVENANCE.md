@@ -21,7 +21,7 @@ huellas SHA-256.
 | Datos experimentales | Cargas sintéticas y resultados producidos por los protocolos declarados | CC-BY-4.0 |
 | Dependencias | Paquetes declarados por lockfile y SBOM | Licencia original de cada dependencia |
 | Tipografías del libro y web | Inter y Roboto Mono locales, obtenidas de google/fonts en revisión fijada; fuentes y avisos íntegros en ambos productos; registro `editorial/fonts.json` | SIL Open Font License 1.1; no se atribuyen a COBRIA |
-| Proyectos observados | POS Guápiles, CRMHotel y BSHandball en commits congelados | Solo observación y referencia; no se copia ni relicencia su código |
+| Proyectos observados | CRMHotel y BSHandball en commits congelados; un tercer sistema, de terceros, se retiró por PC-9 | Solo observación y referencia; no se copia ni relicencia su código |
 | Artefactos históricos | Construcciones anteriores conservadas en `archivo/artefactos/` | No canónicos; mantienen el régimen aplicable a sus fuentes |
 
 ## Ilustraciones
@@ -34,16 +34,13 @@ interpretarse como representación científica exacta de especies o lugares.
 
 ## Repositorios de referencia
 
-COBRIA estudia estructura, responsabilidades y tensiones de ingeniería en tres
-repositorios programados por el autor. Dos son proyectos propios; el de operación comercial
-se desarrolló por encargo de un cliente, que es su titular, y el autor no tiene su autoría.
-Su estudio y cita cuentan con permiso verbal del cliente; el permiso escrito está pendiente. Los commits se congelan para reproducibilidad. La ausencia
+COBRIA estudia estructura, responsabilidades y tensiones de ingeniería en dos repositorios
+propios del autor. Un tercer sistema, de terceros, formó parte del estudio y se retiró el 1 de
+diciembre de 2026 (PC-9); ya no se menciona ni se enlaza. Los commits se congelan para reproducibilidad. La ausencia
 de una licencia raíz en el commit observado se registra como `sin licencia pública
 declarada`; por ello COBRIA no presume permiso de copia y conserva únicamente enlaces,
 huellas, rutas y observaciones analíticas.
 
-- POS Guápiles: <https://github.com/billy-una/posguapiles>, commit
-  `ae8d63ce535ecff40059b49d8b8c9f050c353d96`.
 - CRMHotel: <https://github.com/billy-una/CRMHOTEL>, commit
   `b7b0f8e83871df1220865931f53424d8dd39772c`.
 - BSHandball: <https://github.com/billy-una/BSHandball>, commit

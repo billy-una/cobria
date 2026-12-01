@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { awaitingDimensionalAdjudication, buildDimensionalAdjudicationForm, finalizeDimensionalAdjudication, validateCompletedDimensionalAdjudication } from '../src/dimensional-adjudication.mjs';
 
 const agreement = () => ({
-  status: 'proposal-review-pair-processed', pairedJudgments: 72, reviewers: ['R-A', 'R-B'], observedAgreement: 71/72, cohenKappa: 0.65,
-  disagreements: [{ key: 'M-01/ENG-001/states', reviewerA: 'supported', reviewerB: 'insufficient' }]
+  status: 'proposal-review-pair-processed', pairedJudgments: 48, reviewers: ['R-A', 'R-B'], observedAgreement: 47/48, cohenKappa: 0.65,
+  disagreements: [{ key: 'M-02/ENG-001/states', reviewerA: 'supported', reviewerB: 'insufficient' }]
 });
 
 test('sin par humano conserva cero adjudicaciones', () => {

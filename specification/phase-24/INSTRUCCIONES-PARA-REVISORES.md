@@ -8,17 +8,17 @@ presentados respaldan semánticamente ocho contratos de ingeniería de software.
 
 1. Lea `PROTOCOLO.md` y `RUBRICA.md`.
 2. Elija un código privado con formato `R-ABC` de 3 a 12 letras o números. Use el mismo
-   código en sus tres respuestas y comuníquelo únicamente al coordinador.
+   código en sus dos respuestas y comuníquelo únicamente al coordinador.
 3. Declare cualquier relación previa con COBRIA, su autor o los repositorios que crea
    reconocer. Un conflicto no invalida automáticamente la revisión, pero debe registrarse.
-4. Trabaje sin conversar con el otro revisor hasta entregar las tres respuestas.
+4. Trabaje sin conversar con el otro revisor hasta entregar las dos respuestas.
 
 ## Trabajo requerido
 
-Revise `M-01.json`, `M-02.json` y `M-03.json`. Para cada muestra cree un archivo nuevo:
+Revise `M-02.json` y `M-03.json`. Para cada muestra cree un archivo nuevo:
 
 ```text
-respuesta-R-ABC-M-01.json
+respuesta-R-ABC-M-02.json
 respuesta-R-ABC-M-02.json
 respuesta-R-ABC-M-03.json
 ```

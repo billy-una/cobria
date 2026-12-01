@@ -256,7 +256,7 @@ def main() -> None:
         report = compare(first, second)
         report["referenceInputs"] = {
             "mode": "explicit-local-repositories" if reference_root else "declared-remote-or-sibling",
-            "repositories": ["POSGUAPILES-1", "CRMHOTEL_NUEVO", "BSHandball"],
+            "repositories": ["CRMHOTEL_NUEVO", "BSHandball"],
             "includedInArchive": False,
             "publicStandaloneReproduction": False,
             "note": "Las fases 21–25 requieren acceso a los repositorios y commits congelados en specification; no se omiten estas pruebas.",

@@ -5,7 +5,7 @@ import { buildDimensionalReviewForms } from '../src/dimensional-review.mjs';
 import { awaitingDimensionalAgreement, computeDimensionalAgreement } from '../src/dimensional-agreement.mjs';
 
 const rubric = JSON.parse(fs.readFileSync('../specification/phase-26/engineering-dimensional-rubric.json', 'utf8'));
-const samples = ['M-01', 'M-02', 'M-03'].map(code => ({ code, evidenceByContract: Object.fromEntries(rubric.contracts.map(c => [c.id, []])) }));
+const samples = ['M-02', 'M-03'].map(code => ({ code, evidenceByContract: Object.fromEntries(rubric.contracts.map(c => [c.id, []])) }));
 const completedPair = () => buildDimensionalReviewForms({ rubric, samples }).map((form, reviewerIndex) => {
   form.type = 'human'; form.independentWork = true; form.conflictOfInterest = false;
   form.attestation = 'Declaro revisión humana independiente para este fixture de prueba.';
@@ -24,7 +24,7 @@ test('sin respuestas conserva acuerdo nulo y cero certificación', () => {
 
 test('calcula acuerdo pareado y conserva el desacuerdo', () => {
   const [a, b] = completedPair(); const result = computeDimensionalAgreement(a, b);
-  assert.equal(result.pairedJudgments, 72); assert.equal(result.matches, 71); assert.equal(result.disagreements.length, 1);
+  assert.equal(result.pairedJudgments, 48); assert.equal(result.matches, 47); assert.equal(result.disagreements.length, 1);
   assert.equal(result.officialCertification, false); assert.ok(result.observedAgreement < 1);
 });
 

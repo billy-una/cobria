@@ -1,5 +1,7 @@
 # Auditoría del candidato de adjudicación
 
+> **PC-9 (1 de diciembre de 2026):** la muestra M-01 correspondía a un sistema de terceros y se retiró del estudio; sus respuestas y resultados ya no se publican. Las muestras activas son M-02 y M-03.
+
 Archivo: `respuesta-adjudicacion.json`.
 
 SHA-256: `dd6581d301bf3332827192b8e34f2432866ca54f54446cdb5baa30b9ddbe9bad`.

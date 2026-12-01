@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import {hasRetiredIdentifier} from '../../editorial/pc9/check.mjs';
 const root=new URL('../../',import.meta.url);
 const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 test('EP6 deriva afirmaciones de crudos sin reinterpretar PC3',()=>{
@@ -32,6 +33,6 @@ test('EP6 límites compartidos cubren lectura nativa, CAS, IA y análisis distin
   assert.doesNotMatch(read('articulo-cobria.tex'),/R7 evalúa estas hipótesis|Todos los registros superaron los contratos/);
 });
 test('EP6 el manuscrito no expone nombres de los proyectos observados',()=>{
-  for(const file of ['main.tex','articulo-cobria.tex','editorial/ep6/synthesis.tex','editorial/ep6/evidence-table.tex'])assert.doesNotMatch(read(file),/bshandball|crmhotel|posguapiles|\/Users\//i);
+  for(const file of ['main.tex','articulo-cobria.tex','editorial/ep6/synthesis.tex','editorial/ep6/evidence-table.tex']){assert.doesNotMatch(read(file),/bshandball|crmhotel|\/Users\//i);assert.equal(hasRetiredIdentifier(read(file)),false,file);}
   assert.match(read('review/blind-article.tex'),/\\def\{?\\blindreview\}?\{1\}/);
 });

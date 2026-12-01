@@ -1,11 +1,14 @@
 const ids=new Set(Array.from({length:8},(_,i)=>`ENG-${String(i+1).padStart(3,'0')}`));
 const decisions=new Set(['supported','unsupported','insufficient']);
+// PC-9 retiró la muestra M-01 (sistema de terceros). Las demás conservan su código.
+export const ACTIVE_SAMPLES=['M-02','M-03'];
+export const RETIRED_SAMPLES=['M-01'];
 
 export function validateSemanticReview(record) {
   const errors=[];
   if (record?.schemaVersion!=='1.0.0') errors.push('schemaVersion inválida');
   if (!/^R-[A-Z0-9]{3,12}$/.test(record?.reviewerCode??'')) errors.push('reviewerCode inválido');
-  if (!['M-01','M-02','M-03'].includes(record?.sample)) errors.push('muestra inválida');
+  if (!ACTIVE_SAMPLES.includes(record?.sample)) errors.push('muestra inválida');
   if ((record?.conflictStatement??'').length<20) errors.push('declaración de conflicto insuficiente');
   const rows=record?.decisions??[];
   if (rows.length!==8||new Set(rows.map(row=>row.id)).size!==8||rows.some(row=>!ids.has(row.id))) errors.push('se requieren ocho contratos únicos');
@@ -38,7 +41,7 @@ export function validateAdjudication(record) {
   if (/AI|DRAFT/i.test(record?.adjudicatorCode??'')) errors.push('adjudicatorCode reservado para borradores sintéticos');
   if ((record?.conflictStatement??'').length<20) errors.push('declaración de conflicto insuficiente');
   const rows=record?.decisions??[];
-  if (rows.length!==3||new Set(rows.map(row=>row.sample)).size!==3||rows.some(row=>!['M-01','M-02','M-03'].includes(row.sample)||row.contract!=='ENG-007')) errors.push('se requieren tres decisiones ENG-007 únicas');
+  if (rows.length!==ACTIVE_SAMPLES.length||new Set(rows.map(row=>row.sample)).size!==ACTIVE_SAMPLES.length||rows.some(row=>!ACTIVE_SAMPLES.includes(row.sample)||row.contract!=='ENG-007')) errors.push(`se requieren ${ACTIVE_SAMPLES.length} decisiones ENG-007 únicas`);
   for (const row of rows) {
     if (!decisions.has(row.decision)) errors.push(`${row.sample}: decisión inválida`);
     if (!Number.isInteger(row.confidence)||row.confidence<1||row.confidence>5) errors.push(`${row.sample}: confianza inválida`);

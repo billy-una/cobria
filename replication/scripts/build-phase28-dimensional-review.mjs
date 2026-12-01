@@ -9,14 +9,13 @@ const root = path.resolve(import.meta.dirname, '../..');
 const output = path.join(root, 'output/review/phase28');
 const rubric = JSON.parse(fs.readFileSync(path.join(root, 'specification/phase-26/engineering-dimensional-rubric.json'), 'utf8'));
 const sources = [
-  { code: 'M-01', repo: path.resolve(root, '../POSGUAPILES-1'), manifest: 'posguapiles' },
   { code: 'M-02', repo: path.resolve(root, '../CRMHOTEL_NUEVO'), manifest: 'crmhotel' },
   { code: 'M-03', repo: path.resolve(root, '../BSHandball'), manifest: 'bshandball' }
 ];
 const git = (repo, args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
 const redact = content => content
   .replace(/https?:\/\/github\.com\/[^\s"')]+/gi, '[repositorio-redactado]')
-  .replace(/pos\s*gu[aá]piles|posguapiles|crmhotel|bshandball/gi, '[muestra]');
+  .replace(/crmhotel|bshandball/gi, '[muestra]');
 const excerpt = (content, token) => {
   const normalized = redact(content).replace(/\s+/g, ' ').trim();
   const at = normalized.toLowerCase().indexOf(String(token ?? '').toLowerCase());
@@ -51,6 +50,6 @@ for (const form of forms) {
 for (const name of ['INSTRUCCIONES.md', 'PROTOCOLO.md', 'review-response.schema.json']) {
   fs.copyFileSync(path.join(root, 'specification/phase-28', name), path.join(output, name));
 }
-const manifest = { schemaVersion: '1.0.0', phase: 28, state: 'prepared-not-reviewed', samples: 3, reviewersRequired: 2, judgmentsExpected: 144, judgmentsReceived: 0, identityKeyExcluded: true, officialCertification: false, files };
+const manifest = { schemaVersion: '1.0.0', phase: 28, state: 'prepared-not-reviewed', samples: 2, retiredSamples: ['M-01'], reviewersRequired: 2, judgmentsExpected: 96, judgmentsReceived: 0, identityKeyExcluded: true, officialCertification: false, files };
 fs.writeFileSync(path.join(output, 'MANIFEST-SHA256.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-console.log('Paquete Fase 28 preparado: 2 formularios, 144 juicios vacíos y 0 certificaciones.');
+console.log('Paquete Fase 28 preparado: 2 formularios, 96 juicios vacíos y 0 certificaciones.');

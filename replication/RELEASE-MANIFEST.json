@@ -1579,11 +1579,6 @@
       "sha256": "99bc204921d438c22a263e2bb0a5ec77c56c72c4bcfbc91de7978ecdef8bbee5"
     },
     {
-      "path": "scripts/assess-engineering-adoption.mjs",
-      "bytes": 4105,
-      "sha256": "fb6480fb831b965be98b44eb995420ebc1287d23a9b4c4b4a7e7faa714043ff0"
-    },
-    {
       "path": "scripts/assess-engineering-manifest.mjs",
       "bytes": 950,
       "sha256": "69a7caa29ff15bf307933b23ab959645a7941ac00e139e10573bae4dfcdd4bfb"
@@ -1670,13 +1665,13 @@
     },
     {
       "path": "scripts/build-phase24-review-package.mjs",
-      "bytes": 2853,
-      "sha256": "4e120fdab09e42e99c62d2018302c4efebe3d03d4961f33b4d8a2e0318b4e03e"
+      "bytes": 2770,
+      "sha256": "e3eb49df85ffda91a7d7a2c7ca16784912ca8d9b0508c3aacb771284635a1088"
     },
     {
       "path": "scripts/build-phase28-dimensional-review.mjs",
-      "bytes": 3261,
-      "sha256": "419e0af6b89a581f67eb22b2776cf4eb4d2e6fb547765e8d71c98272d4cfddca"
+      "bytes": 3163,
+      "sha256": "0057a3d2fa9ca1456570ab0c761c828221b693fefc1a0ecde277b28fd5732054"
     },
     {
       "path": "scripts/build-phase35-candidate.mjs",
@@ -1690,8 +1685,8 @@
     },
     {
       "path": "scripts/build-remediation-r9.py",
-      "bytes": 12434,
-      "sha256": "10861b052c785c96805422731aecb4e3773bb3da0bfe5651424d5e06b7d9f3e2"
+      "bytes": 12417,
+      "sha256": "e88f51470079de58395a5ecf90b30a372e22930a5c4c2f5f3be2332fe93a128d"
     },
     {
       "path": "scripts/capture-delivery-evidence.py",
@@ -1770,8 +1765,8 @@
     },
     {
       "path": "scripts/generate-phase27-dossier.mjs",
-      "bytes": 1048,
-      "sha256": "ae8a1f776c16f5ade7a6dfcc4f4bb37d022e904295370ccb2371a94b8943bd29"
+      "bytes": 979,
+      "sha256": "03201ed5ad0b59532eeed7b90601ed060dafbb73045f4a970e04c0d9ce238739"
     },
     {
       "path": "scripts/generate-phase31-template.mjs",
@@ -1825,8 +1820,8 @@
     },
     {
       "path": "scripts/ingest-phase24-reviews.mjs",
-      "bytes": 3889,
-      "sha256": "86b04b7c4cb44a2da8029d160c8dd0864f7d5e296a20e86c4602a220a4ecb0fb"
+      "bytes": 4139,
+      "sha256": "d377288e7124809a13c91b5eac25c742a121d59b5dc6d237d43686e43b0f20de"
     },
     {
       "path": "scripts/ingest-phase29-responses.mjs",
@@ -2130,8 +2125,8 @@
     },
     {
       "path": "scripts/validate-phase19.py",
-      "bytes": 3817,
-      "sha256": "f07820b037a1558ea0674e6f0d0c3fd6e46c3c76789038c7077e225a513e017e"
+      "bytes": 3800,
+      "sha256": "7f267b0f42336f876a83a33ce299e89e04a6830ee67293a56266dbbf31f4a5de"
     },
     {
       "path": "scripts/validate-phase2.py",
@@ -2145,28 +2140,28 @@
     },
     {
       "path": "scripts/validate-phase21.py",
-      "bytes": 4348,
-      "sha256": "4c876abaa56fe5d8abf7687cff3158fbfa948aee3b65f6172681cb05ab205ca1"
+      "bytes": 1420,
+      "sha256": "a098ddca30506b0cb92bcac5ac2e9b2c09e027a56cd8857fc7f21706876d7044"
     },
     {
       "path": "scripts/validate-phase22.py",
-      "bytes": 3404,
-      "sha256": "ff653806822842c7f10db6b1b0bfaed0b33b9ad942df7378af6fe801a6875408"
+      "bytes": 3469,
+      "sha256": "e15bdd145828996a4e4fe3bfbb793cf917d87c76590561d2432a8aa4c081fad4"
     },
     {
       "path": "scripts/validate-phase23.py",
-      "bytes": 3535,
-      "sha256": "858a08737142cb9af7d32161bf48305c566c44d591311f778af0678e951548fd"
+      "bytes": 3517,
+      "sha256": "8a58689cbe51cc512c5b791ed0d22ba726819242a4615108c239d5c43aad685c"
     },
     {
       "path": "scripts/validate-phase24.py",
-      "bytes": 3753,
-      "sha256": "1aa3eed7b1fb749b6f8b72f1f112eac5db6a5df53557e936d39f4434c26d2c72"
+      "bytes": 3796,
+      "sha256": "9db58fe9a9a218bea6095832c1691dcac2694ff9a8c5780d4de5245022466864"
     },
     {
       "path": "scripts/validate-phase25.py",
-      "bytes": 2592,
-      "sha256": "58a98753701bf35a09a2982585cf8bbf3e77885e9d047cf007190b3d3ae19b91"
+      "bytes": 2471,
+      "sha256": "751d53f864df7428675779047d4ba96915dd926388650a8b9ff94117a38d6695"
     },
     {
       "path": "scripts/validate-phase26.py",
@@ -2176,12 +2171,12 @@
     {
       "path": "scripts/validate-phase27.py",
       "bytes": 902,
-      "sha256": "3fb8c6f2c90af241baea3aaaa3aa2790d0bc5077f76ebc8855d086fa5b237b81"
+      "sha256": "427dfca99ca9c5123a7fd04ba4898d46fd3a9c63d91388a5c2c83bb7159655e4"
     },
     {
       "path": "scripts/validate-phase28.py",
-      "bytes": 2427,
-      "sha256": "0a0e1be11dc9010122c16e7893fce3635c5c36b325f8cbcb6e42a3e8f3b0fae3"
+      "bytes": 2433,
+      "sha256": "9fc31373972fe8fa393979fb1d18232a96d66a9fa263a12e18af5eee5362426b"
     },
     {
       "path": "scripts/validate-phase29.py",
@@ -2411,12 +2406,12 @@
     {
       "path": "src/dimensional-adjudication.mjs",
       "bytes": 4411,
-      "sha256": "f2bd8751f3b4b85f3d0e6a9fe6608f4d8c2e0f4c2145a1bf4669e0a3251f18b1"
+      "sha256": "e67a0751b03cee62ed44778e22940cb61c84eca511c27e97163be230114a6744"
     },
     {
       "path": "src/dimensional-agreement.mjs",
       "bytes": 3239,
-      "sha256": "42e85c9a20c01863345392a0be7f542e596d655edf3b1cf09254cc6332c74053"
+      "sha256": "5189965a0e46206dc791e87e6608fae7f4bd34b249d5942c4151159b138861f9"
     },
     {
       "path": "src/dimensional-evidence.mjs",
@@ -2425,8 +2420,8 @@
     },
     {
       "path": "src/dimensional-review.mjs",
-      "bytes": 3534,
-      "sha256": "0767bbab3113d87795c8be876bac3fc83fbe8b02a5aa6d1d4d3bcb4723893a38"
+      "bytes": 3597,
+      "sha256": "5bb846a75a0bfda660d0773da54451d25e6cbf1916ce466316a097b94ae0da0a"
     },
     {
       "path": "src/engineering-adoption.mjs",
@@ -2435,8 +2430,8 @@
     },
     {
       "path": "src/engineering-evidence-dossier.mjs",
-      "bytes": 4139,
-      "sha256": "e7c2dc4468317a084e06f4fa5e7adf2776cf7b2511d5ebff4f93a3d76ef68e72"
+      "bytes": 4311,
+      "sha256": "2eebb0a0dca40acabf970374af194dc133b6936422d7d312e308866f7169c913"
     },
     {
       "path": "src/engineering-rubric.mjs",
@@ -2495,8 +2490,8 @@
     },
     {
       "path": "src/semantic-review.mjs",
-      "bytes": 4045,
-      "sha256": "96352dc428622f56ad767f9eda362d4605e164bf861c135f95c3c24f3743d80d"
+      "bytes": 4261,
+      "sha256": "e585c069e756ed4eddb0273b67999fa69e20fd9cce8d341eba90ce71b4417125"
     },
     {
       "path": "src/semirealistic-generator.mjs",
@@ -2660,8 +2655,8 @@
     },
     {
       "path": "tests/ep6-scientific.test.mjs",
-      "bytes": 2880,
-      "sha256": "0524cc7806fc733bb48450f264f11672c6ac31a0d25206ed63e09706d2cbea32"
+      "bytes": 2996,
+      "sha256": "fa3e8dedf8f81fe67a5193fe4debfea0b8a4997a93271125082f3b86abcdf439"
     },
     {
       "path": "tests/ep7-literature.test.mjs",
@@ -2720,8 +2715,8 @@
     },
     {
       "path": "tests/pc8-portability.test.mjs",
-      "bytes": 1285,
-      "sha256": "2012c07ce019c2c77afe2daf3a000ab207e25f12788ad4b6953973a8271e1249"
+      "bytes": 1271,
+      "sha256": "443ac0e2bcf66b2cb8d39d408fd1ee7627123aa1def0bf70265b715debae5f63"
     },
     {
       "path": "tests/phase12-cli.test.mjs",
@@ -2765,13 +2760,13 @@
     },
     {
       "path": "tests/phase23-engineering-transfer.test.mjs",
-      "bytes": 727,
-      "sha256": "ab0aa4bb4ef7822ee96ba3a05902123069b1c2e02eddb38f1e3299162120287a"
+      "bytes": 752,
+      "sha256": "d82b48cdc997c7dc134f182562f2ddd506fafa8d7b86fa840c13afa88c0aa679"
     },
     {
       "path": "tests/phase24-semantic-review.test.mjs",
-      "bytes": 1868,
-      "sha256": "6bd1da600b7292e56f042ddad1c59f1920438c5e1eedd24ccfedd4b288dd9774"
+      "bytes": 1861,
+      "sha256": "be9051a203f70d2f5508e48ec3c17ab67350c3c58f149127896106832a6509de"
     },
     {
       "path": "tests/phase25-dimensional-evidence.test.mjs",
@@ -2785,23 +2780,23 @@
     },
     {
       "path": "tests/phase27-engineering-evidence-dossier.test.mjs",
-      "bytes": 1653,
-      "sha256": "ed2fc61f00a3d2e66b34b3b2758a675005e6e19bc1ae9b3e84e24b41c9f50345"
+      "bytes": 1638,
+      "sha256": "c1ecfe35b35f1113ea8ef943d464d6a6bf99b15e251f733881a794085382b7ce"
     },
     {
       "path": "tests/phase28-dimensional-review.test.mjs",
-      "bytes": 2051,
-      "sha256": "0b462082e45f0a03b6857544d1849b5e8adcf935f23b2a6fd052710cef5b1106"
+      "bytes": 2043,
+      "sha256": "9ffe1572ee53de27284cce6d3bb56e48e4a50ffe1b24bc826b92b07f84994292"
     },
     {
       "path": "tests/phase29-dimensional-agreement.test.mjs",
-      "bytes": 2223,
-      "sha256": "5d0248c0030582743f088335a126824a513a5830ce1253c2622b166a5be1814f"
+      "bytes": 2215,
+      "sha256": "f3bd46d10228f1b46d0f6352654d8ee2876319f2676c4f2e9bde36d1b94e7d50"
     },
     {
       "path": "tests/phase30-dimensional-adjudication.test.mjs",
       "bytes": 2720,
-      "sha256": "9f857643957ccab125771f3fc47aa044a17a40dae2f2c18f1f448a5a98bd1b71"
+      "sha256": "57212357e14771e7be2378aa7054f9d677036565c48f4cc44b2a2ca76405b83c"
     },
     {
       "path": "tests/phase31-operational-validation.test.mjs",
@@ -2825,8 +2820,8 @@
     },
     {
       "path": "tests/release-handoff.test.mjs",
-      "bytes": 3413,
-      "sha256": "8e878f9a883aa459d9b4af5758e20199bcf5bc58e8b0bf51c816df08d67655ca"
+      "bytes": 3380,
+      "sha256": "23faf2e80115a0ba7bf3940e7b02f745be165489be65bfe56fcd8dd7f343605e"
     },
     {
       "path": "tests/script-entrypoints.test.mjs",

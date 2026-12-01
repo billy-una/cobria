@@ -303,7 +303,6 @@ redistribuyen ni validan una implementación por sí solos:
 
 - https://github.com/billy-una/BSHandball
 - https://github.com/billy-una/CRMHOTEL
-- https://github.com/billy-una/posguapiles
 
 Registrar SHA y licencia de cualquier referencia efectivamente utilizada. El lector
 del manual debe poder practicar con ejemplos neutrales sin acceso a esos repositorios.

@@ -16,7 +16,7 @@ de legado e incidentes sin confundir esas prácticas con conformidad COBRIA Core
 - `PATRONES-OPERATIVOS.md`: catálogo pedagógico y ejemplos neutrales.
 - `engineering-patterns.json`: representación legible por herramientas.
 - `MODELO-DE-ADOPCION.md`: recorrido gradual y criterio de salida.
-- `PROCEDENCIA-POSGUAPILES.md`: observaciones trazables y límites de generalización.
+- `PROCEDENCIA.md`: origen anónimo de los contratos y límites de generalización.
 - `status.json`: estado honesto de la fase.
 - `replication/scripts/validate-phase19.py`: gate automático.
 

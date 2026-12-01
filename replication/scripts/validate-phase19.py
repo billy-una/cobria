@@ -30,16 +30,16 @@ if status.get('contracts') != 8 or len(status.get('externalPending', [])) < 4:
 
 required = [
     'README.md','REQUISITOS-ENGINEERING.md','PATRONES-OPERATIVOS.md',
-    'MODELO-DE-ADOPCION.md','PROCEDENCIA-POSGUAPILES.md',
+    'MODELO-DE-ADOPCION.md','PROCEDENCIA.md',
     'engineering-patterns.json','status.json'
 ]
 for name in required:
     if not (BASE / name).is_file():
         errors.append(f'falta {name}')
 
-provenance = (BASE / 'PROCEDENCIA-POSGUAPILES.md').read_text(encoding='utf-8')
-if 'c61c37577d6c50ec02fc038394f8fffbcd13286c' not in provenance:
-    errors.append('la procedencia no congela el commit completo observado')
+provenance = (BASE / 'PROCEDENCIA.md').read_text(encoding='utf-8')
+if 'sistema de terceros, retirado del estudio' not in provenance:
+    errors.append('la procedencia no declara el origen anónimo retirado (PC-9)')
 if 'no prueba' not in provenance.lower():
     errors.append('la procedencia no declara límite de inferencia')
 

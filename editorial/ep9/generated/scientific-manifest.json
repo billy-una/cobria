@@ -7,9 +7,9 @@
       "id": "articulo",
       "html": "editorial/ep9/generated/articulo.html",
       "sourceSha256": {
-        "articulo-cobria.tex": "47554910a0d0e7ccc2bbb1e0d2f1012b4c1b53e2f8073a1a9d1789a750ca1c1b",
+        "articulo-cobria.tex": "4e91c8bbe038760e60bdb916ee9b7e8f4abedd06befb6501b2a9c084c6089bdd",
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
-        "editorial/ep6/synthesis.tex": "43bff74f644352a4ffdba481f2d841560b3f94095abccd128f99f8a4926e6425",
+        "editorial/ep6/synthesis.tex": "b984f0123ccf3b054384072d97f033fce35846ecc63f4692926d82081b954300",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
         "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
@@ -18,7 +18,7 @@
         "editorial/generated/identity.tex": "036c02ebcb100197cb61481b9d4be4786b3eeb9833811ba89ec329366aba2e7b",
         "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51"
       },
-      "htmlSha256": "36710785561a685334adeb6ffc7b2e99035e1cb3aed0d60968c9b4faf9bd9500",
+      "htmlSha256": "37f6cb681747c8a01eaf6facbe8047ed991af278d9db91686d82a7d811b424c9",
       "diagrams": [
         {
           "id": "articulo-01",
@@ -86,30 +86,30 @@
       "html": "editorial/ep9/generated/maestro.html",
       "sourceSha256": {
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
-        "editorial/ep6/synthesis.tex": "43bff74f644352a4ffdba481f2d841560b3f94095abccd128f99f8a4926e6425",
+        "editorial/ep6/synthesis.tex": "b984f0123ccf3b054384072d97f033fce35846ecc63f4692926d82081b954300",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
         "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
         "editorial/generated/ecosistema-13-14/interpretacion.tex": "8047d1526642d2aa7d8538c4a4a0aeedf3f938efabe3f2434711bcfe1e13e4db",
         "editorial/generated/evidence-r7.tex": "613c433665c62cae20246884279650e10e48f405eed209fe525d6a8f348bc939",
         "editorial/generated/identity.tex": "036c02ebcb100197cb61481b9d4be4786b3eeb9833811ba89ec329366aba2e7b",
-        "main.tex": "99fe1708d939db003746988d3f34e8dc560f08ae7be70b83a0140b3f92ca066f",
+        "main.tex": "b5963275b799160ea336b7e013d599f389a70b534bb05a056b1fe8e50f170f8e",
         "partes/antecedente-evaluacion-embebida.tex": "00209c6205feb9c4519c6f7746defc2ed907d1ce4479754a3270bc84f7179173",
-        "partes/parte-i-fundamentos.tex": "7964804c0bf34b21a6c9a484953c67ea2bca942e74b59f04968e0e40ea4c825d",
+        "partes/parte-i-fundamentos.tex": "6c385dcc2ae314bfbb67b8cd2202e6f81ea7404c3acf7f0a31feb22462a0942d",
         "partes/parte-ii-diseno-formalizacion.tex": "19f5b03bdf98fa7f4722db02c0555801a2684afcadee7d8ddd7e1dbdbe5e5940",
         "partes/parte-iii-rendimiento-optimizacion.tex": "2dbdb35db3d6a233aa8177f73cf74c73042ce955e0b4fe3ebd481a9ee34efa36",
         "partes/parte-iv-analitica-ia.tex": "dac916f67e44de23b883424e04f08f8d3027e55eeed27832a7bdedcdeb3958f1",
         "partes/parte-r8-evidencia-confirmatoria.tex": "2dacd9cd3e52b764d3e673c2292761154a520e262385858bdbb613d695bbeff4",
-        "partes/parte-v-implementacion-casos.tex": "46b30de1daab57a5f5282b0ca3591f88d05925d271cc29895230db1fdddc6f65",
-        "partes/parte-vi-evaluacion-nosql.tex": "eaa06bc77359099e714fbac09b201b6820f316cc401b6c668eb67d6fd5a03f76",
+        "partes/parte-v-implementacion-casos.tex": "b4d0dc7aaa75159c2b88fff2730e6c77ecf18ea98708707264dbbb5fdc5ae7df",
+        "partes/parte-vi-evaluacion-nosql.tex": "8e4a6bed35f4c8b019c93b08ed1d3179d835523dc57f4a1d500acbfc3ee7fdde",
         "partes/parte-vii-sintesis-nosql.tex": "40b467ae0a5dc89f3811cb0eb22bd4ab57c6f2647754a28a94ab19b63cc9b9b9",
         "partes/parte-viii-anexos-reproducibilidad.tex": "22494bdaa23be7f33a832fed6f4508c8f02c114428e5711f028ad2108c8380b2",
-        "partes/parte-viii-manual-replica-nosql.tex": "d7a22fc7bcffafce852fec2df740ac4e449e187f3f179569c71666dc9e810d45",
+        "partes/parte-viii-manual-replica-nosql.tex": "b0e86bc58ba38efe0a0415f7be1cf4ff639a06bc0e2363de53de53678cad693a",
         "portada.tex": "439404da5c1a7e277ce48dee5555efd836219bfeec4676b137fad651eb6a895b",
         "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
         "replication/results/context-figures/contratos-ia.tex": "e0035c10add9bb5b5a6aa63c3ea28f92080895ca9a33ee66bab9595c91df48fd"
       },
-      "htmlSha256": "cc417bb07458c2d32074d160387e980319cb33f71862cf0c4a0adac7796989f2",
+      "htmlSha256": "a4a31377eb88d380f7c070b176a0be39a6ca331a215fa0256d8d6b85a57b21a3",
       "diagrams": [
         {
           "id": "maestro-01",
@@ -758,9 +758,9 @@
       "id": "ciega",
       "html": "editorial/ep9/generated/ciega.html",
       "sourceSha256": {
-        "articulo-cobria.tex": "47554910a0d0e7ccc2bbb1e0d2f1012b4c1b53e2f8073a1a9d1789a750ca1c1b",
+        "articulo-cobria.tex": "4e91c8bbe038760e60bdb916ee9b7e8f4abedd06befb6501b2a9c084c6089bdd",
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
-        "editorial/ep6/synthesis.tex": "43bff74f644352a4ffdba481f2d841560b3f94095abccd128f99f8a4926e6425",
+        "editorial/ep6/synthesis.tex": "b984f0123ccf3b054384072d97f033fce35846ecc63f4692926d82081b954300",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
         "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
@@ -770,7 +770,7 @@
         "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
         "review/blind-article.tex": "1b4692b19f8cbd43f2a527d173ce36f49aff1a883076782bdf28d597deb18509"
       },
-      "htmlSha256": "19a45c7cbb916cd7f1959eb7162e803319e61441ea378026b16d6fb96a8f68a0",
+      "htmlSha256": "9d8acf7d71c83ea37e96a8d12fa1b521767c94a8101fdfafd21ccb12546c7d88",
       "diagrams": [
         {
           "id": "ciega-01",

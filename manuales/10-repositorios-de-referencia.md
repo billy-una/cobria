@@ -7,7 +7,6 @@ Estos repositorios son fuentes empíricas y ejemplos de ingeniería usados para 
 | COBRIA | [billy-una/cobria](https://github.com/billy-una/cobria) | Especificación, investigación, artículo, documento maestro, libro, implementación y resultados. |
 | BSHandball | [billy-una/BSHandball](https://github.com/billy-una/BSHandball) | Datos deportivos fechados, servicios, catálogos, eventos, analítica y evolución arquitectónica. |
 | CRMHotel | [billy-una/CRMHOTEL](https://github.com/billy-una/CRMHOTEL) | Capas, operación hotelera, documentos, servicios, Daters, catálogos y responsabilidades. |
-| POS Guápiles | [billy-una/posguapiles](https://github.com/billy-una/posguapiles) | Inventario, ventas, operación comercial, consistencia y flujos de aplicación. |
 | BIOSVA | [billy-una/BIOSVA](https://github.com/billy-una/BIOSVA) | Nodos `nX/snX/lX`, atributos compactos, Functions, capacidades, auditoría, seguridad y gobierno. |
 
 ## Estado local observado
@@ -17,7 +16,6 @@ Estos repositorios son fuentes empíricas y ejemplos de ingeniería usados para 
 | COBRIA | `main` | `0c2b747` |
 | BSHandball | `codex/inventory-production-cutover-20260907` | `11625980` |
 | CRMHotel | `main` | `d57d388d` |
-| POS Guápiles | `main` | `c61c37577d6c50ec02fc038394f8fffbcd13286c` (20 de septiembre de 2026) |
 | BIOSVA | `main` | `2a68195` |
 
 Estos SHA describen el checkout local auditado, no garantizan por sí solos la última
@@ -29,10 +27,9 @@ remoto privado de publicación de Sites. No se presenta como repositorio públic
 
 ## Registro mínimo de una observación
 
-La revisión estructural actualizada de POS Guápiles del 8 de octubre de 2026 está en
-[`../AUDITORIA-POSGUAPILES-COBRIA-2026-10-08.md`](../AUDITORIA-POSGUAPILES-COBRIA-2026-10-08.md).
-Registra el HEAD completo observado, el cambio local preexistente y las rutas con huellas
-en `editorial/sources/posguapiles-2026-10-08.json`. Los SHA de la tabla anterior son
+Un tercer sistema, de terceros, también se observó y se retiró del estudio por PC-9 el 1 de
+diciembre de 2026; su auditoría y sus huellas ya no forman parte del repositorio. Los SHA de
+la tabla anterior son
 observaciones históricas y no representan automáticamente el estado actual.
 
 ```yaml

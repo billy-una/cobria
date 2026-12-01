@@ -3,8 +3,9 @@
 **Estado:** guía pedagógica de una propuesta independiente.  
 **Fuente de las fichas del libro y la web:** `editorial/engineering-practices.json`.  
 **Ejemplo neutral:** `replication/examples/operacion-documental/`.  
-**Procedencia estructural:** auditoría local de POS Guápiles del 8 de octubre de 2026;
-véase `editorial/sources/posguapiles-2026-10-08.json` y la auditoría correspondiente.
+**Procedencia estructural:** auditoría local de un sistema de terceros del 8 de octubre de 2026,
+retirada del repositorio por PC-9 el 1 de diciembre de 2026; la guía conserva solo prácticas
+generales neutralizadas.
 
 Esta guía aplica las doce prácticas OP01-OP12 a una reserva natural digital. Las prácticas
 son recomendaciones del ecosistema, no requisitos nuevos de conformidad COBRIA Core.

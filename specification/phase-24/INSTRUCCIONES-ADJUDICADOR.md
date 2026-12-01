@@ -1,7 +1,7 @@
 # Instrucciones para la tercera persona adjudicadora
 
-Su tarea se limita a tres desacuerdos sobre ENG-007, “Estrangulamiento verificable de
-legado”. No debe reevaluar los otros 21 acuerdos ni identificar los proyectos ocultos.
+Su tarea se limita a dos desacuerdos sobre ENG-007, “Estrangulamiento verificable de
+legado”. No debe reevaluar los otros 14 acuerdos ni identificar los proyectos ocultos.
 
 ## Criterio ENG-007
 
@@ -17,7 +17,7 @@ contradiga el contrato o permita crecimiento funcional del legado.
 ## Procedimiento
 
 1. Lea `RUBRICA.md`.
-2. Revise los tres archivos `ADJUDICACION-M-*.json`.
+2. Revise los dos archivos `ADJUDICACION-M-*.json`.
 3. Considere la evidencia original y las dos justificaciones anteriores, identificadas
    únicamente como Revisión A y Revisión B.
 4. Complete una sola copia de `respuesta-adjudicacion.json` conforme al esquema.
@@ -30,7 +30,7 @@ contradiga el contrato o permita crecimiento funcional del legado.
 - No debe haber escrito COBRIA, los manifiestos ni las respuestas anteriores.
 - No debe coordinar su decisión con los dos revisores ni con el autor.
 - Debe declarar relaciones o conflictos conocidos.
-- No debe buscar la identidad de M-01, M-02 o M-03.
+- No debe buscar la identidad de M-02 o M-03.
 - No debe usar IA para generar la decisión o su justificación.
 - No debe alterar los archivos recibidos ni incluir datos personales en la entrega.
 

@@ -27,15 +27,15 @@ test('CI prepara las referencias fuera del checkout y no persiste sus credencial
   const candidate = workflow.split('  publication-candidate:')[1].split('  package-integrity:')[0];
   assert.ok(candidate.includes('working-directory: cobria'));
   assert.ok(candidate.includes('path: cobria'));
-  assert.equal((candidate.match(/persist-credentials: false/g) ?? []).length, 4);
-  const names = {posguapiles: 'POSGUAPILES-1', crmhotel: 'CRMHOTEL_NUEVO', bshandball: 'BSHandball'};
+  assert.equal((candidate.match(/persist-credentials: false/g) ?? []).length, 3);
+  const names = {crmhotel: 'CRMHOTEL_NUEVO', bshandball: 'BSHandball'};
   for (const [project, directory] of Object.entries(names)) {
     const manifest = JSON.parse(read(`specification/phase-23/adoption-manifest.${project}.json`));
     const repository = manifest.project.repository.replace('https://github.com/', '').replace(/\.git$/, '');
     assert.ok(candidate.includes(`repository: ${repository}`));
     assert.ok(candidate.includes(`path: references/${directory}`));
   }
-  assert.equal((candidate.match(/fetch-depth: 0/g) ?? []).length, 4);
+  assert.equal((candidate.match(/fetch-depth: 0/g) ?? []).length, 3);
   assert.ok(candidate.includes('--reference-root "$GITHUB_WORKSPACE/references"'));
   assert.ok(candidate.includes('cobria/output/release/ecosistema-1.0.0-rc2/**'));
   assert.ok(!candidate.includes('continue-on-error'));
@@ -45,7 +45,7 @@ test('CI prepara las referencias fuera del checkout y no persiste sus credencial
 test('el control de credenciales falla antes de descargar referencias', () => {
   const workflow = read('.github/workflows/ci.yml');
   const check = workflow.indexOf('if [ -z "$REFERENCE_TOKEN" ]');
-  const firstReference = workflow.indexOf('repository: billy-una/posguapiles');
+  const firstReference = workflow.indexOf('repository: billy-una/CRMHOTEL');
   assert.ok(check > 0 && check < firstReference);
   assert.ok(workflow.slice(check, firstReference).includes('exit 1'));
 });
