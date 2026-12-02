@@ -1,6 +1,6 @@
 # Política de mantenimiento de COBRIA
 
-**Estado:** vigente para la candidata pública 1.0.0-rc5
+**Estado:** vigente para la candidata pública 1.0.0-rc6
 **Naturaleza:** propuesta independiente; no constituye estándar ni certificación.
 
 ## Versiones mantenidas
@@ -8,7 +8,8 @@
 | Línea | Estado | Alcance |
 |---|---|---|
 | Core 1.0 | congelada | correcciones editoriales que no cambien requisitos |
-| Ecosistema 1.0.0-rc5 | candidata pública | correcciones, reproducción y revisión externa |
+| Ecosistema 1.0.0-rc6 | candidata pública | correcciones, reproducción y revisión externa |
+| Ecosistema 1.0.0-rc5 | candidata anterior | sustituida por rc6, que añade las fichas didácticas antes/después de los 30 patrones |
 | Ecosistema 1.0.0-rc4 | candidata anterior | sustituida por rc5, que retira del estudio un sistema de terceros (PC-9) |
 | Ecosistema 1.0.0-rc3 | candidata anterior | sustituida por rc4: su etiqueta conserva una dependencia vulnerable del sitio |
 | Ecosistema 1.0.0-rc2 | candidata anterior | sustituida por rc3; se conserva su etiqueta y la versión 21 publicada |

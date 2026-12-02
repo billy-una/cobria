@@ -7,6 +7,26 @@ semántico y distingue candidatas de versiones estables.
 
 Nada todavía.
 
+## 1.0.0-rc6 — 2026-12-02
+
+### Añadido
+
+- Fichas didácticas de los 30 patrones (`editorial/pattern-teaching/`): código «antes» y
+  «después» sin ayudantes ocultos, pruebas propias por patrón (122), pasos, pros y contras,
+  qué medir, diferencia con cada patrón relacionado, límites y diagrama de estructura generado.
+  `make verificar-fichas-didacticas` forma parte de `make verificar`.
+
+### Cambiado
+
+- La página web de cada patrón sigue un orden fijo y ya no repite costo y métricas; cada
+  ficha muestra el comando para probar solo ese patrón.
+- El libro añade una página «Antes y después» por patrón: pasa de 471 a 501 páginas.
+- Sin cambios en cifras experimentales ni en la especificación normativa.
+
+### Estado
+
+- candidata preparada localmente, no estable y no certificada; sustituye a rc5.
+
 ## 1.0.0-rc5 — 2026-12-01
 
 ### Cambiado

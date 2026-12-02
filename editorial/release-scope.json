@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "baselineDate": "2026-12-01",
+  "baselineDate": "2026-12-02",
   "targetRelease": "ecosistema-1.0.0",
   "status": "candidata-publica-estable-bloqueada",
-  "candidateTag": "ecosistema-1.0.0-rc5",
+  "candidateTag": "ecosistema-1.0.0-rc6",
   "stableTag": "ecosistema-1.0.0",
   "stableBlockedBy": [
     "review-human",
@@ -13,7 +13,7 @@
     "authorized-publication"
   ],
   "protectedCore": "specification/COBRIA-CORE-1.0.md",
-  "inventoryOutput": "output/review/ecosistema-1.0.0-rc5/release-baseline.json",
+  "inventoryOutput": "output/review/ecosistema-1.0.0-rc6/release-baseline.json",
   "publicProducts": [
     "specification",
     "article",
