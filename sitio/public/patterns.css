@@ -6,3 +6,4 @@
 @font-face{font-family:'COBRIA Mono';src:url('/fonts/RobotoMono-400.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'COBRIA Mono';src:url('/fonts/RobotoMono-700.ttf') format('truetype');font-weight:700;font-display:swap}
 pre,code{font-family:'COBRIA Mono',monospace;font-variant-ligatures:none}
+.page .result{background:#fbefe9;border-left:5px solid var(--coral);padding:10px 14px;border-radius:6px}.page figure.diagram{margin:22px 0}.page figure.diagram img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}.page figure.diagram figcaption{font-size:14px;margin-top:6px}.page table{width:100%;border-collapse:collapse}.page th,.page td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}.page th{background:var(--cream)}.page section.analogy{background:#eef5f0;border-left:5px solid var(--leaf);padding:24px}.page .code pre{white-space:pre;font-size:14px}

@@ -9,6 +9,30 @@ const examples = JSON.parse(await readFile(path.join(root, "libro-cobria/practic
 const taxonomy = JSON.parse(await readFile(path.join(root, "specification/pattern-taxonomy.json"), "utf8"));
 const byId = new Map(examples.map((item) => [item.id, item]));
 
+// Ficha didáctica (editorial/pattern-teaching): antes/después, pasos, pros y contras, diagrama.
+async function didactica(slug) {
+  const dir = path.join(root, "editorial/pattern-teaching", slug);
+  const ficha = JSON.parse(await readFile(path.join(dir, "ficha.json"), "utf8"));
+  return {
+    paraQueSirve: ficha.paraQueSirve,
+    problema: ficha.problema,
+    codigoAntes: (await readFile(path.join(dir, "antes.mjs"), "utf8")).trimEnd(),
+    resultadoAntes: ficha.resultadoAntes,
+    solucion: ficha.solucion,
+    codigoDespues: (await readFile(path.join(dir, "despues.mjs"), "utf8")).trimEnd(),
+    diagrama: `/patrones/diagramas/${slug}.svg`,
+    diagramaDescripcion: ficha.diagrama.descripcion,
+    pasos: ficha.pasos,
+    pros: ficha.pros,
+    contras: ficha.contras,
+    medir: ficha.medir,
+    comandoPrueba: `node --test editorial/pattern-teaching/${slug}/prueba.test.mjs`,
+    relacionados: ficha.relacionados,
+    limites: ficha.limites
+  };
+}
+const didacticas = new Map(await Promise.all(source.items.map(async (item) => [item.slug, await didactica(item.slug)])));
+
 const sourcesByFamily = {
   "Modelado documental": ["Evans (2003)", "Fowler (2002)", "Kleppmann (2017)"],
   "Seguridad por ámbito": ["OWASP: principios de autorización", "Kleppmann (2017)"],
@@ -52,7 +76,7 @@ const items = source.items.map((item) => {
     ejemplo: {
       escena: example?.escena ?? item.analogia,
       problema: example?.problema ?? item.problema,
-      problemaIngenuo: example?.problemaIngenuo ?? item.problema,
+      problemaIngenuo: didacticas.get(item.slug).problema,
       solucion: example?.solucion ?? item.solucion,
       contrato: example?.contrato ?? item.contrato,
       resultado: example?.resultado ?? item.solucion,
@@ -71,6 +95,7 @@ const items = source.items.map((item) => {
     migracionRetiro: `Introducir detrás de un contrato, comparar el comportamiento y retirar cuando deje de justificar su costo. ${item.aplicacion}`,
     relaciones: relations,
     ejercicio: { consigna: item.ejercicio, resultadoEsperado: "Decisión justificada, caso negativo y evidencia observable." },
+    didactica: didacticas.get(item.slug),
     procedencia: { clasificacion: item.evidencia, fuentes: sourcesByFamily[item.familia] ?? ["composición COBRIA"], sourceSlug: item.slug }
   };
 });

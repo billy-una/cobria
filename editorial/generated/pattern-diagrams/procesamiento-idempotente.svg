@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" role="img" aria-labelledby="t-procesamiento-idempotente d-procesamiento-idempotente" font-family="Inter, system-ui, sans-serif">
+  <title id="t-procesamiento-idempotente">Estructura del patrón Procesamiento idempotente</title>
+  <desc id="d-procesamiento-idempotente">El sensor envía y reenvía eventos con id; recibir consulta el registro de procesados: si es nuevo lo aplica, si es idéntico no hace nada y si el contenido cambió lo rechaza.</desc>
+  <defs><marker id="f-procesamiento-idempotente" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d3a"/></marker></defs>
+  <rect width="720" height="284" fill="#fbfaf4"/>
+  <rect x="20" y="24" width="150" height="62" rx="10" fill="#ffffff" stroke="#1f4d3a"/>
+  <text x="95" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">Sensor</text>
+  <text x="95" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">envía y reenvía</text>
+  <text x="95" y="79" text-anchor="middle" font-size="11" fill="#1b2a22">sensor-17:8842</text>
+  <rect x="285" y="24" width="150" height="62" rx="10" fill="#eef4ef" stroke="#1f4d3a" stroke-width="2"/>
+  <text x="360" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">recibir()</text>
+  <text x="360" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">consulta el registro de</text>
+  <text x="360" y="79" text-anchor="middle" font-size="11" fill="#1b2a22">ids</text>
+  <rect x="550" y="24" width="150" height="62" rx="10" fill="#1f4d3a" stroke="#1f4d3a"/>
+  <text x="625" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Lecturas</text>
+  <text x="625" y="65" text-anchor="middle" font-size="11" fill="#e7efe9">una por evento</text>
+  <rect x="550" y="124" width="150" height="62" rx="10" fill="#ffffff" stroke="#8a9b90" stroke-dasharray="5 4"/>
+  <text x="625" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">Repetido</text>
+  <text x="625" y="165" text-anchor="middle" font-size="11" fill="#1b2a22">no se aplica otra vez</text>
+  <rect x="285" y="124" width="150" height="62" rx="10" fill="#fbefe9" stroke="#a1462c"/>
+  <text x="360" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#7a2f1b">Conflicto</text>
+  <text x="360" y="165" text-anchor="middle" font-size="9.7" fill="#7a2f1b">IDEMPOTENCY_CONFLICT</text>
+  <path d="M170 55 C226.5 55 226.5 55 283 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-procesamiento-idempotente)"/>
+  <circle cx="226.5" cy="43" r="10" fill="#f6e3d6"/><text x="226.5" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">1</text>
+  <path d="M435 55 C491.5 55 491.5 55 548 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-procesamiento-idempotente)"/>
+  <circle cx="491.5" cy="43" r="10" fill="#f6e3d6"/><text x="491.5" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">2</text>
+  <path d="M435 55 C491.5 55 491.5 155 548 155" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-procesamiento-idempotente)"/>
+  <circle cx="491.5" cy="93" r="10" fill="#f6e3d6"/><text x="491.5" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">3</text>
+  <path d="M360 86 C360 86 360 122 360 122" fill="none" stroke="#a1462c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f-procesamiento-idempotente)"/>
+  <circle cx="376" cy="104" r="10" fill="#f6e3d6"/><text x="376" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">4</text>
+  <text x="20" y="216" font-size="12" fill="#4a5a50">1 Cada mensaje trae su identidad.</text>
+  <text x="20" y="233" font-size="12" fill="#4a5a50">2 Un id nuevo se aplica y se recuerda.</text>
+  <text x="20" y="250" font-size="12" fill="#4a5a50">3 Un reenvío idéntico se reconoce y no hace nada.</text>
+  <text x="20" y="267" font-size="12" fill="#4a5a50">4 El mismo id con otro contenido se rechaza.</text>
+</svg>

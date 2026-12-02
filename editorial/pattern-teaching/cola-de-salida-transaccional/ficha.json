@@ -1,0 +1,48 @@
+{
+  "slug": "cola-de-salida-transaccional",
+  "paraQueSirve": "Guardar un cambio y su aviso a otros sistemas sin que uno exista sin el otro.",
+  "problema": "Un sensor detecta movimiento de tierra. El sistema guarda la medición y luego llama al servicio de alertas. Si ese servicio está caído, la medición queda guardada pero la alerta de deslizamiento nunca sale, y no queda nada que la reintente.",
+  "resultadoAntes": "Hay una medición guardada y ninguna alerta, ni pendiente ni enviada.",
+  "solucion": "En la misma transacción se guarda la medición y un mensaje pendiente en una tabla de salida. Un publicador aparte recorre los pendientes, los envía y los marca como entregados; si el envío falla, el mensaje sigue pendiente para la próxima pasada.",
+  "pasos": [
+    "Crea una tabla de salida con id del evento, documento y estado.",
+    "Escribe el cambio y el mensaje pendiente en la misma transacción.",
+    "Crea un publicador que lea los pendientes y los envíe.",
+    "Marca cada mensaje como entregado solo cuando el envío funcionó.",
+    "Haz que los consumidores sean idempotentes, porque puede haber reenvíos.",
+    "Vigila cuántos pendientes hay y desde cuándo."
+  ],
+  "pros": [
+    "Ningún cambio aceptado se queda sin aviso.",
+    "Los fallos del servicio externo no bloquean el guardado.",
+    "Los reintentos son automáticos."
+  ],
+  "contras": [
+    "El aviso llega con algo de retraso.",
+    "Puede llegar más de una vez: los consumidores deben tolerarlo.",
+    "Es una tabla y un proceso más que operar."
+  ],
+  "medir": "Mensajes pendientes, edad del más antiguo, reintentos y entregas duplicadas.",
+  "relacionados": [
+    { "nombre": "Reparación verificable", "diferencia": "Arregla una copia que ya se desvió; la cola de salida evita que el aviso se pierda desde el principio." },
+    { "nombre": "Frontera lectura—escritura", "diferencia": "Separa quién lee de quién escribe; la cola de salida conecta la escritura con quienes deben enterarse." },
+    { "nombre": "Ventana de frescura declarada", "diferencia": "Dice cuánto retraso se tolera; la cola de salida es una fuente de ese retraso y debe medirse." }
+  ],
+  "limites": "Las dos escrituras ocurren en memoria y la transacción solo se declara; no muestra un almacén transaccional real ni la limpieza de mensajes entregados.",
+  "diagrama": {
+    "descripcion": "Registrar guarda la medición y el mensaje pendiente en una sola transacción; el publicador lee los pendientes, los envía al servicio de alertas y reintenta los que fallan.",
+    "nodos": [
+      { "id": "sensor", "titulo": "Sensor 8", "detalle": "detecta movimiento", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "registrar", "titulo": "registrar()", "detalle": "una transacción", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "datos", "titulo": "Medición + salida", "detalle": "se guardan juntas", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "publicador", "titulo": "publicarPendientes()", "detalle": "envía y reintenta", "rol": "control", "col": 2, "fila": 1 },
+      { "id": "alertas", "titulo": "Servicio de alertas", "detalle": "recibe alerta-8", "rol": "derivado", "col": 1, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "sensor", "a": "registrar", "n": 1, "paso": "La medición llega con el evento de alerta que provoca." },
+      { "de": "registrar", "a": "datos", "n": 2, "paso": "Medición y mensaje pendiente se guardan en la misma transacción." },
+      { "de": "datos", "a": "publicador", "n": 3, "paso": "El publicador lee los pendientes." },
+      { "de": "publicador", "a": "alertas", "n": 4, "paso": "Envía; si falla, el mensaje sigue pendiente para la próxima pasada." }
+    ]
+  }
+}

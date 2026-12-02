@@ -1,0 +1,48 @@
+{
+  "slug": "caracteristica-versionada",
+  "paraQueSirve": "Que una variable calculada (como un índice de riesgo) tenga una fórmula con nombre y versión.",
+  "problema": "El índice de sequedad para riesgo de incendio se calcula con una fórmula escrita en el código. Alguien la ajusta para que la lluvia pese el doble. Con el mismo clima, el índice pasa de 65 a 61 y nadie sabe si bajó el riesgo o cambió la fórmula.",
+  "resultadoAntes": "Histórico 65, hoy 61, con los mismos datos: la serie mezcla dos fórmulas sin decirlo.",
+  "solucion": "Cada fórmula se registra con una versión (is-1, is-2). Calcular exige indicar la versión y devuelve el valor junto con ella; las versiones desconocidas se rechazan y solo se comparan valores de la misma versión.",
+  "pasos": [
+    "Lista las variables calculadas que usan modelos o tableros.",
+    "Da a cada fórmula un nombre y una versión.",
+    "No edites una fórmula publicada: crea una versión nueva.",
+    "Guarda la versión junto a cada valor calculado.",
+    "Rechaza versiones desconocidas y entradas faltantes.",
+    "Compara solo valores de la misma versión, o recalcula el histórico."
+  ],
+  "pros": [
+    "Las series no mezclan fórmulas.",
+    "Un cambio de fórmula se ve y se puede revisar.",
+    "Entrenamiento y uso en línea calculan igual."
+  ],
+  "contras": [
+    "Conviven varias versiones mientras se migra.",
+    "Puede hacer falta recalcular el histórico.",
+    "Hay que registrar y documentar cada versión."
+  ],
+  "medir": "Valores sin versión, versiones activas a la vez y diferencias entre cálculo en línea y fuera de línea.",
+  "relacionados": [
+    { "nombre": "Recuperación limitada por ámbito", "diferencia": "Limita qué documentos usa un asistente; la característica versionada fija cómo se calcula un número que ese asistente podría citar." },
+    { "nombre": "Identidad documental estable", "diferencia": "La variable se calcula por entidad; sin identidad estable, la misma parcela tendría dos series." },
+    { "nombre": "Abstención con evidencia", "diferencia": "Si falta una entrada de la fórmula, lo correcto es no responder, como en la abstención." }
+  ],
+  "limites": "Las fórmulas viven en el propio módulo; no cubre ventanas de tiempo, frescura ni la comprobación entre cálculo en línea y fuera de línea.",
+  "diagrama": {
+    "descripcion": "Las lecturas de humedad y lluvia entran a calcular junto con la versión de fórmula; el registro de fórmulas resuelve is-1 o is-2 y el valor sale acompañado de su versión.",
+    "nodos": [
+      { "id": "lecturas", "titulo": "Lecturas", "detalle": "humedad 31, lluvia 4", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "calcular", "titulo": "calcular()", "detalle": "exige versión de fórmula", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "registro", "titulo": "Fórmulas", "detalle": "is-1, is-2 (no se editan)", "rol": "autoridad", "col": 1, "fila": 1 },
+      { "id": "valor", "titulo": "Valor + versión", "detalle": "61 con is-2", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "FEATURE_VERSION_UNKNOWN", "rol": "rechazo", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "lecturas", "a": "calcular", "n": 1, "paso": "Se pide el índice indicando qué versión de la fórmula usar." },
+      { "de": "registro", "a": "calcular", "n": 2, "paso": "La fórmula sale de un registro con versiones que no se editan." },
+      { "de": "calcular", "a": "valor", "n": 3, "paso": "El valor siempre viaja con su versión." },
+      { "de": "calcular", "a": "rechazo", "rechazo": true, "n": 4, "paso": "Una versión desconocida se rechaza." }
+    ]
+  }
+}

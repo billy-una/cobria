@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d" font-family="Inter, system-ui, sans-serif">
+  <title id="t">Estructura del patrón Objeto canónico</title>
+  <desc id="d">Las pantallas envían cambios a un único guardar, que valida y escribe el registro canónico; los resúmenes y mapas solo leen de él.</desc>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d3a"/></marker>
+  </defs>
+  <rect width="720" height="300" fill="#fbfaf4"/>
+  <g font-size="14" fill="#1b2a22">
+    <rect x="20" y="40" width="150" height="56" rx="10" fill="#fff" stroke="#1f4d3a"/>
+    <text x="95" y="65" text-anchor="middle" font-weight="600">Pantalla de campo</text>
+    <text x="95" y="84" text-anchor="middle" font-size="12">propone un cambio</text>
+    <rect x="20" y="130" width="150" height="56" rx="10" fill="#fff" stroke="#1f4d3a"/>
+    <text x="95" y="155" text-anchor="middle" font-weight="600">Pantalla de resumen</text>
+    <text x="95" y="174" text-anchor="middle" font-size="12">propone un cambio</text>
+
+    <rect x="240" y="80" width="170" height="70" rx="10" fill="#eef4ef" stroke="#1f4d3a" stroke-width="2"/>
+    <text x="325" y="108" text-anchor="middle" font-weight="700">guardar()</text>
+    <text x="325" y="128" text-anchor="middle" font-size="12">valida identidad, cantidad</text>
+    <text x="325" y="143" text-anchor="middle" font-size="12">y revisión esperada</text>
+
+    <rect x="480" y="80" width="200" height="70" rx="10" fill="#1f4d3a"/>
+    <text x="580" y="108" text-anchor="middle" font-weight="700" fill="#fff">Registro canónico</text>
+    <text x="580" y="128" text-anchor="middle" font-size="12" fill="#e7efe9">ámbito/id → cantidad,</text>
+    <text x="580" y="143" text-anchor="middle" font-size="12" fill="#e7efe9">revisión</text>
+
+    <rect x="480" y="210" width="200" height="56" rx="10" fill="#fff" stroke="#8a9b90" stroke-dasharray="5 4"/>
+    <text x="580" y="235" text-anchor="middle" font-weight="600">Resúmenes y mapas</text>
+    <text x="580" y="254" text-anchor="middle" font-size="12">solo leen; se pueden rehacer</text>
+  </g>
+  <g stroke="#1f4d3a" stroke-width="2" fill="none" marker-end="url(#f)">
+    <path d="M170 68 C205 68 205 105 238 108"/>
+    <path d="M170 158 C205 158 205 128 238 125"/>
+    <path d="M410 115 L478 115"/>
+    <path d="M580 150 L580 208"/>
+  </g>
+  <g font-size="12" fill="#a1462c" font-weight="700">
+    <circle cx="205" cy="88" r="11" fill="#f6e3d6"/><text x="205" y="92" text-anchor="middle">1</text>
+    <circle cx="444" cy="100" r="11" fill="#f6e3d6"/><text x="444" y="104" text-anchor="middle">2</text>
+    <circle cx="600" cy="180" r="11" fill="#f6e3d6"/><text x="600" y="184" text-anchor="middle">3</text>
+  </g>
+  <text x="20" y="290" font-size="12" fill="#4a5a50">1 Cada pantalla pide un cambio · 2 solo guardar() escribe, y sube la revisión · 3 lo demás se deriva y no se corrige a mano</text>
+</svg>

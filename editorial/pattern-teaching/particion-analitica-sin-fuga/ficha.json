@@ -1,0 +1,48 @@
+{
+  "slug": "particion-analitica-sin-fuga",
+  "paraQueSirve": "Separar los datos de entrenamiento y de evaluación sin que la evaluación «vea» lo que ya se aprendió.",
+  "problema": "Para predecir la floración se reparten las filas al azar. El mismo árbol tiene filas en entrenamiento y en evaluación, así que el modelo parece acertar mucho: en realidad reconoce árboles que ya vio.",
+  "resultadoAntes": "arbol-a aparece en los dos lados; la precisión medida es engañosa.",
+  "solucion": "Se reparten entidades, no filas: todas las filas de un árbol van al mismo lado. Antes de calcular métricas, una auditoría comprueba que ninguna entidad de evaluación aparezca en entrenamiento.",
+  "pasos": [
+    "Decide qué es una entidad en tu problema (árbol, parcela, cámara).",
+    "Elige qué entidades van a evaluación, con una regla fija y registrada.",
+    "Reparte todas las filas según su entidad.",
+    "Si el tiempo importa, deja la evaluación después del entrenamiento.",
+    "Audita la intersección antes de calcular métricas.",
+    "Guarda la regla de partición con el estudio."
+  ],
+  "pros": [
+    "Las métricas reflejan lo que pasará con entidades nuevas.",
+    "La fuga se detecta antes de publicar resultados.",
+    "La partición se puede repetir."
+  ],
+  "contras": [
+    "Con pocas entidades, la evaluación queda pequeña.",
+    "Las métricas suelen bajar: son más honestas, no peores.",
+    "Exige identidades estables por entidad."
+  ],
+  "medir": "Entidades compartidas (deben ser cero), tamaño de cada lado y diferencia de métricas frente a la partición por filas.",
+  "relacionados": [
+    { "nombre": "Abstención con evidencia", "diferencia": "Decide cuándo un modelo no debe responder; la partición asegura que su confianza se midió honestamente." },
+    { "nombre": "Repositorio con ámbito", "diferencia": "Separa datos por reserva para el acceso; la partición los separa por entidad para la evaluación." },
+    { "nombre": "Procesamiento idempotente", "diferencia": "Evita filas duplicadas por reenvíos, que también pueden colar la misma entidad a ambos lados." }
+  ],
+  "limites": "Solo separa por entidad; no muestra la separación por tiempo ni por ámbito, ni el cálculo de métricas.",
+  "diagrama": {
+    "descripcion": "Las filas se agrupan por entidad; cada árbol se asigna entero a entrenamiento o evaluación, y la auditoría rechaza cualquier entidad que aparezca en ambos lados.",
+    "nodos": [
+      { "id": "filas", "titulo": "Filas", "detalle": "mediciones por árbol y mes", "rol": "autoridad", "col": 0, "fila": 0 },
+      { "id": "partir", "titulo": "partirPorEntidad()", "detalle": "reparte árboles, no filas", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "ent", "titulo": "Entrenamiento", "detalle": "arbol-a", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "eval", "titulo": "Evaluación", "detalle": "arbol-b", "rol": "derivado", "col": 2, "fila": 1 },
+      { "id": "fuga", "titulo": "Auditoría", "detalle": "ANALYTICS_ENTITY_LEAKAGE", "rol": "rechazo", "col": 1, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "filas", "a": "partir", "n": 1, "paso": "Las filas se agrupan por entidad." },
+      { "de": "partir", "a": "ent", "n": 2, "paso": "Cada árbol va entero a un solo lado." },
+      { "de": "partir", "a": "eval" },
+      { "de": "partir", "a": "fuga", "rechazo": true, "n": 3, "paso": "Antes de medir, la auditoría rechaza cualquier árbol repetido." }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 267" role="img" aria-labelledby="t-revision-obsoleta-rechazada d-revision-obsoleta-rechazada" font-family="Inter, system-ui, sans-serif">
+  <title id="t-revision-obsoleta-rechazada">Estructura del patrón Revisión obsoleta rechazada</title>
+  <desc id="d-revision-obsoleta-rechazada">Dos brigadas envían cambios con la revisión que vieron; editar compara con la revisión actual, aplica el de la revisión correcta y rechaza el obsoleto, que recarga y reintenta.</desc>
+  <defs><marker id="f-revision-obsoleta-rechazada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d3a"/></marker></defs>
+  <rect width="720" height="267" fill="#fbfaf4"/>
+  <rect x="20" y="24" width="150" height="62" rx="10" fill="#ffffff" stroke="#1f4d3a"/>
+  <text x="95" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">Brigada A</text>
+  <text x="95" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">cierra; vio la revisión</text>
+  <text x="95" y="79" text-anchor="middle" font-size="11" fill="#1b2a22">12</text>
+  <rect x="20" y="124" width="150" height="62" rx="10" fill="#ffffff" stroke="#1f4d3a"/>
+  <text x="95" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">Brigada B</text>
+  <text x="95" y="165" text-anchor="middle" font-size="11" fill="#1b2a22">dificultad; vio la</text>
+  <text x="95" y="179" text-anchor="middle" font-size="11" fill="#1b2a22">revisión 12</text>
+  <rect x="285" y="24" width="150" height="62" rx="10" fill="#eef4ef" stroke="#1f4d3a" stroke-width="2"/>
+  <text x="360" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">editar()</text>
+  <text x="360" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">¿revisión vista =</text>
+  <text x="360" y="79" text-anchor="middle" font-size="11" fill="#1b2a22">actual?</text>
+  <rect x="550" y="24" width="150" height="62" rx="10" fill="#1f4d3a" stroke="#1f4d3a"/>
+  <text x="625" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Sendero rev. 13</text>
+  <text x="625" y="65" text-anchor="middle" font-size="11" fill="#e7efe9">cerrado</text>
+  <rect x="285" y="124" width="150" height="62" rx="10" fill="#fbefe9" stroke="#a1462c"/>
+  <text x="360" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#7a2f1b">Rechazo</text>
+  <text x="360" y="165" text-anchor="middle" font-size="9.1" fill="#7a2f1b">STALE_REVISION: recargar</text>
+  <path d="M170 55 C226.5 55 226.5 55 283 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-revision-obsoleta-rechazada)"/>
+  <circle cx="226.5" cy="43" r="10" fill="#f6e3d6"/><text x="226.5" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">1</text>
+  <path d="M435 55 C491.5 55 491.5 55 548 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-revision-obsoleta-rechazada)"/>
+  <circle cx="491.5" cy="43" r="10" fill="#f6e3d6"/><text x="491.5" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">2</text>
+  <path d="M170 155 C226.5 155 226.5 155 283 155" fill="none" stroke="#a1462c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f-revision-obsoleta-rechazada)"/>
+  <circle cx="226.5" cy="143" r="10" fill="#f6e3d6"/><text x="226.5" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">3</text>
+  <text x="20" y="216" font-size="12" fill="#4a5a50">1 A llega primero con la revisión 12, que es la actual.</text>
+  <text x="20" y="233" font-size="12" fill="#4a5a50">2 Se aplica y la revisión pasa a 13.</text>
+  <text x="20" y="250" font-size="12" fill="#4a5a50">3 B también vio la 12, pero ya es vieja: se rechaza y debe recargar.</text>
+</svg>

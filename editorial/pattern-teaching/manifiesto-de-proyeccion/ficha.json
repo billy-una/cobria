@@ -1,0 +1,48 @@
+{
+  "slug": "manifiesto-de-proyeccion",
+  "paraQueSirve": "Que cada copia derivada diga con qué datos exactos, qué versión y quién la produjo.",
+  "problema": "Se publica el mapa de corredores biológicos con solo un número de versión. Meses después alguien pregunta qué capa de bosque se usó, y nadie puede decir qué archivo exacto fue ni si ha cambiado desde entonces.",
+  "resultadoAntes": "{ version: 'corredores-12' }: no hay fuentes, ni huellas, ni responsable.",
+  "solucion": "Junto al mapa se guarda un manifiesto que no cambia: versión, fuentes, la huella SHA-256 de cada fuente y el responsable. Sin esos datos, el manifiesto no se crea y el mapa no se publica.",
+  "pasos": [
+    "Lista las fuentes que usa la construcción del derivado.",
+    "Calcula la huella SHA-256 de cada fuente en el momento de usarla.",
+    "Anota la versión de la transformación y los parámetros.",
+    "Anota quién es responsable del derivado.",
+    "Rechaza la publicación si falta cualquiera de esos datos.",
+    "Guarda el manifiesto junto al derivado y no lo edites después."
+  ],
+  "pros": [
+    "Se puede responder de dónde salió cada número.",
+    "Las huellas permiten comprobar que la fuente no cambió.",
+    "Facilita repetir o auditar la construcción."
+  ],
+  "contras": [
+    "Hay que calcular y guardar huellas en cada construcción.",
+    "Un manifiesto incompleto bloquea la publicación.",
+    "Los manifiestos se acumulan y hay que conservarlos."
+  ],
+  "medir": "Derivados sin manifiesto, fuentes sin huella y huellas que no coinciden al comprobar.",
+  "relacionados": [
+    { "nombre": "Partición analítica sin fuga", "diferencia": "El manifiesto registra qué datos se usaron; la partición asegura que entrenamiento y evaluación no compartan entidades." },
+    { "nombre": "Dato fechado", "diferencia": "Fecha cada observación; el manifiesto fecha y firma el conjunto completo con el que se construyó un derivado." },
+    { "nombre": "Publicación por versión", "diferencia": "Decide cuándo una versión se ve; el manifiesto explica de qué está hecha esa versión." }
+  ],
+  "limites": "Solo comprueba que la huella tenga la forma de un SHA-256; no la calcula ni la compara con el archivo real, y no guarda parámetros ni semilla.",
+  "diagrama": {
+    "descripcion": "Las fuentes con su huella y el responsable entran a crearManifiesto, que rechaza datos incompletos; el manifiesto queda guardado junto al mapa publicado.",
+    "nodos": [
+      { "id": "fuentes", "titulo": "Fuentes", "detalle": "bosque-v7 + huella SHA-256", "rol": "autoridad", "col": 0, "fila": 0 },
+      { "id": "responsable", "titulo": "Responsable", "detalle": "equipo-cartografia", "rol": "entrada", "col": 0, "fila": 1 },
+      { "id": "crear", "titulo": "crearManifiesto()", "detalle": "exige versión, huellas y responsable", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "PROVENANCE_INCOMPLETE", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "mapa", "titulo": "Mapa + manifiesto", "detalle": "se publican juntos", "rol": "derivado", "col": 2, "fila": 0 }
+    ],
+    "flechas": [
+      { "de": "fuentes", "a": "crear", "n": 1, "paso": "Cada fuente llega con su huella." },
+      { "de": "responsable", "a": "crear" },
+      { "de": "crear", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Si falta una huella o el responsable, no hay manifiesto ni publicación." },
+      { "de": "crear", "a": "mapa", "n": 3, "paso": "El manifiesto se guarda con el mapa y no se edita después." }
+    ]
+  }
+}

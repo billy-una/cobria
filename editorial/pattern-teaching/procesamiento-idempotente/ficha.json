@@ -1,0 +1,48 @@
+{
+  "slug": "procesamiento-idempotente",
+  "paraQueSirve": "Que recibir el mismo mensaje dos veces tenga el mismo efecto que recibirlo una vez.",
+  "problema": "El sensor de humedad no recibe confirmación y reenvía la misma lectura. El sistema la guarda otra vez y el promedio del día queda inflado.",
+  "resultadoAntes": "Dos lecturas guardadas para un único evento sensor-17:8842.",
+  "solucion": "Cada evento trae una identidad estable. El consumidor recuerda qué identidades ya aplicó: un reenvío idéntico se reconoce y no hace nada, y el mismo id con otro contenido se rechaza como conflicto.",
+  "pasos": [
+    "Asegura que cada mensaje tenga una identidad estable desde su origen.",
+    "Guarda las identidades ya procesadas junto con su contenido.",
+    "Ante un id conocido con el mismo contenido, responde «repetido» sin aplicar.",
+    "Ante un id conocido con otro contenido, rechaza como conflicto.",
+    "Registra el id y el efecto en la misma transacción.",
+    "Prueba enviando el mismo mensaje dos veces."
+  ],
+  "pros": [
+    "Los reintentos son seguros.",
+    "Los conflictos de datos se detectan en vez de mezclarse.",
+    "Simplifica a los emisores: pueden reenviar sin miedo."
+  ],
+  "contras": [
+    "Hay que guardar las identidades procesadas y decidir por cuánto tiempo.",
+    "Depende de que el origen genere identidades estables.",
+    "Registrar el id y el efecto juntos exige transacciones."
+  ],
+  "medir": "Repetidos detectados, conflictos y tamaño del registro de procesados.",
+  "relacionados": [
+    { "nombre": "Revisión obsoleta rechazada", "diferencia": "Rechaza cambios basados en datos viejos; la idempotencia evita aplicar dos veces el mismo cambio." },
+    { "nombre": "Recuperación limitada por ámbito", "diferencia": "Filtra qué documentos ve un asistente; no tiene que ver con repeticiones, pero ambos se combinan si el asistente reintenta." },
+    { "nombre": "Contrato documental versionado", "diferencia": "Migrar un documento dos veces debe dar lo mismo: es idempotencia aplicada a las migraciones." }
+  ],
+  "limites": "El registro de procesados vive en memoria y nunca se limpia; no muestra la transacción que guarda id y efecto juntos.",
+  "diagrama": {
+    "descripcion": "El sensor envía y reenvía eventos con id; recibir consulta el registro de procesados: si es nuevo lo aplica, si es idéntico no hace nada y si el contenido cambió lo rechaza.",
+    "nodos": [
+      { "id": "sensor", "titulo": "Sensor", "detalle": "envía y reenvía sensor-17:8842", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "recibir", "titulo": "recibir()", "detalle": "consulta el registro de ids", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "lecturas", "titulo": "Lecturas", "detalle": "una por evento", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "repetido", "titulo": "Repetido", "detalle": "no se aplica otra vez", "rol": "derivado", "col": 2, "fila": 1 },
+      { "id": "conflicto", "titulo": "Conflicto", "detalle": "IDEMPOTENCY_CONFLICT", "rol": "rechazo", "col": 1, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "sensor", "a": "recibir", "n": 1, "paso": "Cada mensaje trae su identidad." },
+      { "de": "recibir", "a": "lecturas", "n": 2, "paso": "Un id nuevo se aplica y se recuerda." },
+      { "de": "recibir", "a": "repetido", "n": 3, "paso": "Un reenvío idéntico se reconoce y no hace nada." },
+      { "de": "recibir", "a": "conflicto", "rechazo": true, "n": 4, "paso": "El mismo id con otro contenido se rechaza." }
+    ]
+  }
+}

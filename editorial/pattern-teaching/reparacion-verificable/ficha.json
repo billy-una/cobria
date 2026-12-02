@@ -1,0 +1,50 @@
+{
+  "slug": "reparacion-verificable",
+  "paraQueSirve": "Arreglar una copia derivada que se desvió de su fuente, de forma comprobable y dejando constancia.",
+  "problema": "El índice de especies quedó incompleto. Alguien añade a mano la especie que cree que falta, sin comparar con la fuente. Sigue faltando una, ahora sobra otra y no queda registro de qué se cambió.",
+  "resultadoAntes": "El índice queda ['a', 'c']: falta 'b', sobra 'c' y nadie sabe qué pasó.",
+  "solucion": "Primero se calculan las diferencias con la fuente (faltantes y sobrantes). Si las hay, el índice se regenera desde la fuente, se vuelve a comparar y se guarda qué se reparó y qué se retiró como evidencia del incidente.",
+  "pasos": [
+    "Escribe una función que compare la fuente con la copia y liste faltantes y sobrantes.",
+    "Ejecútala antes de tocar nada.",
+    "Si no hay diferencias, no repares; registra que se comprobó.",
+    "Regenera la copia desde la fuente, nunca a mano.",
+    "Vuelve a comparar y confirma que la diferencia es cero.",
+    "Guarda la lista de reparados y retirados como evidencia."
+  ],
+  "pros": [
+    "Se sabe exactamente qué estaba mal.",
+    "La reparación se puede repetir y auditar.",
+    "No introduce errores nuevos por adivinar."
+  ],
+  "contras": [
+    "Comparar contra la fuente puede ser costoso si es grande.",
+    "Exige acceso de lectura a la fuente completa.",
+    "Hay que guardar y revisar la evidencia."
+  ],
+  "medir": "Diferencias detectadas por revisión, reparaciones y tiempo entre el desvío y la reparación.",
+  "relacionados": [
+    { "nombre": "Conjunto de datos reproducible", "diferencia": "Fija un corte para que el análisis se repita; la reparación devuelve una copia viva a su fuente." },
+    { "nombre": "Índice antes que proyección", "diferencia": "Si el índice nativo bastaba, quizá esta copia no debía existir; la reparación la mantiene mientras exista." },
+    { "nombre": "Manifiesto de proyección", "diferencia": "Dice con qué fuentes se construyó la copia; la reparación usa esas fuentes para compararla." }
+  ],
+  "limites": "Compara listas pequeñas en memoria; no cubre valores distintos para la misma clave ni fuentes que cambian mientras se repara.",
+  "diagrama": {
+    "descripcion": "La fuente y el índice se comparan; si hay diferencias, el índice se regenera desde la fuente, se vuelve a comparar y se guarda la evidencia del incidente.",
+    "nodos": [
+      { "id": "fuente", "titulo": "Fuente", "detalle": "especies registradas", "rol": "autoridad", "col": 0, "fila": 0 },
+      { "id": "indice", "titulo": "Índice dañado", "detalle": "le falta una especie", "rol": "derivado", "col": 0, "fila": 1 },
+      { "id": "comparar", "titulo": "diferencias()", "detalle": "faltantes y sobrantes", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "sin", "titulo": "Sin diferencia", "detalle": "NO_DIFFERENCE", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "reparado", "titulo": "Índice reparado", "detalle": "regenerado y comprobado", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "evidencia", "titulo": "Evidencia", "detalle": "reparados y retirados", "rol": "entrada", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "fuente", "a": "comparar", "n": 1, "paso": "Se compara la fuente con el índice antes de tocar nada." },
+      { "de": "indice", "a": "comparar" },
+      { "de": "comparar", "a": "sin", "rechazo": true, "n": 2, "paso": "Si no hay diferencia, no se repara." },
+      { "de": "comparar", "a": "reparado", "n": 3, "paso": "Si la hay, se regenera desde la fuente y se vuelve a comparar." },
+      { "de": "reparado", "a": "evidencia", "n": 4, "paso": "Se guarda qué se reparó y qué se retiró." }
+    ]
+  }
+}

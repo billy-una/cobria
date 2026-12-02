@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" role="img" aria-labelledby="t-recuperacion-limitada-por-ambito d-recuperacion-limitada-por-ambito" font-family="Inter, system-ui, sans-serif">
+  <title id="t-recuperacion-limitada-por-ambito">Estructura del patrón Recuperación limitada por ámbito</title>
+  <desc id="d-recuperacion-limitada-por-ambito">La pregunta llega con su ámbito; primero se filtra el corpus por ámbito, después se calcula el parecido, y la respuesta cita documento y revisión o se abstiene.</desc>
+  <defs><marker id="f-recuperacion-limitada-por-ambito" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d3a"/></marker></defs>
+  <rect width="720" height="284" fill="#fbfaf4"/>
+  <rect x="20" y="24" width="150" height="62" rx="10" fill="#ffffff" stroke="#1f4d3a"/>
+  <text x="95" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">Pregunta</text>
+  <text x="95" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">desde las-cruces</text>
+  <rect x="20" y="124" width="150" height="62" rx="10" fill="#1f4d3a" stroke="#1f4d3a"/>
+  <text x="95" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Corpus</text>
+  <text x="95" y="165" text-anchor="middle" font-size="11" fill="#e7efe9">varias estaciones</text>
+  <rect x="285" y="24" width="150" height="62" rx="10" fill="#eef4ef" stroke="#1f4d3a" stroke-width="2"/>
+  <text x="360" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">Filtro de ámbito</text>
+  <text x="360" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">antes del parecido</text>
+  <rect x="285" y="124" width="150" height="62" rx="10" fill="#fbefe9" stroke="#a1462c"/>
+  <text x="360" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#7a2f1b">Abstención</text>
+  <text x="360" y="165" text-anchor="middle" font-size="9.2" fill="#7a2f1b">EVIDENCE_INSUFFICIENT</text>
+  <rect x="550" y="24" width="150" height="62" rx="10" fill="#ffffff" stroke="#8a9b90" stroke-dasharray="5 4"/>
+  <text x="625" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">Citas</text>
+  <text x="625" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">id y revisión</text>
+  <path d="M170 55 C226.5 55 226.5 55 283 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-recuperacion-limitada-por-ambito)"/>
+  <circle cx="226.5" cy="43" r="10" fill="#f6e3d6"/><text x="226.5" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">1</text>
+  <path d="M170 155 C226.5 155 226.5 55 283 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-recuperacion-limitada-por-ambito)"/>
+  <circle cx="226.5" cy="93" r="10" fill="#f6e3d6"/><text x="226.5" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">2</text>
+  <path d="M435 55 C491.5 55 491.5 55 548 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-recuperacion-limitada-por-ambito)"/>
+  <circle cx="491.5" cy="43" r="10" fill="#f6e3d6"/><text x="491.5" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">3</text>
+  <path d="M360 86 C360 86 360 122 360 122" fill="none" stroke="#a1462c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f-recuperacion-limitada-por-ambito)"/>
+  <circle cx="376" cy="104" r="10" fill="#f6e3d6"/><text x="376" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">4</text>
+  <text x="20" y="216" font-size="12" fill="#4a5a50">1 La pregunta llega con su ámbito.</text>
+  <text x="20" y="233" font-size="12" fill="#4a5a50">2 Solo los documentos del ámbito pasan a compararse.</text>
+  <text x="20" y="250" font-size="12" fill="#4a5a50">3 La respuesta cita documento y revisión.</text>
+  <text x="20" y="267" font-size="12" fill="#4a5a50">4 Si no hay evidencia dentro del ámbito, se abstiene.</text>
+</svg>

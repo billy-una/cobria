@@ -1,0 +1,48 @@
+{
+  "slug": "reconstruccion-total",
+  "paraQueSirve": "Volver a generar una copia derivada desde cero, de forma segura, sin dejar al público viendo algo a medio hacer.",
+  "problema": "El mapa de calor de nacientes se recalcula encima del que está publicado. Mientras corre, el público ve un mapa vacío; y si una fuente trae un dato inválido, el mapa queda roto con un total imposible.",
+  "resultadoAntes": "{ version: 'v3', total: -2 }: el mapa publicado quedó con un valor imposible.",
+  "solucion": "La reconstrucción produce una candidata aparte desde las fuentes, rechaza datos inválidos y la verifica contra un cálculo independiente. La versión activa sigue visible hasta que la candidata se publique por separado.",
+  "pasos": [
+    "Declara las fuentes y la versión de la transformación.",
+    "Construye la candidata en un lugar distinto del publicado.",
+    "Valida cada fuente antes de sumar o transformar.",
+    "Verifica la candidata (conteos y contenido) contra un cálculo independiente.",
+    "Publica solo una candidata verificada, con publicación por versión.",
+    "Conserva la versión anterior hasta confirmar que la nueva funciona."
+  ],
+  "pros": [
+    "Arregla cualquier daño: se parte de cero.",
+    "El público nunca ve un resultado a medio hacer.",
+    "Es la referencia para comprobar la reconstrucción incremental."
+  ],
+  "contras": [
+    "Recorre todas las fuentes: puede tardar y costar.",
+    "Ocupa espacio para la candidata y la versión activa a la vez.",
+    "Necesita un segundo paso de publicación."
+  ],
+  "medir": "Duración, costo, diferencias encontradas al verificar y candidatas rechazadas.",
+  "relacionados": [
+    { "nombre": "Reconstrucción incremental", "diferencia": "Procesa solo lo que cambió; la total es la referencia que confirma que la incremental no se desvió." },
+    { "nombre": "Reparación verificable", "diferencia": "Corrige solo las diferencias detectadas; la total regenera todo cuando la reparación no basta." },
+    { "nombre": "Retiro de proyección", "diferencia": "Si nadie usa el mapa, lo correcto es retirarlo, no seguir reconstruyéndolo." }
+  ],
+  "limites": "Las fuentes son una lista en memoria y la verificación compara un solo total; no muestra la publicación ni la conservación de la versión anterior.",
+  "diagrama": {
+    "descripcion": "Las fuentes alimentan construirCandidata, que rechaza datos inválidos; la candidata se verifica y solo entonces queda lista para publicarse, mientras la versión activa sigue visible.",
+    "nodos": [
+      { "id": "fuentes", "titulo": "Fuentes", "detalle": "conteos por naciente", "rol": "autoridad", "col": 0, "fila": 0 },
+      { "id": "construir", "titulo": "construirCandidata()", "detalle": "valida y calcula aparte", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "verificar", "titulo": "verificar()", "detalle": "compara con cálculo independiente", "rol": "control", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "REBUILD_INVALID", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "activa", "titulo": "Mapa activo v2", "detalle": "sigue visible mientras tanto", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "fuentes", "a": "construir", "n": 1, "paso": "Se parte siempre de las fuentes, no del mapa anterior." },
+      { "de": "construir", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Un dato inválido detiene la reconstrucción sin tocar nada." },
+      { "de": "construir", "a": "verificar", "n": 3, "paso": "La candidata se verifica antes de proponerla." },
+      { "de": "verificar", "a": "activa", "n": 4, "paso": "Solo una candidata verificada reemplaza al mapa activo, en un paso aparte." }
+    ]
+  }
+}

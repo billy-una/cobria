@@ -1,0 +1,48 @@
+{
+  "slug": "abstencion-con-evidencia",
+  "paraQueSirve": "Que un asistente diga «no lo sé» cuando la evidencia no alcanza, en vez de inventar una respuesta.",
+  "problema": "Un asistente identifica especies en fotos. Con una foto borrosa su confianza es 0,41, pero igual responde «tangara». Quien lo usa no sabe que la respuesta es casi un volado y la registra como dato.",
+  "resultadoAntes": "Responde 'tangara' con 0,41 de confianza, como si fuera seguro.",
+  "solucion": "Se fija un umbral mínimo de confianza. Por encima, el asistente responde; por debajo, devuelve una abstención con su causa (EVIDENCIA_INSUFICIENTE). Un umbral mal configurado es un error, no una respuesta.",
+  "pasos": [
+    "Decide qué evidencia sostiene una respuesta (confianza, citas, cobertura).",
+    "Fija un umbral y justifícalo con datos de prueba.",
+    "Haz que la abstención sea un resultado normal, con su causa.",
+    "Muestra la abstención de forma clara en la pantalla.",
+    "Valida la configuración del umbral al arrancar.",
+    "Mide cuántas abstenciones hay y revisa una muestra."
+  ],
+  "pros": [
+    "Menos respuestas falsas registradas como dato.",
+    "La causa de la abstención orienta qué mejorar.",
+    "Quien usa el asistente sabe cuándo confiar."
+  ],
+  "contras": [
+    "Habrá preguntas sin respuesta.",
+    "Elegir el umbral exige datos y revisión.",
+    "La confianza del modelo puede estar mal calibrada."
+  ],
+  "medir": "Tasa de abstención, aciertos por encima del umbral y errores por debajo.",
+  "relacionados": [
+    { "nombre": "Presupuesto de derivados", "diferencia": "Decide si vale la pena mantener una copia; la abstención decide si vale la pena dar una respuesta." },
+    { "nombre": "Catálogo versionado", "diferencia": "La especie que responde debe ser un código del catálogo; si no está, también corresponde abstenerse." },
+    { "nombre": "Revisión obsoleta rechazada", "diferencia": "Rechaza escrituras basadas en datos viejos; la abstención rechaza respuestas basadas en evidencia débil." }
+  ],
+  "limites": "La confianza llega ya calculada y se supone calibrada; no muestra citas, cobertura ni cómo se elige el umbral.",
+  "diagrama": {
+    "descripcion": "La foto produce candidatos con una confianza; identificar compara con el umbral y responde la especie o se abstiene con su causa.",
+    "nodos": [
+      { "id": "foto", "titulo": "Foto", "detalle": "candidatos y confianza", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "umbral", "titulo": "Umbral", "detalle": "mínimo 0,78", "rol": "autoridad", "col": 0, "fila": 1 },
+      { "id": "identificar", "titulo": "identificar()", "detalle": "¿confianza ≥ mínimo?", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "respuesta", "titulo": "Respuesta", "detalle": "tangara, 0,91", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "abstencion", "titulo": "Abstención", "detalle": "EVIDENCIA_INSUFICIENTE", "rol": "rechazo", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "foto", "a": "identificar", "n": 1, "paso": "El modelo propone candidatos con una confianza." },
+      { "de": "umbral", "a": "identificar" },
+      { "de": "identificar", "a": "respuesta", "n": 2, "paso": "Si alcanza el mínimo, responde." },
+      { "de": "identificar", "a": "abstencion", "rechazo": true, "n": 3, "paso": "Si no, se abstiene y dice por qué." }
+    ]
+  }
+}

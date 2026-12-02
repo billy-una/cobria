@@ -1,0 +1,48 @@
+{
+  "slug": "publicacion-por-version",
+  "paraQueSirve": "Que nadie vea una versión a medio construir: se publica completa o no se publica.",
+  "problema": "La nueva clasificación del estado del bosque se escribe parcela por parcela en la misma tabla que lee el público. Si algo falla a mitad, la tabla queda con parcelas nuevas, parcelas viejas y valores vacíos.",
+  "resultadoAntes": "El público ve ['bosque secundario', undefined]: ni la versión 6 ni la 7.",
+  "solucion": "La versión nueva se construye y verifica aparte. Publicar es cambiar un puntero de cobertura-v6 a cobertura-v7 en un solo paso, y la versión anterior se conserva para volver atrás con otro cambio de puntero.",
+  "pasos": [
+    "Haz que los lectores lean a través de un puntero (o alias) a la versión activa.",
+    "Construye cada versión nueva en un lugar propio.",
+    "Verifica la candidata antes de proponer el cambio.",
+    "Cambia el puntero en un solo paso.",
+    "Conserva la versión anterior durante un tiempo acordado.",
+    "Ten probado el cambio de vuelta (revertir)."
+  ],
+  "pros": [
+    "El público ve una versión completa o la anterior, nunca una mezcla.",
+    "Volver atrás es inmediato.",
+    "Se puede verificar con calma antes de publicar."
+  ],
+  "contras": [
+    "Ocupa espacio para dos versiones a la vez.",
+    "Los lectores deben pasar por el puntero.",
+    "Hay que decidir cuándo borrar las versiones viejas."
+  ],
+  "medir": "Tiempo de construcción, candidatas rechazadas, reversiones y versiones conservadas.",
+  "relacionados": [
+    { "nombre": "Procesamiento idempotente", "diferencia": "Si el cambio de puntero se repite, no debe causar dos publicaciones; la idempotencia lo garantiza." },
+    { "nombre": "Característica versionada", "diferencia": "Versiona una fórmula; la publicación por versión versiona el resultado completo que se muestra." },
+    { "nombre": "Validación en frontera", "diferencia": "Valida cada dato que entra; aquí se verifica la versión completa antes de mostrarla." }
+  ],
+  "limites": "Solo devuelve la propuesta de cambio; no persiste el puntero, no muestra la atomicidad real del almacén ni la limpieza de versiones viejas.",
+  "diagrama": {
+    "descripcion": "La versión activa v6 sigue publicada mientras v7 se construye y verifica aparte; publicar cambia el puntero a v7 de una vez y v6 se conserva para revertir.",
+    "nodos": [
+      { "id": "v7", "titulo": "Candidata v7", "detalle": "se construye aparte", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "proponer", "titulo": "proponerPublicacion()", "detalle": "exige verificación", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "puntero", "titulo": "Puntero activo", "detalle": "v6 → v7 en un paso", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "CANDIDATE_NOT_VERIFIED", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "v6", "titulo": "Versión v6", "detalle": "se conserva para revertir", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "v7", "a": "proponer", "n": 1, "paso": "La candidata se construye y verifica sin tocar lo publicado." },
+      { "de": "proponer", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Sin verificación no se propone el cambio." },
+      { "de": "proponer", "a": "puntero", "n": 3, "paso": "Publicar es mover el puntero de una sola vez." },
+      { "de": "puntero", "a": "v6", "n": 4, "paso": "La versión anterior queda disponible para volver atrás." }
+    ]
+  }
+}

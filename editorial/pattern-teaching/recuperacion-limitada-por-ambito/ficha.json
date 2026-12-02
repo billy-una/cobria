@@ -1,0 +1,48 @@
+{
+  "slug": "recuperacion-limitada-por-ambito",
+  "paraQueSirve": "Que un asistente con búsqueda solo use documentos que quien pregunta está autorizado a ver.",
+  "problema": "El asistente de una estación biológica busca en todo el corpus los textos más parecidos a la pregunta y después intenta filtrar. El fragmento más parecido es de otra estación e incluye claves de acceso.",
+  "resultadoAntes": "La mejor coincidencia es doc-2, de otra estación.",
+  "solucion": "El ámbito se aplica antes de buscar parecidos: solo los documentos autorizados llegan a compararse. Cada cita conserva su fuente y revisión, y si no hay evidencia suficiente dentro del ámbito, el asistente se abstiene.",
+  "pasos": [
+    "Etiqueta cada documento y fragmento con su ámbito y revisión.",
+    "Filtra por ámbito antes de calcular parecido, nunca después.",
+    "Descarta candidatos sin relación con la pregunta.",
+    "Devuelve citas con id y revisión del documento.",
+    "Abstente si no queda evidencia dentro del ámbito.",
+    "Prueba con un documento muy parecido de otro ámbito."
+  ],
+  "pros": [
+    "El asistente no puede filtrar datos de otra organización.",
+    "Las respuestas se pueden verificar con sus citas.",
+    "Buscar en menos documentos suele ser más rápido."
+  ],
+  "contras": [
+    "Los índices de búsqueda deben guardar el ámbito.",
+    "Algunas preguntas quedarán sin respuesta.",
+    "Hay que mantener el ámbito al día cuando cambian permisos."
+  ],
+  "medir": "Citas fuera de ámbito (deben ser cero), abstenciones y citas sin revisión.",
+  "relacionados": [
+    { "nombre": "Herramienta de agente gobernada", "diferencia": "Controla lo que un asistente puede hacer; la recuperación limitada controla lo que puede leer." },
+    { "nombre": "Validación en frontera", "diferencia": "Revisa lo que entra al sistema; aquí se revisa lo que sale hacia el asistente." },
+    { "nombre": "Presupuesto de derivados", "diferencia": "Un índice de búsqueda es un derivado más; el presupuesto decide si vale lo que cuesta." }
+  ],
+  "limites": "El «parecido» es contar palabras en común; no usa vectores ni modelos y no muestra cómo se asigna el ámbito a la persona.",
+  "diagrama": {
+    "descripcion": "La pregunta llega con su ámbito; primero se filtra el corpus por ámbito, después se calcula el parecido, y la respuesta cita documento y revisión o se abstiene.",
+    "nodos": [
+      { "id": "pregunta", "titulo": "Pregunta", "detalle": "desde las-cruces", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "corpus", "titulo": "Corpus", "detalle": "varias estaciones", "rol": "autoridad", "col": 0, "fila": 1 },
+      { "id": "filtro", "titulo": "Filtro de ámbito", "detalle": "antes del parecido", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "abstencion", "titulo": "Abstención", "detalle": "EVIDENCE_INSUFFICIENT", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "citas", "titulo": "Citas", "detalle": "id y revisión", "rol": "derivado", "col": 2, "fila": 0 }
+    ],
+    "flechas": [
+      { "de": "pregunta", "a": "filtro", "n": 1, "paso": "La pregunta llega con su ámbito." },
+      { "de": "corpus", "a": "filtro", "n": 2, "paso": "Solo los documentos del ámbito pasan a compararse." },
+      { "de": "filtro", "a": "citas", "n": 3, "paso": "La respuesta cita documento y revisión." },
+      { "de": "filtro", "a": "abstencion", "rechazo": true, "n": 4, "paso": "Si no hay evidencia dentro del ámbito, se abstiene." }
+    ]
+  }
+}

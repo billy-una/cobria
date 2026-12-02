@@ -1,0 +1,49 @@
+{
+  "slug": "indice-antes-que-proyeccion",
+  "paraQueSirve": "Probar primero la solución más barata (un buen índice) antes de crear otra copia de los datos.",
+  "problema": "La búsqueda de viveros por cantón es lenta. La reacción es crear una copia optimizada, y luego otra para buscar por especie. Nadie probó si un índice sobre la colección original bastaba, y ahora hay dos copias que mantener.",
+  "resultadoAntes": "Dos copias nuevas y ninguna medición que las justifique.",
+  "solucion": "Se mide el ahorro del mejor índice razonable y el de la copia, y se resta lo que cuesta mantener la copia. La copia solo gana si su ahorro neto supera al índice y responde exactamente lo mismo que la fuente.",
+  "pasos": [
+    "Mide la consulta tal como está (línea base).",
+    "Crea el mejor índice razonable sobre la fuente y vuelve a medir.",
+    "Prototipa la copia y mide su ahorro.",
+    "Estima lo que cuesta mantener la copia al día.",
+    "Comprueba que la copia responde lo mismo que la fuente.",
+    "Elige la copia solo si su ahorro neto supera al índice."
+  ],
+  "pros": [
+    "Se evitan copias innecesarias.",
+    "La decisión queda escrita con sus números.",
+    "Un índice suele ser más simple de mantener."
+  ],
+  "contras": [
+    "Medir lleva tiempo antes de resolver.",
+    "Las mediciones dependen del volumen actual y pueden cambiar.",
+    "Hay que repetir la comparación si el uso crece."
+  ],
+  "medir": "Tiempo de consulta sin índice, con índice y con copia; costo de mantenimiento y respuestas distintas (deben ser cero).",
+  "relacionados": [
+    { "nombre": "Retiro de proyección", "diferencia": "Si con el tiempo el índice alcanza, la copia se retira con ese patrón." },
+    { "nombre": "Ventana de frescura declarada", "diferencia": "Una copia puede atrasarse; un índice no. Ese atraso es parte del costo de la copia." },
+    { "nombre": "Dato fechado", "diferencia": "Las mediciones deben fecharse: una decisión correcta hoy puede no serlo con otro volumen." }
+  ],
+  "limites": "Recibe las mediciones ya hechas; no crea índices, no mide tiempos ni compara respuestas por sí mismo.",
+  "diagrama": {
+    "descripcion": "La consulta lenta se mide con el mejor índice y con la copia; decidir resta el costo de mantener la copia y elige el índice salvo que la copia gane claramente y responda igual.",
+    "nodos": [
+      { "id": "consulta", "titulo": "Consulta lenta", "detalle": "viveros por cantón", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "indice", "titulo": "Mejor índice", "detalle": "ahorro medido", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "copia", "titulo": "Copia candidata", "detalle": "ahorro − costo", "rol": "derivado", "col": 1, "fila": 1 },
+      { "id": "decidir", "titulo": "decidir()", "detalle": "índice salvo prueba en contra", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "MEASUREMENTS_INVALID", "rol": "rechazo", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "consulta", "a": "indice", "n": 1, "paso": "Primero se mide el mejor índice sobre la fuente." },
+      { "de": "consulta", "a": "copia", "n": 2, "paso": "Luego la copia, restando lo que cuesta mantenerla." },
+      { "de": "indice", "a": "decidir", "n": 3, "paso": "Gana la copia solo si su ahorro neto supera al índice y responde igual." },
+      { "de": "copia", "a": "decidir" },
+      { "de": "decidir", "a": "rechazo", "rechazo": true, "n": 4, "paso": "Mediciones inválidas no deciden nada." }
+    ]
+  }
+}

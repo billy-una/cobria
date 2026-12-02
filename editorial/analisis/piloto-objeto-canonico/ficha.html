@@ -1,0 +1,108 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Objeto canónico · piloto</title><style>
+:root{--fondo:#fbfaf4;--tinta:#1b2a22;--verde:#1f4d3a;--suave:#eef4ef;--acento:#a1462c}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.6 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{color:var(--verde);font-size:2.1rem;margin:.2em 0}
+h2{color:var(--verde);border-top:1px solid #d9e2dc;padding-top:20px;margin-top:32px}
+pre{background:#1d2b24;color:#e9f1ec;padding:14px 16px;border-radius:10px;overflow:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,Menlo,monospace}p code,li code,td code{background:var(--suave);padding:1px 5px;border-radius:5px;font-size:.9em}
+aside{background:#f6ecd9;border-left:4px solid #c9952e;padding:10px 14px;border-radius:6px;font-size:.95rem}
+figure{margin:20px 0}figure img{width:100%;border:1px solid #d9e2dc;border-radius:10px;background:#fff}figcaption{font-size:.85rem;color:#4a5a50}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #d9e2dc;padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--suave)}
+a{color:var(--verde)}</style></head><body><main><h1>Objeto canónico (ficha piloto)</h1>
+<aside><strong>Piloto del 2 de diciembre de 2026.</strong> Propone un formato nuevo para las fichas de patrones; no sustituye todavía la ficha publicada. Ver el <a href="../PATRONES-FRENTE-A-REFACTORING-GURU.md">análisis</a>.</aside>
+<h2>1. Para qué sirve</h2>
+<p>Que un dato tenga <strong>una sola copia que manda</strong>, y que todo lo demás se lea de ella.</p>
+<h2>2. El problema</h2>
+<p>En la reserva, la pantalla de campo registra 3 colibríes y la pantalla de resumen corrige a 4. Cada una guardó su propia copia. Ahora hay dos respuestas y nadie sabe cuál es la buena.</p>
+<pre><code>// ANTES: cada pantalla guarda su propia copia del conteo.
+const conteoPantallaCampo = new Map();
+const conteoPantallaResumen = new Map();
+
+export function registrarDesdeCampo(id, cantidad) {
+  conteoPantallaCampo.set(id, cantidad);          // escribe su copia
+}
+
+export function corregirDesdeResumen(id, cantidad) {
+  conteoPantallaResumen.set(id, cantidad);        // escribe OTRA copia
+}</code></pre>
+<p>Resultado: <code>{ campo: 3, resumen: 4 }</code>. Dos verdades del mismo hecho.</p>
+<h2>3. La solución</h2>
+<p>Un único registro canónico por <code>ámbito/id</code>. Solo <code>guardar()</code> escribe; valida antes y exige la revisión que el usuario vio, para que un cambio viejo no pise uno nuevo.</p>
+<pre><code>// DESPUÉS: un único registro canónico; todo lo demás se lee de él.
+const canonico = new Map();   // clave: "ambito/id"
+
+export function guardar({ id, ambito, cantidad, revisionEsperada }) {
+  if (!id || !ambito) throw new Error('IDENTIDAD_REQUERIDA');
+  if (!Number.isInteger(cantidad) || cantidad &lt; 1) throw new Error('CANTIDAD_INVALIDA');
+  const clave = `${ambito}/${id}`;
+  const actual = canonico.get(clave);
+  const revision = actual ? actual.revision : 0;
+  if (revisionEsperada !== revision) throw new Error('REVISION_OBSOLETA');
+  const nuevo = Object.freeze({ id, ambito, cantidad, revision: revision + 1 });
+  canonico.set(clave, nuevo);
+  return nuevo;
+}
+
+export function leer(ambito, id) {
+  return canonico.get(`${ambito}/${id}`);   // pantallas y resúmenes leen aquí
+}</code></pre>
+<figure><svg style="width:100%;height:auto;border:1px solid #d9e2dc;border-radius:10px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="t d" font-family="Inter, system-ui, sans-serif">
+  <title id="t">Estructura del patrón Objeto canónico</title>
+  <desc id="d">Las pantallas envían cambios a un único guardar, que valida y escribe el registro canónico; los resúmenes y mapas solo leen de él.</desc>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d3a"/></marker>
+  </defs>
+  <rect width="720" height="300" fill="#fbfaf4"/>
+  <g font-size="14" fill="#1b2a22">
+    <rect x="20" y="40" width="150" height="56" rx="10" fill="#fff" stroke="#1f4d3a"/>
+    <text x="95" y="65" text-anchor="middle" font-weight="600">Pantalla de campo</text>
+    <text x="95" y="84" text-anchor="middle" font-size="12">propone un cambio</text>
+    <rect x="20" y="130" width="150" height="56" rx="10" fill="#fff" stroke="#1f4d3a"/>
+    <text x="95" y="155" text-anchor="middle" font-weight="600">Pantalla de resumen</text>
+    <text x="95" y="174" text-anchor="middle" font-size="12">propone un cambio</text>
+
+    <rect x="240" y="80" width="170" height="70" rx="10" fill="#eef4ef" stroke="#1f4d3a" stroke-width="2"/>
+    <text x="325" y="108" text-anchor="middle" font-weight="700">guardar()</text>
+    <text x="325" y="128" text-anchor="middle" font-size="12">valida identidad, cantidad</text>
+    <text x="325" y="143" text-anchor="middle" font-size="12">y revisión esperada</text>
+
+    <rect x="480" y="80" width="200" height="70" rx="10" fill="#1f4d3a"/>
+    <text x="580" y="108" text-anchor="middle" font-weight="700" fill="#fff">Registro canónico</text>
+    <text x="580" y="128" text-anchor="middle" font-size="12" fill="#e7efe9">ámbito/id → cantidad,</text>
+    <text x="580" y="143" text-anchor="middle" font-size="12" fill="#e7efe9">revisión</text>
+
+    <rect x="480" y="210" width="200" height="56" rx="10" fill="#fff" stroke="#8a9b90" stroke-dasharray="5 4"/>
+    <text x="580" y="235" text-anchor="middle" font-weight="600">Resúmenes y mapas</text>
+    <text x="580" y="254" text-anchor="middle" font-size="12">solo leen; se pueden rehacer</text>
+  </g>
+  <g stroke="#1f4d3a" stroke-width="2" fill="none" marker-end="url(#f)">
+    <path d="M170 68 C205 68 205 105 238 108"/>
+    <path d="M170 158 C205 158 205 128 238 125"/>
+    <path d="M410 115 L478 115"/>
+    <path d="M580 150 L580 208"/>
+  </g>
+  <g font-size="12" fill="#a1462c" font-weight="700">
+    <circle cx="205" cy="88" r="11" fill="#f6e3d6"/><text x="205" y="92" text-anchor="middle">1</text>
+    <circle cx="444" cy="100" r="11" fill="#f6e3d6"/><text x="444" y="104" text-anchor="middle">2</text>
+    <circle cx="600" cy="180" r="11" fill="#f6e3d6"/><text x="600" y="184" text-anchor="middle">3</text>
+  </g>
+  <text x="20" y="290" font-size="12" fill="#4a5a50">1 Cada pantalla pide un cambio · 2 solo guardar() escribe, y sube la revisión · 3 lo demás se deriva y no se corrige a mano</text>
+</svg>
+<figcaption>Estructura: pantallas → guardar() → registro canónico → resúmenes que solo leen</figcaption></figure>
+<h2>4. Analogía</h2>
+<p>El original firmado de un documento. Puede haber fotocopias y resúmenes, pero ante una duda se vuelve al original.</p>
+<h2>5. Cuándo usarlo</h2>
+<ul><li><strong>Sí:</strong> varias pantallas, servicios o índices tocan el mismo dato; hay reglas que proteger.</li><li><strong>No:</strong> un formulario pequeño con una sola pantalla y sin copias. Ahí es ceremonia.</li><li><strong>Alternativa más sencilla:</strong> una sola colección sin derivados, validada en un único lugar.</li></ul>
+<h2>6. Cómo aplicarlo, paso a paso</h2>
+<ol><li>Haz una lista de todos los lugares que <strong>escriben</strong> el dato.</li><li>Elige uno como canónico y define su clave (<code>ámbito/id</code>).</li><li>Pon las reglas (identidad, cantidad válida) dentro de <code>guardar()</code>, no en las pantallas.</li><li>Añade <code>revision</code> y pide la revisión esperada en cada cambio.</li><li>Cambia las demás escrituras para que llamen a <code>guardar()</code>.</li><li>Convierte las otras copias en lecturas que se pueden rehacer desde el canónico.</li></ol>
+<h2>7. Pros y contras</h2>
+<table><tr><th>A favor</th><th>En contra</th></tr><tr><td>Una respuesta clara ante cualquier duda</td><td>Hay que migrar las escrituras existentes</td></tr><tr><td>Las reglas viven en un solo lugar</td><td>Un cambio concurrente puede ser rechazado y hay que reintentar</td></tr><tr><td>Los resúmenes se pueden rehacer si se rompen</td><td>Una pieza más que diseñar y probar</td></tr></table>
+<p><strong>Qué medir:</strong> escrituras que se saltan <code>guardar()</code>, registros sin revisión y derivados sin origen.</p>
+<h2>8. Cómo comprobarlo</h2>
+<pre><code>node --test editorial/analisis/piloto-objeto-canonico/objeto-canonico.test.mjs</code></pre>
+<p>Debe terminar con <code>pass 5</code> y <code>fail 0</code>. Las pruebas cubren:</p>
+<ul><li>el problema del «antes»;</li><li>la revisión que sube;</li><li>el rechazo de una revisión vieja;</li><li>el rechazo de cantidad cero y de un registro sin identidad;</li><li>que la misma <code>id</code> en otra reserva es otro registro.</li></ul>
+<h2>9. Patrones relacionados, y en qué se diferencian</h2>
+<ul><li><strong>Proyección de lectura:</strong> es una de las copias derivadas; <em>lee</em> del canónico, nunca lo corrige.</li><li><strong>Repositorio con ámbito:</strong> es la puerta por la que se llega al canónico; añade quién puede leer o escribir cada reserva.</li><li><strong>Reconstrucción total:</strong> es cómo se rehace una copia derivada a partir del canónico.</li></ul>
+<h2>10. Límites de este ejemplo</h2>
+<p>Usa memoria y un solo proceso: no demuestra autoridad entre varios servidores ni transacciones distribuidas. Las 30 fichas probadas siguen en <code>replication/examples/patterns-r4</code>.</p></main></body></html>

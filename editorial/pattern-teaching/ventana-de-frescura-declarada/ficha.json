@@ -1,0 +1,48 @@
+{
+  "slug": "ventana-de-frescura-declarada",
+  "paraQueSirve": "Decir claramente cuánto atraso tolera una lectura y qué hacer cuando los datos son más viejos.",
+  "problema": "El tablero de incendios forestales muestra tres focos activos. No dice cuándo se calculó: pueden ser datos de hace cinco minutos o de hace dos horas, y la brigada decide a dónde ir con esa cifra.",
+  "resultadoAntes": "{ focos: 3 }: ningún dato de cuándo se generó ni de si sigue vigente.",
+  "solucion": "El tablero publica cuándo se generó y cuál es su ventana de frescura (10 minutos). Al leerlo se calcula su edad: si está dentro de la ventana se muestra con la edad; si no, se muestra con un aviso claro en lugar de pasar por actual.",
+  "pasos": [
+    "Acuerda con quienes usan el dato cuánto atraso toleran.",
+    "Haz que el derivado publique cuándo se generó y su ventana.",
+    "Calcula la edad al momento de leer.",
+    "Decide qué hace el lector si está vencido: esperar, avisar o fallar.",
+    "Muestra la edad junto al dato.",
+    "Mide cuántas lecturas llegan fuera de la ventana."
+  ],
+  "pros": [
+    "Quien decide sabe cuánto confiar en el dato.",
+    "El atraso se mide en vez de suponerse.",
+    "Cada lector puede tener su propia política."
+  ],
+  "contras": [
+    "Requiere relojes razonablemente sincronizados.",
+    "Hay que acordar una ventana por uso.",
+    "Mostrar avisos exige diseño en la pantalla."
+  ],
+  "medir": "Edad media de las lecturas, lecturas vencidas y tiempo de actualización del derivado.",
+  "relacionados": [
+    { "nombre": "Manifiesto de proyección", "diferencia": "Dice de qué datos salió el tablero; la ventana dice si todavía sirve." },
+    { "nombre": "Objeto canónico", "diferencia": "El canónico está siempre al día; la ventana aplica a las copias derivadas, que pueden atrasarse." },
+    { "nombre": "Reconstrucción incremental", "diferencia": "Es una forma de mantener el tablero dentro de la ventana sin reconstruir todo." }
+  ],
+  "limites": "Calcula la edad en minutos con relojes que se suponen sincronizados; no muestra la revisión aplicada ni cómo se acuerda la ventana con los usuarios.",
+  "diagrama": {
+    "descripcion": "El tablero publica cuándo se generó y su ventana; al consultarlo se calcula la edad, y si supera la ventana se muestra con aviso en lugar de como dato actual.",
+    "nodos": [
+      { "id": "tablero", "titulo": "Tablero de incendios", "detalle": "generado 10:00, ventana 10 min", "rol": "derivado", "col": 0, "fila": 0 },
+      { "id": "consulta", "titulo": "Consulta", "detalle": "a las 10:05 o a las 12:00", "rol": "entrada", "col": 0, "fila": 1 },
+      { "id": "evaluar", "titulo": "evaluarFrescura()", "detalle": "edad frente a ventana", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "vigente", "titulo": "Vigente", "detalle": "se muestra con su edad", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "vencido", "titulo": "Vencido", "detalle": "FRESHNESS_EXCEEDED + aviso", "rol": "rechazo", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "tablero", "a": "evaluar", "n": 1, "paso": "El tablero declara cuándo se generó y cuánto atraso tolera." },
+      { "de": "consulta", "a": "evaluar" },
+      { "de": "evaluar", "a": "vigente", "n": 2, "paso": "Dentro de la ventana, se muestra con su edad." },
+      { "de": "evaluar", "a": "vencido", "rechazo": true, "n": 3, "paso": "Fuera de la ventana, se avisa en lugar de pasar por actual." }
+    ]
+  }
+}

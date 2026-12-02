@@ -1,0 +1,48 @@
+{
+  "slug": "reconstruccion-incremental",
+  "paraQueSirve": "Actualizar una copia derivada procesando solo lo que cambió, sin perder ni repetir cambios.",
+  "problema": "El conteo de visitantes por sendero se actualiza sumando los pasos que llegan. Tras un corte de luz, la misma pasada se repite y los visitantes se cuentan dos veces, porque nadie recuerda hasta dónde se llegó.",
+  "resultadoAntes": "El conteo dice 4 visitantes cuando fueron 2.",
+  "solucion": "Un cursor guarda la última revisión aplicada. Cada pasada toma solo los cambios con revisión mayor, en orden, y devuelve el nuevo cursor junto con el resultado. De vez en cuando se compara con un conteo total para detectar desvíos.",
+  "pasos": [
+    "Da a cada cambio una revisión que siempre crece.",
+    "Guarda el cursor (la última revisión aplicada) junto con el resultado.",
+    "En cada pasada, toma solo los cambios con revisión mayor que el cursor y ordénalos.",
+    "Actualiza resultado y cursor juntos, para que un corte no deje uno sin el otro.",
+    "Si no hay cambios nuevos, no hagas nada y regístralo.",
+    "Compara periódicamente con una reconstrucción total."
+  ],
+  "pros": [
+    "Mucho más rápido que reconstruir todo.",
+    "Repetir una pasada no duplica.",
+    "El cursor dice exactamente hasta dónde se llegó."
+  ],
+  "contras": [
+    "Necesita revisiones ordenadas y confiables en la fuente.",
+    "Un error puede acumularse sin que se note.",
+    "Sigue haciendo falta la reconstrucción total como control."
+  ],
+  "medir": "Atraso del cursor, cambios por pasada y diferencias contra la reconstrucción total.",
+  "relacionados": [
+    { "nombre": "Publicación por versión", "diferencia": "Decide cuándo una versión pasa a verse; la incremental actualiza el contenido de una versión." },
+    { "nombre": "Conjunto de datos reproducible", "diferencia": "Congela un corte para un estudio; la incremental sigue avanzando el cursor." },
+    { "nombre": "Identidad documental estable", "diferencia": "Sin identidad estable, un cambio del mismo documento parecería un documento nuevo y se contaría dos veces." }
+  ],
+  "limites": "El cursor se pasa a mano y no se guarda en ningún sitio; no muestra borrados, cambios que llegan desordenados ni la escritura atómica de cursor y resultado.",
+  "diagrama": {
+    "descripcion": "El registro de cambios con revisiones alimenta aplicarDesde, que toma solo lo posterior al cursor y devuelve resultado y cursor nuevos; periódicamente se compara con una reconstrucción total.",
+    "nodos": [
+      { "id": "cambios", "titulo": "Registro de cambios", "detalle": "pasos con revisión creciente", "rol": "autoridad", "col": 0, "fila": 0 },
+      { "id": "aplicar", "titulo": "aplicarDesde()", "detalle": "solo revisiones > cursor", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "resultado", "titulo": "Conteo + cursor", "detalle": "se guardan juntos", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "nada", "titulo": "Sin cambios", "detalle": "NO_NEW_REVISIONS", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "total", "titulo": "Control total", "detalle": "contar todo desde cero", "rol": "control", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "cambios", "a": "aplicar", "n": 1, "paso": "Cada pasada lee los cambios a partir del cursor." },
+      { "de": "aplicar", "a": "resultado", "n": 2, "paso": "Resultado y cursor nuevo se guardan juntos." },
+      { "de": "aplicar", "a": "nada", "rechazo": true, "n": 3, "paso": "Si no hay nada nuevo, no se toca el resultado." },
+      { "de": "total", "a": "resultado", "n": 4, "paso": "De vez en cuando se compara con un conteo total." }
+    ]
+  }
+}

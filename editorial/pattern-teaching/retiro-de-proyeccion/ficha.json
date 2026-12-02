@@ -1,0 +1,48 @@
+{
+  "slug": "retiro-de-proyeccion",
+  "paraQueSirve": "Quitar copias que ya no aportan, sin romper a nadie y pudiendo volver atrás.",
+  "problema": "Un mapa de 2019 parece que nadie lo consulta y alguien lo borra. Al día siguiente se rompe un informe mensual que todavía lo leía, y la fuente con la que se construyó ya no está.",
+  "resultadoAntes": "El mapa tenía 1 consumidor y se borró igual.",
+  "solucion": "Solo se propone retirar si no quedan consumidores y la fuente sigue disponible para rehacerlo. El retiro avanza por fases: detener a quienes lo actualizan, observar un tiempo sin uso con posibilidad de volver atrás y, al final, borrar los datos.",
+  "pasos": [
+    "Haz un inventario: consumidores, frecuencia de uso, responsable y costo.",
+    "Confirma que la fuente se conserva para poder rehacerlo.",
+    "Avisa a los consumidores y ofrece un sustituto.",
+    "Detén los procesos que actualizan la copia.",
+    "Observa una ventana sin uso en la que todavía se pueda volver atrás.",
+    "Borra los datos según la política de retención y registra el retiro."
+  ],
+  "pros": [
+    "Se recupera costo y se reduce lo que hay que mantener.",
+    "Nadie se queda sin datos de un día para otro.",
+    "Se puede volver atrás durante la ventana."
+  ],
+  "contras": [
+    "Requiere saber quién usa cada copia.",
+    "El retiro completo tarda semanas.",
+    "Mantener la fuente tiene su propio costo."
+  ],
+  "medir": "Copias sin consumidores, retiros en curso, reversiones y costo recuperado.",
+  "relacionados": [
+    { "nombre": "Identidad documental estable", "diferencia": "Las referencias a documentos deben seguir sirviendo después de retirar una copia que los mostraba." },
+    { "nombre": "Manifiesto de proyección", "diferencia": "Dice de qué fuentes se construyó la copia; con eso se comprueba que se puede rehacer." },
+    { "nombre": "Repositorio con ámbito", "diferencia": "Los consumidores se cuentan por ámbito; una copia puede retirarse en una reserva y seguir en otra." }
+  ],
+  "limites": "Recibe el número de consumidores ya contado; no muestra cómo se mide el uso, los avisos ni el borrado real.",
+  "diagrama": {
+    "descripcion": "El inventario cuenta consumidores y comprueba la fuente; proponerRetiro rechaza si alguien la usa, y si no, el retiro avanza por fases hasta borrar los datos.",
+    "nodos": [
+      { "id": "inventario", "titulo": "Inventario", "detalle": "consumidores y fuente", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "proponer", "titulo": "proponerRetiro()", "detalle": "0 consumidores y fuente", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "PROJECTION_IN_USE", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "fases", "titulo": "Fases", "detalle": "detener, observar, retirar", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "fuente", "titulo": "Fuente", "detalle": "se conserva para rehacer", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "inventario", "a": "proponer", "n": 1, "paso": "Primero se cuenta quién usa la copia." },
+      { "de": "proponer", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Si alguien la usa, no se retira." },
+      { "de": "proponer", "a": "fases", "n": 3, "paso": "Si nadie la usa, avanza por fases con vuelta atrás posible." },
+      { "de": "fases", "a": "fuente", "n": 4, "paso": "La fuente se conserva para poder rehacerla." }
+    ]
+  }
+}

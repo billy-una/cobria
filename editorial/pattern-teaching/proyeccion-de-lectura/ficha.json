@@ -1,0 +1,48 @@
+{
+  "slug": "proyeccion-de-lectura",
+  "paraQueSirve": "Tener una copia preparada para una consulta concreta, sin que esa copia se convierta en otra fuente de verdad.",
+  "problema": "El panel diario de avistamientos va sumando conteos por su cuenta. Mezcla reservas porque nadie filtró, y cuando alguien ve un número raro lo corrige a mano en el panel. El panel ya no coincide con ninguna observación.",
+  "resultadoAntes": "El panel muestra 11 tucanes (incluye otra reserva) y después de la corrección muestra 3, que no sale de ningún dato.",
+  "solucion": "El panel se construye desde las observaciones de un ámbito con una función pura. Declara de dónde sale y que no es autoridad: no se edita; si está mal, se corrige la fuente y se vuelve a construir.",
+  "pasos": [
+    "Escribe la consulta exacta que el panel debe responder rápido.",
+    "Define la fuente y el ámbito de donde sale.",
+    "Escribe la construcción como una función que recibe la fuente y devuelve el panel.",
+    "Marca el resultado como de solo lectura y declara su fuente.",
+    "Quita cualquier pantalla que permita editar el panel.",
+    "Compara de vez en cuando el panel con un cálculo desde la fuente."
+  ],
+  "pros": [
+    "La consulta es rápida y simple.",
+    "Si el panel se daña, se tira y se reconstruye.",
+    "No compite con la fuente por ser la verdad."
+  ],
+  "contras": [
+    "Es una copia más: ocupa espacio y puede quedarse atrás.",
+    "Hay que decidir cada cuánto se reconstruye.",
+    "Las correcciones obligan a ir a la fuente, que puede ser más lento."
+  ],
+  "medir": "Diferencias entre panel y fuente, tiempo de reconstrucción y ediciones directas al panel (deben ser cero).",
+  "relacionados": [
+    { "nombre": "Proyección de cobertura", "diferencia": "Es una proyección más estrecha: copia solo los campos exactos que la consulta necesita." },
+    { "nombre": "Revisión obsoleta rechazada", "diferencia": "Protege la escritura en la fuente; la proyección nunca recibe escrituras, así que no la necesita." },
+    { "nombre": "Frontera lectura—escritura", "diferencia": "Ayuda a decidir si vale la pena crear la proyección y garantiza que no acepte escrituras." }
+  ],
+  "limites": "Reconstruye todo en cada llamada y en memoria; no cubre actualizaciones parciales, frescura ni almacenamiento del panel.",
+  "diagrama": {
+    "descripcion": "Las observaciones canónicas alimentan construirPanel, que filtra por ámbito y cuenta; el panel resultante es de solo lectura y las correcciones vuelven a la fuente.",
+    "nodos": [
+      { "id": "fuente", "titulo": "Observaciones", "detalle": "fuente canónica, varias reservas", "rol": "autoridad", "col": 0, "fila": 0 },
+      { "id": "construir", "titulo": "construirPanel()", "detalle": "filtra por ámbito y cuenta", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "panel", "titulo": "Panel diario", "detalle": "solo lectura; descartable", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "PROJECTION_EMPTY", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "correccion", "titulo": "Corrección", "detalle": "se hace en la fuente", "rol": "entrada", "col": 0, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "fuente", "a": "construir", "n": 1, "paso": "El panel sale siempre de las observaciones." },
+      { "de": "construir", "a": "panel", "n": 2, "paso": "Se cuenta solo el ámbito pedido y se marca como de solo lectura." },
+      { "de": "construir", "a": "rechazo", "rechazo": true, "n": 3, "paso": "Sin datos del ámbito no se publica un panel vacío." },
+      { "de": "correccion", "a": "fuente", "n": 4, "paso": "Si algo está mal, se corrige la fuente y se reconstruye." }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "identidad-documental-estable",
+  "paraQueSirve": "Que un documento conserve el mismo identificador aunque cambien su nombre, su lugar o su colección.",
+  "problema": "Una cámara trampa se identifica por su ubicación. Cuando la mueven de sendero, el sistema crea «otra» cámara y las fotos que apuntaban a la anterior quedan huérfanas.",
+  "resultadoAntes": "El id pasa de camara@sendero-sur a camara@sendero-norte y buscar() de la foto devuelve undefined.",
+  "solucion": "La identidad es un código opaco asignado dentro del ámbito (cam-0091) que no dice nada del lugar. La ubicación es un atributo con historial: puede cambiar sin tocar la identidad ni las referencias.",
+  "pasos": [
+    "Busca identificadores que contengan rutas, nombres visibles, posiciones o fechas.",
+    "Asigna a cada documento un código opaco dentro de su ámbito.",
+    "Mueve el significado (ubicación, nombre) a atributos con historial.",
+    "Haz que las referencias usen solo el código opaco.",
+    "Rechaza en la frontera los cambios que no cambian nada y los códigos que chocan.",
+    "Prueba una mudanza: las referencias deben seguir resolviendo."
+  ],
+  "pros": [
+    "Las referencias sobreviven a mudanzas, fusiones e importaciones.",
+    "Se conserva la historia de los atributos.",
+    "El código no filtra información del lugar."
+  ],
+  "contras": [
+    "El código opaco no se entiende a simple vista; hace falta mostrar el nombre al lado.",
+    "Hay que migrar las referencias que usaban la clave antigua.",
+    "Requiere un lugar que asigne códigos sin repetirlos."
+  ],
+  "medir": "Referencias huérfanas, colisiones de códigos y documentos duplicados tras una mudanza.",
+  "relacionados": [
+    { "nombre": "Validación en frontera", "diferencia": "La frontera comprueba que la identidad venga y no choque; este patrón define cómo se asigna y que no cambie." },
+    { "nombre": "Partición analítica sin fuga", "diferencia": "Necesita una identidad estable para que la misma cámara no aparezca con dos nombres en entrenamiento y en evaluación." },
+    { "nombre": "Catálogo versionado", "diferencia": "Los valores de un catálogo (como el código de un sendero) tienen versión; la identidad del documento no cambia con ellos." }
+  ],
+  "limites": "El contador vive en memoria y en un solo proceso; no cubre la asignación de códigos entre varios servidores ni la fusión de duplicados ya existentes.",
+  "diagrama": {
+    "descripcion": "Instalar asigna un código opaco dentro del ámbito; mover cambia solo la ubicación y su historial; fotos y registros siguen apuntando al mismo código.",
+    "nodos": [
+      { "id": "instalar", "titulo": "instalar()", "detalle": "asigna cam-0091 en el ámbito", "rol": "control", "col": 0, "fila": 0 },
+      { "id": "camara", "titulo": "Cámara cam-0091", "detalle": "identidad que no cambia", "rol": "autoridad", "col": 1, "fila": 0 },
+      { "id": "mover", "titulo": "mover()", "detalle": "cambia ubicación e historial", "rol": "control", "col": 1, "fila": 1 },
+      { "id": "fotos", "titulo": "Fotos y registros", "detalle": "apuntan a cam-0091", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "NO_IDENTITY_CHANGE", "rol": "rechazo", "col": 0, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "instalar", "a": "camara", "n": 1, "paso": "El código se asigna una vez y no contiene el lugar." },
+      { "de": "mover", "a": "camara", "n": 2, "paso": "Mover cambia un atributo; la identidad queda igual." },
+      { "de": "mover", "a": "rechazo", "rechazo": true, "n": 3, "paso": "Mover al mismo lugar no es un cambio y se rechaza." },
+      { "de": "fotos", "a": "camara", "n": 4, "paso": "Las referencias siguen resolviendo después de la mudanza." }
+    ]
+  }
+}
