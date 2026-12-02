@@ -1,0 +1,50 @@
+{
+  "slug": "conjunto-de-datos-reproducible",
+  "paraQueSirve": "Poder volver a generar exactamente el mismo conjunto de datos de un estudio, meses o años después.",
+  "problema": "El estudio anual de presencia de aves toma las observaciones «de hoy» y elige una muestra al azar. Cuando un revisor pide repetir el análisis, sale otra muestra con otro número de filas y no hay forma de saber cuál se usó.",
+  "resultadoAntes": "Cada ejecución da un número de filas distinto; el estudio no se puede repetir.",
+  "solucion": "El conjunto se define por sus fuentes (en orden fijo), un corte de tiempo, una semilla y la versión de la transformación. Ese manifiesto se guarda con el estudio; con la misma semilla la muestra es idéntica.",
+  "pasos": [
+    "Lista las fuentes y ordénalas de forma estable.",
+    "Fija un corte de tiempo: solo entra lo conocido hasta ese instante.",
+    "Usa una semilla explícita para todo lo que sea aleatorio.",
+    "Anota la versión de la transformación y del catálogo.",
+    "Guarda todo eso como manifiesto junto al estudio.",
+    "Prueba que regenerar con el manifiesto da el mismo resultado."
+  ],
+  "pros": [
+    "Cualquiera puede repetir el estudio.",
+    "Las diferencias entre dos estudios se pueden explicar.",
+    "Protege frente a cambios posteriores en la fuente."
+  ],
+  "contras": [
+    "Exige conservar las fuentes tal como estaban en el corte.",
+    "Hay que registrar más datos en cada estudio.",
+    "Todo lo aleatorio debe pasar por la semilla."
+  ],
+  "medir": "Estudios con manifiesto completo, regeneraciones que coinciden y fuentes no disponibles al regenerar.",
+  "relacionados": [
+    { "nombre": "Característica versionada", "diferencia": "Fija la fórmula de una variable; el conjunto reproducible fija qué filas entran." },
+    { "nombre": "Retiro de proyección", "diferencia": "Retira copias que ya no se usan; un conjunto reproducible se conserva mientras exista el estudio que lo usa." },
+    { "nombre": "Partición analítica sin fuga", "diferencia": "Divide el conjunto en entrenamiento y evaluación; antes hay que poder reproducir el conjunto completo." }
+  ],
+  "limites": "El generador aleatorio es didáctico, no apto para estadística seria; no conserva las fuentes ni comprueba su huella.",
+  "diagrama": {
+    "descripcion": "Fuentes, corte, semilla y transformación entran a definirConjunto, que rechaza cortes imposibles y produce un manifiesto; con ese manifiesto el conjunto se regenera igual.",
+    "nodos": [
+      { "id": "fuentes", "titulo": "Observaciones", "detalle": "fuentes obs-a y obs-b", "rol": "autoridad", "col": 0, "fila": 0 },
+      { "id": "parametros", "titulo": "Parámetros", "detalle": "corte, semilla 420, aves-v5", "rol": "entrada", "col": 0, "fila": 1 },
+      { "id": "definir", "titulo": "definirConjunto()", "detalle": "valida y registra", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "CUT_INVALID", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "manifiesto", "titulo": "Manifiesto", "detalle": "se guarda con el estudio", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "regenerar", "titulo": "Regeneración", "detalle": "misma muestra", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "fuentes", "a": "definir", "n": 1, "paso": "El conjunto se describe por sus fuentes y parámetros, no por «lo de hoy»." },
+      { "de": "parametros", "a": "definir" },
+      { "de": "definir", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Un corte o una semilla inválidos se rechazan." },
+      { "de": "definir", "a": "manifiesto", "n": 3, "paso": "El manifiesto se guarda junto al estudio." },
+      { "de": "manifiesto", "a": "regenerar", "n": 4, "paso": "Con el manifiesto se obtiene la misma muestra." }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" role="img" aria-labelledby="t-proyeccion-de-cobertura d-proyeccion-de-cobertura" font-family="Inter, system-ui, sans-serif">
+  <title id="t-proyeccion-de-cobertura">Estructura del patrón Proyección de cobertura</title>
+  <desc id="d-proyeccion-de-cobertura">El documento de zona pasa por proyectar, que copia solo riesgo y ubicación; la ficha resultante se compara con la fuente y viaja a la tableta.</desc>
+  <defs><marker id="f-proyeccion-de-cobertura" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f4d3a"/></marker></defs>
+  <rect width="720" height="284" fill="#fbfaf4"/>
+  <rect x="20" y="24" width="150" height="62" rx="10" fill="#1f4d3a" stroke="#1f4d3a"/>
+  <text x="95" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Documento de zona</text>
+  <text x="95" y="65" text-anchor="middle" font-size="11" fill="#e7efe9">riesgo, ubicación,</text>
+  <text x="95" y="79" text-anchor="middle" font-size="11" fill="#e7efe9">detalle interno</text>
+  <rect x="285" y="24" width="150" height="62" rx="10" fill="#eef4ef" stroke="#1f4d3a" stroke-width="2"/>
+  <text x="360" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">proyectar()</text>
+  <text x="360" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">copia la lista exacta de</text>
+  <text x="360" y="79" text-anchor="middle" font-size="11" fill="#1b2a22">campos</text>
+  <rect x="550" y="24" width="150" height="62" rx="10" fill="#ffffff" stroke="#8a9b90" stroke-dasharray="5 4"/>
+  <text x="625" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">Ficha offline</text>
+  <text x="625" y="65" text-anchor="middle" font-size="11" fill="#1b2a22">riesgo y ubicación</text>
+  <rect x="285" y="124" width="150" height="62" rx="10" fill="#fbefe9" stroke="#a1462c"/>
+  <text x="360" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#7a2f1b">Rechazo</text>
+  <text x="360" y="165" text-anchor="middle" font-size="11" fill="#7a2f1b">FIELD_NOT_COVERED</text>
+  <rect x="550" y="124" width="150" height="62" rx="10" fill="#eef4ef" stroke="#1f4d3a" stroke-width="2"/>
+  <text x="625" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2a22">esEquivalente()</text>
+  <text x="625" y="165" text-anchor="middle" font-size="11" fill="#1b2a22">misma respuesta que la</text>
+  <text x="625" y="179" text-anchor="middle" font-size="11" fill="#1b2a22">fuente</text>
+  <path d="M170 55 C226.5 55 226.5 55 283 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-proyeccion-de-cobertura)"/>
+  <circle cx="226.5" cy="43" r="10" fill="#f6e3d6"/><text x="226.5" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">1</text>
+  <path d="M435 55 C491.5 55 491.5 55 548 55" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-proyeccion-de-cobertura)"/>
+  <circle cx="491.5" cy="43" r="10" fill="#f6e3d6"/><text x="491.5" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">2</text>
+  <path d="M360 86 C360 86 360 122 360 122" fill="none" stroke="#a1462c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#f-proyeccion-de-cobertura)"/>
+  <circle cx="376" cy="104" r="10" fill="#f6e3d6"/><text x="376" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">3</text>
+  <path d="M625 86 C625 86 625 122 625 122" fill="none" stroke="#1f4d3a" stroke-width="2" marker-end="url(#f-proyeccion-de-cobertura)"/>
+  <circle cx="641" cy="104" r="10" fill="#f6e3d6"/><text x="641" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#a1462c">4</text>
+  <text x="20" y="216" font-size="12" fill="#4a5a50">1 La fuente tiene más campos de los que la consulta necesita.</text>
+  <text x="20" y="233" font-size="12" fill="#4a5a50">2 Solo viajan los campos de la lista.</text>
+  <text x="20" y="250" font-size="12" fill="#4a5a50">3 Si falta un campo necesario, se rechaza.</text>
+  <text x="20" y="267" font-size="12" fill="#4a5a50">4 Se comprueba que la ficha responde lo mismo que la fuente.</text>
+</svg>

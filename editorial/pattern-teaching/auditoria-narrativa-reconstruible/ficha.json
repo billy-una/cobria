@@ -1,0 +1,48 @@
+{
+  "slug": "auditoria-narrativa-reconstruible",
+  "paraQueSirve": "Poder contar, con evidencia, qué pasó, en qué orden, con qué datos y quién lo decidió.",
+  "problema": "Hay que explicar por qué se cerró una reserva. Los sistemas dejaron líneas sueltas: «aprobó cierre», «detectó lluvia». Llegaron en otro orden y no dicen quién actuó ni con qué versión de los datos.",
+  "resultadoAntes": "['aprobó cierre', 'detectó lluvia']: la historia sale al revés y sin responsables.",
+  "solucion": "narrar() solo acepta eventos completos (cuándo ocurrió, revisión, responsable y acción), los ordena por la hora del hecho y devuelve una historia legible con el detalle enlazado. La historia explica; no es autoridad ni corrige los datos.",
+  "pasos": [
+    "Decide qué preguntas debe responder la auditoría (por qué, quién, con qué datos).",
+    "Define los campos obligatorios de cada evento: hora del hecho, revisión, responsable y acción.",
+    "Rechaza los eventos incompletos en el momento de registrarlos.",
+    "Ordena por la hora del hecho, no por la hora de llegada.",
+    "Enlaza cada línea a su revisión y responsable.",
+    "Marca la historia como vista de solo lectura: no sustituye a los eventos originales."
+  ],
+  "pros": [
+    "Una explicación que se puede repetir y comprobar.",
+    "Los huecos se detectan al registrar, no durante un incidente.",
+    "Sirve para revisiones, incidentes y decisiones asistidas."
+  ],
+  "contras": [
+    "Cada sistema debe emitir eventos completos.",
+    "Guarda datos de personas: hay que proteger el acceso y definir cuánto tiempo se conservan.",
+    "Si dos relojes no coinciden, el orden puede engañar."
+  ],
+  "medir": "Eventos rechazados por incompletos, secuencias imposibles y tiempo que toma explicar un incidente.",
+  "relacionados": [
+    { "nombre": "Objeto canónico", "diferencia": "El canónico es la autoridad sobre el dato; la auditoría solo cuenta cómo llegó a ser así y nunca lo corrige." },
+    { "nombre": "Proyección de cobertura", "diferencia": "Ambas son vistas de solo lectura; la proyección muestra el estado actual, la auditoría cuenta la secuencia que lo produjo." },
+    { "nombre": "Reparación verificable", "diferencia": "Una reparación debe dejar eventos completos; la auditoría es la forma de explicar después qué se reparó y por qué." }
+  ],
+  "limites": "No comprueba la política aplicada ni la firma de los eventos, y asume relojes sincronizados. Los eventos se reciben ya reunidos en una lista.",
+  "diagrama": {
+    "descripcion": "Sensor y guardaparque emiten eventos completos; narrar rechaza los incompletos, ordena por la hora del hecho y produce una historia de solo lectura enlazada a revisión y responsable.",
+    "nodos": [
+      { "id": "sensor", "titulo": "Sensor", "detalle": "detectó lluvia (rev. 1)", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "guarda", "titulo": "Guardaparque", "detalle": "aprobó cierre (rev. 2)", "rol": "entrada", "col": 0, "fila": 1 },
+      { "id": "narrar", "titulo": "narrar()", "detalle": "exige campos y ordena", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "AUDIT_EVENT_INCOMPLETE", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "historia", "titulo": "Historia", "detalle": "solo lectura, con enlaces", "rol": "derivado", "col": 2, "fila": 0 }
+    ],
+    "flechas": [
+      { "de": "sensor", "a": "narrar", "n": 1, "paso": "Cada sistema emite eventos con hora del hecho, revisión y responsable." },
+      { "de": "guarda", "a": "narrar" },
+      { "de": "narrar", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Un evento incompleto se rechaza y dice qué le falta." },
+      { "de": "narrar", "a": "historia", "n": 3, "paso": "La historia se ordena por cuándo ocurrió cada hecho; explica, no corrige." }
+    ]
+  }
+}

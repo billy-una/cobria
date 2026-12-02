@@ -51,7 +51,7 @@
       "ejemplo": {
         "escena": "Expediente de un árbol patrimonial",
         "problema": "Varias brigadas guardan altura, especie y estado en archivos distintos.",
-        "problemaIngenuo": "Cuando varias pantallas, índices o integraciones escriben su propia versión de un hecho, ninguna copia puede explicar cuál manda. Una corrección se convierte en una reconciliación manual.",
+        "problemaIngenuo": "El expediente de un árbol patrimonial se edita desde la pantalla de campo y desde la oficina. Cada una guarda su propia copia, así que el mismo árbol termina con dos especies distintas.",
         "solucion": "El objeto canónico declara identidad, ámbito, revisión, versión de esquema y ciclo de vida. Las representaciones derivadas no se modifican como autoridad. Toda proyección apunta a su origen y puede comprobarse contra él.",
         "contrato": "guardar(cambio) → validar → escribirCanónico → emitirRevisión",
         "resultado": "Un único expediente conserva identidad y reglas; los mapas son derivados.",
@@ -127,6 +127,51 @@
         "consigna": "Dibuje las rutas de escritura actuales. Marque cuál puede cambiar una regla de dominio y cierre las demás.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que un dato tenga una sola copia que manda, y que todo lo demás se lea de ella.",
+        "problema": "El expediente de un árbol patrimonial se edita desde la pantalla de campo y desde la oficina. Cada una guarda su propia copia, así que el mismo árbol termina con dos especies distintas.",
+        "codigoAntes": "// ANTES: cada pantalla guarda su propia copia del expediente del árbol.\nconst copiaCampo = new Map();\nconst copiaOficina = new Map();\n\nexport function editarEnCampo(id, especie) {\n  copiaCampo.set(id, { id, especie });        // escribe su copia\n}\n\nexport function editarEnOficina(id, especie) {\n  copiaOficina.set(id, { id, especie });      // escribe OTRA copia\n}\n\nexport function leer(id) {\n  return { campo: copiaCampo.get(id)?.especie, oficina: copiaOficina.get(id)?.especie };\n}",
+        "resultadoAntes": "{ campo: 'roble', oficina: 'encino' }: dos verdades del mismo árbol y ninguna regla para elegir.",
+        "solucion": "Un único expediente canónico por ámbito e identificador. Solo guardar() escribe: exige identidad y la revisión que la persona vio, para que un cambio viejo no pise uno nuevo. Pantallas, mapas y resúmenes leen de ahí.",
+        "codigoDespues": "// DESPUÉS: un único expediente canónico por ámbito/id; todo lo demás se lee de él.\nconst canonico = new Map();   // clave: \"ambito/id\"\n\nexport function guardar({ id, ambito, especie, revisionEsperada }) {\n  if (!id) throw new Error('ID_REQUIRED');\n  if (!ambito) throw new Error('SCOPE_REQUIRED');\n  const clave = `${ambito}/${id}`;\n  const actual = canonico.get(clave);\n  const revision = actual ? actual.revision : 0;\n  if (revisionEsperada !== revision) throw new Error('STALE_REVISION');\n  const nuevo = Object.freeze({ id, ambito, especie, revision: revision + 1, autoridad: 'canonica' });\n  canonico.set(clave, nuevo);\n  return nuevo;\n}\n\nexport function leer(ambito, id) {\n  return canonico.get(`${ambito}/${id}`);   // pantallas y resúmenes leen aquí\n}",
+        "diagrama": "/patrones/diagramas/objeto-canonico.svg",
+        "diagramaDescripcion": "Las pantallas envían cambios a un único guardar, que valida y escribe el expediente canónico; mapas y resúmenes solo leen de él.",
+        "pasos": [
+          "Haz una lista de todos los lugares que escriben el dato.",
+          "Elige uno como canónico y define su clave (ámbito/id).",
+          "Pon las reglas (identidad, valores válidos) dentro de guardar(), no en las pantallas.",
+          "Añade una revisión y pide la revisión esperada en cada cambio.",
+          "Cambia las demás escrituras para que llamen a guardar().",
+          "Convierte las otras copias en lecturas que se pueden rehacer desde el canónico."
+        ],
+        "pros": [
+          "Una respuesta clara ante cualquier duda.",
+          "Las reglas viven en un solo lugar.",
+          "Los resúmenes se pueden rehacer si se rompen."
+        ],
+        "contras": [
+          "Hay que migrar las escrituras que ya existen.",
+          "Un cambio concurrente puede ser rechazado y hay que reintentar.",
+          "Es una pieza más que diseñar y probar."
+        ],
+        "medir": "Escrituras que se saltan guardar(), expedientes sin revisión y copias derivadas sin origen.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/objeto-canonico/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Dato fechado",
+            "diferencia": "El objeto canónico dice qué copia manda; el dato fechado añade cuándo fue cierto cada valor y cuándo se supo."
+          },
+          {
+            "nombre": "Reconstrucción total",
+            "diferencia": "Es la forma de rehacer una copia derivada desde el canónico cuando se daña o cambia su fórmula."
+          },
+          {
+            "nombre": "Conjunto de datos reproducible",
+            "diferencia": "Toma un corte del canónico para un estudio; el canónico sigue cambiando, el conjunto queda fijo."
+          }
+        ],
+        "limites": "Usa memoria y un solo proceso: no demuestra autoridad entre varios servidores ni transacciones distribuidas."
+      },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
         "fuentes": [
@@ -172,7 +217,7 @@
       "ejemplo": {
         "escena": "Medición de un río después de una tormenta",
         "problema": "Una lectura sin tiempo válido confunde cuándo ocurrió con cuándo se transmitió.",
-        "problemaIngenuo": "Un único campo de fecha no permite reconstruir qué se sabía en un momento ni corregir eventos tardíos sin reescribir historia.",
+        "problemaIngenuo": "Tras una tormenta, la estación del río envía el nivel con retraso y luego llega una corrección. Con un solo campo de fecha, la corrección pisa el valor anterior y la fecha ya no dice si es la de la medición o la del envío.",
         "solucion": "Cada observación declara tiempo de validez, tiempo de registro, revisión y procedencia. Las correcciones añaden conocimiento; no alteran silenciosamente el corte histórico.",
         "contrato": "registrar(hecho, válidoEn, conocidoEn, procedencia)",
         "resultado": "La observación conserva tiempo observado, recibido y procedencia del sensor.",
@@ -244,6 +289,51 @@
         "consigna": "Elija un hecho tardío y reconstruya qué se sabía antes y después de su registro.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Separar cuándo ocurrió un hecho de cuándo el sistema se enteró, para poder corregir sin reescribir la historia.",
+        "problema": "Tras una tormenta, la estación del río envía el nivel con retraso y luego llega una corrección. Con un solo campo de fecha, la corrección pisa el valor anterior y la fecha ya no dice si es la de la medición o la del envío.",
+        "codigoAntes": "// ANTES: una sola fecha por lectura, y la corrección pisa la anterior.\nconst lecturas = new Map();\n\nexport function registrar(estacion, nivelCm, fecha) {\n  lecturas.set(estacion, { nivelCm, fecha });   // ¿fecha de la medición o del envío?\n}\n\nexport function leer(estacion) {\n  return lecturas.get(estacion);\n}",
+        "resultadoAntes": "{ nivelCm: 210, fecha: '07:00' }: el 180 que se conocía a las 06:16 desapareció y la medición parece de las 07:00.",
+        "solucion": "Cada lectura guarda dos tiempos (observadoEn y conocidoEn) y su procedencia, y el historial solo crece. Una corrección es una lectura nueva con el mismo observadoEn y un conocidoEn posterior, así que se puede preguntar qué se sabía en cualquier momento.",
+        "codigoDespues": "// DESPUÉS: cada lectura guarda cuándo ocurrió, cuándo se supo y de dónde vino.\nconst historial = [];   // solo se añade; nunca se reescribe\n\nexport function registrar({ estacion, nivelCm, observadoEn, conocidoEn, procedencia }) {\n  if (!procedencia) throw new Error('PROVENANCE_REQUIRED');\n  if (Date.parse(conocidoEn) < Date.parse(observadoEn)) throw new Error('TIME_ORDER_INVALID');\n  const lectura = Object.freeze({ estacion, nivelCm, observadoEn, conocidoEn, procedencia });\n  historial.push(lectura);\n  return lectura;\n}\n\n// ¿Qué nivel creíamos que hubo en `observadoEn`, con lo que se sabía en `corte`?\nexport function segunLoSabido(estacion, observadoEn, corte) {\n  return historial\n    .filter(l => l.estacion === estacion && l.observadoEn === observadoEn)\n    .filter(l => Date.parse(l.conocidoEn) <= Date.parse(corte))\n    .sort((a, b) => Date.parse(a.conocidoEn) - Date.parse(b.conocidoEn))\n    .at(-1);   // la última versión conocida antes del corte\n}",
+        "diagrama": "/patrones/diagramas/dato-fechado.svg",
+        "diagramaDescripcion": "La estación envía lecturas con dos tiempos y procedencia; registrar valida el orden y las añade a un historial que solo crece; la consulta según lo sabido elige la última versión conocida antes de un corte.",
+        "pasos": [
+          "Escribe las preguntas de tiempo que debes poder responder (por ejemplo: ¿qué sabíamos a las 06:30?).",
+          "Separa la fecha en observadoEn (cuándo ocurrió) y conocidoEn (cuándo se registró).",
+          "Exige la procedencia de cada lectura.",
+          "Rechaza las lecturas que dicen haberse conocido antes de ocurrir.",
+          "Cambia las actualizaciones por inserciones: una corrección añade, no reemplaza.",
+          "Añade una consulta «según lo sabido en» y pruébala con una corrección tardía."
+        ],
+        "pros": [
+          "Se puede reconstruir qué se sabía en cualquier momento.",
+          "Las correcciones tardías no borran evidencia.",
+          "Los estudios y modelos pueden cortar los datos sin mirar el futuro."
+        ],
+        "contras": [
+          "Ocupa más espacio: cada corrección es una fila más.",
+          "Todas las consultas deben decir qué tiempo usan.",
+          "Exige acordar qué significa cada fecha."
+        ],
+        "medir": "Lecturas tardías, correcciones por estación y cortes que se reproducen igual al repetirlos.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/dato-fechado/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Repositorio con ámbito",
+            "diferencia": "El repositorio decide quién puede leer las lecturas; el dato fechado decide qué se sabía y cuándo."
+          },
+          {
+            "nombre": "Reconstrucción incremental",
+            "diferencia": "Usa el tiempo de registro como cursor para procesar solo lo que llegó después de la última pasada."
+          },
+          {
+            "nombre": "Característica versionada",
+            "diferencia": "Calcula valores a partir de lecturas fechadas; fija la fórmula, mientras que el dato fechado fija el tiempo."
+          }
+        ],
+        "limites": "Las fechas se comparan como texto ISO en memoria; no cubre zonas horarias distintas, relojes desajustados ni almacenamiento persistente."
+      },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
         "fuentes": [
@@ -289,7 +379,7 @@
       "ejemplo": {
         "escena": "Observaciones privadas de una reserva",
         "problema": "Una consulta sin reservaId puede mezclar registros de áreas protegidas diferentes.",
-        "problemaIngenuo": "Un filtro de organización añadido al final puede olvidarse. Cachés, consultas auxiliares o tareas administrativas terminan mezclando datos.",
+        "problemaIngenuo": "Las observaciones de varias reservas viven en el mismo almacén. El repositorio busca solo por id y confía en que cada pantalla filtre por reserva. Una pantalla lo olvida y alguien de Las Tablas ve el registro sensible de un jaguar en Corcovado.",
         "solucion": "La interfaz no acepta operaciones sin ámbito. Identidad, claves, consultas, cachés y registros incluyen el mismo límite. La ausencia de ámbito falla antes de acceder al almacén.",
         "contrato": "obtener(ámbito, identidad) o fallarAntesDeLeer()",
         "resultado": "El repositorio rechaza cualquier lectura que no declare primero la reserva.",
@@ -373,6 +463,51 @@
         "consigna": "Escriba tres pruebas negativas: ámbito ausente, manipulado y válido con recurso ajeno.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que ninguna lectura ni escritura pueda hacerse sin decir de qué reserva u organización es.",
+        "problema": "Las observaciones de varias reservas viven en el mismo almacén. El repositorio busca solo por id y confía en que cada pantalla filtre por reserva. Una pantalla lo olvida y alguien de Las Tablas ve el registro sensible de un jaguar en Corcovado.",
+        "codigoAntes": "// ANTES: el repositorio busca por id y el ámbito es un filtro que cada pantalla «recuerda».\nconst observaciones = new Map([\n  ['obs-184', { id: 'obs-184', ambito: 'corcovado', especie: 'jaguar' }]   // dato sensible de otra reserva\n]);\n\nexport function buscar(id) {\n  return observaciones.get(id);      // no sabe de qué reserva es quien pregunta\n}",
+        "resultadoAntes": "buscar('obs-184') devuelve el documento de corcovado a quien pregunta desde las-tablas.",
+        "solucion": "Todas las operaciones del repositorio piden el ámbito como primer dato. La clave del almacén incluye el ámbito, así que buscar en otra reserva no encuentra nada, y sin ámbito la consulta falla antes de tocar el almacén.",
+        "codigoDespues": "// DESPUÉS: no hay operación sin ámbito; la clave y la comprobación lo incluyen siempre.\nconst observaciones = new Map();   // clave: \"ambito/id\"\n\nexport function guardar(ambito, documento) {\n  if (!ambito) throw new Error('SCOPE_REQUIRED');\n  if (documento.ambito !== ambito) throw new Error('SCOPE_DENIED');\n  observaciones.set(`${ambito}/${documento.id}`, Object.freeze({ ...documento }));\n}\n\nexport function buscar(ambitoSolicitado, id) {\n  if (!ambitoSolicitado) throw new Error('SCOPE_REQUIRED');   // falla antes de tocar el almacén\n  const documento = observaciones.get(`${ambitoSolicitado}/${id}`);\n  if (!documento) throw new Error('NOT_FOUND');               // igual si no existe o si es de otra reserva\n  return documento;\n}\n\nexport function comprobarAcceso(ambitoSolicitado, documento) {\n  if (documento.ambito !== ambitoSolicitado) throw new Error('SCOPE_DENIED');\n  return { acceso: 'permitido' };\n}",
+        "diagrama": "/patrones/diagramas/repositorio-con-ambito.svg",
+        "diagramaDescripcion": "Cada pantalla pide datos indicando su ámbito; el repositorio rechaza la consulta sin ámbito y busca con la clave ámbito/id, de modo que solo encuentra documentos de esa reserva.",
+        "pasos": [
+          "Lista todas las operaciones del repositorio (buscar, guardar, listar, borrar).",
+          "Haz que cada una reciba el ámbito como parámetro obligatorio.",
+          "Incluye el ámbito en la clave del almacén, en los índices y en las cachés.",
+          "Rechaza la operación si falta el ámbito, antes de consultar nada.",
+          "Responde igual a «no existe» y «es de otra reserva», para no revelar datos.",
+          "Prueba siempre con dos ámbitos que comparten el mismo id."
+        ],
+        "pros": [
+          "El límite no depende de que cada pantalla se acuerde.",
+          "Un error de programación falla en lugar de filtrar datos.",
+          "Cachés, índices y registros quedan separados por reserva."
+        ],
+        "contras": [
+          "Todas las llamadas existentes deben cambiar su firma.",
+          "Las consultas entre reservas necesitan un caso de uso aparte y autorizado.",
+          "Hay más claves y más índices que mantener."
+        ],
+        "medir": "Consultas rechazadas por falta de ámbito, intentos entre reservas y documentos sin ámbito.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/repositorio-con-ambito/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Catálogo versionado",
+            "diferencia": "El catálogo controla qué significan los códigos; el repositorio con ámbito controla quién puede ver cada documento."
+          },
+          {
+            "nombre": "Publicación por versión",
+            "diferencia": "Cambia qué versión de una proyección se lee; el ámbito se sigue aplicando a cualquier versión publicada."
+          },
+          {
+            "nombre": "Recuperación limitada por ámbito",
+            "diferencia": "Es la misma regla aplicada a la búsqueda de un asistente: se filtra por ámbito antes de buscar parecidos."
+          }
+        ],
+        "limites": "El ámbito llega como texto y se confía en él; no demuestra cómo se autentica a la persona ni cómo se asigna su ámbito."
+      },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
         "fuentes": [
@@ -417,7 +552,7 @@
       "ejemplo": {
         "escena": "Códigos de especies usados durante diez años",
         "problema": "El código AV-03 cambió de significado y los informes históricos quedan ambiguos.",
-        "problemaIngenuo": "Un código como “A” cambia de significado, desaparece o llega desde una versión antigua; las proyecciones mezclan interpretaciones.",
+        "problemaIngenuo": "Los códigos de especies se usan desde hace diez años. En 2024 el código AV-03 pasó de «ave migratoria» a «ave residente» y alguien lo cambió dentro del programa. Los informes de 2019 ahora dicen algo distinto de lo que decían, y un código mal escrito se convierte en «otro» sin avisar.",
         "solucion": "El catálogo declara clave estable, versión, vigencia, sustituciones y política para valores desconocidos. Las transformaciones registran la edición consultada.",
         "contrato": "resolver(clave, versión, fecha) o ponerEnCuarentena()",
         "resultado": "Cada observación se interpreta con la edición del catálogo que estaba vigente.",
@@ -502,6 +637,51 @@
         "consigna": "Tome un código ambiguo y defina versión, vigencia, sustitución y cuarentena.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que los códigos (de especies, estados o tipos) cambien de significado sin reescribir la historia ni el programa.",
+        "problema": "Los códigos de especies se usan desde hace diez años. En 2024 el código AV-03 pasó de «ave migratoria» a «ave residente» y alguien lo cambió dentro del programa. Los informes de 2019 ahora dicen algo distinto de lo que decían, y un código mal escrito se convierte en «otro» sin avisar.",
+        "codigoAntes": "// ANTES: el significado de cada código está escrito dentro del programa.\nconst SIGNIFICADOS = {\n  'AV-03': 'ave migratoria',      // en 2024 se reclasificó como «ave residente» y se editó aquí\n};\n\nexport function describir(clave) {\n  return SIGNIFICADOS[clave] ?? 'otro';   // un código desconocido se convierte en «otro» sin avisar\n}",
+        "resultadoAntes": "describir('AV-03') da el significado de hoy aunque el dato sea de 2019, y describir('AV-99') devuelve 'otro'.",
+        "solucion": "El catálogo vive fuera del código, con una versión por edición. Quien traduce un código dice qué versión usa y lo deja registrado. Un código o una versión desconocidos se rechazan con un error claro.",
+        "codigoDespues": "// DESPUÉS: cada edición del catálogo tiene versión; quien traduce un código dice qué versión usó.\nconst catalogos = {\n  '2019.1': { 'AV-03': 'ave migratoria' },\n  '2024.2': { 'AV-03': 'ave residente' },\n};\n\nexport function describir(clave, version) {\n  const catalogo = catalogos[version];\n  if (!catalogo) throw new Error('CATALOG_VERSION_UNKNOWN');\n  if (!(clave in catalogo)) throw new Error('CATALOG_VALUE_UNKNOWN');   // no se adivina\n  return Object.freeze({ clave, significado: catalogo[clave], version });\n}",
+        "diagrama": "/patrones/diagramas/catalogo-versionado.svg",
+        "diagramaDescripcion": "Los informes piden traducir un código indicando la versión; describir busca en la edición del catálogo correspondiente y devuelve significado y versión, o rechaza lo desconocido.",
+        "pasos": [
+          "Saca los significados del código del programa a un catálogo propio.",
+          "Da a cada edición del catálogo una versión con fecha de vigencia.",
+          "Haz que toda traducción reciba la versión y la devuelva junto al significado.",
+          "Rechaza códigos y versiones desconocidos en vez de usar un valor por defecto.",
+          "Registra qué versión usó cada informe o transformación.",
+          "Cuando un código cambie de sentido, publica una versión nueva; no edites la anterior."
+        ],
+        "pros": [
+          "Los informes antiguos se pueden repetir con su significado original.",
+          "Los errores de captura aparecen en lugar de esconderse.",
+          "Cambiar un significado no requiere tocar el programa."
+        ],
+        "contras": [
+          "Hay que publicar y conservar varias ediciones.",
+          "Cada consulta debe saber qué versión usar.",
+          "Hace falta alguien responsable de mantener el catálogo."
+        ],
+        "medir": "Códigos desconocidos rechazados, consumidores por versión y traducciones sin versión registrada.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/catalogo-versionado/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Proyección de lectura",
+            "diferencia": "Una proyección puede mostrar los significados ya traducidos; debe declarar con qué versión del catálogo lo hizo."
+          },
+          {
+            "nombre": "Procesamiento idempotente",
+            "diferencia": "Repetir una traducción con la misma clave y la misma versión da siempre el mismo resultado; por eso es seguro reintentarla."
+          },
+          {
+            "nombre": "Herramienta de agente gobernada",
+            "diferencia": "Un asistente que usa códigos debe consultar el catálogo con versión, no inventar el significado."
+          }
+        ],
+        "limites": "Los catálogos están escritos en el propio módulo; no muestra cómo se publican, cómo se reemplaza un código por otro ni las fechas de vigencia."
+      },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
         "fuentes": [
@@ -546,7 +726,7 @@
       "ejemplo": {
         "escena": "Panel diario de avistamientos",
         "problema": "La pantalla recorre miles de observaciones para contar especies cada vez que abre.",
-        "problemaIngenuo": "El modelo de escritura contiene más campos, relaciones o particiones de las que una consulta necesita. Leerlo directamente consume tiempo y bytes.",
+        "problemaIngenuo": "El panel diario de avistamientos va sumando conteos por su cuenta. Mezcla reservas porque nadie filtró, y cuando alguien ve un número raro lo corrige a mano en el panel. El panel ya no coincide con ninguna observación.",
         "solucion": "La ficha declara consulta beneficiada, fuente, transformación, versión, consistencia, verificador y reconstrucción. La aplicación la trata como descartable.",
         "contrato": "proyectar(fuente, transformación, versión, ámbito)",
         "resultado": "Una vista reconstruible entrega conteos diarios sin reemplazar las observaciones.",
@@ -642,6 +822,51 @@
         "consigna": "Seleccione una consulta lenta y escriba exactamente filtros, orden, salida y frescura.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Tener una copia preparada para una consulta concreta, sin que esa copia se convierta en otra fuente de verdad.",
+        "problema": "El panel diario de avistamientos va sumando conteos por su cuenta. Mezcla reservas porque nadie filtró, y cuando alguien ve un número raro lo corrige a mano en el panel. El panel ya no coincide con ninguna observación.",
+        "codigoAntes": "// ANTES: el panel guarda sus propios conteos y además se corrigen a mano.\nconst panel = { tucan: 0 };\n\nexport function alRegistrarAvistamiento(observacion) {\n  panel[observacion.especie] = (panel[observacion.especie] ?? 0) + observacion.cantidad;   // de todas las reservas\n}\n\nexport function corregirPanel(especie, cantidad) {\n  panel[especie] = cantidad;       // el panel se vuelve una segunda «verdad»\n}\n\nexport function leerPanel() {\n  return { ...panel };\n}",
+        "resultadoAntes": "El panel muestra 11 tucanes (incluye otra reserva) y después de la corrección muestra 3, que no sale de ningún dato.",
+        "solucion": "El panel se construye desde las observaciones de un ámbito con una función pura. Declara de dónde sale y que no es autoridad: no se edita; si está mal, se corrige la fuente y se vuelve a construir.",
+        "codigoDespues": "// DESPUÉS: el panel se calcula desde las observaciones de un ámbito; es descartable y de solo lectura.\nexport function construirPanel(ambito, observaciones) {\n  const propias = observaciones.filter(o => o.ambito === ambito);\n  if (propias.length === 0) throw new Error('PROJECTION_EMPTY');\n  const conteos = {};\n  for (const o of propias) conteos[o.especie] = (conteos[o.especie] ?? 0) + o.cantidad;\n  return Object.freeze({\n    ambito,\n    conteos: Object.freeze(conteos),\n    fuente: 'observaciones',          // de dónde sale\n    autoridadEscritura: false         // no se corrige; se reconstruye\n  });\n}",
+        "diagrama": "/patrones/diagramas/proyeccion-de-lectura.svg",
+        "diagramaDescripcion": "Las observaciones canónicas alimentan construirPanel, que filtra por ámbito y cuenta; el panel resultante es de solo lectura y las correcciones vuelven a la fuente.",
+        "pasos": [
+          "Escribe la consulta exacta que el panel debe responder rápido.",
+          "Define la fuente y el ámbito de donde sale.",
+          "Escribe la construcción como una función que recibe la fuente y devuelve el panel.",
+          "Marca el resultado como de solo lectura y declara su fuente.",
+          "Quita cualquier pantalla que permita editar el panel.",
+          "Compara de vez en cuando el panel con un cálculo desde la fuente."
+        ],
+        "pros": [
+          "La consulta es rápida y simple.",
+          "Si el panel se daña, se tira y se reconstruye.",
+          "No compite con la fuente por ser la verdad."
+        ],
+        "contras": [
+          "Es una copia más: ocupa espacio y puede quedarse atrás.",
+          "Hay que decidir cada cuánto se reconstruye.",
+          "Las correcciones obligan a ir a la fuente, que puede ser más lento."
+        ],
+        "medir": "Diferencias entre panel y fuente, tiempo de reconstrucción y ediciones directas al panel (deben ser cero).",
+        "comandoPrueba": "node --test editorial/pattern-teaching/proyeccion-de-lectura/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Proyección de cobertura",
+            "diferencia": "Es una proyección más estrecha: copia solo los campos exactos que la consulta necesita."
+          },
+          {
+            "nombre": "Revisión obsoleta rechazada",
+            "diferencia": "Protege la escritura en la fuente; la proyección nunca recibe escrituras, así que no la necesita."
+          },
+          {
+            "nombre": "Frontera lectura—escritura",
+            "diferencia": "Ayuda a decidir si vale la pena crear la proyección y garantiza que no acepte escrituras."
+          }
+        ],
+        "limites": "Reconstruye todo en cada llamada y en memoria; no cubre actualizaciones parciales, frescura ni almacenamiento del panel."
+      },
       "procedencia": {
         "clasificacion": "Establecido y adaptado",
         "fuentes": [
@@ -686,7 +911,7 @@
       "ejemplo": {
         "escena": "Ficha breve para guardaparques sin conexión",
         "problema": "La consulta móvil descarga expedientes completos cuando solo necesita ubicación y alerta.",
-        "problemaIngenuo": "Un índice encuentra filas, pero la consulta todavía debe visitar documentos o tablas anchas para completar la respuesta.",
+        "problemaIngenuo": "Los guardaparques consultan el riesgo de cada zona sin conexión. La tableta se lleva el documento completo, con notas internas que no necesitan y que no deberían salir de la oficina.",
         "solucion": "La proyección incluye campos necesarios y procedencia mínima. Su índice cubre selección y orden. La equivalencia compara resultados lógicos con la fuente.",
         "contrato": "cubrir(filtros, orden, salida) sinCamposExtra()",
         "resultado": "La proyección contiene exactamente los campos que necesita la ronda de campo.",
@@ -774,6 +999,51 @@
         "consigna": "Quite todos los campos no usados por la consulta y vuelva a medir bytes y costo.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Responder una consulta con una copia mínima que lleva justo los campos necesarios.",
+        "problema": "Los guardaparques consultan el riesgo de cada zona sin conexión. La tableta se lleva el documento completo, con notas internas que no necesitan y que no deberían salir de la oficina.",
+        "codigoAntes": "// ANTES: la tableta sin conexión se lleva el documento completo de cada zona.\nexport function prepararFichaOffline(documento) {\n  return { ...documento };    // incluye detalle interno que el guardaparque no necesita\n}",
+        "resultadoAntes": "La ficha offline incluye detalle: 'interno'.",
+        "solucion": "La ficha copia solo los campos que la consulta usa (riesgo y ubicación). Si a la fuente le falta uno, falla en lugar de rellenar con vacío, y una comprobación confirma que la ficha responde igual que la fuente.",
+        "codigoDespues": "// DESPUÉS: la ficha copia exactamente los campos que la consulta necesita, ni uno más.\nexport function proyectar(documento, campos) {\n  const ficha = {};\n  for (const campo of campos) {\n    if (!(campo in documento)) throw new Error('FIELD_NOT_COVERED');   // no se rellena con vacío\n    ficha[campo] = documento[campo];\n  }\n  return Object.freeze({ ...ficha, autoridadEscritura: false });\n}\n\n// Equivalencia: la ficha responde lo mismo que el documento original para esos campos.\nexport function esEquivalente(documento, ficha, campos) {\n  return campos.every(campo => ficha[campo] === documento[campo]);\n}",
+        "diagrama": "/patrones/diagramas/proyeccion-de-cobertura.svg",
+        "diagramaDescripcion": "El documento de zona pasa por proyectar, que copia solo riesgo y ubicación; la ficha resultante se compara con la fuente y viaja a la tableta.",
+        "pasos": [
+          "Escribe la consulta: qué filtra, cómo ordena y qué muestra.",
+          "Saca de ahí la lista exacta de campos.",
+          "Proyecta solo esos campos y marca la ficha como de solo lectura.",
+          "Falla si la fuente no tiene un campo necesario.",
+          "Compara la respuesta de la ficha con la de la fuente.",
+          "Revisa la lista de campos cuando cambie la consulta."
+        ],
+        "pros": [
+          "Copia pequeña, rápida de enviar y de consultar.",
+          "No se lleva datos que no hacen falta.",
+          "Es fácil comprobar que responde igual que la fuente."
+        ],
+        "contras": [
+          "Si la consulta cambia, la ficha se queda corta.",
+          "Es una copia más que hay que mantener al día.",
+          "Hay que decidir qué hacer cuando la fuente no tiene un campo."
+        ],
+        "medir": "Campos no cubiertos, diferencias con la fuente y tamaño de la ficha frente al documento completo.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/proyeccion-de-cobertura/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Reconstrucción total",
+            "diferencia": "Es cómo se regenera la ficha completa desde la fuente cuando cambia la lista de campos."
+          },
+          {
+            "nombre": "Cola de salida transaccional",
+            "diferencia": "Puede avisar a las tabletas de que una zona cambió; la ficha define qué se envía."
+          },
+          {
+            "nombre": "Índice antes que proyección",
+            "diferencia": "Antes de crear la ficha conviene probar si un índice sobre la fuente basta."
+          }
+        ],
+        "limites": "Trabaja con un documento a la vez y sin índice; no muestra el orden ni los filtros de la consulta ni la sincronización con la tableta."
+      },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
         "fuentes": [
@@ -818,7 +1088,7 @@
       "ejemplo": {
         "escena": "Mapa de calor de nacientes",
         "problema": "Una nueva fórmula exige recalcular todo el mapa sin modificar mediciones originales.",
-        "problemaIngenuo": "Sin una reconstrucción probada, la pérdida o corrupción obliga a reparar manualmente una copia que ya no es realmente descartable.",
+        "problemaIngenuo": "El mapa de calor de nacientes se recalcula encima del que está publicado. Mientras corre, el público ve un mapa vacío; y si una fuente trae un dato inválido, el mapa queda roto con un total imposible.",
         "solucion": "Se construye una versión candidata, se verifica conteo y contenido, y solo después se publica. La versión activa permanece visible durante el proceso.",
         "contrato": "candidata = reconstruir(canónicos); verificar(candidata); publicar()",
         "resultado": "Calcula una candidata; todavía no comprueba equivalencia ni un corte consistente.",
@@ -911,6 +1181,51 @@
         "consigna": "Elimine una copia en un entorno aislado y regenérela sin tocar la fuente.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Volver a generar una copia derivada desde cero, de forma segura, sin dejar al público viendo algo a medio hacer.",
+        "problema": "El mapa de calor de nacientes se recalcula encima del que está publicado. Mientras corre, el público ve un mapa vacío; y si una fuente trae un dato inválido, el mapa queda roto con un total imposible.",
+        "codigoAntes": "// ANTES: el mapa se reconstruye encima del que está publicado.\nexport const mapa = { version: 'v2', total: 5 };\n\nexport function reconstruir(fuentes, version) {\n  mapa.version = version;\n  mapa.total = 0;                                     // el público ya ve un mapa vacío\n  for (const fuente of fuentes) mapa.total += fuente.cantidad;   // y si un dato es malo, queda roto\n}",
+        "resultadoAntes": "{ version: 'v3', total: -2 }: el mapa publicado quedó con un valor imposible.",
+        "solucion": "La reconstrucción produce una candidata aparte desde las fuentes, rechaza datos inválidos y la verifica contra un cálculo independiente. La versión activa sigue visible hasta que la candidata se publique por separado.",
+        "codigoDespues": "// DESPUÉS: se calcula una candidata aparte, se verifica, y la publicada no se toca mientras tanto.\nexport function construirCandidata(fuentes, version) {\n  for (const fuente of fuentes) {\n    if (!Number.isInteger(fuente.cantidad) || fuente.cantidad < 0) throw new Error('REBUILD_INVALID');\n  }\n  const total = fuentes.reduce((suma, fuente) => suma + fuente.cantidad, 0);\n  return Object.freeze({ estado: 'candidata-calculada', version, total, fuentes: fuentes.length, equivalenciaVerificada: false });\n}\n\n// Se verifica contra un cálculo independiente antes de proponer la publicación.\nexport function verificar(candidata, totalEsperado) {\n  if (candidata.total !== totalEsperado) throw new Error('REBUILD_MISMATCH');\n  return Object.freeze({ ...candidata, equivalenciaVerificada: true });\n}",
+        "diagrama": "/patrones/diagramas/reconstruccion-total.svg",
+        "diagramaDescripcion": "Las fuentes alimentan construirCandidata, que rechaza datos inválidos; la candidata se verifica y solo entonces queda lista para publicarse, mientras la versión activa sigue visible.",
+        "pasos": [
+          "Declara las fuentes y la versión de la transformación.",
+          "Construye la candidata en un lugar distinto del publicado.",
+          "Valida cada fuente antes de sumar o transformar.",
+          "Verifica la candidata (conteos y contenido) contra un cálculo independiente.",
+          "Publica solo una candidata verificada, con publicación por versión.",
+          "Conserva la versión anterior hasta confirmar que la nueva funciona."
+        ],
+        "pros": [
+          "Arregla cualquier daño: se parte de cero.",
+          "El público nunca ve un resultado a medio hacer.",
+          "Es la referencia para comprobar la reconstrucción incremental."
+        ],
+        "contras": [
+          "Recorre todas las fuentes: puede tardar y costar.",
+          "Ocupa espacio para la candidata y la versión activa a la vez.",
+          "Necesita un segundo paso de publicación."
+        ],
+        "medir": "Duración, costo, diferencias encontradas al verificar y candidatas rechazadas.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/reconstruccion-total/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Reconstrucción incremental",
+            "diferencia": "Procesa solo lo que cambió; la total es la referencia que confirma que la incremental no se desvió."
+          },
+          {
+            "nombre": "Reparación verificable",
+            "diferencia": "Corrige solo las diferencias detectadas; la total regenera todo cuando la reparación no basta."
+          },
+          {
+            "nombre": "Retiro de proyección",
+            "diferencia": "Si nadie usa el mapa, lo correcto es retirarlo, no seguir reconstruyéndolo."
+          }
+        ],
+        "limites": "Las fuentes son una lista en memoria y la verificación compara un solo total; no muestra la publicación ni la conservación de la versión anterior."
+      },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
         "fuentes": [
@@ -955,7 +1270,7 @@
       "ejemplo": {
         "escena": "Conteo de visitantes por sendero",
         "problema": "Recalcular cinco años por una entrada nueva desperdicia tiempo y energía.",
-        "problemaIngenuo": "Rehacer todo el conjunto por un cambio pequeño desperdicia recursos y amplía la ventana de obsolescencia.",
+        "problemaIngenuo": "El conteo de visitantes por sendero se actualiza sumando los pasos que llegan. Tras un corte de luz, la misma pasada se repite y los visitantes se cuentan dos veces, porque nadie recuerda hasta dónde se llegó.",
         "solucion": "Un registro de cambios identifica entidades y revisiones desde un punto de control. Cada lote es idempotente; una verificación periódica contrasta contra la ruta total.",
         "contrato": "desde(puntoDeControl).procesarUnaVezPorRevisión()",
         "resultado": "Solo se procesa el cambio nuevo y se conserva un cursor verificable.",
@@ -1047,6 +1362,51 @@
         "consigna": "Procese dos veces el mismo lote y compare el resultado con una reconstrucción total.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Actualizar una copia derivada procesando solo lo que cambió, sin perder ni repetir cambios.",
+        "problema": "El conteo de visitantes por sendero se actualiza sumando los pasos que llegan. Tras un corte de luz, la misma pasada se repite y los visitantes se cuentan dos veces, porque nadie recuerda hasta dónde se llegó.",
+        "codigoAntes": "// ANTES: cada pasada suma todos los cambios recibidos, aunque ya se hubieran contado.\nexport const conteo = { visitantes: 0 };\n\nexport function aplicar(cambios) {\n  for (const cambio of cambios) conteo.visitantes += 1;   // no recuerda hasta dónde llegó\n}",
+        "resultadoAntes": "El conteo dice 4 visitantes cuando fueron 2.",
+        "solucion": "Un cursor guarda la última revisión aplicada. Cada pasada toma solo los cambios con revisión mayor, en orden, y devuelve el nuevo cursor junto con el resultado. De vez en cuando se compara con un conteo total para detectar desvíos.",
+        "codigoDespues": "// DESPUÉS: un cursor recuerda la última revisión aplicada; cada pasada procesa solo lo nuevo.\nexport function aplicarDesde(cursor, cambios) {\n  const nuevos = cambios.filter(c => c.revision > cursor).sort((a, b) => a.revision - b.revision);\n  if (nuevos.length === 0) throw new Error('NO_NEW_REVISIONS');\n  return Object.freeze({\n    procesadas: nuevos.map(c => c.id),\n    cursor: nuevos.at(-1).revision          // se guarda junto con el resultado\n  });\n}\n\n// Control: lo incremental debe coincidir con contar todo desde cero.\nexport function coincideConTotal(procesadasAcumuladas, cambiosTotales) {\n  const ids = lista => [...new Set(lista)].sort().join();\n  return ids(procesadasAcumuladas) === ids(cambiosTotales.map(c => c.id));\n}",
+        "diagrama": "/patrones/diagramas/reconstruccion-incremental.svg",
+        "diagramaDescripcion": "El registro de cambios con revisiones alimenta aplicarDesde, que toma solo lo posterior al cursor y devuelve resultado y cursor nuevos; periódicamente se compara con una reconstrucción total.",
+        "pasos": [
+          "Da a cada cambio una revisión que siempre crece.",
+          "Guarda el cursor (la última revisión aplicada) junto con el resultado.",
+          "En cada pasada, toma solo los cambios con revisión mayor que el cursor y ordénalos.",
+          "Actualiza resultado y cursor juntos, para que un corte no deje uno sin el otro.",
+          "Si no hay cambios nuevos, no hagas nada y regístralo.",
+          "Compara periódicamente con una reconstrucción total."
+        ],
+        "pros": [
+          "Mucho más rápido que reconstruir todo.",
+          "Repetir una pasada no duplica.",
+          "El cursor dice exactamente hasta dónde se llegó."
+        ],
+        "contras": [
+          "Necesita revisiones ordenadas y confiables en la fuente.",
+          "Un error puede acumularse sin que se note.",
+          "Sigue haciendo falta la reconstrucción total como control."
+        ],
+        "medir": "Atraso del cursor, cambios por pasada y diferencias contra la reconstrucción total.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/reconstruccion-incremental/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Publicación por versión",
+            "diferencia": "Decide cuándo una versión pasa a verse; la incremental actualiza el contenido de una versión."
+          },
+          {
+            "nombre": "Conjunto de datos reproducible",
+            "diferencia": "Congela un corte para un estudio; la incremental sigue avanzando el cursor."
+          },
+          {
+            "nombre": "Identidad documental estable",
+            "diferencia": "Sin identidad estable, un cambio del mismo documento parecería un documento nuevo y se contaría dos veces."
+          }
+        ],
+        "limites": "El cursor se pasa a mano y no se guarda en ningún sitio; no muestra borrados, cambios que llegan desordenados ni la escritura atómica de cursor y resultado."
+      },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
         "fuentes": [
@@ -1091,7 +1451,7 @@
       "ejemplo": {
         "escena": "Nueva clasificación del estado del bosque",
         "problema": "Los lectores podrían observar una mezcla de datos viejos y nuevos durante el cálculo.",
-        "problemaIngenuo": "Vaciar y llenar la representación activa expone faltantes, mezclas de esquema o resultados transitorios.",
+        "problemaIngenuo": "La nueva clasificación del estado del bosque se escribe parcela por parcela en la misma tabla que lee el público. Si algo falla a mitad, la tabla queda con parcelas nuevas, parcelas viejas y valores vacíos.",
         "solucion": "Se construye una versión candidata aislada, se valida y se cambia un puntero o alias de forma atómica. La anterior se conserva durante una ventana reversible.",
         "contrato": "construir(vNueva); verificar(); cambiarAlias(); conservar(vAnterior)",
         "resultado": "Propone la versión siguiente y la reversión; no cambia la versión persistida.",
@@ -1171,6 +1531,51 @@
         "consigna": "Construya una candidata, interrumpa antes del cambio y compruebe que la activa sigue completa.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que nadie vea una versión a medio construir: se publica completa o no se publica.",
+        "problema": "La nueva clasificación del estado del bosque se escribe parcela por parcela en la misma tabla que lee el público. Si algo falla a mitad, la tabla queda con parcelas nuevas, parcelas viejas y valores vacíos.",
+        "codigoAntes": "// ANTES: la nueva clasificación se escribe directamente en la tabla que lee el público.\nexport const coberturaPublica = new Map([['parcela-1', 'bosque maduro'], ['parcela-2', 'bosque maduro']]);\n\nexport function migrar(nuevaClasificacion) {\n  for (const [parcela, valor] of nuevaClasificacion) {\n    coberturaPublica.set(parcela, valor);      // a mitad de camino, el público ve una mezcla\n    if (valor === undefined) throw new Error('fallo a mitad de la migración');\n  }\n}",
+        "resultadoAntes": "El público ve ['bosque secundario', undefined]: ni la versión 6 ni la 7.",
+        "solucion": "La versión nueva se construye y verifica aparte. Publicar es cambiar un puntero de cobertura-v6 a cobertura-v7 en un solo paso, y la versión anterior se conserva para volver atrás con otro cambio de puntero.",
+        "codigoDespues": "// DESPUÉS: la nueva versión se construye aparte; publicar es cambiar un puntero, de una vez.\nexport function proponerPublicacion({ activa, candidata, verificada }) {\n  if (!candidata || candidata === activa) throw new Error('CANDIDATE_INVALID');\n  if (!verificada) throw new Error('CANDIDATE_NOT_VERIFIED');\n  return Object.freeze({\n    activaPropuesta: candidata,\n    anterior: activa,          // se conserva para poder volver atrás\n    persistida: false          // es una propuesta; el cambio lo confirma otro paso\n  });\n}\n\nexport function revertir(propuesta) {\n  return Object.freeze({ activaPropuesta: propuesta.anterior, anterior: propuesta.activaPropuesta, persistida: false });\n}",
+        "diagrama": "/patrones/diagramas/publicacion-por-version.svg",
+        "diagramaDescripcion": "La versión activa v6 sigue publicada mientras v7 se construye y verifica aparte; publicar cambia el puntero a v7 de una vez y v6 se conserva para revertir.",
+        "pasos": [
+          "Haz que los lectores lean a través de un puntero (o alias) a la versión activa.",
+          "Construye cada versión nueva en un lugar propio.",
+          "Verifica la candidata antes de proponer el cambio.",
+          "Cambia el puntero en un solo paso.",
+          "Conserva la versión anterior durante un tiempo acordado.",
+          "Ten probado el cambio de vuelta (revertir)."
+        ],
+        "pros": [
+          "El público ve una versión completa o la anterior, nunca una mezcla.",
+          "Volver atrás es inmediato.",
+          "Se puede verificar con calma antes de publicar."
+        ],
+        "contras": [
+          "Ocupa espacio para dos versiones a la vez.",
+          "Los lectores deben pasar por el puntero.",
+          "Hay que decidir cuándo borrar las versiones viejas."
+        ],
+        "medir": "Tiempo de construcción, candidatas rechazadas, reversiones y versiones conservadas.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/publicacion-por-version/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Procesamiento idempotente",
+            "diferencia": "Si el cambio de puntero se repite, no debe causar dos publicaciones; la idempotencia lo garantiza."
+          },
+          {
+            "nombre": "Característica versionada",
+            "diferencia": "Versiona una fórmula; la publicación por versión versiona el resultado completo que se muestra."
+          },
+          {
+            "nombre": "Validación en frontera",
+            "diferencia": "Valida cada dato que entra; aquí se verifica la versión completa antes de mostrarla."
+          }
+        ],
+        "limites": "Solo devuelve la propuesta de cambio; no persiste el puntero, no muestra la atomicidad real del almacén ni la limpieza de versiones viejas."
+      },
       "procedencia": {
         "clasificacion": "Establecido y adaptado",
         "fuentes": [
@@ -1215,7 +1620,7 @@
       "ejemplo": {
         "escena": "Sensor que reenvía la misma lectura",
         "problema": "La mala señal hace que una medición llegue tres veces y triplique el promedio.",
-        "problemaIngenuo": "Las redes reintentan y las colas pueden entregar más de una vez. Una operación no protegida duplica reservas, saldos o filas derivadas.",
+        "problemaIngenuo": "El sensor de humedad no recibe confirmación y reenvía la misma lectura. El sistema la guarda otra vez y el promedio del día queda inflado.",
         "solucion": "Cada mensaje posee identidad estable. El consumidor registra procesamiento o utiliza una operación naturalmente idempotente dentro de la misma frontera de consistencia.",
         "contrato": "si procesado(idMensaje) entonces noHacerNada()",
         "resultado": "La clave del evento permite repetir la operación sin duplicar efectos.",
@@ -1308,6 +1713,51 @@
         "consigna": "Entregue dos veces el mismo mensaje y compruebe que solo existe un efecto.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que recibir el mismo mensaje dos veces tenga el mismo efecto que recibirlo una vez.",
+        "problema": "El sensor de humedad no recibe confirmación y reenvía la misma lectura. El sistema la guarda otra vez y el promedio del día queda inflado.",
+        "codigoAntes": "// ANTES: cada entrega del sensor se aplica, aunque sea la misma lectura reenviada.\nexport const lecturas = [];\n\nexport function recibir(eventoId, payload) {\n  lecturas.push({ eventoId, ...payload });     // un reenvío crea una segunda lectura\n}",
+        "resultadoAntes": "Dos lecturas guardadas para un único evento sensor-17:8842.",
+        "solucion": "Cada evento trae una identidad estable. El consumidor recuerda qué identidades ya aplicó: un reenvío idéntico se reconoce y no hace nada, y el mismo id con otro contenido se rechaza como conflicto.",
+        "codigoDespues": "// DESPUÉS: cada evento tiene identidad; repetirlo no repite el efecto.\nconst procesados = new Map();   // eventoId → contenido ya aplicado\nexport const lecturas = [];\n\nexport function recibir(eventoId, payload) {\n  if (!eventoId) throw new Error('EVENT_ID_REQUIRED');\n  const contenido = JSON.stringify(payload);\n  if (procesados.has(eventoId)) {\n    if (procesados.get(eventoId) !== contenido) throw new Error('IDEMPOTENCY_CONFLICT');   // mismo id, otro dato\n    return { aplicado: false, repetido: true };\n  }\n  procesados.set(eventoId, contenido);         // en un sistema real, en la misma transacción\n  lecturas.push({ eventoId, ...payload });\n  return { aplicado: true, repetido: false };\n}",
+        "diagrama": "/patrones/diagramas/procesamiento-idempotente.svg",
+        "diagramaDescripcion": "El sensor envía y reenvía eventos con id; recibir consulta el registro de procesados: si es nuevo lo aplica, si es idéntico no hace nada y si el contenido cambió lo rechaza.",
+        "pasos": [
+          "Asegura que cada mensaje tenga una identidad estable desde su origen.",
+          "Guarda las identidades ya procesadas junto con su contenido.",
+          "Ante un id conocido con el mismo contenido, responde «repetido» sin aplicar.",
+          "Ante un id conocido con otro contenido, rechaza como conflicto.",
+          "Registra el id y el efecto en la misma transacción.",
+          "Prueba enviando el mismo mensaje dos veces."
+        ],
+        "pros": [
+          "Los reintentos son seguros.",
+          "Los conflictos de datos se detectan en vez de mezclarse.",
+          "Simplifica a los emisores: pueden reenviar sin miedo."
+        ],
+        "contras": [
+          "Hay que guardar las identidades procesadas y decidir por cuánto tiempo.",
+          "Depende de que el origen genere identidades estables.",
+          "Registrar el id y el efecto juntos exige transacciones."
+        ],
+        "medir": "Repetidos detectados, conflictos y tamaño del registro de procesados.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/procesamiento-idempotente/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Revisión obsoleta rechazada",
+            "diferencia": "Rechaza cambios basados en datos viejos; la idempotencia evita aplicar dos veces el mismo cambio."
+          },
+          {
+            "nombre": "Recuperación limitada por ámbito",
+            "diferencia": "Filtra qué documentos ve un asistente; no tiene que ver con repeticiones, pero ambos se combinan si el asistente reintenta."
+          },
+          {
+            "nombre": "Contrato documental versionado",
+            "diferencia": "Migrar un documento dos veces debe dar lo mismo: es idempotencia aplicada a las migraciones."
+          }
+        ],
+        "limites": "El registro de procesados vive en memoria y nunca se limpia; no muestra la transacción que guarda id y efecto juntos."
+      },
       "procedencia": {
         "clasificacion": "Establecido",
         "fuentes": [
@@ -1352,7 +1802,7 @@
       "ejemplo": {
         "escena": "Dos brigadas editan el mismo sendero",
         "problema": "Una tableta sin conexión intenta guardar una descripción anterior sobre una revisión nueva.",
-        "problemaIngenuo": "Dos procesos leen la misma revisión y guardan cambios incompatibles; el último oculta al primero.",
+        "problemaIngenuo": "Dos brigadas editan el mismo sendero. La brigada A lo cierra por un derrumbe; la brigada B, que abrió el formulario antes, guarda después la dificultad. Su formulario todavía decía «abierto», así que el cierre desaparece.",
         "solucion": "La escritura incluye la revisión esperada. Solo avanza si coincide con la actual; de lo contrario rechaza, recarga o aplica una política explícita de combinación.",
         "contrato": "si revisiónEsperada ≠ revisiónActual entonces rechazar()",
         "resultado": "La escritura falla con conflicto y conserva la revisión más reciente.",
@@ -1430,6 +1880,51 @@
         "consigna": "Envíe una revisión antigua y verifique rechazo, auditoría y ausencia de regresión.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Impedir que un cambio basado en datos viejos borre un cambio más reciente.",
+        "problema": "Dos brigadas editan el mismo sendero. La brigada A lo cierra por un derrumbe; la brigada B, que abrió el formulario antes, guarda después la dificultad. Su formulario todavía decía «abierto», así que el cierre desaparece.",
+        "codigoAntes": "// ANTES: gana la última escritura, aunque esté basada en datos viejos.\nexport const sendero = { dificultad: 'media', cerrado: false, revision: 12 };\n\nexport function editar(cambio) {\n  Object.assign(sendero, cambio, { revision: sendero.revision + 1 });\n}",
+        "resultadoAntes": "El sendero vuelve a figurar abierto: el cierre de la brigada A se perdió sin aviso.",
+        "solucion": "Cada edición dice qué revisión vio. Si la revisión actual ya es otra, el cambio se rechaza con STALE_REVISION; la persona recarga, ve el cierre y vuelve a aplicar su cambio sobre datos actuales.",
+        "codigoDespues": "// DESPUÉS: cada cambio dice qué revisión vio; si ya hay otra, se rechaza.\nlet sendero = Object.freeze({ dificultad: 'media', cerrado: false, revision: 12 });\n\nexport function leer() {\n  return sendero;\n}\n\nexport function editar(cambio, revisionEsperada) {\n  if (revisionEsperada !== sendero.revision) throw new Error('STALE_REVISION');   // recargar y reintentar\n  sendero = Object.freeze({ ...sendero, ...cambio, revision: sendero.revision + 1 });\n  return sendero;\n}",
+        "diagrama": "/patrones/diagramas/revision-obsoleta-rechazada.svg",
+        "diagramaDescripcion": "Dos brigadas envían cambios con la revisión que vieron; editar compara con la revisión actual, aplica el de la revisión correcta y rechaza el obsoleto, que recarga y reintenta.",
+        "pasos": [
+          "Añade un número de revisión a cada documento.",
+          "Envía la revisión vista junto con cada formulario o petición de cambio.",
+          "Compara la revisión esperada con la actual antes de escribir.",
+          "Si no coinciden, rechaza y explica que hay que recargar.",
+          "Si coinciden, escribe y aumenta la revisión en el mismo paso.",
+          "Prueba con dos ediciones simultáneas."
+        ],
+        "pros": [
+          "Ningún cambio se pierde en silencio.",
+          "No necesita bloqueos mientras alguien edita.",
+          "El error dice exactamente qué hacer: recargar."
+        ],
+        "contras": [
+          "Quien llega segundo debe repetir su cambio.",
+          "Con muchas ediciones simultáneas hay muchos rechazos.",
+          "Todas las pantallas deben enviar la revisión."
+        ],
+        "medir": "Rechazos por revisión obsoleta, reintentos exitosos y documentos editados sin revisión (deben ser cero).",
+        "comandoPrueba": "node --test editorial/pattern-teaching/revision-obsoleta-rechazada/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Cola de salida transaccional",
+            "diferencia": "Asegura que cada cambio aceptado avise a los demás; esta regla decide si el cambio se acepta."
+          },
+          {
+            "nombre": "Herramienta de agente gobernada",
+            "diferencia": "Un asistente también debe enviar la revisión que vio; la herramienta gobernada lo exige junto con la aprobación."
+          },
+          {
+            "nombre": "Lectura coherente por revisión",
+            "diferencia": "Usa la revisión para leer partes compatibles; aquí se usa para escribir sin pisar."
+          }
+        ],
+        "limites": "Un solo documento en memoria; no muestra la comparación y escritura atómica en una base de datos ni políticas de combinación automática."
+      },
       "procedencia": {
         "clasificacion": "Establecido y adaptado",
         "fuentes": [
@@ -1474,7 +1969,7 @@
       "ejemplo": {
         "escena": "Alerta por deslizamiento junto con la medición",
         "problema": "Guardar la alerta después de la medición puede fallar y dejar el riesgo sin notificación.",
-        "problemaIngenuo": "Guardar datos y publicar un mensaje son dos operaciones; una puede tener éxito y la otra fallar.",
+        "problemaIngenuo": "Un sensor detecta movimiento de tierra. El sistema guarda la medición y luego llama al servicio de alertas. Si ese servicio está caído, la medición queda guardada pero la alerta de deslizamiento nunca sale, y no queda nada que la reintente.",
         "solucion": "La transacción escribe entidad y registro de salida. Un publicador reintentable entrega el mensaje y marca progreso. Los consumidores permanecen idempotentes.",
         "contrato": "enUnaOperación { guardarCanónico(); guardarEventoSalida(); }",
         "resultado": "Prepara documento y evento en memoria; no ejecuta una transacción del motor.",
@@ -1551,6 +2046,51 @@
         "consigna": "Interrumpa el publicador después de guardar la entidad y confirme que el evento sigue recuperable.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Guardar un cambio y su aviso a otros sistemas sin que uno exista sin el otro.",
+        "problema": "Un sensor detecta movimiento de tierra. El sistema guarda la medición y luego llama al servicio de alertas. Si ese servicio está caído, la medición queda guardada pero la alerta de deslizamiento nunca sale, y no queda nada que la reintente.",
+        "codigoAntes": "// ANTES: se guarda la medición y LUEGO se envía la alerta; si el envío falla, la alerta se pierde.\nexport const mediciones = [];\n\nexport function registrar(medicion, enviarAlerta) {\n  mediciones.push(medicion);           // 1) guardado\n  enviarAlerta(medicion);              // 2) si esto falla, nadie se entera del deslizamiento\n}",
+        "resultadoAntes": "Hay una medición guardada y ninguna alerta, ni pendiente ni enviada.",
+        "solucion": "En la misma transacción se guarda la medición y un mensaje pendiente en una tabla de salida. Un publicador aparte recorre los pendientes, los envía y los marca como entregados; si el envío falla, el mensaje sigue pendiente para la próxima pasada.",
+        "codigoDespues": "// DESPUÉS: medición y alerta pendiente se guardan juntas; un publicador la entrega después.\nexport const mediciones = [];\nexport const salida = [];                       // la «outbox»\n\nexport function registrar(medicion, eventoId, { mismaTransaccion }) {\n  if (!mismaTransaccion) throw new Error('OUTBOX_NOT_ATOMIC');\n  // En un almacén real, estas dos escrituras forman UNA transacción.\n  mediciones.push(medicion);\n  salida.push({ eventoId, documentoId: medicion.id, estado: 'pendiente' });\n}\n\nexport function publicarPendientes(enviar) {\n  for (const mensaje of salida.filter(m => m.estado === 'pendiente')) {\n    try { enviar(mensaje); mensaje.estado = 'entregado'; }\n    catch { /* queda pendiente; se reintenta en la próxima pasada */ }\n  }\n}",
+        "diagrama": "/patrones/diagramas/cola-de-salida-transaccional.svg",
+        "diagramaDescripcion": "Registrar guarda la medición y el mensaje pendiente en una sola transacción; el publicador lee los pendientes, los envía al servicio de alertas y reintenta los que fallan.",
+        "pasos": [
+          "Crea una tabla de salida con id del evento, documento y estado.",
+          "Escribe el cambio y el mensaje pendiente en la misma transacción.",
+          "Crea un publicador que lea los pendientes y los envíe.",
+          "Marca cada mensaje como entregado solo cuando el envío funcionó.",
+          "Haz que los consumidores sean idempotentes, porque puede haber reenvíos.",
+          "Vigila cuántos pendientes hay y desde cuándo."
+        ],
+        "pros": [
+          "Ningún cambio aceptado se queda sin aviso.",
+          "Los fallos del servicio externo no bloquean el guardado.",
+          "Los reintentos son automáticos."
+        ],
+        "contras": [
+          "El aviso llega con algo de retraso.",
+          "Puede llegar más de una vez: los consumidores deben tolerarlo.",
+          "Es una tabla y un proceso más que operar."
+        ],
+        "medir": "Mensajes pendientes, edad del más antiguo, reintentos y entregas duplicadas.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/cola-de-salida-transaccional/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Reparación verificable",
+            "diferencia": "Arregla una copia que ya se desvió; la cola de salida evita que el aviso se pierda desde el principio."
+          },
+          {
+            "nombre": "Frontera lectura—escritura",
+            "diferencia": "Separa quién lee de quién escribe; la cola de salida conecta la escritura con quienes deben enterarse."
+          },
+          {
+            "nombre": "Ventana de frescura declarada",
+            "diferencia": "Dice cuánto retraso se tolera; la cola de salida es una fuente de ese retraso y debe medirse."
+          }
+        ],
+        "limites": "Las dos escrituras ocurren en memoria y la transacción solo se declara; no muestra un almacén transaccional real ni la limpieza de mensajes entregados."
+      },
       "procedencia": {
         "clasificacion": "Establecido",
         "fuentes": [
@@ -1595,7 +2135,7 @@
       "ejemplo": {
         "escena": "Índice de especies incompleto",
         "problema": "Una interrupción dejó veinte observaciones fuera del índice de búsqueda.",
-        "problemaIngenuo": "Una proyección puede corromperse aunque la actualización habitual parezca correcta. Sin verificador, el defecto se descubre mediante usuarios.",
+        "problemaIngenuo": "El índice de especies quedó incompleto. Alguien añade a mano la especie que cree que falta, sin comparar con la fuente. Sigue faltando una, ahora sobra otra y no queda registro de qué se cambió.",
         "solucion": "El verificador calcula faltantes, extras y valores distintos. La reparación genera una nueva versión desde la fuente y conserva evidencia del incidente.",
         "contrato": "si !equivalente(derivado, esperado) entonces reconstruirYVerificar()",
         "resultado": "La reparación compara fuente e índice, corrige diferencias y vuelve a medir.",
@@ -1684,6 +2224,51 @@
         "consigna": "Corrompa una muestra derivada, detecte la divergencia y repare desde canónicos.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Arreglar una copia derivada que se desvió de su fuente, de forma comprobable y dejando constancia.",
+        "problema": "El índice de especies quedó incompleto. Alguien añade a mano la especie que cree que falta, sin comparar con la fuente. Sigue faltando una, ahora sobra otra y no queda registro de qué se cambió.",
+        "codigoAntes": "// ANTES: cuando el índice falla, alguien añade a mano lo que cree que falta.\nexport const indice = ['a'];\n\nexport function arreglarAMano(especie) {\n  indice.push(especie);      // sin comparar con la fuente ni dejar constancia\n}",
+        "resultadoAntes": "El índice queda ['a', 'c']: falta 'b', sobra 'c' y nadie sabe qué pasó.",
+        "solucion": "Primero se calculan las diferencias con la fuente (faltantes y sobrantes). Si las hay, el índice se regenera desde la fuente, se vuelve a comparar y se guarda qué se reparó y qué se retiró como evidencia del incidente.",
+        "codigoDespues": "// DESPUÉS: se calcula la diferencia con la fuente, se repara desde ella y se comprueba.\nexport function diferencias(fuente, indice) {\n  return {\n    faltantes: fuente.filter(x => !indice.includes(x)),\n    sobrantes: indice.filter(x => !fuente.includes(x))\n  };\n}\n\nexport function reparar(fuente, indice) {\n  const { faltantes, sobrantes } = diferencias(fuente, indice);\n  if (faltantes.length === 0 && sobrantes.length === 0) throw new Error('NO_DIFFERENCE');\n  const nuevo = [...fuente].sort();                  // se regenera desde la fuente\n  const comprobado = diferencias(fuente, nuevo);\n  return Object.freeze({\n    reparados: faltantes, retirados: sobrantes,      // evidencia del incidente\n    equivalente: comprobado.faltantes.length === 0 && comprobado.sobrantes.length === 0,\n    indice: nuevo\n  });\n}",
+        "diagrama": "/patrones/diagramas/reparacion-verificable.svg",
+        "diagramaDescripcion": "La fuente y el índice se comparan; si hay diferencias, el índice se regenera desde la fuente, se vuelve a comparar y se guarda la evidencia del incidente.",
+        "pasos": [
+          "Escribe una función que compare la fuente con la copia y liste faltantes y sobrantes.",
+          "Ejecútala antes de tocar nada.",
+          "Si no hay diferencias, no repares; registra que se comprobó.",
+          "Regenera la copia desde la fuente, nunca a mano.",
+          "Vuelve a comparar y confirma que la diferencia es cero.",
+          "Guarda la lista de reparados y retirados como evidencia."
+        ],
+        "pros": [
+          "Se sabe exactamente qué estaba mal.",
+          "La reparación se puede repetir y auditar.",
+          "No introduce errores nuevos por adivinar."
+        ],
+        "contras": [
+          "Comparar contra la fuente puede ser costoso si es grande.",
+          "Exige acceso de lectura a la fuente completa.",
+          "Hay que guardar y revisar la evidencia."
+        ],
+        "medir": "Diferencias detectadas por revisión, reparaciones y tiempo entre el desvío y la reparación.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/reparacion-verificable/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Conjunto de datos reproducible",
+            "diferencia": "Fija un corte para que el análisis se repita; la reparación devuelve una copia viva a su fuente."
+          },
+          {
+            "nombre": "Índice antes que proyección",
+            "diferencia": "Si el índice nativo bastaba, quizá esta copia no debía existir; la reparación la mantiene mientras exista."
+          },
+          {
+            "nombre": "Manifiesto de proyección",
+            "diferencia": "Dice con qué fuentes se construyó la copia; la reparación usa esas fuentes para compararla."
+          }
+        ],
+        "limites": "Compara listas pequeñas en memoria; no cubre valores distintos para la misma clave ni fuentes que cambian mientras se repara."
+      },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
         "fuentes": [
@@ -1728,7 +2313,7 @@
       "ejemplo": {
         "escena": "Estudio anual de presencia de aves",
         "problema": "El conjunto cambia cada vez que alguien corrige una observación histórica.",
-        "problemaIngenuo": "Un archivo exportado sin contexto no explica qué registros faltan, qué versión utilizó ni cómo repetir un resultado.",
+        "problemaIngenuo": "El estudio anual de presencia de aves toma las observaciones «de hoy» y elige una muestra al azar. Cuando un revisor pide repetir el análisis, sale otra muestra con otro número de filas y no hay forma de saber cuál se usó.",
         "solucion": "El contrato registra fuentes, ámbitos autorizados, tiempo de corte, consulta, transformación, esquema, catálogo, resumen criptográfico y política de faltantes.",
         "contrato": "conjunto = construir(corte, fuentes, versiones, semilla)",
         "resultado": "El manifiesto fija consulta, corte, catálogo, transformación y huellas.",
@@ -1817,6 +2402,51 @@
         "consigna": "Reconstruya el mismo corte dos veces y compare manifiesto, conteos y huellas.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Poder volver a generar exactamente el mismo conjunto de datos de un estudio, meses o años después.",
+        "problema": "El estudio anual de presencia de aves toma las observaciones «de hoy» y elige una muestra al azar. Cuando un revisor pide repetir el análisis, sale otra muestra con otro número de filas y no hay forma de saber cuál se usó.",
+        "codigoAntes": "// ANTES: el estudio toma «lo que haya hoy» en el orden en que llegue.\nexport function prepararEstudio(observaciones) {\n  const muestra = observaciones.filter(() => Math.random() < 0.5);   // otra muestra en cada ejecución\n  return { filas: muestra.length };                                  // sin corte, sin semilla, sin fuentes\n}",
+        "resultadoAntes": "Cada ejecución da un número de filas distinto; el estudio no se puede repetir.",
+        "solucion": "El conjunto se define por sus fuentes (en orden fijo), un corte de tiempo, una semilla y la versión de la transformación. Ese manifiesto se guarda con el estudio; con la misma semilla la muestra es idéntica.",
+        "codigoDespues": "// DESPUÉS: el conjunto se define por fuentes, corte, semilla y transformación, y se registra.\nexport function definirConjunto({ fuentes, corte, semilla, transformacion }) {\n  if (Number.isNaN(Date.parse(corte))) throw new Error('CUT_INVALID');\n  if (!Number.isInteger(semilla)) throw new Error('SEED_REQUIRED');\n  if (!transformacion || fuentes.length === 0) throw new Error('DATASET_INCOMPLETE');\n  return Object.freeze({\n    autoridadEscritura: false,                     // es una foto, no la fuente\n    manifiesto: Object.freeze({ fuentes: [...fuentes].sort(), corte, semilla, transformacion })\n  });\n}\n\n// Misma semilla → misma muestra (generador congruencial simple, suficiente para el ejemplo).\nexport function muestrear(filas, semilla, proporcion) {\n  let estado = semilla;\n  const azar = () => (estado = (estado * 1103515245 + 12345) % 2147483648) / 2147483648;\n  return filas.filter(() => azar() < proporcion);\n}",
+        "diagrama": "/patrones/diagramas/conjunto-de-datos-reproducible.svg",
+        "diagramaDescripcion": "Fuentes, corte, semilla y transformación entran a definirConjunto, que rechaza cortes imposibles y produce un manifiesto; con ese manifiesto el conjunto se regenera igual.",
+        "pasos": [
+          "Lista las fuentes y ordénalas de forma estable.",
+          "Fija un corte de tiempo: solo entra lo conocido hasta ese instante.",
+          "Usa una semilla explícita para todo lo que sea aleatorio.",
+          "Anota la versión de la transformación y del catálogo.",
+          "Guarda todo eso como manifiesto junto al estudio.",
+          "Prueba que regenerar con el manifiesto da el mismo resultado."
+        ],
+        "pros": [
+          "Cualquiera puede repetir el estudio.",
+          "Las diferencias entre dos estudios se pueden explicar.",
+          "Protege frente a cambios posteriores en la fuente."
+        ],
+        "contras": [
+          "Exige conservar las fuentes tal como estaban en el corte.",
+          "Hay que registrar más datos en cada estudio.",
+          "Todo lo aleatorio debe pasar por la semilla."
+        ],
+        "medir": "Estudios con manifiesto completo, regeneraciones que coinciden y fuentes no disponibles al regenerar.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/conjunto-de-datos-reproducible/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Característica versionada",
+            "diferencia": "Fija la fórmula de una variable; el conjunto reproducible fija qué filas entran."
+          },
+          {
+            "nombre": "Retiro de proyección",
+            "diferencia": "Retira copias que ya no se usan; un conjunto reproducible se conserva mientras exista el estudio que lo usa."
+          },
+          {
+            "nombre": "Partición analítica sin fuga",
+            "diferencia": "Divide el conjunto en entrenamiento y evaluación; antes hay que poder reproducir el conjunto completo."
+          }
+        ],
+        "limites": "El generador aleatorio es didáctico, no apto para estadística seria; no conserva las fuentes ni comprueba su huella."
+      },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
         "fuentes": [
@@ -1861,7 +2491,7 @@
       "ejemplo": {
         "escena": "Índice de sequedad para riesgo de incendio",
         "problema": "Cambiar la fórmula altera predicciones sin explicar por qué.",
-        "problemaIngenuo": "Entrenamiento e inferencia calculan valores similares con código, ventanas o catálogos diferentes.",
+        "problemaIngenuo": "El índice de sequedad para riesgo de incendio se calcula con una fórmula escrita en el código. Alguien la ajusta para que la lluvia pese el doble. Con el mismo clima, el índice pasa de 65 a 61 y nadie sabe si bajó el riesgo o cambió la fórmula.",
         "solucion": "La ficha declara entidad, fórmula, ventana, fuente, versión, valores ausentes, frescura y equivalencia fuera de línea—en línea.",
         "contrato": "característica = calcular(definición, tiempoEvento, versión)",
         "resultado": "El valor viaja con la versión exacta de la fórmula que lo produjo.",
@@ -1934,6 +2564,51 @@
         "consigna": "Cambie una definición de variable y confirme que produce una versión nueva.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que una variable calculada (como un índice de riesgo) tenga una fórmula con nombre y versión.",
+        "problema": "El índice de sequedad para riesgo de incendio se calcula con una fórmula escrita en el código. Alguien la ajusta para que la lluvia pese el doble. Con el mismo clima, el índice pasa de 65 a 61 y nadie sabe si bajó el riesgo o cambió la fórmula.",
+        "codigoAntes": "// ANTES: alguien «mejoró» la fórmula en el mismo lugar; los valores viejos y nuevos se mezclan.\nexport const historico = [{ parcela: 'p-1', indice: 65 }];   // calculado con la fórmula anterior\n\nexport function indiceSequedad(humedad, lluvia7d) {\n  return Math.max(0, 100 - humedad - lluvia7d * 2);         // antes era: 100 - humedad - lluvia7d\n}",
+        "resultadoAntes": "Histórico 65, hoy 61, con los mismos datos: la serie mezcla dos fórmulas sin decirlo.",
+        "solucion": "Cada fórmula se registra con una versión (is-1, is-2). Calcular exige indicar la versión y devuelve el valor junto con ella; las versiones desconocidas se rechazan y solo se comparan valores de la misma versión.",
+        "codigoDespues": "// DESPUÉS: cada fórmula tiene versión; el valor viaja siempre con la fórmula que lo produjo.\nconst FORMULAS = {\n  'is-1': ({ humedad, lluvia7d }) => 100 - humedad - lluvia7d,\n  'is-2': ({ humedad, lluvia7d }) => Math.max(0, 100 - humedad - lluvia7d * 2),   // la lluvia pesa el doble\n};\n\nexport function calcular({ humedad, lluvia7d, formula }) {\n  const f = FORMULAS[formula];\n  if (!f) throw new Error('FEATURE_VERSION_UNKNOWN');\n  if (![humedad, lluvia7d].every(Number.isFinite)) throw new Error('FEATURE_INPUT_MISSING');\n  return Object.freeze({ valor: f({ humedad, lluvia7d }), formula });\n}\n\nexport function comparables(a, b) {\n  return a.formula === b.formula;     // solo se comparan valores de la misma versión\n}",
+        "diagrama": "/patrones/diagramas/caracteristica-versionada.svg",
+        "diagramaDescripcion": "Las lecturas de humedad y lluvia entran a calcular junto con la versión de fórmula; el registro de fórmulas resuelve is-1 o is-2 y el valor sale acompañado de su versión.",
+        "pasos": [
+          "Lista las variables calculadas que usan modelos o tableros.",
+          "Da a cada fórmula un nombre y una versión.",
+          "No edites una fórmula publicada: crea una versión nueva.",
+          "Guarda la versión junto a cada valor calculado.",
+          "Rechaza versiones desconocidas y entradas faltantes.",
+          "Compara solo valores de la misma versión, o recalcula el histórico."
+        ],
+        "pros": [
+          "Las series no mezclan fórmulas.",
+          "Un cambio de fórmula se ve y se puede revisar.",
+          "Entrenamiento y uso en línea calculan igual."
+        ],
+        "contras": [
+          "Conviven varias versiones mientras se migra.",
+          "Puede hacer falta recalcular el histórico.",
+          "Hay que registrar y documentar cada versión."
+        ],
+        "medir": "Valores sin versión, versiones activas a la vez y diferencias entre cálculo en línea y fuera de línea.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/caracteristica-versionada/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Recuperación limitada por ámbito",
+            "diferencia": "Limita qué documentos usa un asistente; la característica versionada fija cómo se calcula un número que ese asistente podría citar."
+          },
+          {
+            "nombre": "Identidad documental estable",
+            "diferencia": "La variable se calcula por entidad; sin identidad estable, la misma parcela tendría dos series."
+          },
+          {
+            "nombre": "Abstención con evidencia",
+            "diferencia": "Si falta una entrada de la fórmula, lo correcto es no responder, como en la abstención."
+          }
+        ],
+        "limites": "Las fórmulas viven en el propio módulo; no cubre ventanas de tiempo, frescura ni la comprobación entre cálculo en línea y fuera de línea."
+      },
       "procedencia": {
         "clasificacion": "Establecido y adaptado",
         "fuentes": [
@@ -1978,7 +2653,7 @@
       "ejemplo": {
         "escena": "Asistente sobre una estación biológica",
         "problema": "El asistente podría citar documentos pertenecientes a otra estación.",
-        "problemaIngenuo": "Ordenar primero y filtrar después puede recuperar fragmentos prohibidos, contaminar contexto o revelar existencia.",
+        "problemaIngenuo": "El asistente de una estación biológica busca en todo el corpus los textos más parecidos a la pregunta y después intenta filtrar. El fragmento más parecido es de otra estación e incluye claves de acceso.",
         "solucion": "El ámbito y la política restringen candidatos antes de similitud. Cada fragmento conserva fuente, versión y autorización; la respuesta enlaza evidencia o se abstiene.",
         "contrato": "candidatos = buscar(dentroDe(ámbito, política), consulta)",
         "resultado": "Filtro, búsqueda y citas conservan el mismo ámbito autorizado.",
@@ -2076,6 +2751,51 @@
         "consigna": "Intente recuperar un fragmento de otro ámbito y compruebe que nunca fue candidato.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que un asistente con búsqueda solo use documentos que quien pregunta está autorizado a ver.",
+        "problema": "El asistente de una estación biológica busca en todo el corpus los textos más parecidos a la pregunta y después intenta filtrar. El fragmento más parecido es de otra estación e incluye claves de acceso.",
+        "codigoAntes": "// ANTES: el asistente busca los fragmentos más parecidos en TODO el corpus y filtra después.\nexport function recuperar(pregunta, corpus, parecido) {\n  return corpus\n    .map(doc => ({ ...doc, puntaje: parecido(pregunta, doc.texto) }))\n    .sort((a, b) => b.puntaje - a.puntaje)\n    .slice(0, 1);                       // el mejor puede ser de otra estación\n}",
+        "resultadoAntes": "La mejor coincidencia es doc-2, de otra estación.",
+        "solucion": "El ámbito se aplica antes de buscar parecidos: solo los documentos autorizados llegan a compararse. Cada cita conserva su fuente y revisión, y si no hay evidencia suficiente dentro del ámbito, el asistente se abstiene.",
+        "codigoDespues": "// DESPUÉS: primero se limita al ámbito autorizado; solo después se busca por parecido.\nexport function recuperar(ambito, pregunta, corpus, parecido) {\n  if (!ambito) throw new Error('SCOPE_REQUIRED');\n  const autorizados = corpus.filter(doc => doc.ambito === ambito);      // antes de calcular parecido\n  const candidatos = autorizados\n    .map(doc => ({ doc, puntaje: parecido(pregunta, doc.texto) }))\n    .filter(c => c.puntaje > 0)\n    .sort((a, b) => b.puntaje - a.puntaje);\n  if (candidatos.length === 0) throw new Error('EVIDENCE_INSUFFICIENT');   // se abstiene\n  return Object.freeze({\n    ambito,\n    citas: candidatos.map(({ doc }) => ({ id: doc.id, revision: doc.revision }))   // fuente y versión\n  });\n}",
+        "diagrama": "/patrones/diagramas/recuperacion-limitada-por-ambito.svg",
+        "diagramaDescripcion": "La pregunta llega con su ámbito; primero se filtra el corpus por ámbito, después se calcula el parecido, y la respuesta cita documento y revisión o se abstiene.",
+        "pasos": [
+          "Etiqueta cada documento y fragmento con su ámbito y revisión.",
+          "Filtra por ámbito antes de calcular parecido, nunca después.",
+          "Descarta candidatos sin relación con la pregunta.",
+          "Devuelve citas con id y revisión del documento.",
+          "Abstente si no queda evidencia dentro del ámbito.",
+          "Prueba con un documento muy parecido de otro ámbito."
+        ],
+        "pros": [
+          "El asistente no puede filtrar datos de otra organización.",
+          "Las respuestas se pueden verificar con sus citas.",
+          "Buscar en menos documentos suele ser más rápido."
+        ],
+        "contras": [
+          "Los índices de búsqueda deben guardar el ámbito.",
+          "Algunas preguntas quedarán sin respuesta.",
+          "Hay que mantener el ámbito al día cuando cambian permisos."
+        ],
+        "medir": "Citas fuera de ámbito (deben ser cero), abstenciones y citas sin revisión.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/recuperacion-limitada-por-ambito/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Herramienta de agente gobernada",
+            "diferencia": "Controla lo que un asistente puede hacer; la recuperación limitada controla lo que puede leer."
+          },
+          {
+            "nombre": "Validación en frontera",
+            "diferencia": "Revisa lo que entra al sistema; aquí se revisa lo que sale hacia el asistente."
+          },
+          {
+            "nombre": "Presupuesto de derivados",
+            "diferencia": "Un índice de búsqueda es un derivado más; el presupuesto decide si vale lo que cuesta."
+          }
+        ],
+        "limites": "El «parecido» es contar palabras en común; no usa vectores ni modelos y no muestra cómo se asigna el ámbito a la persona."
+      },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
         "fuentes": [
@@ -2120,7 +2840,7 @@
       "ejemplo": {
         "escena": "Asistente que propone cerrar un sendero",
         "problema": "Un modelo no debe cerrar rutas por sí mismo al detectar lluvia intensa.",
-        "problemaIngenuo": "Un modelo que llama directamente bases o servicios internos convierte una inferencia incierta en efecto real.",
+        "problemaIngenuo": "Un asistente decide que hay que cerrar un sendero y su herramienta escribe directamente en los datos. No comprueba si puede hacerlo, no deja la evidencia y nadie lo aprueba.",
         "solucion": "Cada herramienta declara entrada, ámbito, riesgo, idempotencia, permisos, evidencia y confirmación. El agente invoca casos de uso; no escribe proyecciones ni fuentes directamente.",
         "contrato": "herramienta.validar(); exigirCapacidad(); confirmarSiRiesgo(); auditar()",
         "resultado": "Valida una propuesta con aprobación declarada; no autentica a una persona ni ejecuta la acción.",
@@ -2209,6 +2929,51 @@
         "consigna": "Repita una acción de alto riesgo sin confirmación y exija abstención auditable.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Dejar que un asistente proponga acciones sin que pueda saltarse permisos, evidencia ni la aprobación de una persona.",
+        "problema": "Un asistente decide que hay que cerrar un sendero y su herramienta escribe directamente en los datos. No comprueba si puede hacerlo, no deja la evidencia y nadie lo aprueba.",
+        "codigoAntes": "// ANTES: el asistente tiene acceso directo y ejecuta lo que decide.\nexport const senderos = { 'los-monos': 'abierto' };\n\nexport function herramientaCerrar(sendero) {\n  senderos[sendero] = 'cerrado';      // sin permiso, sin evidencia, sin una persona que apruebe\n  return 'hecho';\n}",
+        "resultadoAntes": "El sendero los-monos queda cerrado por decisión del modelo, sin rastro de por qué.",
+        "solucion": "La herramienta comprueba que el asistente tenga la capacidad declarada, que traiga evidencia y que una persona haya aprobado. Aun así, solo deja una propuesta validada: la acción la ejecuta el caso de uso normal, con sus propias reglas.",
+        "codigoDespues": "// DESPUÉS: la herramienta comprueba capacidad, evidencia y aprobación, y solo PROPONE.\nexport function proponerAccion({ accion, capacidades, evidencia, aprobacionHumana }) {\n  if (!capacidades.includes(`proponer:${accion}`)) throw new Error('CAPABILITY_DENIED');\n  if (!evidencia || Object.keys(evidencia).length === 0) throw new Error('EVIDENCE_REQUIRED');\n  if (!aprobacionHumana) throw new Error('HUMAN_APPROVAL_REQUIRED');\n  return Object.freeze({\n    estado: 'propuesta-validada',\n    accion,\n    evidencia,\n    aprobacionDeclarada: true,\n    ejecutadaPorModelo: false       // la ejecuta el caso de uso normal, con sus propias reglas\n  });\n}",
+        "diagrama": "/patrones/diagramas/herramienta-de-agente-gobernada.svg",
+        "diagramaDescripcion": "El asistente pide cerrar un sendero; la herramienta comprueba capacidad, evidencia y aprobación humana y solo deja una propuesta que ejecuta el caso de uso normal.",
+        "pasos": [
+          "Haz una lista de las acciones que el asistente podría pedir.",
+          "Declara para cada una la capacidad necesaria, su riesgo y si necesita aprobación.",
+          "Exige evidencia concreta en cada petición.",
+          "Exige aprobación humana para las acciones con efecto real.",
+          "Haz que la herramienta proponga; la ejecución va por el caso de uso habitual.",
+          "Registra cada propuesta con su evidencia y quién la aprobó."
+        ],
+        "pros": [
+          "El asistente no puede hacer más que una persona autorizada.",
+          "Cada acción tiene evidencia y responsable.",
+          "Las reglas del sistema se aplican igual para personas y asistentes."
+        ],
+        "contras": [
+          "Las acciones tardan más por la aprobación.",
+          "Hay que definir y mantener capacidades.",
+          "Algunas peticiones útiles serán rechazadas."
+        ],
+        "medir": "Propuestas por estado, rechazos por causa y tiempo hasta la aprobación.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/herramienta-de-agente-gobernada/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Frontera lectura—escritura",
+            "diferencia": "Impide escribir en copias derivadas; la herramienta gobernada impide que el asistente escriba directamente en cualquier lado."
+          },
+          {
+            "nombre": "Contrato documental versionado",
+            "diferencia": "La entrada de cada herramienta es un contrato con versión, igual que un documento."
+          },
+          {
+            "nombre": "Auditoría narrativa reconstruible",
+            "diferencia": "Cuenta después qué se propuso, quién lo aprobó y qué pasó."
+          }
+        ],
+        "limites": "La aprobación es un valor verdadero o falso que se recibe; no muestra quién aprueba, cómo se autentica ni la ejecución posterior."
+      },
       "procedencia": {
         "clasificacion": "Experimental",
         "fuentes": [
@@ -2253,7 +3018,7 @@
       "ejemplo": {
         "escena": "Resumen público de calidad del agua",
         "problema": "Editar el resumen directamente lo convertiría en una segunda autoridad.",
-        "problemaIngenuo": "Las proyecciones suelen adoptarse por intuición y permanecen aun cuando un índice nativo sería suficiente.",
+        "problemaIngenuo": "El resumen público de calidad del agua se puede editar. Alguien cambia «regular» por «buena» en el resumen, pero las muestras siguen diciendo «regular». Ya no se sabe qué es verdad, y nadie había comprobado si ese resumen ahorraba algo.",
         "solucion": "Si Δ Q=Q_{B1}-Q_{C1}>0 y Δ W=W_{C1}-W_{B1} , C1 compensa temporalmente cuando Q/W>Δ W/Δ Q . Se añaden almacenamiento, personal y riesgo cuando estén disponibles.",
         "contrato": "adoptar si ahorroLectura > costoEscritura + costoOperacional",
         "resultado": "El resumen solo se lee; toda corrección entra por la medición canónica.",
@@ -2331,6 +3096,51 @@
         "consigna": "Calcule el punto de equilibrio con costos medidos y repita con el doble de escrituras.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Decidir con números si conviene una copia de lectura y, si existe, que nunca reciba escrituras.",
+        "problema": "El resumen público de calidad del agua se puede editar. Alguien cambia «regular» por «buena» en el resumen, pero las muestras siguen diciendo «regular». Ya no se sabe qué es verdad, y nadie había comprobado si ese resumen ahorraba algo.",
+        "codigoAntes": "// ANTES: el resumen público también se edita, y deja de coincidir con las muestras.\nexport const muestras = [{ punto: 'rio-1', calidad: 'regular' }];\nexport const resumen = { calidad: 'regular' };\n\nexport function editarResumen(cambio) {\n  Object.assign(resumen, cambio);     // ahora el resumen dice una cosa y las muestras otra\n}",
+        "resultadoAntes": "Resumen 'buena', muestras 'regular': la copia se volvió una segunda verdad.",
+        "solucion": "Hay una frontera clara: el resumen solo se lee y cualquier intento de escribir en él se rechaza; los cambios van a las muestras. Además, la copia solo se justifica si lecturas × ahorro por lectura supera escrituras × costo por escritura.",
+        "codigoDespues": "// DESPUÉS: (1) la copia de lectura no acepta escrituras; (2) solo existe si los números la justifican.\nexport function usarResumen({ operacion, resumen }) {\n  if (operacion !== 'leer') throw new Error('DERIVED_WRITE_FORBIDDEN');   // se escribe en la fuente\n  return Object.freeze({ resumen, autoridadEscritura: false });\n}\n\n// Q y W: lecturas y escrituras por día. ahorroLectura: lo que ahorra cada lectura con la copia.\n// costoEscritura: lo que añade cada escritura para mantener la copia al día.\nexport function compensa({ Q, W, ahorroLectura, costoEscritura }) {\n  const datos = [Q, W, ahorroLectura, costoEscritura];\n  if (!datos.every(n => Number.isFinite(n) && n >= 0)) throw new Error('MEASUREMENTS_INVALID');\n  return Q * ahorroLectura > W * costoEscritura;      // equivale a Q/W > ΔW/ΔQ\n}",
+        "diagrama": "/patrones/diagramas/frontera-lectura-escritura.svg",
+        "diagramaDescripcion": "Los cambios van a las muestras, que alimentan el resumen; el resumen solo se lee y rechaza escrituras. La copia existe solo si lecturas por ahorro superan escrituras por costo.",
+        "pasos": [
+          "Mide cuántas lecturas (Q) y escrituras (W) hay por día.",
+          "Mide cuánto ahorra cada lectura con la copia y cuánto cuesta mantenerla en cada escritura.",
+          "Crea la copia solo si Q × ahorro supera W × costo.",
+          "Haz que la copia rechace cualquier escritura.",
+          "Envía los cambios a la fuente y reconstruye la copia desde ahí.",
+          "Repite la medición cuando cambie el uso."
+        ],
+        "pros": [
+          "La copia nunca compite con la fuente.",
+          "La decisión de crearla se basa en datos.",
+          "Es fácil explicar por qué existe cada copia."
+        ],
+        "contras": [
+          "Hay que medir antes de decidir.",
+          "Corregir obliga a ir a la fuente.",
+          "La cuenta simple deja fuera almacenamiento, personal y riesgo si no se añaden."
+        ],
+        "medir": "Lecturas y escrituras por día, ahorro por lectura, costo por escritura e intentos de escribir en la copia.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/frontera-lectura-escritura/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Índice antes que proyección",
+            "diferencia": "Antes de hacer esta cuenta, prueba si un índice sobre la fuente ya da el ahorro."
+          },
+          {
+            "nombre": "Lectura coherente por revisión",
+            "diferencia": "Asegura que lo leído sea de una misma revisión; la frontera asegura que lo leído no se edite."
+          },
+          {
+            "nombre": "Objeto canónico",
+            "diferencia": "Es el lado de escritura: el único lugar donde se cambian los datos."
+          }
+        ],
+        "limites": "La cuenta usa costos por operación ya medidos; no los mide ni incluye almacenamiento, personal o riesgo."
+      },
       "procedencia": {
         "clasificacion": "Experimental con evidencia",
         "fuentes": [
@@ -2375,7 +3185,7 @@
       "ejemplo": {
         "escena": "Búsqueda de viveros por cantón",
         "problema": "El equipo quiere copiar fichas completas cuando un índice compuesto basta.",
-        "problemaIngenuo": "Comparar solo contra escaneo exagera el beneficio y oculta una solución más sencilla del motor.",
+        "problemaIngenuo": "La búsqueda de viveros por cantón es lenta. La reacción es crear una copia optimizada, y luego otra para buscar por especie. Nadie probó si un índice sobre la colección original bastaba, y ahora hay dos copias que mantener.",
         "solucion": "B0 diagnostica el costo bruto; B1 usa el mejor índice razonable; C1 debe compararse con ambos y pagar su mantenimiento. La equivalencia lógica de respuestas es obligatoria.",
         "contrato": "medir(consultaConÍndice) antesDe crearProyección()",
         "resultado": "Se prueba primero una clave pequeña antes de mantener otra representación.",
@@ -2447,6 +3257,51 @@
         "consigna": "Añada primero un índice documental equivalente y mida antes de crear una copia.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Probar primero la solución más barata (un buen índice) antes de crear otra copia de los datos.",
+        "problema": "La búsqueda de viveros por cantón es lenta. La reacción es crear una copia optimizada, y luego otra para buscar por especie. Nadie probó si un índice sobre la colección original bastaba, y ahora hay dos copias que mantener.",
+        "codigoAntes": "// ANTES: la consulta es lenta y se crea una copia nueva sin probar nada más barato.\nexport const derivados = [];\n\nexport function acelerarBusqueda(nombre) {\n  derivados.push({ nombre, tipo: 'proyeccion' });   // otra copia que mantener para siempre\n  return 'proyeccion';\n}",
+        "resultadoAntes": "Dos copias nuevas y ninguna medición que las justifique.",
+        "solucion": "Se mide el ahorro del mejor índice razonable y el de la copia, y se resta lo que cuesta mantener la copia. La copia solo gana si su ahorro neto supera al índice y responde exactamente lo mismo que la fuente.",
+        "codigoDespues": "// DESPUÉS: se mide primero el mejor índice; la proyección solo gana si ahorra más de lo que cuesta.\n// Todos los valores son milisegundos por consulta (o su equivalente medido).\nexport function decidir({ ahorroIndice, ahorroProyeccion, costoProyeccion, mismasRespuestas = true }) {\n  const medidas = [ahorroIndice, ahorroProyeccion, costoProyeccion];\n  if (!medidas.every(n => Number.isFinite(n) && n >= 0)) throw new Error('MEASUREMENTS_INVALID');\n  if (!mismasRespuestas) throw new Error('ANSWERS_NOT_EQUIVALENT');     // si responde distinto, no sirve\n  const gananciaNeta = ahorroProyeccion - costoProyeccion;\n  return Object.freeze({\n    decision: ahorroIndice >= gananciaNeta ? 'indice' : 'proyeccion',\n    gananciaNeta\n  });\n}",
+        "diagrama": "/patrones/diagramas/indice-antes-que-proyeccion.svg",
+        "diagramaDescripcion": "La consulta lenta se mide con el mejor índice y con la copia; decidir resta el costo de mantener la copia y elige el índice salvo que la copia gane claramente y responda igual.",
+        "pasos": [
+          "Mide la consulta tal como está (línea base).",
+          "Crea el mejor índice razonable sobre la fuente y vuelve a medir.",
+          "Prototipa la copia y mide su ahorro.",
+          "Estima lo que cuesta mantener la copia al día.",
+          "Comprueba que la copia responde lo mismo que la fuente.",
+          "Elige la copia solo si su ahorro neto supera al índice."
+        ],
+        "pros": [
+          "Se evitan copias innecesarias.",
+          "La decisión queda escrita con sus números.",
+          "Un índice suele ser más simple de mantener."
+        ],
+        "contras": [
+          "Medir lleva tiempo antes de resolver.",
+          "Las mediciones dependen del volumen actual y pueden cambiar.",
+          "Hay que repetir la comparación si el uso crece."
+        ],
+        "medir": "Tiempo de consulta sin índice, con índice y con copia; costo de mantenimiento y respuestas distintas (deben ser cero).",
+        "comandoPrueba": "node --test editorial/pattern-teaching/indice-antes-que-proyeccion/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Retiro de proyección",
+            "diferencia": "Si con el tiempo el índice alcanza, la copia se retira con ese patrón."
+          },
+          {
+            "nombre": "Ventana de frescura declarada",
+            "diferencia": "Una copia puede atrasarse; un índice no. Ese atraso es parte del costo de la copia."
+          },
+          {
+            "nombre": "Dato fechado",
+            "diferencia": "Las mediciones deben fecharse: una decisión correcta hoy puede no serlo con otro volumen."
+          }
+        ],
+        "limites": "Recibe las mediciones ya hechas; no crea índices, no mide tiempos ni compara respuestas por sí mismo."
+      },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
         "fuentes": [
@@ -2491,7 +3346,7 @@
       "ejemplo": {
         "escena": "Mapa antiguo que nadie consulta",
         "problema": "Una proyección sin usuarios continúa consumiendo almacenamiento y monitoreo.",
-        "problemaIngenuo": "Las proyecciones se crean para consultas temporales y permanecen como escrituras, almacenamiento y código sin propietario.",
+        "problemaIngenuo": "Un mapa de 2019 parece que nadie lo consulta y alguien lo borra. Al día siguiente se rompe un informe mensual que todavía lo leía, y la fuente con la que se construyó ya no está.",
         "solucion": "El inventario identifica consumidores, frecuencia, propietario, costo y sustituto. Se detienen escritores, se observa una ventana reversible y luego se retiran datos conforme a política.",
         "contrato": "detenerConsumidores(); retirarProductor(); esperar(); eliminarDerivado()",
         "resultado": "Propone retirar la copia según entradas declaradas; no borra datos ni descubre consumidores reales.",
@@ -2561,6 +3416,51 @@
         "consigna": "Identifique una proyección sin uso, simule el retiro y verifique consumidores y reversión.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Quitar copias que ya no aportan, sin romper a nadie y pudiendo volver atrás.",
+        "problema": "Un mapa de 2019 parece que nadie lo consulta y alguien lo borra. Al día siguiente se rompe un informe mensual que todavía lo leía, y la fuente con la que se construyó ya no está.",
+        "codigoAntes": "// ANTES: el mapa viejo se borra sin mirar quién lo usa ni si se puede rehacer.\nexport const derivados = new Map([['mapa-2019', { consumidores: 1 }]]);\n\nexport function borrar(nombre) {\n  derivados.delete(nombre);     // el informe que aún lo leía se rompe mañana\n}",
+        "resultadoAntes": "El mapa tenía 1 consumidor y se borró igual.",
+        "solucion": "Solo se propone retirar si no quedan consumidores y la fuente sigue disponible para rehacerlo. El retiro avanza por fases: detener a quienes lo actualizan, observar un tiempo sin uso con posibilidad de volver atrás y, al final, borrar los datos.",
+        "codigoDespues": "// DESPUÉS: solo se propone retirar si nadie lo usa y la fuente sigue disponible.\nexport function proponerRetiro({ consumidores, fuenteDisponible }) {\n  if (!Number.isInteger(consumidores) || consumidores < 0) throw new Error('MEASUREMENTS_INVALID');\n  if (consumidores > 0) throw new Error('PROJECTION_IN_USE');\n  if (!fuenteDisponible) throw new Error('SOURCE_REQUIRED');      // así se puede rehacer si hiciera falta\n  return Object.freeze({ estado: 'retiro-propuesto', persistido: false });\n}\n\n// Fases: detener escritores → observar una ventana reversible → retirar los datos.\nexport function siguienteFase(fase) {\n  const fases = ['retiro-propuesto', 'escritores-detenidos', 'ventana-observada', 'retirada'];\n  const i = fases.indexOf(fase);\n  if (i < 0 || i === fases.length - 1) throw new Error('PHASE_INVALID');\n  return fases[i + 1];\n}",
+        "diagrama": "/patrones/diagramas/retiro-de-proyeccion.svg",
+        "diagramaDescripcion": "El inventario cuenta consumidores y comprueba la fuente; proponerRetiro rechaza si alguien la usa, y si no, el retiro avanza por fases hasta borrar los datos.",
+        "pasos": [
+          "Haz un inventario: consumidores, frecuencia de uso, responsable y costo.",
+          "Confirma que la fuente se conserva para poder rehacerlo.",
+          "Avisa a los consumidores y ofrece un sustituto.",
+          "Detén los procesos que actualizan la copia.",
+          "Observa una ventana sin uso en la que todavía se pueda volver atrás.",
+          "Borra los datos según la política de retención y registra el retiro."
+        ],
+        "pros": [
+          "Se recupera costo y se reduce lo que hay que mantener.",
+          "Nadie se queda sin datos de un día para otro.",
+          "Se puede volver atrás durante la ventana."
+        ],
+        "contras": [
+          "Requiere saber quién usa cada copia.",
+          "El retiro completo tarda semanas.",
+          "Mantener la fuente tiene su propio costo."
+        ],
+        "medir": "Copias sin consumidores, retiros en curso, reversiones y costo recuperado.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/retiro-de-proyeccion/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Identidad documental estable",
+            "diferencia": "Las referencias a documentos deben seguir sirviendo después de retirar una copia que los mostraba."
+          },
+          {
+            "nombre": "Manifiesto de proyección",
+            "diferencia": "Dice de qué fuentes se construyó la copia; con eso se comprueba que se puede rehacer."
+          },
+          {
+            "nombre": "Repositorio con ámbito",
+            "diferencia": "Los consumidores se cuentan por ámbito; una copia puede retirarse en una reserva y seguir en otra."
+          }
+        ],
+        "limites": "Recibe el número de consumidores ya contado; no muestra cómo se mide el uso, los avisos ni el borrado real."
+      },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
         "fuentes": [
@@ -2605,7 +3505,7 @@
       "ejemplo": {
         "escena": "La misma cámara cambia de ubicación",
         "problema": "Usar la ubicación como identificador crea otro dispositivo al moverla.",
-        "problemaIngenuo": "Claves derivadas de rutas, nombres visibles o posiciones cambian durante una migración y rompen referencias.",
+        "problemaIngenuo": "Una cámara trampa se identifica por su ubicación. Cuando la mueven de sendero, el sistema crea «otra» cámara y las fotos que apuntaban a la anterior quedan huérfanas.",
         "solucion": "Asigne una identidad opaca dentro del ámbito; trate claves externas como atributos versionados y valide colisiones en la frontera.",
         "contrato": "identidad = asignar(ámbito); referencias.usar(identidad)",
         "resultado": "La identidad permanece estable mientras sus atributos pueden cambiar.",
@@ -2679,6 +3579,51 @@
         "consigna": "Cambie ubicación y nombre externo de diez documentos y demuestre que sus referencias internas permanecen válidas.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que un documento conserve el mismo identificador aunque cambien su nombre, su lugar o su colección.",
+        "problema": "Una cámara trampa se identifica por su ubicación. Cuando la mueven de sendero, el sistema crea «otra» cámara y las fotos que apuntaban a la anterior quedan huérfanas.",
+        "codigoAntes": "// ANTES: la identidad de la cámara se arma con su ubicación.\nconst camaras = new Map();\n\nexport function instalar(ubicacion, modelo) {\n  const id = `camara@${ubicacion}`;                  // la ubicación ES la identidad\n  camaras.set(id, { id, ubicacion, modelo });\n  return id;\n}\n\nexport function mover(id, nuevaUbicacion) {\n  const camara = camaras.get(id);\n  camaras.delete(id);\n  return instalar(nuevaUbicacion, camara.modelo);    // nace «otra» cámara\n}\n\nexport const buscar = id => camaras.get(id);",
+        "resultadoAntes": "El id pasa de camara@sendero-sur a camara@sendero-norte y buscar() de la foto devuelve undefined.",
+        "solucion": "La identidad es un código opaco asignado dentro del ámbito (cam-0091) que no dice nada del lugar. La ubicación es un atributo con historial: puede cambiar sin tocar la identidad ni las referencias.",
+        "codigoDespues": "// DESPUÉS: identidad opaca dentro del ámbito; la ubicación es un atributo que cambia.\nconst camaras = new Map();\nlet siguiente = 91;\n\nexport function instalar(ambito, ubicacion) {\n  const camaraId = `cam-${String(siguiente++).padStart(4, '0')}`;   // no dice nada del lugar\n  camaras.set(`${ambito}/${camaraId}`, { camaraId, ambito, ubicacion, historial: [ubicacion] });\n  return camaraId;\n}\n\nexport function mover(ambito, camaraId, ubicacionNueva) {\n  const camara = camaras.get(`${ambito}/${camaraId}`);\n  if (!camara) throw new Error('CAMERA_UNKNOWN');\n  if (camara.ubicacion === ubicacionNueva) throw new Error('NO_IDENTITY_CHANGE');   // no hay cambio que registrar\n  camara.ubicacion = ubicacionNueva;\n  camara.historial.push(ubicacionNueva);\n  return { camaraId, ubicacion: ubicacionNueva, identidadCambio: false };\n}\n\nexport const buscar = (ambito, camaraId) => camaras.get(`${ambito}/${camaraId}`);",
+        "diagrama": "/patrones/diagramas/identidad-documental-estable.svg",
+        "diagramaDescripcion": "Instalar asigna un código opaco dentro del ámbito; mover cambia solo la ubicación y su historial; fotos y registros siguen apuntando al mismo código.",
+        "pasos": [
+          "Busca identificadores que contengan rutas, nombres visibles, posiciones o fechas.",
+          "Asigna a cada documento un código opaco dentro de su ámbito.",
+          "Mueve el significado (ubicación, nombre) a atributos con historial.",
+          "Haz que las referencias usen solo el código opaco.",
+          "Rechaza en la frontera los cambios que no cambian nada y los códigos que chocan.",
+          "Prueba una mudanza: las referencias deben seguir resolviendo."
+        ],
+        "pros": [
+          "Las referencias sobreviven a mudanzas, fusiones e importaciones.",
+          "Se conserva la historia de los atributos.",
+          "El código no filtra información del lugar."
+        ],
+        "contras": [
+          "El código opaco no se entiende a simple vista; hace falta mostrar el nombre al lado.",
+          "Hay que migrar las referencias que usaban la clave antigua.",
+          "Requiere un lugar que asigne códigos sin repetirlos."
+        ],
+        "medir": "Referencias huérfanas, colisiones de códigos y documentos duplicados tras una mudanza.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/identidad-documental-estable/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Validación en frontera",
+            "diferencia": "La frontera comprueba que la identidad venga y no choque; este patrón define cómo se asigna y que no cambie."
+          },
+          {
+            "nombre": "Partición analítica sin fuga",
+            "diferencia": "Necesita una identidad estable para que la misma cámara no aparezca con dos nombres en entrenamiento y en evaluación."
+          },
+          {
+            "nombre": "Catálogo versionado",
+            "diferencia": "Los valores de un catálogo (como el código de un sendero) tienen versión; la identidad del documento no cambia con ellos."
+          }
+        ],
+        "limites": "El contador vive en memoria y en un solo proceso; no cubre la asignación de códigos entre varios servidores ni la fusión de duplicados ya existentes."
+      },
       "procedencia": {
         "clasificacion": "Identidad y migración",
         "fuentes": [
@@ -2724,7 +3669,7 @@
       "ejemplo": {
         "escena": "Formulario ciudadano de avistamientos",
         "problema": "Coordenadas imposibles o especies desconocidas llegan hasta el almacén.",
-        "problemaIngenuo": "Aceptar primero y corregir después dispersa supuestos y convierte cada lector en un validador distinto.",
+        "problemaIngenuo": "El formulario ciudadano de avistamientos guarda lo que llega. Una latitud de 100 entra al almacén, el mapa la descarta, el informe la cuenta y cada uno escribe la especie de otra forma.",
         "solucion": "La frontera comprueba forma, ámbito, revisión, vocabulario y reglas invariantes; devuelve errores estructurados sin escritura parcial.",
         "contrato": "validar(entrada, contrato, ámbito) o rechazarSinEfectos()",
         "resultado": "Valida coordenadas y normaliza texto; la existencia de la especie en catálogo se comprueba aparte.",
@@ -2797,6 +3742,51 @@
         "consigna": "Diseñe cinco entradas inválidas y compruebe rechazo completo, causa legible y ausencia de efectos parciales.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Comprobar los datos una sola vez, en la puerta de entrada, para que adentro todo esté limpio.",
+        "problema": "El formulario ciudadano de avistamientos guarda lo que llega. Una latitud de 100 entra al almacén, el mapa la descarta, el informe la cuenta y cada uno escribe la especie de otra forma.",
+        "codigoAntes": "// ANTES: se guarda lo que llega; cada lector «arregla» los datos a su manera.\nconst almacen = [];\n\nexport function recibir(formulario) {\n  almacen.push(formulario);                       // sin revisar nada\n}\n\nexport function especiesParaMapa() {\n  return almacen.filter(f => Math.abs(f.latitud) <= 90).map(f => f.especie.toLowerCase());\n}\n\nexport function especiesParaInforme() {\n  return almacen.map(f => f.especie);             // otro lector, otra regla\n}",
+        "resultadoAntes": "El mapa muestra ['tucan-pico-iris'] y el informe ['TUCAN-PICO-IRIS', 'tucan']: dos lectores, dos reglas, dos respuestas.",
+        "solucion": "recibir() comprueba coordenadas y especie antes de escribir, normaliza el texto y, si algo falla, devuelve todos los motivos sin guardar nada. Los lectores ya no validan: confían en lo que hay adentro.",
+        "codigoDespues": "// DESPUÉS: la frontera valida antes de escribir; o entra limpio, o no entra.\nconst almacen = [];\n\nexport function recibir({ latitud, longitud, especie }) {\n  const errores = [];\n  if (!(Math.abs(latitud) <= 90) || !(Math.abs(longitud) <= 180)) errores.push('COORDINATES_INVALID');\n  if (typeof especie !== 'string' || !especie.trim()) errores.push('SPECIES_REQUIRED');\n  if (errores.length) {\n    const error = new Error(errores[0]);\n    error.errores = errores;                      // todos los motivos, no solo el primero\n    throw error;                                  // y sin escritura parcial\n  }\n  const limpio = Object.freeze({ latitud, longitud, especie: especie.trim().toLowerCase(), validada: true });\n  almacen.push(limpio);\n  return limpio;\n}\n\nexport function cantidadGuardada() {\n  return almacen.length;\n}",
+        "diagrama": "/patrones/diagramas/validacion-en-frontera.svg",
+        "diagramaDescripcion": "El formulario envía un avistamiento a recibir, que valida coordenadas y especie; si falla devuelve todos los motivos sin escribir, y si pasa guarda un registro normalizado que mapas e informes leen sin volver a validar.",
+        "pasos": [
+          "Encuentra todas las puertas de entrada: formularios, importadores, API y herramientas.",
+          "Escribe las reglas en un solo lugar: forma, rangos, campos obligatorios y vocabulario.",
+          "Valida todo antes de la primera escritura.",
+          "Devuelve todos los motivos con códigos estables, no solo el primero.",
+          "Normaliza en la frontera (espacios, mayúsculas) para que nadie lo haga después.",
+          "Quita las validaciones repetidas de los lectores."
+        ],
+        "pros": [
+          "Las reglas viven en un solo lugar.",
+          "No quedan escrituras a medias.",
+          "Los lectores son más simples y coinciden entre sí."
+        ],
+        "contras": [
+          "Rechazar puede frustrar a quien llena el formulario; los mensajes deben ser claros.",
+          "Si el dato crudo es evidencia, hay que guardarlo aparte y no descartarlo.",
+          "Cambiar una regla obliga a revisar los datos que ya entraron."
+        ],
+        "medir": "Rechazos por motivo, campos desconocidos y escrituras parciales (deben ser cero).",
+        "comandoPrueba": "node --test editorial/pattern-teaching/validacion-en-frontera/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Contrato documental versionado",
+            "diferencia": "El contrato dice qué forma tiene el documento en cada versión; la frontera es el lugar donde ese contrato se aplica."
+          },
+          {
+            "nombre": "Abstención con evidencia",
+            "diferencia": "La frontera rechaza datos inválidos; la abstención es cuando un asistente no responde porque la evidencia no alcanza."
+          },
+          {
+            "nombre": "Proyección de lectura",
+            "diferencia": "Como todo lo guardado ya pasó la frontera, la proyección no tiene que volver a validar ni corregir."
+          }
+        ],
+        "limites": "No comprueba que la especie exista en el catálogo ni que el punto caiga dentro de la reserva; eso se valida aparte. El almacén es una lista en memoria."
+      },
       "procedencia": {
         "clasificacion": "Contrato verificable",
         "fuentes": [
@@ -2842,7 +3832,7 @@
       "ejemplo": {
         "escena": "Aplicación móvil todavía usa el formato anterior",
         "problema": "Cambiar nombre de campos rompe tabletas que aún no se actualizaron.",
-        "problemaIngenuo": "Cambiar el significado de un campo bajo el mismo nombre produce lectores temporalmente incompatibles.",
+        "problemaIngenuo": "El campo codigoEspecie pasó a llamarse especieCodigo. Las tabletas de campo que no se han actualizado siguen enviando el nombre viejo, y el lector nuevo pierde la especie sin dar ningún error.",
         "solucion": "Cada documento declara versión; lectores admiten un intervalo explícito y las transformaciones entre versiones son deterministas e idempotentes.",
         "contrato": "leer(según versión); migrar(de, hacia) deFormaIdempotente()",
         "resultado": "El lector selecciona el contrato correcto y migra de forma explícita.",
@@ -2912,6 +3902,51 @@
         "consigna": "Lea documentos de tres versiones, migre dos veces la misma muestra y compare huellas.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Cambiar la forma de un documento sin romper a quienes todavía usan la forma anterior.",
+        "problema": "El campo codigoEspecie pasó a llamarse especieCodigo. Las tabletas de campo que no se han actualizado siguen enviando el nombre viejo, y el lector nuevo pierde la especie sin dar ningún error.",
+        "codigoAntes": "// ANTES: se renombró el campo y el lector solo entiende el formato nuevo.\nexport function leerObservacion(documento) {\n  return { especie: documento.especieCodigo };   // las tabletas viejas aún envían codigoEspecie\n}",
+        "resultadoAntes": "{ especie: undefined }: el dato se perdió en silencio.",
+        "solucion": "Cada documento declara versionEsquema. El lector acepta un rango conocido, convierte las versiones viejas paso a paso con migraciones deterministas y rechaza con un código claro lo que no conoce o no declara versión.",
+        "codigoDespues": "// DESPUÉS: cada documento declara su versión; el lector acepta un rango y migra a la actual.\nconst VERSION_ACTUAL = 2;\n\nconst migraciones = {\n  1: doc => ({ versionEsquema: 2, especieCodigo: doc.codigoEspecie }),   // v1 → v2\n};\n\nexport function leer(documento) {\n  let doc = documento;\n  if (!Number.isInteger(doc.versionEsquema)) throw new Error('SCHEMA_VERSION_REQUIRED');\n  if (doc.versionEsquema > VERSION_ACTUAL) throw new Error('SCHEMA_VERSION_UNSUPPORTED');\n  while (doc.versionEsquema < VERSION_ACTUAL) {\n    const migrar = migraciones[doc.versionEsquema];\n    if (!migrar) throw new Error('SCHEMA_VERSION_UNSUPPORTED');\n    doc = migrar(doc);\n  }\n  return Object.freeze({ ...doc });\n}",
+        "diagrama": "/patrones/diagramas/contrato-documental-versionado.svg",
+        "diagramaDescripcion": "Las tabletas viejas y nuevas envían documentos con versión; leer rechaza lo desconocido, migra v1 a v2 paso a paso y entrega siempre el contrato actual.",
+        "pasos": [
+          "Añade versionEsquema a todos los documentos (los antiguos sin versión cuentan como 1).",
+          "Define qué rango de versiones acepta cada lector.",
+          "Escribe una migración por salto de versión (1→2, 2→3), sin efectos secundarios.",
+          "Comprueba que migrar dos veces da el mismo resultado.",
+          "Rechaza con código las versiones desconocidas, en vez de adivinar.",
+          "Cuenta documentos por versión y retira una versión cuando nadie la envíe."
+        ],
+        "pros": [
+          "Lectores y escritores pueden actualizarse en momentos distintos.",
+          "Un formato desconocido falla con un código, no en silencio.",
+          "Las migraciones quedan escritas y probadas."
+        ],
+        "contras": [
+          "Hay que mantener migraciones mientras convivan versiones.",
+          "Cada versión viva suma casos de prueba.",
+          "Exige disciplina para declarar la versión en todos los documentos."
+        ],
+        "medir": "Documentos por versión, fallos de conversión y consumidores que siguen en versiones viejas.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/contrato-documental-versionado/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Lectura coherente por revisión",
+            "diferencia": "Asegura que las partes de un informe vengan de la misma revisión de datos; el contrato asegura que se entienda la forma de cada documento."
+          },
+          {
+            "nombre": "Presupuesto de derivados",
+            "diferencia": "Cada versión que se mantiene viva cuesta; el presupuesto ayuda a decidir cuándo retirar una versión vieja."
+          },
+          {
+            "nombre": "Proyección de cobertura",
+            "diferencia": "Copia solo algunos campos; si el contrato cambia, la proyección debe declarar de qué versión toma esos campos."
+          }
+        ],
+        "limites": "Solo muestra un salto de versión y un campo renombrado; no cubre cambios de significado sin cambio de nombre ni la escritura de documentos en la versión vieja."
+      },
       "procedencia": {
         "clasificacion": "Compatibilidad demostrada",
         "fuentes": [
@@ -2957,7 +3992,7 @@
       "ejemplo": {
         "escena": "Informe combina mapa y estadísticas",
         "problema": "Leer partes en momentos distintos produce un informe internamente contradictorio.",
-        "problemaIngenuo": "Consultar varias proyecciones puede mezclar estados aunque cada lectura aislada sea correcta.",
+        "problemaIngenuo": "Un informe combina un mapa y unas estadísticas. Se piden por separado y, entre una y otra petición, llega una actualización. El mapa es de la revisión 884 y las cifras de la 885: no cuadran y nadie lo advierte.",
         "solucion": "Propague revisión objetivo o corte; acepte solo fragmentos compatibles y declare degradación cuando no pueda completarse.",
         "contrato": "leerTodoEn(revisiónObjetivo) o declararDegradación()",
         "resultado": "Todas las piezas declaran la misma revisión o la lectura se repite.",
@@ -3054,6 +4089,51 @@
         "consigna": "Combine dos proyecciones con atraso distinto y compruebe que nunca se presenta una revisión mezclada.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que todas las partes de una respuesta (mapa, cifras, tablas) vengan de la misma versión de los datos.",
+        "problema": "Un informe combina un mapa y unas estadísticas. Se piden por separado y, entre una y otra petición, llega una actualización. El mapa es de la revisión 884 y las cifras de la 885: no cuadran y nadie lo advierte.",
+        "codigoAntes": "// ANTES: el informe pide cada parte por separado y toma «lo último» de cada una.\nexport function armarInforme(obtenerMapa, obtenerEstadisticas) {\n  const mapa = obtenerMapa();                     // revisión 884\n  const estadisticas = obtenerEstadisticas();     // entretanto llegó la 885\n  return { mapa, estadisticas };                  // el mapa no coincide con las cifras\n}",
+        "resultadoAntes": "Un informe con mapa de la revisión 884 y estadísticas de la 885.",
+        "solucion": "Cada parte informa su revisión. El informe solo se arma si todas coinciden; si no, falla con MIXED_REVISIONS. Mejor aún, se fija una revisión objetivo y se piden todas las partes en esa revisión.",
+        "codigoDespues": "// DESPUÉS: todas las partes deben venir de la misma revisión; si no, se dice claramente.\nexport function armarInforme(partes) {\n  if (partes.length === 0) throw new Error('REPORT_EMPTY');\n  const revisiones = new Set(partes.map(p => p.revision));\n  if (revisiones.size > 1) throw new Error('MIXED_REVISIONS');\n  return Object.freeze({ revision: partes[0].revision, partes: partes.map(p => p.nombre) });\n}\n\n// Alternativa: pedir todas las partes fijando la revisión objetivo.\nexport function pedirEnRevision(revision, fuentes) {\n  return fuentes.map(fuente => ({ nombre: fuente.nombre, revision, datos: fuente.leerEn(revision) }));\n}",
+        "diagrama": "/patrones/diagramas/lectura-coherente-por-revision.svg",
+        "diagramaDescripcion": "El informe fija la revisión 884 y pide mapa y estadísticas en esa revisión; armarInforme comprueba que coincidan y rechaza la mezcla.",
+        "pasos": [
+          "Haz que cada parte devuelva la revisión de la que sale.",
+          "Elige una revisión objetivo al empezar el informe.",
+          "Pide todas las partes en esa revisión cuando la fuente lo permita.",
+          "Comprueba que todas las revisiones coinciden antes de armar el informe.",
+          "Si no coinciden, falla o declara claramente que el informe está degradado.",
+          "Muestra la revisión en el informe final."
+        ],
+        "pros": [
+          "Las cifras y el mapa siempre cuadran.",
+          "Se puede repetir el informe en la misma revisión.",
+          "Las mezclas se detectan en lugar de publicarse."
+        ],
+        "contras": [
+          "Las fuentes deben guardar o servir revisiones anteriores.",
+          "A veces habrá que esperar o reintentar.",
+          "Todas las partes deben propagar la revisión."
+        ],
+        "medir": "Informes rechazados por mezcla, reintentos y antigüedad de la revisión usada.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/lectura-coherente-por-revision/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Ventana de frescura declarada",
+            "diferencia": "Decide si la revisión es lo bastante reciente; la lectura coherente decide si todas las partes son de la misma."
+          },
+          {
+            "nombre": "Auditoría narrativa reconstruible",
+            "diferencia": "Cuenta qué pasó entre revisiones; la lectura coherente evita mezclarlas en una misma respuesta."
+          },
+          {
+            "nombre": "Reconstrucción total",
+            "diferencia": "Produce una versión completa de un derivado; la lectura coherente combina varios derivados en una misma revisión."
+          }
+        ],
+        "limites": "Las fuentes se simulan con funciones; no muestra cómo un almacén sirve revisiones anteriores ni cuánto tiempo las conserva."
+      },
       "procedencia": {
         "clasificacion": "Consistencia observable",
         "fuentes": [
@@ -3098,7 +4178,7 @@
       "ejemplo": {
         "escena": "Tablero de incendios forestales",
         "problema": "Un tablero parece actual aunque la última proyección tenga dos horas.",
-        "problemaIngenuo": "Sin un límite declarado, una proyección aparentemente rápida puede entregar información inaceptablemente antigua.",
+        "problemaIngenuo": "El tablero de incendios forestales muestra tres focos activos. No dice cuándo se calculó: pueden ser datos de hace cinco minutos o de hace dos horas, y la brigada decide a dónde ir con esa cifra.",
         "solucion": "Cada proyección publica última revisión aplicada, tiempo de actualización y límite contratado; el lector decide esperar, degradar o fallar.",
         "contrato": "si edad > ventana entonces esperar | degradar | fallar",
         "resultado": "El consumidor acepta, espera o rechaza según la edad declarada.",
@@ -3171,6 +4251,51 @@
         "consigna": "Supere deliberadamente la ventana de frescura y verifique espera, degradación y fallo según contrato.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Decir claramente cuánto atraso tolera una lectura y qué hacer cuando los datos son más viejos.",
+        "problema": "El tablero de incendios forestales muestra tres focos activos. No dice cuándo se calculó: pueden ser datos de hace cinco minutos o de hace dos horas, y la brigada decide a dónde ir con esa cifra.",
+        "codigoAntes": "// ANTES: el tablero muestra lo que haya, sin decir de cuándo es.\nexport function mostrarTablero(tablero) {\n  return { focos: tablero.focos };     // ¿de hace 5 minutos o de hace 2 horas?\n}",
+        "resultadoAntes": "{ focos: 3 }: ningún dato de cuándo se generó ni de si sigue vigente.",
+        "solucion": "El tablero publica cuándo se generó y cuál es su ventana de frescura (10 minutos). Al leerlo se calcula su edad: si está dentro de la ventana se muestra con la edad; si no, se muestra con un aviso claro en lugar de pasar por actual.",
+        "codigoDespues": "// DESPUÉS: el tablero declara cuándo se generó y cuánto atraso tolera; quien lo lee decide.\nexport function evaluarFrescura({ generadoEn, consultadoEn, frescuraMaxMin }) {\n  const edadMin = Math.round((Date.parse(consultadoEn) - Date.parse(generadoEn)) / 60000);\n  if (Number.isNaN(edadMin) || edadMin < 0) throw new Error('FRESHNESS_TIME_INVALID');\n  if (edadMin > frescuraMaxMin) throw new Error('FRESHNESS_EXCEEDED');\n  return Object.freeze({ edadMin, vigente: true });\n}\n\n// Política del lector: si está vencido, mostrar con aviso en vez de fallar en silencio.\nexport function mostrarTablero(tablero, consultadoEn) {\n  try {\n    const { edadMin } = evaluarFrescura({ ...tablero, consultadoEn });\n    return { focos: tablero.focos, edadMin, aviso: null };\n  } catch (error) {\n    if (error.message !== 'FRESHNESS_EXCEEDED') throw error;\n    return { focos: tablero.focos, edadMin: null, aviso: 'Datos vencidos: confirme por radio' };\n  }\n}",
+        "diagrama": "/patrones/diagramas/ventana-de-frescura-declarada.svg",
+        "diagramaDescripcion": "El tablero publica cuándo se generó y su ventana; al consultarlo se calcula la edad, y si supera la ventana se muestra con aviso en lugar de como dato actual.",
+        "pasos": [
+          "Acuerda con quienes usan el dato cuánto atraso toleran.",
+          "Haz que el derivado publique cuándo se generó y su ventana.",
+          "Calcula la edad al momento de leer.",
+          "Decide qué hace el lector si está vencido: esperar, avisar o fallar.",
+          "Muestra la edad junto al dato.",
+          "Mide cuántas lecturas llegan fuera de la ventana."
+        ],
+        "pros": [
+          "Quien decide sabe cuánto confiar en el dato.",
+          "El atraso se mide en vez de suponerse.",
+          "Cada lector puede tener su propia política."
+        ],
+        "contras": [
+          "Requiere relojes razonablemente sincronizados.",
+          "Hay que acordar una ventana por uso.",
+          "Mostrar avisos exige diseño en la pantalla."
+        ],
+        "medir": "Edad media de las lecturas, lecturas vencidas y tiempo de actualización del derivado.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/ventana-de-frescura-declarada/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Manifiesto de proyección",
+            "diferencia": "Dice de qué datos salió el tablero; la ventana dice si todavía sirve."
+          },
+          {
+            "nombre": "Objeto canónico",
+            "diferencia": "El canónico está siempre al día; la ventana aplica a las copias derivadas, que pueden atrasarse."
+          },
+          {
+            "nombre": "Reconstrucción incremental",
+            "diferencia": "Es una forma de mantener el tablero dentro de la ventana sin reconstruir todo."
+          }
+        ],
+        "limites": "Calcula la edad en minutos con relojes que se suponen sincronizados; no muestra la revisión aplicada ni cómo se acuerda la ventana con los usuarios."
+      },
       "procedencia": {
         "clasificacion": "Acuerdo medible",
         "fuentes": [
@@ -3215,7 +4340,7 @@
       "ejemplo": {
         "escena": "Mapa de corredores biológicos",
         "problema": "Nadie recuerda con qué fuentes y filtros se produjo el mapa publicado.",
-        "problemaIngenuo": "Una copia puede parecer correcta y aun mezclar semillas, versiones o cortes distintos.",
+        "problemaIngenuo": "Se publica el mapa de corredores biológicos con solo un número de versión. Meses después alguien pregunta qué capa de bosque se usó, y nadie puede decir qué archivo exacto fue ni si ha cambiado desde entonces.",
         "solucion": "Guarde fuentes, cortes, versiones, parámetros, semilla, huellas y resultado de verificación como manifiesto inmutable.",
         "contrato": "manifiesto = sellar(fuentes, cortes, versiones, semilla, huellas)",
         "resultado": "La proyección publica receta, entradas, versión, huellas y responsable.",
@@ -3303,6 +4428,51 @@
         "consigna": "Reconstruya una proyección únicamente desde su manifiesto y registre cualquier dato implícito faltante.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que cada copia derivada diga con qué datos exactos, qué versión y quién la produjo.",
+        "problema": "Se publica el mapa de corredores biológicos con solo un número de versión. Meses después alguien pregunta qué capa de bosque se usó, y nadie puede decir qué archivo exacto fue ni si ha cambiado desde entonces.",
+        "codigoAntes": "// ANTES: el mapa se publica sin decir de qué datos salió.\nexport function publicarMapa(version) {\n  return { version };      // ¿qué capa de bosque? ¿qué archivo exacto? ¿quién lo hizo?\n}",
+        "resultadoAntes": "{ version: 'corredores-12' }: no hay fuentes, ni huellas, ni responsable.",
+        "solucion": "Junto al mapa se guarda un manifiesto que no cambia: versión, fuentes, la huella SHA-256 de cada fuente y el responsable. Sin esos datos, el manifiesto no se crea y el mapa no se publica.",
+        "codigoDespues": "// DESPUÉS: el mapa se publica con un manifiesto que dice exactamente de qué salió.\nconst HUELLA = /^[0-9a-f]{64}$/;   // SHA-256 en hexadecimal\n\nexport function crearManifiesto({ version, fuentes, huellas, responsable }) {\n  if (!version || !responsable || fuentes.length === 0) throw new Error('PROVENANCE_INCOMPLETE');\n  for (const fuente of fuentes) {\n    if (!HUELLA.test(huellas[fuente] ?? '')) throw new Error('PROVENANCE_INCOMPLETE');\n  }\n  return Object.freeze({\n    version, responsable,\n    fuentes: [...fuentes].sort(),\n    huellas: Object.freeze({ ...huellas })   // permiten comprobar que el archivo no cambió\n  });\n}",
+        "diagrama": "/patrones/diagramas/manifiesto-de-proyeccion.svg",
+        "diagramaDescripcion": "Las fuentes con su huella y el responsable entran a crearManifiesto, que rechaza datos incompletos; el manifiesto queda guardado junto al mapa publicado.",
+        "pasos": [
+          "Lista las fuentes que usa la construcción del derivado.",
+          "Calcula la huella SHA-256 de cada fuente en el momento de usarla.",
+          "Anota la versión de la transformación y los parámetros.",
+          "Anota quién es responsable del derivado.",
+          "Rechaza la publicación si falta cualquiera de esos datos.",
+          "Guarda el manifiesto junto al derivado y no lo edites después."
+        ],
+        "pros": [
+          "Se puede responder de dónde salió cada número.",
+          "Las huellas permiten comprobar que la fuente no cambió.",
+          "Facilita repetir o auditar la construcción."
+        ],
+        "contras": [
+          "Hay que calcular y guardar huellas en cada construcción.",
+          "Un manifiesto incompleto bloquea la publicación.",
+          "Los manifiestos se acumulan y hay que conservarlos."
+        ],
+        "medir": "Derivados sin manifiesto, fuentes sin huella y huellas que no coinciden al comprobar.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/manifiesto-de-proyeccion/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Partición analítica sin fuga",
+            "diferencia": "El manifiesto registra qué datos se usaron; la partición asegura que entrenamiento y evaluación no compartan entidades."
+          },
+          {
+            "nombre": "Dato fechado",
+            "diferencia": "Fecha cada observación; el manifiesto fecha y firma el conjunto completo con el que se construyó un derivado."
+          },
+          {
+            "nombre": "Publicación por versión",
+            "diferencia": "Decide cuándo una versión se ve; el manifiesto explica de qué está hecha esa versión."
+          }
+        ],
+        "limites": "Solo comprueba que la huella tenga la forma de un SHA-256; no la calcula ni la compara con el archivo real, y no guarda parámetros ni semilla."
+      },
       "procedencia": {
         "clasificacion": "Procedencia completa",
         "fuentes": [
@@ -3347,7 +4517,7 @@
       "ejemplo": {
         "escena": "Predicción de floración",
         "problema": "Observaciones futuras del mismo árbol aparecen en entrenamiento y validación.",
-        "problemaIngenuo": "Una partición aleatoria puede colocar revisiones de la misma entidad a ambos lados y exagerar la calidad del modelo.",
+        "problemaIngenuo": "Para predecir la floración se reparten las filas al azar. El mismo árbol tiene filas en entrenamiento y en evaluación, así que el modelo parece acertar mucho: en realidad reconoce árboles que ya vio.",
         "solucion": "Particione primero por entidad y tiempo, luego por ámbito; congele reglas y audite intersecciones antes de calcular métricas.",
         "contrato": "partirPor(entidad, tiempo, ámbito); exigir(intersección = ∅)",
         "resultado": "La partición respeta grupos y tiempo antes de calcular características.",
@@ -3442,6 +4612,51 @@
         "consigna": "Particione un conjunto por entidad y tiempo; escriba una prueba que falle ante cualquier intersección.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Separar los datos de entrenamiento y de evaluación sin que la evaluación «vea» lo que ya se aprendió.",
+        "problema": "Para predecir la floración se reparten las filas al azar. El mismo árbol tiene filas en entrenamiento y en evaluación, así que el modelo parece acertar mucho: en realidad reconoce árboles que ya vio.",
+        "codigoAntes": "// ANTES: se reparten las FILAS al azar; el mismo árbol cae en entrenamiento y en evaluación.\nexport function partir(filas) {\n  const entrenamiento = [], evaluacion = [];\n  filas.forEach((fila, i) => (i % 2 === 0 ? entrenamiento : evaluacion).push(fila));\n  return { entrenamiento, evaluacion };\n}",
+        "resultadoAntes": "arbol-a aparece en los dos lados; la precisión medida es engañosa.",
+        "solucion": "Se reparten entidades, no filas: todas las filas de un árbol van al mismo lado. Antes de calcular métricas, una auditoría comprueba que ninguna entidad de evaluación aparezca en entrenamiento.",
+        "codigoDespues": "// DESPUÉS: se reparten ENTIDADES; todas las filas de un árbol van al mismo lado.\nexport function partirPorEntidad(filas, enEvaluacion) {\n  const entrenamiento = filas.filter(f => !enEvaluacion.has(f.entidadId));\n  const evaluacion = filas.filter(f => enEvaluacion.has(f.entidadId));\n  return auditar({ entrenamiento, evaluacion });\n}\n\n// Se audita antes de calcular cualquier métrica.\nexport function auditar({ entrenamiento, evaluacion }) {\n  const vistas = new Set(entrenamiento.map(f => f.entidadId));\n  if (evaluacion.some(f => vistas.has(f.entidadId))) throw new Error('ANALYTICS_ENTITY_LEAKAGE');\n  return Object.freeze({ entrenamiento, evaluacion, fuga: false });\n}",
+        "diagrama": "/patrones/diagramas/particion-analitica-sin-fuga.svg",
+        "diagramaDescripcion": "Las filas se agrupan por entidad; cada árbol se asigna entero a entrenamiento o evaluación, y la auditoría rechaza cualquier entidad que aparezca en ambos lados.",
+        "pasos": [
+          "Decide qué es una entidad en tu problema (árbol, parcela, cámara).",
+          "Elige qué entidades van a evaluación, con una regla fija y registrada.",
+          "Reparte todas las filas según su entidad.",
+          "Si el tiempo importa, deja la evaluación después del entrenamiento.",
+          "Audita la intersección antes de calcular métricas.",
+          "Guarda la regla de partición con el estudio."
+        ],
+        "pros": [
+          "Las métricas reflejan lo que pasará con entidades nuevas.",
+          "La fuga se detecta antes de publicar resultados.",
+          "La partición se puede repetir."
+        ],
+        "contras": [
+          "Con pocas entidades, la evaluación queda pequeña.",
+          "Las métricas suelen bajar: son más honestas, no peores.",
+          "Exige identidades estables por entidad."
+        ],
+        "medir": "Entidades compartidas (deben ser cero), tamaño de cada lado y diferencia de métricas frente a la partición por filas.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/particion-analitica-sin-fuga/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Abstención con evidencia",
+            "diferencia": "Decide cuándo un modelo no debe responder; la partición asegura que su confianza se midió honestamente."
+          },
+          {
+            "nombre": "Repositorio con ámbito",
+            "diferencia": "Separa datos por reserva para el acceso; la partición los separa por entidad para la evaluación."
+          },
+          {
+            "nombre": "Procesamiento idempotente",
+            "diferencia": "Evita filas duplicadas por reenvíos, que también pueden colar la misma entidad a ambos lados."
+          }
+        ],
+        "limites": "Solo separa por entidad; no muestra la separación por tiempo ni por ámbito, ni el cálculo de métricas."
+      },
       "procedencia": {
         "clasificacion": "Evaluación válida",
         "fuentes": [
@@ -3486,7 +4701,7 @@
       "ejemplo": {
         "escena": "Asistente identifica una especie en una foto borrosa",
         "problema": "El modelo podría inventar una respuesta segura sin evidencia suficiente.",
-        "problemaIngenuo": "Un sistema generativo puede completar vacíos con lenguaje plausible o citar fragmentos inexistentes.",
+        "problemaIngenuo": "Un asistente identifica especies en fotos. Con una foto borrosa su confianza es 0,41, pero igual responde «tangara». Quien lo usa no sabe que la respuesta es casi un volado y la registra como dato.",
         "solucion": "Defina umbrales, cobertura mínima, citas válidas y causas de abstención; la generación recibe únicamente evidencia autorizada.",
         "contrato": "si evidenciaInsuficiente entonces abstener(causaSegura)",
         "resultado": "El asistente se abstiene, explica qué falta y conserva candidatos.",
@@ -3574,6 +4789,51 @@
         "consigna": "Retire evidencia suficiente y compruebe que la respuesta se abstiene con una explicación segura.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Que un asistente diga «no lo sé» cuando la evidencia no alcanza, en vez de inventar una respuesta.",
+        "problema": "Un asistente identifica especies en fotos. Con una foto borrosa su confianza es 0,41, pero igual responde «tangara». Quien lo usa no sabe que la respuesta es casi un volado y la registra como dato.",
+        "codigoAntes": "// ANTES: el asistente siempre responde con su mejor candidato, aunque apenas esté seguro.\nexport function identificar({ confianza, candidatos }) {\n  return { especie: candidatos[0], confianza };     // con 0.41 también «responde»\n}",
+        "resultadoAntes": "Responde 'tangara' con 0,41 de confianza, como si fuera seguro.",
+        "solucion": "Se fija un umbral mínimo de confianza. Por encima, el asistente responde; por debajo, devuelve una abstención con su causa (EVIDENCIA_INSUFICIENTE). Un umbral mal configurado es un error, no una respuesta.",
+        "codigoDespues": "// DESPUÉS: responde solo si la evidencia alcanza el mínimo; si no, se abstiene y dice por qué.\nexport function identificar({ confianza, minimo, candidatos }) {\n  if (!(minimo > 0 && minimo <= 1)) throw new Error('THRESHOLD_INVALID');\n  if (candidatos.length === 0) return Object.freeze({ estado: 'abstencion', causa: 'SIN_CANDIDATOS' });\n  if (confianza < minimo) return Object.freeze({ estado: 'abstencion', causa: 'EVIDENCIA_INSUFICIENTE' });\n  return Object.freeze({ estado: 'respuesta', especie: candidatos[0], confianza });\n}",
+        "diagrama": "/patrones/diagramas/abstencion-con-evidencia.svg",
+        "diagramaDescripcion": "La foto produce candidatos con una confianza; identificar compara con el umbral y responde la especie o se abstiene con su causa.",
+        "pasos": [
+          "Decide qué evidencia sostiene una respuesta (confianza, citas, cobertura).",
+          "Fija un umbral y justifícalo con datos de prueba.",
+          "Haz que la abstención sea un resultado normal, con su causa.",
+          "Muestra la abstención de forma clara en la pantalla.",
+          "Valida la configuración del umbral al arrancar.",
+          "Mide cuántas abstenciones hay y revisa una muestra."
+        ],
+        "pros": [
+          "Menos respuestas falsas registradas como dato.",
+          "La causa de la abstención orienta qué mejorar.",
+          "Quien usa el asistente sabe cuándo confiar."
+        ],
+        "contras": [
+          "Habrá preguntas sin respuesta.",
+          "Elegir el umbral exige datos y revisión.",
+          "La confianza del modelo puede estar mal calibrada."
+        ],
+        "medir": "Tasa de abstención, aciertos por encima del umbral y errores por debajo.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/abstencion-con-evidencia/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Presupuesto de derivados",
+            "diferencia": "Decide si vale la pena mantener una copia; la abstención decide si vale la pena dar una respuesta."
+          },
+          {
+            "nombre": "Catálogo versionado",
+            "diferencia": "La especie que responde debe ser un código del catálogo; si no está, también corresponde abstenerse."
+          },
+          {
+            "nombre": "Revisión obsoleta rechazada",
+            "diferencia": "Rechaza escrituras basadas en datos viejos; la abstención rechaza respuestas basadas en evidencia débil."
+          }
+        ],
+        "limites": "La confianza llega ya calculada y se supone calibrada; no muestra citas, cobertura ni cómo se elige el umbral."
+      },
       "procedencia": {
         "clasificacion": "Seguridad y honestidad",
         "fuentes": [
@@ -3618,7 +4878,7 @@
       "ejemplo": {
         "escena": "Cada equipo solicita su propio tablero",
         "problema": "Diez proyecciones similares multiplican escritura, costo y mantenimiento.",
-        "problemaIngenuo": "Cada proyección mejora una lectura local, pero añade escritura, almacenamiento, monitoreo y carga cognitiva.",
+        "problemaIngenuo": "Cada equipo pide su propio tablero y siempre se aprueba. Al año hay docenas de tableros, varios casi iguales, sin responsable, y el costo de mantenerlos crece sin que nadie lo vea.",
         "solucion": "Toda propuesta declara beneficio, costo total, propietario, fecha de revisión y criterio de retiro antes de ser publicada.",
         "contrato": "autorizarDerivado soloSi beneficio > costoTotal y tieneRetiro",
         "resultado": "La copia solo se aprueba con propietario, beneficio y criterio de retiro.",
@@ -3691,6 +4951,51 @@
         "consigna": "Calcule el costo anual de tres derivados y retire o combine el que no justifique su mantenimiento.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
       },
+      "didactica": {
+        "paraQueSirve": "Poner un límite a cuántas copias optimizadas (tableros, índices, resúmenes) puede mantener el sistema.",
+        "problema": "Cada equipo pide su propio tablero y siempre se aprueba. Al año hay docenas de tableros, varios casi iguales, sin responsable, y el costo de mantenerlos crece sin que nadie lo vea.",
+        "codigoAntes": "// ANTES: cada equipo pide su tablero y se aprueba siempre.\nexport const tableros = [];\n\nexport function solicitarTablero(equipo) {\n  tableros.push({ equipo });          // sin costo, sin beneficio, sin responsable ni fecha de revisión\n  return 'aprobado';\n}",
+        "resultadoAntes": "Cuatro tableros aprobados sin costo, beneficio, responsable ni fecha de revisión.",
+        "solucion": "Toda propuesta declara beneficio mensual, costo mensual y consumidores. Sin consumidores no se evalúa; se aprueba solo si deja margen y si, sumada a lo existente, cabe en el presupuesto total del sistema.",
+        "codigoDespues": "// DESPUÉS: cada derivado declara beneficio, costo y consumidores; se aprueba solo si deja margen.\nexport function evaluarPropuesta({ beneficioMensual, costoMensual, consumidores }) {\n  const montos = [beneficioMensual, costoMensual];\n  if (!montos.every(n => Number.isFinite(n) && n >= 0) || !Number.isInteger(consumidores)) {\n    throw new Error('MEASUREMENTS_INVALID');\n  }\n  if (consumidores <= 0) throw new Error('OWNER_OR_CONSUMER_REQUIRED');\n  const margen = beneficioMensual - costoMensual;\n  return Object.freeze({ decision: margen > 0 ? 'aprobar' : 'rechazar', margen });\n}\n\n// El sistema tiene un tope: aunque haya margen, no se pasa del presupuesto total.\nexport function cabeEnPresupuesto(costosActuales, costoNuevo, tope) {\n  return costosActuales.reduce((a, b) => a + b, 0) + costoNuevo <= tope;\n}",
+        "diagrama": "/patrones/diagramas/presupuesto-de-derivados.svg",
+        "diagramaDescripcion": "Cada propuesta declara beneficio, costo y consumidores; evaluarPropuesta rechaza sin consumidores o sin margen, y lo aprobado debe además caber en el presupuesto total.",
+        "pasos": [
+          "Define un presupuesto total para derivados (dinero, horas o recursos).",
+          "Pide en cada propuesta: beneficio, costo, consumidores y responsable.",
+          "Rechaza propuestas sin consumidores ni responsable.",
+          "Aprueba solo con margen positivo y si cabe en el presupuesto.",
+          "Pon fecha de revisión a cada derivado aprobado.",
+          "En cada revisión, retira lo que ya no cumpla."
+        ],
+        "pros": [
+          "El costo total queda controlado.",
+          "Cada derivado tiene un responsable y una razón.",
+          "Facilita retirar lo que ya no aporta."
+        ],
+        "contras": [
+          "Estimar beneficio y costo no siempre es fácil.",
+          "Añade un paso de aprobación.",
+          "Un tope rígido puede frenar una necesidad urgente."
+        ],
+        "medir": "Gasto total frente al tope, derivados sin responsable, margen por derivado y revisiones vencidas.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/presupuesto-de-derivados/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Auditoría narrativa reconstruible",
+            "diferencia": "Explica por qué se aprobó o rechazó cada derivado y con qué números."
+          },
+          {
+            "nombre": "Proyección de lectura",
+            "diferencia": "Es uno de los derivados que pasa por el presupuesto."
+          },
+          {
+            "nombre": "Cola de salida transaccional",
+            "diferencia": "Cada derivado nuevo suele añadir consumidores de eventos; su costo entra en el presupuesto."
+          }
+        ],
+        "limites": "Usa montos ya estimados en la misma unidad; no muestra cómo se estiman ni el responsable o la fecha de revisión."
+      },
       "procedencia": {
         "clasificacion": "Costo gobernado",
         "fuentes": [
@@ -3735,7 +5040,7 @@
       "ejemplo": {
         "escena": "Explicar por qué se cerró una reserva",
         "problema": "Registros aislados no cuentan qué lluvia, regla y aprobación produjeron la decisión.",
-        "problemaIngenuo": "Los registros aislados muestran acciones, pero no siempre explican quién autorizó, qué versión se usó y qué consecuencia ocurrió.",
+        "problemaIngenuo": "Hay que explicar por qué se cerró una reserva. Los sistemas dejaron líneas sueltas: «aprobó cierre», «detectó lluvia». Llegaron en otro orden y no dicen quién actuó ni con qué versión de los datos.",
         "solucion": "Componga una vista temporal desde eventos inmutables; mantenga enlaces al documento, revisión, ámbito, política y resultado, sin volverla autoridad.",
         "contrato": "narrar(eventosOrdenados); exigirEnlace(documento, revisión, política)",
         "resultado": "Una línea temporal enlaza eventos, revisiones, política, responsable y resultado.",
@@ -3829,6 +5134,51 @@
       "ejercicio": {
         "consigna": "Reconstruya la narración de un incidente desde eventos y señale cada afirmación sin evidencia enlazada.",
         "resultadoEsperado": "Decisión justificada, caso negativo y evidencia observable."
+      },
+      "didactica": {
+        "paraQueSirve": "Poder contar, con evidencia, qué pasó, en qué orden, con qué datos y quién lo decidió.",
+        "problema": "Hay que explicar por qué se cerró una reserva. Los sistemas dejaron líneas sueltas: «aprobó cierre», «detectó lluvia». Llegaron en otro orden y no dicen quién actuó ni con qué versión de los datos.",
+        "codigoAntes": "// ANTES: cada sistema escribe líneas sueltas; nadie puede contar la historia completa.\nconst registro = [];\n\nexport function anotar(texto) {\n  registro.push(texto);      // sin hora del hecho, sin responsable, sin revisión\n}\n\nexport function historia() {\n  return registro;           // en el orden en que llegaron las líneas\n}",
+        "resultadoAntes": "['aprobó cierre', 'detectó lluvia']: la historia sale al revés y sin responsables.",
+        "solucion": "narrar() solo acepta eventos completos (cuándo ocurrió, revisión, responsable y acción), los ordena por la hora del hecho y devuelve una historia legible con el detalle enlazado. La historia explica; no es autoridad ni corrige los datos.",
+        "codigoDespues": "// DESPUÉS: la historia se compone de eventos completos, ordenados por cuándo ocurrieron.\nconst CAMPOS = ['ocurridoEn', 'revision', 'responsable', 'accion'];\n\nexport function narrar(eventos) {\n  for (const evento of eventos) {\n    const faltan = CAMPOS.filter(campo => evento[campo] === undefined || evento[campo] === '');\n    if (faltan.length) throw new Error(`AUDIT_EVENT_INCOMPLETE: falta ${faltan.join(', ')}`);\n  }\n  const ordenados = [...eventos].sort((a, b) => Date.parse(a.ocurridoEn) - Date.parse(b.ocurridoEn));\n  return Object.freeze({\n    historia: ordenados.map(e => `${e.ocurridoEn}: ${e.accion}`),\n    detalle: ordenados.map(e => ({ ...e })),    // cada línea enlaza revisión y responsable\n    completa: true,\n    autoridad: false                            // explica lo que pasó; no decide ni corrige\n  });\n}",
+        "diagrama": "/patrones/diagramas/auditoria-narrativa-reconstruible.svg",
+        "diagramaDescripcion": "Sensor y guardaparque emiten eventos completos; narrar rechaza los incompletos, ordena por la hora del hecho y produce una historia de solo lectura enlazada a revisión y responsable.",
+        "pasos": [
+          "Decide qué preguntas debe responder la auditoría (por qué, quién, con qué datos).",
+          "Define los campos obligatorios de cada evento: hora del hecho, revisión, responsable y acción.",
+          "Rechaza los eventos incompletos en el momento de registrarlos.",
+          "Ordena por la hora del hecho, no por la hora de llegada.",
+          "Enlaza cada línea a su revisión y responsable.",
+          "Marca la historia como vista de solo lectura: no sustituye a los eventos originales."
+        ],
+        "pros": [
+          "Una explicación que se puede repetir y comprobar.",
+          "Los huecos se detectan al registrar, no durante un incidente.",
+          "Sirve para revisiones, incidentes y decisiones asistidas."
+        ],
+        "contras": [
+          "Cada sistema debe emitir eventos completos.",
+          "Guarda datos de personas: hay que proteger el acceso y definir cuánto tiempo se conservan.",
+          "Si dos relojes no coinciden, el orden puede engañar."
+        ],
+        "medir": "Eventos rechazados por incompletos, secuencias imposibles y tiempo que toma explicar un incidente.",
+        "comandoPrueba": "node --test editorial/pattern-teaching/auditoria-narrativa-reconstruible/prueba.test.mjs",
+        "relacionados": [
+          {
+            "nombre": "Objeto canónico",
+            "diferencia": "El canónico es la autoridad sobre el dato; la auditoría solo cuenta cómo llegó a ser así y nunca lo corrige."
+          },
+          {
+            "nombre": "Proyección de cobertura",
+            "diferencia": "Ambas son vistas de solo lectura; la proyección muestra el estado actual, la auditoría cuenta la secuencia que lo produjo."
+          },
+          {
+            "nombre": "Reparación verificable",
+            "diferencia": "Una reparación debe dejar eventos completos; la auditoría es la forma de explicar después qué se reparó y por qué."
+          }
+        ],
+        "limites": "No comprueba la política aplicada ni la firma de los eventos, y asume relojes sincronizados. Los eventos se reciben ya reunidos en una lista."
       },
       "procedencia": {
         "clasificacion": "Explicación reproducible",

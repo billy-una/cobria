@@ -1,0 +1,49 @@
+{
+  "slug": "lectura-coherente-por-revision",
+  "paraQueSirve": "Que todas las partes de una respuesta (mapa, cifras, tablas) vengan de la misma versión de los datos.",
+  "problema": "Un informe combina un mapa y unas estadísticas. Se piden por separado y, entre una y otra petición, llega una actualización. El mapa es de la revisión 884 y las cifras de la 885: no cuadran y nadie lo advierte.",
+  "resultadoAntes": "Un informe con mapa de la revisión 884 y estadísticas de la 885.",
+  "solucion": "Cada parte informa su revisión. El informe solo se arma si todas coinciden; si no, falla con MIXED_REVISIONS. Mejor aún, se fija una revisión objetivo y se piden todas las partes en esa revisión.",
+  "pasos": [
+    "Haz que cada parte devuelva la revisión de la que sale.",
+    "Elige una revisión objetivo al empezar el informe.",
+    "Pide todas las partes en esa revisión cuando la fuente lo permita.",
+    "Comprueba que todas las revisiones coinciden antes de armar el informe.",
+    "Si no coinciden, falla o declara claramente que el informe está degradado.",
+    "Muestra la revisión en el informe final."
+  ],
+  "pros": [
+    "Las cifras y el mapa siempre cuadran.",
+    "Se puede repetir el informe en la misma revisión.",
+    "Las mezclas se detectan en lugar de publicarse."
+  ],
+  "contras": [
+    "Las fuentes deben guardar o servir revisiones anteriores.",
+    "A veces habrá que esperar o reintentar.",
+    "Todas las partes deben propagar la revisión."
+  ],
+  "medir": "Informes rechazados por mezcla, reintentos y antigüedad de la revisión usada.",
+  "relacionados": [
+    { "nombre": "Ventana de frescura declarada", "diferencia": "Decide si la revisión es lo bastante reciente; la lectura coherente decide si todas las partes son de la misma." },
+    { "nombre": "Auditoría narrativa reconstruible", "diferencia": "Cuenta qué pasó entre revisiones; la lectura coherente evita mezclarlas en una misma respuesta." },
+    { "nombre": "Reconstrucción total", "diferencia": "Produce una versión completa de un derivado; la lectura coherente combina varios derivados en una misma revisión." }
+  ],
+  "limites": "Las fuentes se simulan con funciones; no muestra cómo un almacén sirve revisiones anteriores ni cuánto tiempo las conserva.",
+  "diagrama": {
+    "descripcion": "El informe fija la revisión 884 y pide mapa y estadísticas en esa revisión; armarInforme comprueba que coincidan y rechaza la mezcla.",
+    "nodos": [
+      { "id": "informe", "titulo": "Informe", "detalle": "fija la revisión 884", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "mapa", "titulo": "Mapa", "detalle": "revisión 884", "rol": "derivado", "col": 1, "fila": 0 },
+      { "id": "estad", "titulo": "Estadísticas", "detalle": "revisión 884", "rol": "derivado", "col": 1, "fila": 1 },
+      { "id": "armar", "titulo": "armarInforme()", "detalle": "¿todas iguales?", "rol": "control", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "MIXED_REVISIONS", "rol": "rechazo", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "informe", "a": "mapa", "n": 1, "paso": "Todas las partes se piden en la misma revisión." },
+      { "de": "informe", "a": "estad" },
+      { "de": "mapa", "a": "armar", "n": 2, "paso": "Cada parte informa su revisión." },
+      { "de": "estad", "a": "armar" },
+      { "de": "armar", "a": "rechazo", "rechazo": true, "n": 3, "paso": "Si no coinciden, el informe no se arma." }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "validacion-en-frontera",
+  "paraQueSirve": "Comprobar los datos una sola vez, en la puerta de entrada, para que adentro todo esté limpio.",
+  "problema": "El formulario ciudadano de avistamientos guarda lo que llega. Una latitud de 100 entra al almacén, el mapa la descarta, el informe la cuenta y cada uno escribe la especie de otra forma.",
+  "resultadoAntes": "El mapa muestra ['tucan-pico-iris'] y el informe ['TUCAN-PICO-IRIS', 'tucan']: dos lectores, dos reglas, dos respuestas.",
+  "solucion": "recibir() comprueba coordenadas y especie antes de escribir, normaliza el texto y, si algo falla, devuelve todos los motivos sin guardar nada. Los lectores ya no validan: confían en lo que hay adentro.",
+  "pasos": [
+    "Encuentra todas las puertas de entrada: formularios, importadores, API y herramientas.",
+    "Escribe las reglas en un solo lugar: forma, rangos, campos obligatorios y vocabulario.",
+    "Valida todo antes de la primera escritura.",
+    "Devuelve todos los motivos con códigos estables, no solo el primero.",
+    "Normaliza en la frontera (espacios, mayúsculas) para que nadie lo haga después.",
+    "Quita las validaciones repetidas de los lectores."
+  ],
+  "pros": [
+    "Las reglas viven en un solo lugar.",
+    "No quedan escrituras a medias.",
+    "Los lectores son más simples y coinciden entre sí."
+  ],
+  "contras": [
+    "Rechazar puede frustrar a quien llena el formulario; los mensajes deben ser claros.",
+    "Si el dato crudo es evidencia, hay que guardarlo aparte y no descartarlo.",
+    "Cambiar una regla obliga a revisar los datos que ya entraron."
+  ],
+  "medir": "Rechazos por motivo, campos desconocidos y escrituras parciales (deben ser cero).",
+  "relacionados": [
+    { "nombre": "Contrato documental versionado", "diferencia": "El contrato dice qué forma tiene el documento en cada versión; la frontera es el lugar donde ese contrato se aplica." },
+    { "nombre": "Abstención con evidencia", "diferencia": "La frontera rechaza datos inválidos; la abstención es cuando un asistente no responde porque la evidencia no alcanza." },
+    { "nombre": "Proyección de lectura", "diferencia": "Como todo lo guardado ya pasó la frontera, la proyección no tiene que volver a validar ni corregir." }
+  ],
+  "limites": "No comprueba que la especie exista en el catálogo ni que el punto caiga dentro de la reserva; eso se valida aparte. El almacén es una lista en memoria.",
+  "diagrama": {
+    "descripcion": "El formulario envía un avistamiento a recibir, que valida coordenadas y especie; si falla devuelve todos los motivos sin escribir, y si pasa guarda un registro normalizado que mapas e informes leen sin volver a validar.",
+    "nodos": [
+      { "id": "formulario", "titulo": "Formulario", "detalle": "avistamiento ciudadano", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "recibir", "titulo": "recibir()", "detalle": "valida y normaliza", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "todos los motivos; nada guardado", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "almacen", "titulo": "Almacén", "detalle": "solo registros limpios", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "lectores", "titulo": "Mapa e informe", "detalle": "leen sin volver a validar", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "formulario", "a": "recibir", "n": 1, "paso": "Todo dato entra por recibir(); no hay otra puerta." },
+      { "de": "recibir", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Si algo falla, se devuelven todos los motivos y no se escribe nada." },
+      { "de": "recibir", "a": "almacen", "n": 3, "paso": "Si pasa, se guarda ya normalizado." },
+      { "de": "almacen", "a": "lectores", "n": 4, "paso": "Los lectores confían en lo guardado y coinciden entre sí." }
+    ]
+  }
+}

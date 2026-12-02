@@ -1,0 +1,48 @@
+{
+  "slug": "objeto-canonico",
+  "paraQueSirve": "Que un dato tenga una sola copia que manda, y que todo lo demás se lea de ella.",
+  "problema": "El expediente de un árbol patrimonial se edita desde la pantalla de campo y desde la oficina. Cada una guarda su propia copia, así que el mismo árbol termina con dos especies distintas.",
+  "resultadoAntes": "{ campo: 'roble', oficina: 'encino' }: dos verdades del mismo árbol y ninguna regla para elegir.",
+  "solucion": "Un único expediente canónico por ámbito e identificador. Solo guardar() escribe: exige identidad y la revisión que la persona vio, para que un cambio viejo no pise uno nuevo. Pantallas, mapas y resúmenes leen de ahí.",
+  "pasos": [
+    "Haz una lista de todos los lugares que escriben el dato.",
+    "Elige uno como canónico y define su clave (ámbito/id).",
+    "Pon las reglas (identidad, valores válidos) dentro de guardar(), no en las pantallas.",
+    "Añade una revisión y pide la revisión esperada en cada cambio.",
+    "Cambia las demás escrituras para que llamen a guardar().",
+    "Convierte las otras copias en lecturas que se pueden rehacer desde el canónico."
+  ],
+  "pros": [
+    "Una respuesta clara ante cualquier duda.",
+    "Las reglas viven en un solo lugar.",
+    "Los resúmenes se pueden rehacer si se rompen."
+  ],
+  "contras": [
+    "Hay que migrar las escrituras que ya existen.",
+    "Un cambio concurrente puede ser rechazado y hay que reintentar.",
+    "Es una pieza más que diseñar y probar."
+  ],
+  "medir": "Escrituras que se saltan guardar(), expedientes sin revisión y copias derivadas sin origen.",
+  "relacionados": [
+    { "nombre": "Dato fechado", "diferencia": "El objeto canónico dice qué copia manda; el dato fechado añade cuándo fue cierto cada valor y cuándo se supo." },
+    { "nombre": "Reconstrucción total", "diferencia": "Es la forma de rehacer una copia derivada desde el canónico cuando se daña o cambia su fórmula." },
+    { "nombre": "Conjunto de datos reproducible", "diferencia": "Toma un corte del canónico para un estudio; el canónico sigue cambiando, el conjunto queda fijo." }
+  ],
+  "limites": "Usa memoria y un solo proceso: no demuestra autoridad entre varios servidores ni transacciones distribuidas.",
+  "diagrama": {
+    "descripcion": "Las pantallas envían cambios a un único guardar, que valida y escribe el expediente canónico; mapas y resúmenes solo leen de él.",
+    "nodos": [
+      { "id": "campo", "titulo": "Pantalla de campo", "detalle": "propone un cambio", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "oficina", "titulo": "Pantalla de oficina", "detalle": "propone un cambio", "rol": "entrada", "col": 0, "fila": 1 },
+      { "id": "guardar", "titulo": "guardar()", "detalle": "exige id y revisión esperada", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "canonico", "titulo": "Expediente canónico", "detalle": "ámbito/id → especie, revisión", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "derivados", "titulo": "Mapas y resúmenes", "detalle": "solo leen; se pueden rehacer", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "campo", "a": "guardar", "n": 1, "paso": "Cada pantalla pide un cambio; ninguna escribe por su cuenta." },
+      { "de": "oficina", "a": "guardar" },
+      { "de": "guardar", "a": "canonico", "n": 2, "paso": "Solo guardar() escribe, y sube la revisión." },
+      { "de": "canonico", "a": "derivados", "n": 3, "paso": "Lo demás se deriva del canónico y no se corrige a mano." }
+    ]
+  }
+}

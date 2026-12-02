@@ -1,0 +1,48 @@
+{
+  "slug": "herramienta-de-agente-gobernada",
+  "paraQueSirve": "Dejar que un asistente proponga acciones sin que pueda saltarse permisos, evidencia ni la aprobación de una persona.",
+  "problema": "Un asistente decide que hay que cerrar un sendero y su herramienta escribe directamente en los datos. No comprueba si puede hacerlo, no deja la evidencia y nadie lo aprueba.",
+  "resultadoAntes": "El sendero los-monos queda cerrado por decisión del modelo, sin rastro de por qué.",
+  "solucion": "La herramienta comprueba que el asistente tenga la capacidad declarada, que traiga evidencia y que una persona haya aprobado. Aun así, solo deja una propuesta validada: la acción la ejecuta el caso de uso normal, con sus propias reglas.",
+  "pasos": [
+    "Haz una lista de las acciones que el asistente podría pedir.",
+    "Declara para cada una la capacidad necesaria, su riesgo y si necesita aprobación.",
+    "Exige evidencia concreta en cada petición.",
+    "Exige aprobación humana para las acciones con efecto real.",
+    "Haz que la herramienta proponga; la ejecución va por el caso de uso habitual.",
+    "Registra cada propuesta con su evidencia y quién la aprobó."
+  ],
+  "pros": [
+    "El asistente no puede hacer más que una persona autorizada.",
+    "Cada acción tiene evidencia y responsable.",
+    "Las reglas del sistema se aplican igual para personas y asistentes."
+  ],
+  "contras": [
+    "Las acciones tardan más por la aprobación.",
+    "Hay que definir y mantener capacidades.",
+    "Algunas peticiones útiles serán rechazadas."
+  ],
+  "medir": "Propuestas por estado, rechazos por causa y tiempo hasta la aprobación.",
+  "relacionados": [
+    { "nombre": "Frontera lectura—escritura", "diferencia": "Impide escribir en copias derivadas; la herramienta gobernada impide que el asistente escriba directamente en cualquier lado." },
+    { "nombre": "Contrato documental versionado", "diferencia": "La entrada de cada herramienta es un contrato con versión, igual que un documento." },
+    { "nombre": "Auditoría narrativa reconstruible", "diferencia": "Cuenta después qué se propuso, quién lo aprobó y qué pasó." }
+  ],
+  "limites": "La aprobación es un valor verdadero o falso que se recibe; no muestra quién aprueba, cómo se autentica ni la ejecución posterior.",
+  "diagrama": {
+    "descripcion": "El asistente pide cerrar un sendero; la herramienta comprueba capacidad, evidencia y aprobación humana y solo deja una propuesta que ejecuta el caso de uso normal.",
+    "nodos": [
+      { "id": "agente", "titulo": "Asistente", "detalle": "pide cerrar el sendero", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "persona", "titulo": "Persona responsable", "detalle": "aprueba o no", "rol": "entrada", "col": 0, "fila": 1 },
+      { "id": "herramienta", "titulo": "proponerAccion()", "detalle": "capacidad, evidencia, aprobación", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "HUMAN_APPROVAL_REQUIRED", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "caso", "titulo": "Caso de uso", "detalle": "ejecuta con sus reglas", "rol": "autoridad", "col": 2, "fila": 0 }
+    ],
+    "flechas": [
+      { "de": "agente", "a": "herramienta", "n": 1, "paso": "El asistente pide la acción con evidencia." },
+      { "de": "persona", "a": "herramienta", "n": 2, "paso": "Una persona aprueba; sin aprobación no avanza." },
+      { "de": "herramienta", "a": "rechazo", "rechazo": true, "n": 3, "paso": "Falta de capacidad, evidencia o aprobación: rechazo." },
+      { "de": "herramienta", "a": "caso", "n": 4, "paso": "La propuesta validada la ejecuta el caso de uso, no el modelo." }
+    ]
+  }
+}

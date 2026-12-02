@@ -1,0 +1,48 @@
+{
+  "slug": "frontera-lectura-escritura",
+  "paraQueSirve": "Decidir con números si conviene una copia de lectura y, si existe, que nunca reciba escrituras.",
+  "problema": "El resumen público de calidad del agua se puede editar. Alguien cambia «regular» por «buena» en el resumen, pero las muestras siguen diciendo «regular». Ya no se sabe qué es verdad, y nadie había comprobado si ese resumen ahorraba algo.",
+  "resultadoAntes": "Resumen 'buena', muestras 'regular': la copia se volvió una segunda verdad.",
+  "solucion": "Hay una frontera clara: el resumen solo se lee y cualquier intento de escribir en él se rechaza; los cambios van a las muestras. Además, la copia solo se justifica si lecturas × ahorro por lectura supera escrituras × costo por escritura.",
+  "pasos": [
+    "Mide cuántas lecturas (Q) y escrituras (W) hay por día.",
+    "Mide cuánto ahorra cada lectura con la copia y cuánto cuesta mantenerla en cada escritura.",
+    "Crea la copia solo si Q × ahorro supera W × costo.",
+    "Haz que la copia rechace cualquier escritura.",
+    "Envía los cambios a la fuente y reconstruye la copia desde ahí.",
+    "Repite la medición cuando cambie el uso."
+  ],
+  "pros": [
+    "La copia nunca compite con la fuente.",
+    "La decisión de crearla se basa en datos.",
+    "Es fácil explicar por qué existe cada copia."
+  ],
+  "contras": [
+    "Hay que medir antes de decidir.",
+    "Corregir obliga a ir a la fuente.",
+    "La cuenta simple deja fuera almacenamiento, personal y riesgo si no se añaden."
+  ],
+  "medir": "Lecturas y escrituras por día, ahorro por lectura, costo por escritura e intentos de escribir en la copia.",
+  "relacionados": [
+    { "nombre": "Índice antes que proyección", "diferencia": "Antes de hacer esta cuenta, prueba si un índice sobre la fuente ya da el ahorro." },
+    { "nombre": "Lectura coherente por revisión", "diferencia": "Asegura que lo leído sea de una misma revisión; la frontera asegura que lo leído no se edite." },
+    { "nombre": "Objeto canónico", "diferencia": "Es el lado de escritura: el único lugar donde se cambian los datos." }
+  ],
+  "limites": "La cuenta usa costos por operación ya medidos; no los mide ni incluye almacenamiento, personal o riesgo.",
+  "diagrama": {
+    "descripcion": "Los cambios van a las muestras, que alimentan el resumen; el resumen solo se lee y rechaza escrituras. La copia existe solo si lecturas por ahorro superan escrituras por costo.",
+    "nodos": [
+      { "id": "cambio", "titulo": "Cambio", "detalle": "nueva muestra de agua", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "muestras", "titulo": "Muestras", "detalle": "lado de escritura", "rol": "autoridad", "col": 1, "fila": 0 },
+      { "id": "resumen", "titulo": "Resumen público", "detalle": "lado de lectura", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "DERIVED_WRITE_FORBIDDEN", "rol": "rechazo", "col": 2, "fila": 1 },
+      { "id": "cuenta", "titulo": "compensa()", "detalle": "Q × ahorro > W × costo", "rol": "control", "col": 1, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "cambio", "a": "muestras", "n": 1, "paso": "Los cambios se escriben siempre en la fuente." },
+      { "de": "muestras", "a": "resumen", "n": 2, "paso": "El resumen se deriva y solo se lee." },
+      { "de": "resumen", "a": "rechazo", "rechazo": true, "n": 3, "paso": "Escribir en el resumen se rechaza." },
+      { "de": "cuenta", "a": "resumen", "n": 4, "paso": "La copia existe solo si los números la justifican." }
+    ]
+  }
+}

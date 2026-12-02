@@ -203,6 +203,20 @@ const familyMeta = {
   'Gobernanza del ciclo de vida': { question: '¿Cuándo conviene crear, sostener o retirar un derivado?', outcome: 'Decidir por costo total, beneficio observado y reversibilidad.', flow: ['Necesidad','Presupuesto','Medición','Revisión','Retiro'] }
 };
 const practicalExamples = JSON.parse(fs.readFileSync(path.join(import.meta.dirname,'practical-examples.json'),'utf8'));
+// Fichas didácticas: antes/después probados y diagrama de estructura (editorial/pattern-teaching).
+const teachingRoot = path.join(import.meta.dirname, '..', 'editorial', 'pattern-teaching');
+const patternSlugs = new Map(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'sitio', 'public', 'catalogo.json'), 'utf8')).items.map(item => [item.id, item.slug]));
+const teaching = practicalExamples.map(example => {
+  const slugValue = patternSlugs.get(example.id);
+  const dir = path.join(teachingRoot, slugValue);
+  return {
+    slug: slugValue,
+    ficha: JSON.parse(fs.readFileSync(path.join(dir, 'ficha.json'), 'utf8')),
+    antes: fs.readFileSync(path.join(dir, 'antes.mjs'), 'utf8').trimEnd(),
+    despues: fs.readFileSync(path.join(dir, 'despues.mjs'), 'utf8').trimEnd(),
+    diagrama: fs.readFileSync(path.join(import.meta.dirname, '..', 'editorial', 'generated', 'pattern-diagrams', `${slugValue}.svg`), 'utf8').trim()
+  };
+});
 const codeEscape = value => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const implementations = (p, index) => {
   if (practicalExamples[index]?.code) return practicalExamples[index].code;
@@ -217,6 +231,8 @@ const cards = patterns.map((p, index) => {
   const links = related(index);
   const decision = decisiones.find(item => item.id === index + 1);
   const learningPage = `<article class="book-page learning-page" id="practica-${String(index+1).padStart(2,'0')}"><div class="eyebrow">Decisión y práctica · ${String(index+1).padStart(2,'0')}</div><h1>Aplicar ${clean(p[0])}</h1><div class="flow compact">${participants.slice(0,5).map((x,i)=>`<div><b>${i+1}</b><span>${x}</span></div>`).join('')}</div><div class="learning-grid"><section><h2>Cuándo conviene</h2><p>${body[4]}</p></section><section class="avoid"><h2>Fallo que debe revelar</h2><p>${body[1]}</p></section><section><h2>Ejercicio</h2><p>${exercises[index]}</p></section><section><h2>Alternativa más sencilla</h2><p>${codeEscape(decision.alternativa)}. ${codeEscape(decision.criterio)}</p></section></div><h2>Contrato mínimo</h2><pre>${contracts[index]}</pre><div class="connections"><strong>Señales y costo:</strong> ${body[5]}<br><strong>Límite del ejemplo:</strong> ${codeEscape(decision.limite)} No acredita conformidad Core.<br><strong>Conecta con:</strong> ${links.join(' · ')}</div><footer>COBRIA · Ejercicio, solución y caso de fracaso</footer></article>`;
+  const t = teaching[index];
+  const beforeAfterPage = `<article class="book-page before-after-page${t.antes.split('\n').length + t.despues.split('\n').length + (t.ficha.problema.length + t.ficha.solucion.length) / 95 > 33 ? ' ba-largo' : ''}" id="antes-despues-${String(index+1).padStart(2,'0')}"><div class="eyebrow">Antes y después · ${String(index+1).padStart(2,'0')}</div><h1>${clean(p[0])}</h1><p class="ba-lead">${codeEscape(t.ficha.paraQueSirve)}</p><section class="ba-problem"><h2>El problema</h2><p>${codeEscape(t.ficha.problema)}</p><pre>${codeEscape(t.antes)}</pre><p class="ba-result"><strong>Resultado:</strong> ${codeEscape(t.ficha.resultadoAntes)}</p></section><section class="ba-solution"><h2>La solución</h2><p>${codeEscape(t.ficha.solucion)}</p><pre>${codeEscape(t.despues)}</pre></section><figure class="ba-diagram">${t.diagrama}</figure><p class="ba-check"><strong>Comprobar solo este patrón:</strong> <code>node --test editorial/pattern-teaching/${t.slug}/prueba.test.mjs</code></p><footer>COBRIA · Antes y después con pruebas</footer></article>`;
   const code = implementations(p, index);
   const practical = practicalExamples[index];
   const verified = practical.languagesVerified.map(item => item.language).join(' · ');
@@ -234,7 +250,7 @@ const cards = patterns.map((p, index) => {
     <div class="badges"><span class="badge">${clean(p[1])}</span><span class="badge">Evidencia: ${clean(p[2])}</span></div>
     <div class="pattern-grid">${illustration}${blocks}</div>
     <footer>COBRIA · Arquitecturas NoSQL reconstruibles · Billy Jak Cordero Porras</footer>
-  </article>${learningPage}${codePage}`;
+  </article>${learningPage}${beforeAfterPage}${codePage}`;
 }).join('\n');
 
 const htmlText = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');

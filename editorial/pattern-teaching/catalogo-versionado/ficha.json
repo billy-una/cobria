@@ -1,0 +1,48 @@
+{
+  "slug": "catalogo-versionado",
+  "paraQueSirve": "Que los códigos (de especies, estados o tipos) cambien de significado sin reescribir la historia ni el programa.",
+  "problema": "Los códigos de especies se usan desde hace diez años. En 2024 el código AV-03 pasó de «ave migratoria» a «ave residente» y alguien lo cambió dentro del programa. Los informes de 2019 ahora dicen algo distinto de lo que decían, y un código mal escrito se convierte en «otro» sin avisar.",
+  "resultadoAntes": "describir('AV-03') da el significado de hoy aunque el dato sea de 2019, y describir('AV-99') devuelve 'otro'.",
+  "solucion": "El catálogo vive fuera del código, con una versión por edición. Quien traduce un código dice qué versión usa y lo deja registrado. Un código o una versión desconocidos se rechazan con un error claro.",
+  "pasos": [
+    "Saca los significados del código del programa a un catálogo propio.",
+    "Da a cada edición del catálogo una versión con fecha de vigencia.",
+    "Haz que toda traducción reciba la versión y la devuelva junto al significado.",
+    "Rechaza códigos y versiones desconocidos en vez de usar un valor por defecto.",
+    "Registra qué versión usó cada informe o transformación.",
+    "Cuando un código cambie de sentido, publica una versión nueva; no edites la anterior."
+  ],
+  "pros": [
+    "Los informes antiguos se pueden repetir con su significado original.",
+    "Los errores de captura aparecen en lugar de esconderse.",
+    "Cambiar un significado no requiere tocar el programa."
+  ],
+  "contras": [
+    "Hay que publicar y conservar varias ediciones.",
+    "Cada consulta debe saber qué versión usar.",
+    "Hace falta alguien responsable de mantener el catálogo."
+  ],
+  "medir": "Códigos desconocidos rechazados, consumidores por versión y traducciones sin versión registrada.",
+  "relacionados": [
+    { "nombre": "Proyección de lectura", "diferencia": "Una proyección puede mostrar los significados ya traducidos; debe declarar con qué versión del catálogo lo hizo." },
+    { "nombre": "Procesamiento idempotente", "diferencia": "Repetir una traducción con la misma clave y la misma versión da siempre el mismo resultado; por eso es seguro reintentarla." },
+    { "nombre": "Herramienta de agente gobernada", "diferencia": "Un asistente que usa códigos debe consultar el catálogo con versión, no inventar el significado." }
+  ],
+  "limites": "Los catálogos están escritos en el propio módulo; no muestra cómo se publican, cómo se reemplaza un código por otro ni las fechas de vigencia.",
+  "diagrama": {
+    "descripcion": "Los informes piden traducir un código indicando la versión; describir busca en la edición del catálogo correspondiente y devuelve significado y versión, o rechaza lo desconocido.",
+    "nodos": [
+      { "id": "informe", "titulo": "Informe o mapa", "detalle": "pide AV-03 en 2024.2", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "describir", "titulo": "describir()", "detalle": "exige clave y versión", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "ediciones", "titulo": "Catálogo", "detalle": "ediciones 2019.1 y 2024.2", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "CATALOG_VALUE_UNKNOWN", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "resultado", "titulo": "Resultado", "detalle": "significado + versión usada", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "informe", "a": "describir", "n": 1, "paso": "Quien traduce dice qué edición del catálogo usa." },
+      { "de": "describir", "a": "ediciones", "n": 2, "paso": "Se busca en esa edición; las anteriores no se editan." },
+      { "de": "describir", "a": "rechazo", "rechazo": true, "n": 3, "paso": "Un código o una versión desconocidos se rechazan." },
+      { "de": "ediciones", "a": "resultado", "n": 4, "paso": "El resultado lleva la versión, para poder repetirlo." }
+    ]
+  }
+}

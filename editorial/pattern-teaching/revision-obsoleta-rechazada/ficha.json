@@ -1,0 +1,47 @@
+{
+  "slug": "revision-obsoleta-rechazada",
+  "paraQueSirve": "Impedir que un cambio basado en datos viejos borre un cambio más reciente.",
+  "problema": "Dos brigadas editan el mismo sendero. La brigada A lo cierra por un derrumbe; la brigada B, que abrió el formulario antes, guarda después la dificultad. Su formulario todavía decía «abierto», así que el cierre desaparece.",
+  "resultadoAntes": "El sendero vuelve a figurar abierto: el cierre de la brigada A se perdió sin aviso.",
+  "solucion": "Cada edición dice qué revisión vio. Si la revisión actual ya es otra, el cambio se rechaza con STALE_REVISION; la persona recarga, ve el cierre y vuelve a aplicar su cambio sobre datos actuales.",
+  "pasos": [
+    "Añade un número de revisión a cada documento.",
+    "Envía la revisión vista junto con cada formulario o petición de cambio.",
+    "Compara la revisión esperada con la actual antes de escribir.",
+    "Si no coinciden, rechaza y explica que hay que recargar.",
+    "Si coinciden, escribe y aumenta la revisión en el mismo paso.",
+    "Prueba con dos ediciones simultáneas."
+  ],
+  "pros": [
+    "Ningún cambio se pierde en silencio.",
+    "No necesita bloqueos mientras alguien edita.",
+    "El error dice exactamente qué hacer: recargar."
+  ],
+  "contras": [
+    "Quien llega segundo debe repetir su cambio.",
+    "Con muchas ediciones simultáneas hay muchos rechazos.",
+    "Todas las pantallas deben enviar la revisión."
+  ],
+  "medir": "Rechazos por revisión obsoleta, reintentos exitosos y documentos editados sin revisión (deben ser cero).",
+  "relacionados": [
+    { "nombre": "Cola de salida transaccional", "diferencia": "Asegura que cada cambio aceptado avise a los demás; esta regla decide si el cambio se acepta." },
+    { "nombre": "Herramienta de agente gobernada", "diferencia": "Un asistente también debe enviar la revisión que vio; la herramienta gobernada lo exige junto con la aprobación." },
+    { "nombre": "Lectura coherente por revisión", "diferencia": "Usa la revisión para leer partes compatibles; aquí se usa para escribir sin pisar." }
+  ],
+  "limites": "Un solo documento en memoria; no muestra la comparación y escritura atómica en una base de datos ni políticas de combinación automática.",
+  "diagrama": {
+    "descripcion": "Dos brigadas envían cambios con la revisión que vieron; editar compara con la revisión actual, aplica el de la revisión correcta y rechaza el obsoleto, que recarga y reintenta.",
+    "nodos": [
+      { "id": "a", "titulo": "Brigada A", "detalle": "cierra; vio la revisión 12", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "b", "titulo": "Brigada B", "detalle": "dificultad; vio la revisión 12", "rol": "entrada", "col": 0, "fila": 1 },
+      { "id": "editar", "titulo": "editar()", "detalle": "¿revisión vista = actual?", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "sendero", "titulo": "Sendero rev. 13", "detalle": "cerrado", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "STALE_REVISION: recargar", "rol": "rechazo", "col": 1, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "a", "a": "editar", "n": 1, "paso": "A llega primero con la revisión 12, que es la actual." },
+      { "de": "editar", "a": "sendero", "n": 2, "paso": "Se aplica y la revisión pasa a 13." },
+      { "de": "b", "a": "rechazo", "rechazo": true, "n": 3, "paso": "B también vio la 12, pero ya es vieja: se rechaza y debe recargar." }
+    ]
+  }
+}

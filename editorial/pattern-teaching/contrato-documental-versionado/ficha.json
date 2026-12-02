@@ -1,0 +1,50 @@
+{
+  "slug": "contrato-documental-versionado",
+  "paraQueSirve": "Cambiar la forma de un documento sin romper a quienes todavía usan la forma anterior.",
+  "problema": "El campo codigoEspecie pasó a llamarse especieCodigo. Las tabletas de campo que no se han actualizado siguen enviando el nombre viejo, y el lector nuevo pierde la especie sin dar ningún error.",
+  "resultadoAntes": "{ especie: undefined }: el dato se perdió en silencio.",
+  "solucion": "Cada documento declara versionEsquema. El lector acepta un rango conocido, convierte las versiones viejas paso a paso con migraciones deterministas y rechaza con un código claro lo que no conoce o no declara versión.",
+  "pasos": [
+    "Añade versionEsquema a todos los documentos (los antiguos sin versión cuentan como 1).",
+    "Define qué rango de versiones acepta cada lector.",
+    "Escribe una migración por salto de versión (1→2, 2→3), sin efectos secundarios.",
+    "Comprueba que migrar dos veces da el mismo resultado.",
+    "Rechaza con código las versiones desconocidas, en vez de adivinar.",
+    "Cuenta documentos por versión y retira una versión cuando nadie la envíe."
+  ],
+  "pros": [
+    "Lectores y escritores pueden actualizarse en momentos distintos.",
+    "Un formato desconocido falla con un código, no en silencio.",
+    "Las migraciones quedan escritas y probadas."
+  ],
+  "contras": [
+    "Hay que mantener migraciones mientras convivan versiones.",
+    "Cada versión viva suma casos de prueba.",
+    "Exige disciplina para declarar la versión en todos los documentos."
+  ],
+  "medir": "Documentos por versión, fallos de conversión y consumidores que siguen en versiones viejas.",
+  "relacionados": [
+    { "nombre": "Lectura coherente por revisión", "diferencia": "Asegura que las partes de un informe vengan de la misma revisión de datos; el contrato asegura que se entienda la forma de cada documento." },
+    { "nombre": "Presupuesto de derivados", "diferencia": "Cada versión que se mantiene viva cuesta; el presupuesto ayuda a decidir cuándo retirar una versión vieja." },
+    { "nombre": "Proyección de cobertura", "diferencia": "Copia solo algunos campos; si el contrato cambia, la proyección debe declarar de qué versión toma esos campos." }
+  ],
+  "limites": "Solo muestra un salto de versión y un campo renombrado; no cubre cambios de significado sin cambio de nombre ni la escritura de documentos en la versión vieja.",
+  "diagrama": {
+    "descripcion": "Las tabletas viejas y nuevas envían documentos con versión; leer rechaza lo desconocido, migra v1 a v2 paso a paso y entrega siempre el contrato actual.",
+    "nodos": [
+      { "id": "v1", "titulo": "Tableta vieja", "detalle": "envía versión 1", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "v2", "titulo": "Tableta nueva", "detalle": "envía versión 2", "rol": "entrada", "col": 0, "fila": 1 },
+      { "id": "leer", "titulo": "leer()", "detalle": "acepta el rango 1–2", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "migrar", "titulo": "Migración 1→2", "detalle": "determinista e idempotente", "rol": "control", "col": 1, "fila": 1 },
+      { "id": "actual", "titulo": "Contrato v2", "detalle": "lo único que ve el sistema", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "SCHEMA_VERSION_UNSUPPORTED", "rol": "rechazo", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "v1", "a": "leer", "n": 1, "paso": "Cada documento llega con su versión declarada." },
+      { "de": "v2", "a": "leer" },
+      { "de": "leer", "a": "migrar", "n": 2, "paso": "Las versiones viejas se convierten paso a paso." },
+      { "de": "leer", "a": "actual", "n": 3, "paso": "El resto del sistema solo ve la versión actual." },
+      { "de": "leer", "a": "rechazo", "rechazo": true, "n": 4, "paso": "Una versión desconocida o ausente se rechaza; no se adivina." }
+    ]
+  }
+}

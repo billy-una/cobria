@@ -21,6 +21,7 @@ ayuda:
 	@echo "  make verificar-cierre-0-1   Valida inventario, fuentes e identidad"
 	@echo "  make verificar-cierre-2-3   Valida Fundamentos, rutas, Layers y ejemplo"
 	@echo "  make generar-catalogo-patrones Genera las fichas enriquecidas de Pattern Design"
+	@echo "  make verificar-fichas-didacticas Comprueba antes/después, pruebas y diagramas de las 30 fichas"
 	@echo "  make verificar-cierre-4-5   Valida Pattern Design, Data, Core y adaptadores"
 	@echo "  make verificar-cierre-6-7   Valida API/UX, accesibilidad y Security"
 	@echo "  make verificar-cierre-8-9   Valida Quality/Performance y Cloud/Operations"
@@ -345,8 +346,17 @@ verificar-c4: generar-ejemplos-r4 generar-catalogo-patrones
 	npm test --prefix replication/examples/patterns-r4
 	node --test replication/tests/c4-patterns.test.mjs
 
-generar-catalogo-patrones:
+generar-catalogo-patrones: generar-fichas-didacticas
 	node replication/scripts/generate-pattern-catalog.mjs
+
+# Fichas didácticas (antes/después, pasos, diagrama) de los treinta patrones.
+generar-fichas-didacticas:
+	node editorial/pattern-teaching/construir.mjs
+
+verificar: verificar-fichas-didacticas
+verificar-fichas-didacticas:
+	node editorial/pattern-teaching/construir.mjs --comprobar
+	node --test editorial/pattern-teaching/*/prueba.test.mjs
 
 verificar-cierre-4-5: generar-catalogo-patrones
 	python3 replication/scripts/validate-closure-phase45.py

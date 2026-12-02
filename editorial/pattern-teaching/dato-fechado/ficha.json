@@ -1,0 +1,48 @@
+{
+  "slug": "dato-fechado",
+  "paraQueSirve": "Separar cuándo ocurrió un hecho de cuándo el sistema se enteró, para poder corregir sin reescribir la historia.",
+  "problema": "Tras una tormenta, la estación del río envía el nivel con retraso y luego llega una corrección. Con un solo campo de fecha, la corrección pisa el valor anterior y la fecha ya no dice si es la de la medición o la del envío.",
+  "resultadoAntes": "{ nivelCm: 210, fecha: '07:00' }: el 180 que se conocía a las 06:16 desapareció y la medición parece de las 07:00.",
+  "solucion": "Cada lectura guarda dos tiempos (observadoEn y conocidoEn) y su procedencia, y el historial solo crece. Una corrección es una lectura nueva con el mismo observadoEn y un conocidoEn posterior, así que se puede preguntar qué se sabía en cualquier momento.",
+  "pasos": [
+    "Escribe las preguntas de tiempo que debes poder responder (por ejemplo: ¿qué sabíamos a las 06:30?).",
+    "Separa la fecha en observadoEn (cuándo ocurrió) y conocidoEn (cuándo se registró).",
+    "Exige la procedencia de cada lectura.",
+    "Rechaza las lecturas que dicen haberse conocido antes de ocurrir.",
+    "Cambia las actualizaciones por inserciones: una corrección añade, no reemplaza.",
+    "Añade una consulta «según lo sabido en» y pruébala con una corrección tardía."
+  ],
+  "pros": [
+    "Se puede reconstruir qué se sabía en cualquier momento.",
+    "Las correcciones tardías no borran evidencia.",
+    "Los estudios y modelos pueden cortar los datos sin mirar el futuro."
+  ],
+  "contras": [
+    "Ocupa más espacio: cada corrección es una fila más.",
+    "Todas las consultas deben decir qué tiempo usan.",
+    "Exige acordar qué significa cada fecha."
+  ],
+  "medir": "Lecturas tardías, correcciones por estación y cortes que se reproducen igual al repetirlos.",
+  "relacionados": [
+    { "nombre": "Repositorio con ámbito", "diferencia": "El repositorio decide quién puede leer las lecturas; el dato fechado decide qué se sabía y cuándo." },
+    { "nombre": "Reconstrucción incremental", "diferencia": "Usa el tiempo de registro como cursor para procesar solo lo que llegó después de la última pasada." },
+    { "nombre": "Característica versionada", "diferencia": "Calcula valores a partir de lecturas fechadas; fija la fórmula, mientras que el dato fechado fija el tiempo." }
+  ],
+  "limites": "Las fechas se comparan como texto ISO en memoria; no cubre zonas horarias distintas, relojes desajustados ni almacenamiento persistente.",
+  "diagrama": {
+    "descripcion": "La estación envía lecturas con dos tiempos y procedencia; registrar valida el orden y las añade a un historial que solo crece; la consulta según lo sabido elige la última versión conocida antes de un corte.",
+    "nodos": [
+      { "id": "estacion", "titulo": "Estación del río", "detalle": "envía lectura y corrección", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "registrar", "titulo": "registrar()", "detalle": "exige procedencia y orden de fechas", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "historial", "titulo": "Historial", "detalle": "observadoEn, conocidoEn, procedencia", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "TIME_ORDER_INVALID", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "consulta", "titulo": "segunLoSabido()", "detalle": "qué se sabía en un corte", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "estacion", "a": "registrar", "n": 1, "paso": "Cada lectura llega con cuándo ocurrió, cuándo se supo y de dónde viene." },
+      { "de": "registrar", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Si se «supo» antes de ocurrir, se rechaza sin guardar." },
+      { "de": "registrar", "a": "historial", "n": 3, "paso": "Si es válida, se añade; una corrección es una fila nueva." },
+      { "de": "historial", "a": "consulta", "n": 4, "paso": "Las consultas eligen la última versión conocida antes del corte." }
+    ]
+  }
+}

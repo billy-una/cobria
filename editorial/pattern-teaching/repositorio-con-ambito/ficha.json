@@ -1,0 +1,47 @@
+{
+  "slug": "repositorio-con-ambito",
+  "paraQueSirve": "Que ninguna lectura ni escritura pueda hacerse sin decir de qué reserva u organización es.",
+  "problema": "Las observaciones de varias reservas viven en el mismo almacén. El repositorio busca solo por id y confía en que cada pantalla filtre por reserva. Una pantalla lo olvida y alguien de Las Tablas ve el registro sensible de un jaguar en Corcovado.",
+  "resultadoAntes": "buscar('obs-184') devuelve el documento de corcovado a quien pregunta desde las-tablas.",
+  "solucion": "Todas las operaciones del repositorio piden el ámbito como primer dato. La clave del almacén incluye el ámbito, así que buscar en otra reserva no encuentra nada, y sin ámbito la consulta falla antes de tocar el almacén.",
+  "pasos": [
+    "Lista todas las operaciones del repositorio (buscar, guardar, listar, borrar).",
+    "Haz que cada una reciba el ámbito como parámetro obligatorio.",
+    "Incluye el ámbito en la clave del almacén, en los índices y en las cachés.",
+    "Rechaza la operación si falta el ámbito, antes de consultar nada.",
+    "Responde igual a «no existe» y «es de otra reserva», para no revelar datos.",
+    "Prueba siempre con dos ámbitos que comparten el mismo id."
+  ],
+  "pros": [
+    "El límite no depende de que cada pantalla se acuerde.",
+    "Un error de programación falla en lugar de filtrar datos.",
+    "Cachés, índices y registros quedan separados por reserva."
+  ],
+  "contras": [
+    "Todas las llamadas existentes deben cambiar su firma.",
+    "Las consultas entre reservas necesitan un caso de uso aparte y autorizado.",
+    "Hay más claves y más índices que mantener."
+  ],
+  "medir": "Consultas rechazadas por falta de ámbito, intentos entre reservas y documentos sin ámbito.",
+  "relacionados": [
+    { "nombre": "Catálogo versionado", "diferencia": "El catálogo controla qué significan los códigos; el repositorio con ámbito controla quién puede ver cada documento." },
+    { "nombre": "Publicación por versión", "diferencia": "Cambia qué versión de una proyección se lee; el ámbito se sigue aplicando a cualquier versión publicada." },
+    { "nombre": "Recuperación limitada por ámbito", "diferencia": "Es la misma regla aplicada a la búsqueda de un asistente: se filtra por ámbito antes de buscar parecidos." }
+  ],
+  "limites": "El ámbito llega como texto y se confía en él; no demuestra cómo se autentica a la persona ni cómo se asigna su ámbito.",
+  "diagrama": {
+    "descripcion": "Cada pantalla pide datos indicando su ámbito; el repositorio rechaza la consulta sin ámbito y busca con la clave ámbito/id, de modo que solo encuentra documentos de esa reserva.",
+    "nodos": [
+      { "id": "pantalla", "titulo": "Pantalla", "detalle": "pide obs-184 desde las-tablas", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "repo", "titulo": "Repositorio", "detalle": "exige ámbito en cada operación", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "SCOPE_REQUIRED o SCOPE_DENIED", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "tablas", "titulo": "las-tablas/…", "detalle": "documentos de esta reserva", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "otra", "titulo": "corcovado/…", "detalle": "inalcanzable con esta clave", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "pantalla", "a": "repo", "n": 1, "paso": "Toda consulta dice de qué ámbito es." },
+      { "de": "repo", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Sin ámbito, o con un documento de otro ámbito, se rechaza antes de leer." },
+      { "de": "repo", "a": "tablas", "n": 3, "paso": "La clave ámbito/id solo encuentra documentos de esa reserva; las demás quedan fuera de alcance." }
+    ]
+  }
+}

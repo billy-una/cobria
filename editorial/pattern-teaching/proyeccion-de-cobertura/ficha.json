@@ -1,0 +1,48 @@
+{
+  "slug": "proyeccion-de-cobertura",
+  "paraQueSirve": "Responder una consulta con una copia mínima que lleva justo los campos necesarios.",
+  "problema": "Los guardaparques consultan el riesgo de cada zona sin conexión. La tableta se lleva el documento completo, con notas internas que no necesitan y que no deberían salir de la oficina.",
+  "resultadoAntes": "La ficha offline incluye detalle: 'interno'.",
+  "solucion": "La ficha copia solo los campos que la consulta usa (riesgo y ubicación). Si a la fuente le falta uno, falla en lugar de rellenar con vacío, y una comprobación confirma que la ficha responde igual que la fuente.",
+  "pasos": [
+    "Escribe la consulta: qué filtra, cómo ordena y qué muestra.",
+    "Saca de ahí la lista exacta de campos.",
+    "Proyecta solo esos campos y marca la ficha como de solo lectura.",
+    "Falla si la fuente no tiene un campo necesario.",
+    "Compara la respuesta de la ficha con la de la fuente.",
+    "Revisa la lista de campos cuando cambie la consulta."
+  ],
+  "pros": [
+    "Copia pequeña, rápida de enviar y de consultar.",
+    "No se lleva datos que no hacen falta.",
+    "Es fácil comprobar que responde igual que la fuente."
+  ],
+  "contras": [
+    "Si la consulta cambia, la ficha se queda corta.",
+    "Es una copia más que hay que mantener al día.",
+    "Hay que decidir qué hacer cuando la fuente no tiene un campo."
+  ],
+  "medir": "Campos no cubiertos, diferencias con la fuente y tamaño de la ficha frente al documento completo.",
+  "relacionados": [
+    { "nombre": "Reconstrucción total", "diferencia": "Es cómo se regenera la ficha completa desde la fuente cuando cambia la lista de campos." },
+    { "nombre": "Cola de salida transaccional", "diferencia": "Puede avisar a las tabletas de que una zona cambió; la ficha define qué se envía." },
+    { "nombre": "Índice antes que proyección", "diferencia": "Antes de crear la ficha conviene probar si un índice sobre la fuente basta." }
+  ],
+  "limites": "Trabaja con un documento a la vez y sin índice; no muestra el orden ni los filtros de la consulta ni la sincronización con la tableta.",
+  "diagrama": {
+    "descripcion": "El documento de zona pasa por proyectar, que copia solo riesgo y ubicación; la ficha resultante se compara con la fuente y viaja a la tableta.",
+    "nodos": [
+      { "id": "doc", "titulo": "Documento de zona", "detalle": "riesgo, ubicación, detalle interno", "rol": "autoridad", "col": 0, "fila": 0 },
+      { "id": "proyectar", "titulo": "proyectar()", "detalle": "copia la lista exacta de campos", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "ficha", "titulo": "Ficha offline", "detalle": "riesgo y ubicación", "rol": "derivado", "col": 2, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "FIELD_NOT_COVERED", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "equivalencia", "titulo": "esEquivalente()", "detalle": "misma respuesta que la fuente", "rol": "control", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "doc", "a": "proyectar", "n": 1, "paso": "La fuente tiene más campos de los que la consulta necesita." },
+      { "de": "proyectar", "a": "ficha", "n": 2, "paso": "Solo viajan los campos de la lista." },
+      { "de": "proyectar", "a": "rechazo", "rechazo": true, "n": 3, "paso": "Si falta un campo necesario, se rechaza." },
+      { "de": "ficha", "a": "equivalencia", "n": 4, "paso": "Se comprueba que la ficha responde lo mismo que la fuente." }
+    ]
+  }
+}

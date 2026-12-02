@@ -1,0 +1,48 @@
+{
+  "slug": "presupuesto-de-derivados",
+  "paraQueSirve": "Poner un límite a cuántas copias optimizadas (tableros, índices, resúmenes) puede mantener el sistema.",
+  "problema": "Cada equipo pide su propio tablero y siempre se aprueba. Al año hay docenas de tableros, varios casi iguales, sin responsable, y el costo de mantenerlos crece sin que nadie lo vea.",
+  "resultadoAntes": "Cuatro tableros aprobados sin costo, beneficio, responsable ni fecha de revisión.",
+  "solucion": "Toda propuesta declara beneficio mensual, costo mensual y consumidores. Sin consumidores no se evalúa; se aprueba solo si deja margen y si, sumada a lo existente, cabe en el presupuesto total del sistema.",
+  "pasos": [
+    "Define un presupuesto total para derivados (dinero, horas o recursos).",
+    "Pide en cada propuesta: beneficio, costo, consumidores y responsable.",
+    "Rechaza propuestas sin consumidores ni responsable.",
+    "Aprueba solo con margen positivo y si cabe en el presupuesto.",
+    "Pon fecha de revisión a cada derivado aprobado.",
+    "En cada revisión, retira lo que ya no cumpla."
+  ],
+  "pros": [
+    "El costo total queda controlado.",
+    "Cada derivado tiene un responsable y una razón.",
+    "Facilita retirar lo que ya no aporta."
+  ],
+  "contras": [
+    "Estimar beneficio y costo no siempre es fácil.",
+    "Añade un paso de aprobación.",
+    "Un tope rígido puede frenar una necesidad urgente."
+  ],
+  "medir": "Gasto total frente al tope, derivados sin responsable, margen por derivado y revisiones vencidas.",
+  "relacionados": [
+    { "nombre": "Auditoría narrativa reconstruible", "diferencia": "Explica por qué se aprobó o rechazó cada derivado y con qué números." },
+    { "nombre": "Proyección de lectura", "diferencia": "Es uno de los derivados que pasa por el presupuesto." },
+    { "nombre": "Cola de salida transaccional", "diferencia": "Cada derivado nuevo suele añadir consumidores de eventos; su costo entra en el presupuesto." }
+  ],
+  "limites": "Usa montos ya estimados en la misma unidad; no muestra cómo se estiman ni el responsable o la fecha de revisión.",
+  "diagrama": {
+    "descripcion": "Cada propuesta declara beneficio, costo y consumidores; evaluarPropuesta rechaza sin consumidores o sin margen, y lo aprobado debe además caber en el presupuesto total.",
+    "nodos": [
+      { "id": "propuesta", "titulo": "Propuesta", "detalle": "beneficio, costo, consumidores", "rol": "entrada", "col": 0, "fila": 0 },
+      { "id": "evaluar", "titulo": "evaluarPropuesta()", "detalle": "margen > 0", "rol": "control", "col": 1, "fila": 0 },
+      { "id": "rechazo", "titulo": "Rechazo", "detalle": "OWNER_OR_CONSUMER_REQUIRED", "rol": "rechazo", "col": 1, "fila": 1 },
+      { "id": "tope", "titulo": "Presupuesto total", "detalle": "¿cabe con lo existente?", "rol": "autoridad", "col": 2, "fila": 0 },
+      { "id": "aprobado", "titulo": "Derivado aprobado", "detalle": "con fecha de revisión", "rol": "derivado", "col": 2, "fila": 1 }
+    ],
+    "flechas": [
+      { "de": "propuesta", "a": "evaluar", "n": 1, "paso": "Toda propuesta llega con sus números." },
+      { "de": "evaluar", "a": "rechazo", "rechazo": true, "n": 2, "paso": "Sin consumidores, o sin margen, se rechaza." },
+      { "de": "evaluar", "a": "tope", "n": 3, "paso": "Con margen, se comprueba que quepa en el presupuesto total." },
+      { "de": "tope", "a": "aprobado", "n": 4, "paso": "Lo aprobado tiene responsable y fecha de revisión." }
+    ]
+  }
+}

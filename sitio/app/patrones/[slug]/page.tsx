@@ -8,7 +8,6 @@ import { SiteFrame } from "../../site-frame";
 
 type Props = { params: Promise<{ slug: string }> };
 const findPattern = (slug: string) => catalog.items.find(item => item.slug === slug);
-function RelatedPatterns({names}:{names:string[]}){return <ul>{names.map(name=>{const match=catalog.items.find(item=>item.nombre===name);return <li key={name}>{match?<Link href={`/patrones/${match.slug}`}>{name}</Link>:name}</li>;})}</ul>;}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pattern = findPattern((await params).slug);
@@ -16,10 +15,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${pattern.nombre} · Patrón COBRIA`, description: pattern.proposito, alternates: { canonical: `/patrones/${pattern.slug}` } };
 }
 
+// Ficha en orden fijo: para qué sirve, problema (antes), solución (después y diagrama), analogía,
+// cuándo usarlo, pasos, pros y contras, cómo comprobarlo, relacionados y límites.
 export default async function PatternPage({ params }: Props) {
   const pattern = findPattern((await params).slug);
   if (!pattern) notFound();
   const detail = enriched.items.find(item => item.id === pattern.id)!;
-  const evidence = <section aria-label="Evidencia ejecutable del patrón"><h2>Ejemplo ejecutable</h2><p>{detail.ejemplo.escena}: {detail.ejemplo.problema}</p><p>{detail.autoridad}</p><p>Desde la raíz del repositorio, instale las dependencias con <code>npm ci --prefix replication</code>. Requiere Node.js 22.13 o superior y acceso al registro de paquetes durante la instalación.</p><CopyCode code="npm test --prefix replication/examples/patterns-r4"/><p>Resultado esperado: casos conformes y adversos de los treinta patrones aprobados, junto con las regresiones PC1. El resumen del comando indica el conteo vigente.</p>{Object.entries(detail.codigo).map(([language, code]) => <section key={language}><h3>{language}</h3><CopyCode code={code}/></section>)}<h3>Entrada conforme y resultado esperado</h3><CopyCode code={JSON.stringify(detail.ejemplo.pruebaPositiva, null, 2)}/><h3>Entrada adversa y rechazo o abstención esperados</h3><CopyCode code={JSON.stringify(detail.ejemplo.pruebaNegativa, null, 2)}/><h3>Alternativa más sencilla</h3><p>{detail.decision.alternativa}. {detail.decision.criterio}</p><h3>Cuándo no usarlo</h3><p>{detail.cuandoEvitar}</p><h3>Costo que debe medir</h3><p>{detail.ejemplo.costo}</p><h3>Límite de esta demostración</h3><p>{detail.decision.limite}</p></section>;
-  return <SiteFrame><div className="page-shell pattern-detail"><nav className="breadcrumbs" aria-label="Ruta"><Link href="/">Inicio</Link><span>/</span><Link href="/explorar">Patrones</Link><span>/</span><strong>{pattern.nombre}</strong></nav><article><header><p className="eyebrow">{pattern.familia} · Patrón {String(pattern.id).padStart(2,"0")}</p><h1>{pattern.nombre}</h1><p className="lead">{pattern.proposito}</p></header><section><h2>Problema que resuelve</h2><p>{pattern.problema}</p></section><section className="pattern-analogy"><h2>Analogía</h2><p>{pattern.analogia}</p></section><section><h2>Solución y contrato</h2><p>{pattern.solucion}</p><CopyCode code={pattern.contrato}/></section><section><h2>Cuándo aplicarlo</h2><p>{pattern.aplicacion}</p></section>{evidence}<section><h2>Práctica guiada</h2><p>{pattern.ejercicio}</p><ol><li>Prepare un caso válido.</li><li>Provoque un fallo controlado.</li><li>Conserve la evidencia.</li></ol></section><section><h2>Métricas y relaciones</h2><p>{pattern.metricas}</p><h3>Patrones relacionados</h3><RelatedPatterns names={pattern.relaciones}/></section><p><Link className="primary pattern-return" href="/explorar">Volver al catálogo interactivo</Link></p></article></div></SiteFrame>;
+  const d = detail.didactica;
+  const filas = Array.from({ length: Math.max(d.pros.length, d.contras.length) }, (_, i) => [d.pros[i] ?? "", d.contras[i] ?? ""]);
+  return <SiteFrame><div className="page-shell pattern-detail"><nav className="breadcrumbs" aria-label="Ruta"><Link href="/">Inicio</Link><span>/</span><Link href="/explorar">Patrones</Link><span>/</span><strong>{pattern.nombre}</strong></nav><article>
+    <header><p className="eyebrow">{pattern.familia} · Patrón {String(pattern.id).padStart(2,"0")}</p><h1>{pattern.nombre}</h1><p className="lead">{d.paraQueSirve}</p></header>
+    <section><h2>El problema</h2><p>{d.problema}</p><h3>Antes</h3><CopyCode code={d.codigoAntes}/><p className="pattern-result"><strong>Resultado:</strong> {d.resultadoAntes}</p></section>
+    <section><h2>La solución</h2><p>{d.solucion}</p><h3>Después</h3><CopyCode code={d.codigoDespues}/><figure className="pattern-diagram">
+      {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático generado; no requiere optimización. */}
+      <img src={d.diagrama} alt={d.diagramaDescripcion} loading="lazy"/><figcaption>Estructura del patrón: los números siguen el recorrido de un cambio.</figcaption></figure><h3>Contrato</h3><CopyCode code={pattern.contrato}/></section>
+    <section className="pattern-analogy"><h2>Analogía</h2><p>{pattern.analogia}</p></section>
+    <section><h2>Cuándo usarlo</h2><p>{detail.cuandoUsar}</p><h3>Cuándo no usarlo</h3><p>{detail.cuandoEvitar}</p><h3>Alternativa más sencilla</h3><p>{detail.decision.alternativa}. {detail.decision.criterio}</p></section>
+    <section><h2>Cómo aplicarlo, paso a paso</h2><ol>{d.pasos.map(paso => <li key={paso}>{paso}</li>)}</ol></section>
+    <section><h2>Pros y contras</h2><table className="pattern-tradeoffs"><thead><tr><th scope="col">A favor</th><th scope="col">En contra</th></tr></thead><tbody>{filas.map(([pro, contra]) => <tr key={pro + contra}><td>{pro}</td><td>{contra}</td></tr>)}</tbody></table><p><strong>Qué medir:</strong> {d.medir}</p></section>
+    <section aria-label="Evidencia ejecutable del patrón"><h2>Cómo comprobarlo</h2><p>Desde la raíz del repositorio, con Node.js 22.13 o superior y sin instalar dependencias, ejecute solo las pruebas de este patrón. Debe terminar con <code>fail 0</code>: la prueba «antes» muestra el problema y las pruebas «después», la solución.</p><h3>Solo este patrón</h3><CopyCode code={d.comandoPrueba}/><h3>Practique</h3><p>{pattern.ejercicio}</p>
+      <h3>Ejemplo ejecutable del proyecto completo</h3><p>{detail.autoridad}</p><p>{detail.ejemplo.escena}: {detail.ejemplo.problema}</p><p>La instalación requiere acceso al registro de paquetes. Resultado esperado: casos conformes y adversos de los treinta patrones y regresiones PC1 aprobados; el comando indica el conteo vigente. Los fragmentos usan tipos y ayudantes del proyecto completo.</p><CopyCode code={"npm ci --prefix replication\nnpm test --prefix replication/examples/patterns-r4"}/>{Object.entries(detail.codigo).map(([language, code]) => <section key={language}><h4>{language}</h4><CopyCode code={code}/></section>)}
+      <h3>Entrada conforme y resultado esperado</h3><CopyCode code={JSON.stringify(detail.ejemplo.pruebaPositiva, null, 2)}/><h3>Entrada adversa y rechazo o abstención esperados</h3><CopyCode code={JSON.stringify(detail.ejemplo.pruebaNegativa, null, 2)}/></section>
+    <section><h2>Relacionados, y en qué se diferencian</h2><ul>{d.relacionados.map(r => { const match = catalog.items.find(item => item.nombre === r.nombre); return <li key={r.nombre}>{match ? <Link href={`/patrones/${match.slug}`}>{r.nombre}</Link> : r.nombre}: {r.diferencia}</li>; })}</ul></section>
+    <section><h2>Límites</h2><p>{d.limites}</p><h3>Límite de esta demostración</h3><p>{detail.decision.limite}</p></section>
+    <p><Link className="primary pattern-return" href="/explorar">Volver al catálogo interactivo</Link></p></article></div></SiteFrame>;
 }
