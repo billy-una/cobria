@@ -33,6 +33,7 @@ export default function Page() {
             talleres ejecutables. Puede escribir sin tildes y combinar palabras.
           </p>
           <p>Incluye también los {areas.areas.length} casos desarrollados del libro, las {initial.units.length} unidades iniciales y el proyecto integral con código completo.</p>
+          <p>¿Reconoces un problema pero no sabes qué patrón buscar? <a href="/sintomas">Empieza por el síntoma</a>.</p>
           <nav className="search-topics" aria-label="Búsquedas sugeridas">
             {[
               "datos",

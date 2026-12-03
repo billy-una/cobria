@@ -1,0 +1,217 @@
+{
+  "descripcion": "Síntomas que una persona reconoce en su sistema y los patrones que los resuelven. Cada síntoma dice cómo se ve, una pregunta para confirmar que es tu caso y por qué patrón empezar.",
+  "sintomas": [
+    {
+      "slug": "dos-pantallas-distintas",
+      "sintoma": "Dos pantallas muestran valores distintos del mismo dato",
+      "comoSeVe": "La ficha de campo dice que el árbol es un roble y la oficina dice encino. Cada pantalla guardó su propia copia.",
+      "pregunta": "¿Hay más de un lugar que escribe ese dato?",
+      "patrones": [
+        { "slug": "objeto-canonico", "porque": "Deja una sola copia que manda; las demás se leen de ella." },
+        { "slug": "proyeccion-de-lectura", "porque": "Convierte las otras copias en vistas que se reconstruyen, no que se editan." },
+        { "slug": "lectura-coherente-por-revision", "porque": "Si las dos partes vienen de momentos distintos, obliga a leerlas de la misma revisión." }
+      ]
+    },
+    {
+      "slug": "cambio-perdido",
+      "sintoma": "Un cambio desapareció porque alguien guardó encima",
+      "comoSeVe": "Una brigada cerró un sendero y, minutos después, otra guardó un formulario viejo que lo volvió a abrir.",
+      "pregunta": "¿Dos personas pueden editar lo mismo sin enterarse una de la otra?",
+      "patrones": [
+        { "slug": "revision-obsoleta-rechazada", "porque": "Rechaza el cambio basado en una versión vieja y pide recargar." },
+        { "slug": "objeto-canonico", "porque": "Da un solo lugar donde aplicar esa regla." }
+      ]
+    },
+    {
+      "slug": "registro-duplicado",
+      "sintoma": "Al reintentar, el registro se duplicó",
+      "comoSeVe": "El sensor no recibió confirmación, reenvió la lectura y ahora el promedio del día está inflado.",
+      "pregunta": "¿El mismo mensaje puede llegar dos veces?",
+      "patrones": [
+        { "slug": "procesamiento-idempotente", "porque": "Reconoce el mensaje repetido por su identidad y no repite el efecto." },
+        { "slug": "reconstruccion-incremental", "porque": "Si el duplicado está en una copia derivada, un cursor evita procesar dos veces lo mismo." }
+      ]
+    },
+    {
+      "slug": "datos-de-otra-organizacion",
+      "sintoma": "Una consulta devolvió datos de otra reserva u organización",
+      "comoSeVe": "Alguien de Las Tablas vio el registro sensible de un jaguar en Corcovado.",
+      "pregunta": "¿Se puede consultar algo sin decir de qué ámbito es?",
+      "patrones": [
+        { "slug": "repositorio-con-ambito", "porque": "Exige el ámbito en cada operación y falla antes de leer si falta." },
+        { "slug": "recuperacion-limitada-por-ambito", "porque": "Aplica la misma regla a la búsqueda de un asistente, antes de buscar parecidos." }
+      ]
+    },
+    {
+      "slug": "cifra-sin-origen",
+      "sintoma": "Nadie sabe de dónde salió una cifra",
+      "comoSeVe": "El informe dice 412 aves, pero nadie puede decir con qué datos, qué fórmula ni qué día se calculó.",
+      "pregunta": "¿Podrías volver a obtener exactamente ese número mañana?",
+      "patrones": [
+        { "slug": "manifiesto-de-proyeccion", "porque": "Guarda junto al resultado las fuentes, sus huellas y el responsable." },
+        { "slug": "conjunto-de-datos-reproducible", "porque": "Fija corte, semilla y transformación para repetir el cálculo." },
+        { "slug": "caracteristica-versionada", "porque": "Si la cifra sale de una fórmula, le da nombre y versión." }
+      ]
+    },
+    {
+      "slug": "correccion-borro-historia",
+      "sintoma": "Una corrección tardía borró lo que se sabía antes",
+      "comoSeVe": "Llegó la corrección del nivel del río y ya no se puede saber qué valor se usó para dar la alerta de las 06:30.",
+      "pregunta": "¿Necesitas responder «qué sabíamos en tal momento»?",
+      "patrones": [
+        { "slug": "dato-fechado", "porque": "Separa cuándo ocurrió de cuándo se supo; las correcciones se añaden." },
+        { "slug": "auditoria-narrativa-reconstruible", "porque": "Cuenta en orden qué se supo, quién decidió y con qué datos." }
+      ]
+    },
+    {
+      "slug": "referencias-rotas",
+      "sintoma": "Al mover o renombrar algo, se rompieron las referencias",
+      "comoSeVe": "Movieron una cámara de sendero, el sistema creó «otra» cámara y sus fotos quedaron huérfanas.",
+      "pregunta": "¿El identificador contiene un lugar, un nombre o una ruta?",
+      "patrones": [
+        { "slug": "identidad-documental-estable", "porque": "Usa un código opaco que no cambia; lo que cambia son atributos." }
+      ]
+    },
+    {
+      "slug": "datos-imposibles",
+      "sintoma": "Entraron datos imposibles y cada informe los trata distinto",
+      "comoSeVe": "Una latitud de 100 llegó al almacén; el mapa la descarta y el informe la cuenta.",
+      "pregunta": "¿Cada lector valida o «arregla» los datos a su manera?",
+      "patrones": [
+        { "slug": "validacion-en-frontera", "porque": "Valida una sola vez, en la entrada, y no deja escrituras a medias." },
+        { "slug": "contrato-documental-versionado", "porque": "Escribe qué forma debe tener el documento en cada versión." }
+      ]
+    },
+    {
+      "slug": "app-vieja-no-lee",
+      "sintoma": "Tras una actualización, se perdieron datos de quienes usan la versión anterior",
+      "comoSeVe": "Se renombró un campo y las tabletas que no se actualizaron envían el nombre viejo, que se pierde sin error.",
+      "pregunta": "¿Conviven lectores o escritores de versiones distintas?",
+      "patrones": [
+        { "slug": "contrato-documental-versionado", "porque": "Cada documento declara su versión y el lector la migra o la rechaza." }
+      ]
+    },
+    {
+      "slug": "codigo-cambio-significado",
+      "sintoma": "Un código o una fórmula cambió y los informes viejos ya no dicen lo mismo",
+      "comoSeVe": "AV-03 pasó de «ave migratoria» a «ave residente» y el índice de sequedad cambió de fórmula; las series se mezclan.",
+      "pregunta": "¿Se editó en el lugar un significado o una fórmula que ya se había usado?",
+      "patrones": [
+        { "slug": "catalogo-versionado", "porque": "Da versión a cada edición del catálogo; las anteriores no se editan." },
+        { "slug": "caracteristica-versionada", "porque": "Da versión a cada fórmula y guarda la versión junto al valor." }
+      ]
+    },
+    {
+      "slug": "publico-vio-a-medias",
+      "sintoma": "El público vio datos a medio actualizar",
+      "comoSeVe": "Durante la migración, el mapa mostró parcelas nuevas, viejas y vacías al mismo tiempo.",
+      "pregunta": "¿Se reconstruye o migra encima de lo que la gente está viendo?",
+      "patrones": [
+        { "slug": "publicacion-por-version", "porque": "Construye aparte y publica cambiando un puntero de una sola vez." },
+        { "slug": "reconstruccion-total", "porque": "Calcula una candidata verificada sin tocar la versión activa." },
+        { "slug": "lectura-coherente-por-revision", "porque": "Si combina varias partes, exige que todas sean de la misma revisión." }
+      ]
+    },
+    {
+      "slug": "aviso-perdido",
+      "sintoma": "Se guardó el cambio pero el aviso a otro sistema nunca llegó",
+      "comoSeVe": "La medición del deslizamiento quedó guardada, el servicio de alertas estaba caído y nadie se enteró.",
+      "pregunta": "¿Guardas y luego avisas en dos pasos separados?",
+      "patrones": [
+        { "slug": "cola-de-salida-transaccional", "porque": "Guarda el cambio y el aviso pendiente juntos; un publicador reintenta." }
+      ]
+    },
+    {
+      "slug": "copia-desviada",
+      "sintoma": "Una copia ya no coincide con la fuente o alguien la corrigió a mano",
+      "comoSeVe": "Al índice de especies le falta una y alguien añadió otra que no existe en la fuente.",
+      "pregunta": "¿Alguien edita directamente una copia derivada?",
+      "patrones": [
+        { "slug": "reparacion-verificable", "porque": "Calcula las diferencias, repara desde la fuente y guarda evidencia." },
+        { "slug": "frontera-lectura-escritura", "porque": "Hace que la copia rechace escrituras; los cambios van a la fuente." },
+        { "slug": "proyeccion-de-lectura", "porque": "Declara la copia como descartable y reconstruible." },
+        { "slug": "reconstruccion-total", "porque": "Si la reparación no basta, regenera la copia desde cero." }
+      ]
+    },
+    {
+      "slug": "datos-viejos-sin-avisar",
+      "sintoma": "Un tablero muestra datos viejos sin decirlo",
+      "comoSeVe": "El tablero de incendios dice tres focos activos, pero los datos son de hace dos horas.",
+      "pregunta": "¿Quien mira el dato sabe de cuándo es?",
+      "patrones": [
+        { "slug": "ventana-de-frescura-declarada", "porque": "Publica cuándo se generó y cuánto atraso tolera; avisa si se pasa." },
+        { "slug": "reconstruccion-incremental", "porque": "Ayuda a mantener la copia al día sin reconstruir todo." }
+      ]
+    },
+    {
+      "slug": "copia-con-datos-de-mas",
+      "sintoma": "Una copia lleva datos que no debería",
+      "comoSeVe": "La ficha sin conexión de los guardaparques incluye notas internas que no necesitan.",
+      "pregunta": "¿La copia tiene más campos de los que usa su consulta?",
+      "patrones": [
+        { "slug": "proyeccion-de-cobertura", "porque": "Copia exactamente los campos de la consulta, ni uno más." }
+      ]
+    },
+    {
+      "slug": "demasiadas-copias",
+      "sintoma": "Hay demasiadas copias y nadie sabe quién las usa",
+      "comoSeVe": "Cada equipo pidió su tablero; hay docenas, varios casi iguales y sin responsable.",
+      "pregunta": "¿Puedes decir, para cada copia, quién la usa y cuánto cuesta?",
+      "patrones": [
+        { "slug": "presupuesto-de-derivados", "porque": "Pide beneficio, costo y consumidores antes de aprobar otra copia." },
+        { "slug": "retiro-de-proyeccion", "porque": "Retira lo que nadie usa, por fases y con vuelta atrás." },
+        { "slug": "indice-antes-que-proyeccion", "porque": "Antes de otra copia, prueba si un índice basta." }
+      ]
+    },
+    {
+      "slug": "consulta-lenta",
+      "sintoma": "Una consulta es lenta y la primera idea es crear otra copia",
+      "comoSeVe": "La búsqueda de viveros por cantón tarda y alguien ya está diseñando una tabla nueva.",
+      "pregunta": "¿Mediste el mejor índice antes de decidir?",
+      "patrones": [
+        { "slug": "indice-antes-que-proyeccion", "porque": "Mide primero un índice; la copia solo gana si ahorra más de lo que cuesta." },
+        { "slug": "frontera-lectura-escritura", "porque": "Hace la cuenta de lecturas contra escrituras y deja la copia en solo lectura." }
+      ]
+    },
+    {
+      "slug": "modelo-demasiado-bueno",
+      "sintoma": "Un modelo parece acertar demasiado",
+      "comoSeVe": "La predicción de floración da una precisión excelente, pero falla con árboles nuevos.",
+      "pregunta": "¿La misma entidad aparece en entrenamiento y en evaluación?",
+      "patrones": [
+        { "slug": "particion-analitica-sin-fuga", "porque": "Separa por entidad y audita la intersección antes de medir." },
+        { "slug": "conjunto-de-datos-reproducible", "porque": "Fija el conjunto para poder repetir y revisar la medición." }
+      ]
+    },
+    {
+      "slug": "asistente-invento",
+      "sintoma": "Un asistente respondió con seguridad algo que no sabía",
+      "comoSeVe": "Con una foto borrosa y 0,41 de confianza, el asistente dijo «tangara» como si fuera seguro.",
+      "pregunta": "¿El asistente puede responder «no lo sé»?",
+      "patrones": [
+        { "slug": "abstencion-con-evidencia", "porque": "Responde solo si la evidencia alcanza un mínimo; si no, se abstiene con causa." },
+        { "slug": "recuperacion-limitada-por-ambito", "porque": "Limita la evidencia a documentos autorizados y cita su revisión." }
+      ]
+    },
+    {
+      "slug": "asistente-actuo-solo",
+      "sintoma": "Un asistente hizo un cambio sin que nadie lo aprobara",
+      "comoSeVe": "La herramienta del asistente cerró un sendero escribiendo directamente en los datos.",
+      "pregunta": "¿El asistente puede escribir sin pasar por las reglas normales?",
+      "patrones": [
+        { "slug": "herramienta-de-agente-gobernada", "porque": "Exige capacidad, evidencia y aprobación humana; solo propone." },
+        { "slug": "auditoria-narrativa-reconstruible", "porque": "Deja contado qué se propuso, quién aprobó y qué pasó." }
+      ]
+    },
+    {
+      "slug": "decision-sin-explicacion",
+      "sintoma": "Nadie puede explicar por qué se tomó una decisión",
+      "comoSeVe": "Se cerró la reserva y solo hay líneas sueltas, desordenadas y sin responsable.",
+      "pregunta": "¿Tus registros dicen quién actuó, cuándo ocurrió y con qué versión de los datos?",
+      "patrones": [
+        { "slug": "auditoria-narrativa-reconstruible", "porque": "Exige eventos completos y los ordena por cuándo ocurrieron." },
+        { "slug": "dato-fechado", "porque": "Conserva qué se sabía en cada momento para poder explicarlo." }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,352 @@
     "Analítica reproducible",
     "IA con procedencia"
   ],
+  "sintomas": [
+    {
+      "slug": "dos-pantallas-distintas",
+      "sintoma": "Dos pantallas muestran valores distintos del mismo dato",
+      "comoSeVe": "La ficha de campo dice que el árbol es un roble y la oficina dice encino. Cada pantalla guardó su propia copia.",
+      "pregunta": "¿Hay más de un lugar que escribe ese dato?",
+      "patrones": [
+        {
+          "slug": "objeto-canonico",
+          "porque": "Deja una sola copia que manda; las demás se leen de ella."
+        },
+        {
+          "slug": "proyeccion-de-lectura",
+          "porque": "Convierte las otras copias en vistas que se reconstruyen, no que se editan."
+        },
+        {
+          "slug": "lectura-coherente-por-revision",
+          "porque": "Si las dos partes vienen de momentos distintos, obliga a leerlas de la misma revisión."
+        }
+      ]
+    },
+    {
+      "slug": "cambio-perdido",
+      "sintoma": "Un cambio desapareció porque alguien guardó encima",
+      "comoSeVe": "Una brigada cerró un sendero y, minutos después, otra guardó un formulario viejo que lo volvió a abrir.",
+      "pregunta": "¿Dos personas pueden editar lo mismo sin enterarse una de la otra?",
+      "patrones": [
+        {
+          "slug": "revision-obsoleta-rechazada",
+          "porque": "Rechaza el cambio basado en una versión vieja y pide recargar."
+        },
+        {
+          "slug": "objeto-canonico",
+          "porque": "Da un solo lugar donde aplicar esa regla."
+        }
+      ]
+    },
+    {
+      "slug": "registro-duplicado",
+      "sintoma": "Al reintentar, el registro se duplicó",
+      "comoSeVe": "El sensor no recibió confirmación, reenvió la lectura y ahora el promedio del día está inflado.",
+      "pregunta": "¿El mismo mensaje puede llegar dos veces?",
+      "patrones": [
+        {
+          "slug": "procesamiento-idempotente",
+          "porque": "Reconoce el mensaje repetido por su identidad y no repite el efecto."
+        },
+        {
+          "slug": "reconstruccion-incremental",
+          "porque": "Si el duplicado está en una copia derivada, un cursor evita procesar dos veces lo mismo."
+        }
+      ]
+    },
+    {
+      "slug": "datos-de-otra-organizacion",
+      "sintoma": "Una consulta devolvió datos de otra reserva u organización",
+      "comoSeVe": "Alguien de Las Tablas vio el registro sensible de un jaguar en Corcovado.",
+      "pregunta": "¿Se puede consultar algo sin decir de qué ámbito es?",
+      "patrones": [
+        {
+          "slug": "repositorio-con-ambito",
+          "porque": "Exige el ámbito en cada operación y falla antes de leer si falta."
+        },
+        {
+          "slug": "recuperacion-limitada-por-ambito",
+          "porque": "Aplica la misma regla a la búsqueda de un asistente, antes de buscar parecidos."
+        }
+      ]
+    },
+    {
+      "slug": "cifra-sin-origen",
+      "sintoma": "Nadie sabe de dónde salió una cifra",
+      "comoSeVe": "El informe dice 412 aves, pero nadie puede decir con qué datos, qué fórmula ni qué día se calculó.",
+      "pregunta": "¿Podrías volver a obtener exactamente ese número mañana?",
+      "patrones": [
+        {
+          "slug": "manifiesto-de-proyeccion",
+          "porque": "Guarda junto al resultado las fuentes, sus huellas y el responsable."
+        },
+        {
+          "slug": "conjunto-de-datos-reproducible",
+          "porque": "Fija corte, semilla y transformación para repetir el cálculo."
+        },
+        {
+          "slug": "caracteristica-versionada",
+          "porque": "Si la cifra sale de una fórmula, le da nombre y versión."
+        }
+      ]
+    },
+    {
+      "slug": "correccion-borro-historia",
+      "sintoma": "Una corrección tardía borró lo que se sabía antes",
+      "comoSeVe": "Llegó la corrección del nivel del río y ya no se puede saber qué valor se usó para dar la alerta de las 06:30.",
+      "pregunta": "¿Necesitas responder «qué sabíamos en tal momento»?",
+      "patrones": [
+        {
+          "slug": "dato-fechado",
+          "porque": "Separa cuándo ocurrió de cuándo se supo; las correcciones se añaden."
+        },
+        {
+          "slug": "auditoria-narrativa-reconstruible",
+          "porque": "Cuenta en orden qué se supo, quién decidió y con qué datos."
+        }
+      ]
+    },
+    {
+      "slug": "referencias-rotas",
+      "sintoma": "Al mover o renombrar algo, se rompieron las referencias",
+      "comoSeVe": "Movieron una cámara de sendero, el sistema creó «otra» cámara y sus fotos quedaron huérfanas.",
+      "pregunta": "¿El identificador contiene un lugar, un nombre o una ruta?",
+      "patrones": [
+        {
+          "slug": "identidad-documental-estable",
+          "porque": "Usa un código opaco que no cambia; lo que cambia son atributos."
+        }
+      ]
+    },
+    {
+      "slug": "datos-imposibles",
+      "sintoma": "Entraron datos imposibles y cada informe los trata distinto",
+      "comoSeVe": "Una latitud de 100 llegó al almacén; el mapa la descarta y el informe la cuenta.",
+      "pregunta": "¿Cada lector valida o «arregla» los datos a su manera?",
+      "patrones": [
+        {
+          "slug": "validacion-en-frontera",
+          "porque": "Valida una sola vez, en la entrada, y no deja escrituras a medias."
+        },
+        {
+          "slug": "contrato-documental-versionado",
+          "porque": "Escribe qué forma debe tener el documento en cada versión."
+        }
+      ]
+    },
+    {
+      "slug": "app-vieja-no-lee",
+      "sintoma": "Tras una actualización, se perdieron datos de quienes usan la versión anterior",
+      "comoSeVe": "Se renombró un campo y las tabletas que no se actualizaron envían el nombre viejo, que se pierde sin error.",
+      "pregunta": "¿Conviven lectores o escritores de versiones distintas?",
+      "patrones": [
+        {
+          "slug": "contrato-documental-versionado",
+          "porque": "Cada documento declara su versión y el lector la migra o la rechaza."
+        }
+      ]
+    },
+    {
+      "slug": "codigo-cambio-significado",
+      "sintoma": "Un código o una fórmula cambió y los informes viejos ya no dicen lo mismo",
+      "comoSeVe": "AV-03 pasó de «ave migratoria» a «ave residente» y el índice de sequedad cambió de fórmula; las series se mezclan.",
+      "pregunta": "¿Se editó en el lugar un significado o una fórmula que ya se había usado?",
+      "patrones": [
+        {
+          "slug": "catalogo-versionado",
+          "porque": "Da versión a cada edición del catálogo; las anteriores no se editan."
+        },
+        {
+          "slug": "caracteristica-versionada",
+          "porque": "Da versión a cada fórmula y guarda la versión junto al valor."
+        }
+      ]
+    },
+    {
+      "slug": "publico-vio-a-medias",
+      "sintoma": "El público vio datos a medio actualizar",
+      "comoSeVe": "Durante la migración, el mapa mostró parcelas nuevas, viejas y vacías al mismo tiempo.",
+      "pregunta": "¿Se reconstruye o migra encima de lo que la gente está viendo?",
+      "patrones": [
+        {
+          "slug": "publicacion-por-version",
+          "porque": "Construye aparte y publica cambiando un puntero de una sola vez."
+        },
+        {
+          "slug": "reconstruccion-total",
+          "porque": "Calcula una candidata verificada sin tocar la versión activa."
+        },
+        {
+          "slug": "lectura-coherente-por-revision",
+          "porque": "Si combina varias partes, exige que todas sean de la misma revisión."
+        }
+      ]
+    },
+    {
+      "slug": "aviso-perdido",
+      "sintoma": "Se guardó el cambio pero el aviso a otro sistema nunca llegó",
+      "comoSeVe": "La medición del deslizamiento quedó guardada, el servicio de alertas estaba caído y nadie se enteró.",
+      "pregunta": "¿Guardas y luego avisas en dos pasos separados?",
+      "patrones": [
+        {
+          "slug": "cola-de-salida-transaccional",
+          "porque": "Guarda el cambio y el aviso pendiente juntos; un publicador reintenta."
+        }
+      ]
+    },
+    {
+      "slug": "copia-desviada",
+      "sintoma": "Una copia ya no coincide con la fuente o alguien la corrigió a mano",
+      "comoSeVe": "Al índice de especies le falta una y alguien añadió otra que no existe en la fuente.",
+      "pregunta": "¿Alguien edita directamente una copia derivada?",
+      "patrones": [
+        {
+          "slug": "reparacion-verificable",
+          "porque": "Calcula las diferencias, repara desde la fuente y guarda evidencia."
+        },
+        {
+          "slug": "frontera-lectura-escritura",
+          "porque": "Hace que la copia rechace escrituras; los cambios van a la fuente."
+        },
+        {
+          "slug": "proyeccion-de-lectura",
+          "porque": "Declara la copia como descartable y reconstruible."
+        },
+        {
+          "slug": "reconstruccion-total",
+          "porque": "Si la reparación no basta, regenera la copia desde cero."
+        }
+      ]
+    },
+    {
+      "slug": "datos-viejos-sin-avisar",
+      "sintoma": "Un tablero muestra datos viejos sin decirlo",
+      "comoSeVe": "El tablero de incendios dice tres focos activos, pero los datos son de hace dos horas.",
+      "pregunta": "¿Quien mira el dato sabe de cuándo es?",
+      "patrones": [
+        {
+          "slug": "ventana-de-frescura-declarada",
+          "porque": "Publica cuándo se generó y cuánto atraso tolera; avisa si se pasa."
+        },
+        {
+          "slug": "reconstruccion-incremental",
+          "porque": "Ayuda a mantener la copia al día sin reconstruir todo."
+        }
+      ]
+    },
+    {
+      "slug": "copia-con-datos-de-mas",
+      "sintoma": "Una copia lleva datos que no debería",
+      "comoSeVe": "La ficha sin conexión de los guardaparques incluye notas internas que no necesitan.",
+      "pregunta": "¿La copia tiene más campos de los que usa su consulta?",
+      "patrones": [
+        {
+          "slug": "proyeccion-de-cobertura",
+          "porque": "Copia exactamente los campos de la consulta, ni uno más."
+        }
+      ]
+    },
+    {
+      "slug": "demasiadas-copias",
+      "sintoma": "Hay demasiadas copias y nadie sabe quién las usa",
+      "comoSeVe": "Cada equipo pidió su tablero; hay docenas, varios casi iguales y sin responsable.",
+      "pregunta": "¿Puedes decir, para cada copia, quién la usa y cuánto cuesta?",
+      "patrones": [
+        {
+          "slug": "presupuesto-de-derivados",
+          "porque": "Pide beneficio, costo y consumidores antes de aprobar otra copia."
+        },
+        {
+          "slug": "retiro-de-proyeccion",
+          "porque": "Retira lo que nadie usa, por fases y con vuelta atrás."
+        },
+        {
+          "slug": "indice-antes-que-proyeccion",
+          "porque": "Antes de otra copia, prueba si un índice basta."
+        }
+      ]
+    },
+    {
+      "slug": "consulta-lenta",
+      "sintoma": "Una consulta es lenta y la primera idea es crear otra copia",
+      "comoSeVe": "La búsqueda de viveros por cantón tarda y alguien ya está diseñando una tabla nueva.",
+      "pregunta": "¿Mediste el mejor índice antes de decidir?",
+      "patrones": [
+        {
+          "slug": "indice-antes-que-proyeccion",
+          "porque": "Mide primero un índice; la copia solo gana si ahorra más de lo que cuesta."
+        },
+        {
+          "slug": "frontera-lectura-escritura",
+          "porque": "Hace la cuenta de lecturas contra escrituras y deja la copia en solo lectura."
+        }
+      ]
+    },
+    {
+      "slug": "modelo-demasiado-bueno",
+      "sintoma": "Un modelo parece acertar demasiado",
+      "comoSeVe": "La predicción de floración da una precisión excelente, pero falla con árboles nuevos.",
+      "pregunta": "¿La misma entidad aparece en entrenamiento y en evaluación?",
+      "patrones": [
+        {
+          "slug": "particion-analitica-sin-fuga",
+          "porque": "Separa por entidad y audita la intersección antes de medir."
+        },
+        {
+          "slug": "conjunto-de-datos-reproducible",
+          "porque": "Fija el conjunto para poder repetir y revisar la medición."
+        }
+      ]
+    },
+    {
+      "slug": "asistente-invento",
+      "sintoma": "Un asistente respondió con seguridad algo que no sabía",
+      "comoSeVe": "Con una foto borrosa y 0,41 de confianza, el asistente dijo «tangara» como si fuera seguro.",
+      "pregunta": "¿El asistente puede responder «no lo sé»?",
+      "patrones": [
+        {
+          "slug": "abstencion-con-evidencia",
+          "porque": "Responde solo si la evidencia alcanza un mínimo; si no, se abstiene con causa."
+        },
+        {
+          "slug": "recuperacion-limitada-por-ambito",
+          "porque": "Limita la evidencia a documentos autorizados y cita su revisión."
+        }
+      ]
+    },
+    {
+      "slug": "asistente-actuo-solo",
+      "sintoma": "Un asistente hizo un cambio sin que nadie lo aprobara",
+      "comoSeVe": "La herramienta del asistente cerró un sendero escribiendo directamente en los datos.",
+      "pregunta": "¿El asistente puede escribir sin pasar por las reglas normales?",
+      "patrones": [
+        {
+          "slug": "herramienta-de-agente-gobernada",
+          "porque": "Exige capacidad, evidencia y aprobación humana; solo propone."
+        },
+        {
+          "slug": "auditoria-narrativa-reconstruible",
+          "porque": "Deja contado qué se propuso, quién aprobó y qué pasó."
+        }
+      ]
+    },
+    {
+      "slug": "decision-sin-explicacion",
+      "sintoma": "Nadie puede explicar por qué se tomó una decisión",
+      "comoSeVe": "Se cerró la reserva y solo hay líneas sueltas, desordenadas y sin responsable.",
+      "pregunta": "¿Tus registros dicen quién actuó, cuándo ocurrió y con qué versión de los datos?",
+      "patrones": [
+        {
+          "slug": "auditoria-narrativa-reconstruible",
+          "porque": "Exige eventos completos y los ordena por cuándo ocurrieron."
+        },
+        {
+          "slug": "dato-fechado",
+          "porque": "Conserva qué se sabía en cada momento para poder explicarlo."
+        }
+      ]
+    }
+  ],
   "items": [
     {
       "id": 1,
@@ -170,7 +516,17 @@
             "diferencia": "Toma un corte del canónico para un estudio; el canónico sigue cambiando, el conjunto queda fijo."
           }
         ],
-        "limites": "Usa memoria y un solo proceso: no demuestra autoridad entre varios servidores ni transacciones distribuidas."
+        "limites": "Usa memoria y un solo proceso: no demuestra autoridad entre varios servidores ni transacciones distribuidas.",
+        "sintomas": [
+          {
+            "slug": "dos-pantallas-distintas",
+            "sintoma": "Dos pantallas muestran valores distintos del mismo dato"
+          },
+          {
+            "slug": "cambio-perdido",
+            "sintoma": "Un cambio desapareció porque alguien guardó encima"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
@@ -332,7 +688,17 @@
             "diferencia": "Calcula valores a partir de lecturas fechadas; fija la fórmula, mientras que el dato fechado fija el tiempo."
           }
         ],
-        "limites": "Las fechas se comparan como texto ISO en memoria; no cubre zonas horarias distintas, relojes desajustados ni almacenamiento persistente."
+        "limites": "Las fechas se comparan como texto ISO en memoria; no cubre zonas horarias distintas, relojes desajustados ni almacenamiento persistente.",
+        "sintomas": [
+          {
+            "slug": "correccion-borro-historia",
+            "sintoma": "Una corrección tardía borró lo que se sabía antes"
+          },
+          {
+            "slug": "decision-sin-explicacion",
+            "sintoma": "Nadie puede explicar por qué se tomó una decisión"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
@@ -506,7 +872,13 @@
             "diferencia": "Es la misma regla aplicada a la búsqueda de un asistente: se filtra por ámbito antes de buscar parecidos."
           }
         ],
-        "limites": "El ámbito llega como texto y se confía en él; no demuestra cómo se autentica a la persona ni cómo se asigna su ámbito."
+        "limites": "El ámbito llega como texto y se confía en él; no demuestra cómo se autentica a la persona ni cómo se asigna su ámbito.",
+        "sintomas": [
+          {
+            "slug": "datos-de-otra-organizacion",
+            "sintoma": "Una consulta devolvió datos de otra reserva u organización"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
@@ -680,7 +1052,13 @@
             "diferencia": "Un asistente que usa códigos debe consultar el catálogo con versión, no inventar el significado."
           }
         ],
-        "limites": "Los catálogos están escritos en el propio módulo; no muestra cómo se publican, cómo se reemplaza un código por otro ni las fechas de vigencia."
+        "limites": "Los catálogos están escritos en el propio módulo; no muestra cómo se publican, cómo se reemplaza un código por otro ni las fechas de vigencia.",
+        "sintomas": [
+          {
+            "slug": "codigo-cambio-significado",
+            "sintoma": "Un código o una fórmula cambió y los informes viejos ya no dicen lo mismo"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
@@ -865,7 +1243,17 @@
             "diferencia": "Ayuda a decidir si vale la pena crear la proyección y garantiza que no acepte escrituras."
           }
         ],
-        "limites": "Reconstruye todo en cada llamada y en memoria; no cubre actualizaciones parciales, frescura ni almacenamiento del panel."
+        "limites": "Reconstruye todo en cada llamada y en memoria; no cubre actualizaciones parciales, frescura ni almacenamiento del panel.",
+        "sintomas": [
+          {
+            "slug": "dos-pantallas-distintas",
+            "sintoma": "Dos pantallas muestran valores distintos del mismo dato"
+          },
+          {
+            "slug": "copia-desviada",
+            "sintoma": "Una copia ya no coincide con la fuente o alguien la corrigió a mano"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Establecido y adaptado",
@@ -1042,7 +1430,13 @@
             "diferencia": "Antes de crear la ficha conviene probar si un índice sobre la fuente basta."
           }
         ],
-        "limites": "Trabaja con un documento a la vez y sin índice; no muestra el orden ni los filtros de la consulta ni la sincronización con la tableta."
+        "limites": "Trabaja con un documento a la vez y sin índice; no muestra el orden ni los filtros de la consulta ni la sincronización con la tableta.",
+        "sintomas": [
+          {
+            "slug": "copia-con-datos-de-mas",
+            "sintoma": "Una copia lleva datos que no debería"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
@@ -1224,7 +1618,17 @@
             "diferencia": "Si nadie usa el mapa, lo correcto es retirarlo, no seguir reconstruyéndolo."
           }
         ],
-        "limites": "Las fuentes son una lista en memoria y la verificación compara un solo total; no muestra la publicación ni la conservación de la versión anterior."
+        "limites": "Las fuentes son una lista en memoria y la verificación compara un solo total; no muestra la publicación ni la conservación de la versión anterior.",
+        "sintomas": [
+          {
+            "slug": "publico-vio-a-medias",
+            "sintoma": "El público vio datos a medio actualizar"
+          },
+          {
+            "slug": "copia-desviada",
+            "sintoma": "Una copia ya no coincide con la fuente o alguien la corrigió a mano"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
@@ -1405,7 +1809,17 @@
             "diferencia": "Sin identidad estable, un cambio del mismo documento parecería un documento nuevo y se contaría dos veces."
           }
         ],
-        "limites": "El cursor se pasa a mano y no se guarda en ningún sitio; no muestra borrados, cambios que llegan desordenados ni la escritura atómica de cursor y resultado."
+        "limites": "El cursor se pasa a mano y no se guarda en ningún sitio; no muestra borrados, cambios que llegan desordenados ni la escritura atómica de cursor y resultado.",
+        "sintomas": [
+          {
+            "slug": "registro-duplicado",
+            "sintoma": "Al reintentar, el registro se duplicó"
+          },
+          {
+            "slug": "datos-viejos-sin-avisar",
+            "sintoma": "Un tablero muestra datos viejos sin decirlo"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
@@ -1574,7 +1988,13 @@
             "diferencia": "Valida cada dato que entra; aquí se verifica la versión completa antes de mostrarla."
           }
         ],
-        "limites": "Solo devuelve la propuesta de cambio; no persiste el puntero, no muestra la atomicidad real del almacén ni la limpieza de versiones viejas."
+        "limites": "Solo devuelve la propuesta de cambio; no persiste el puntero, no muestra la atomicidad real del almacén ni la limpieza de versiones viejas.",
+        "sintomas": [
+          {
+            "slug": "publico-vio-a-medias",
+            "sintoma": "El público vio datos a medio actualizar"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Establecido y adaptado",
@@ -1756,7 +2176,13 @@
             "diferencia": "Migrar un documento dos veces debe dar lo mismo: es idempotencia aplicada a las migraciones."
           }
         ],
-        "limites": "El registro de procesados vive en memoria y nunca se limpia; no muestra la transacción que guarda id y efecto juntos."
+        "limites": "El registro de procesados vive en memoria y nunca se limpia; no muestra la transacción que guarda id y efecto juntos.",
+        "sintomas": [
+          {
+            "slug": "registro-duplicado",
+            "sintoma": "Al reintentar, el registro se duplicó"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Establecido",
@@ -1923,7 +2349,13 @@
             "diferencia": "Usa la revisión para leer partes compatibles; aquí se usa para escribir sin pisar."
           }
         ],
-        "limites": "Un solo documento en memoria; no muestra la comparación y escritura atómica en una base de datos ni políticas de combinación automática."
+        "limites": "Un solo documento en memoria; no muestra la comparación y escritura atómica en una base de datos ni políticas de combinación automática.",
+        "sintomas": [
+          {
+            "slug": "cambio-perdido",
+            "sintoma": "Un cambio desapareció porque alguien guardó encima"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Establecido y adaptado",
@@ -2089,7 +2521,13 @@
             "diferencia": "Dice cuánto retraso se tolera; la cola de salida es una fuente de ese retraso y debe medirse."
           }
         ],
-        "limites": "Las dos escrituras ocurren en memoria y la transacción solo se declara; no muestra un almacén transaccional real ni la limpieza de mensajes entregados."
+        "limites": "Las dos escrituras ocurren en memoria y la transacción solo se declara; no muestra un almacén transaccional real ni la limpieza de mensajes entregados.",
+        "sintomas": [
+          {
+            "slug": "aviso-perdido",
+            "sintoma": "Se guardó el cambio pero el aviso a otro sistema nunca llegó"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Establecido",
@@ -2267,7 +2705,13 @@
             "diferencia": "Dice con qué fuentes se construyó la copia; la reparación usa esas fuentes para compararla."
           }
         ],
-        "limites": "Compara listas pequeñas en memoria; no cubre valores distintos para la misma clave ni fuentes que cambian mientras se repara."
+        "limites": "Compara listas pequeñas en memoria; no cubre valores distintos para la misma clave ni fuentes que cambian mientras se repara.",
+        "sintomas": [
+          {
+            "slug": "copia-desviada",
+            "sintoma": "Una copia ya no coincide con la fuente o alguien la corrigió a mano"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
@@ -2445,7 +2889,17 @@
             "diferencia": "Divide el conjunto en entrenamiento y evaluación; antes hay que poder reproducir el conjunto completo."
           }
         ],
-        "limites": "El generador aleatorio es didáctico, no apto para estadística seria; no conserva las fuentes ni comprueba su huella."
+        "limites": "El generador aleatorio es didáctico, no apto para estadística seria; no conserva las fuentes ni comprueba su huella.",
+        "sintomas": [
+          {
+            "slug": "cifra-sin-origen",
+            "sintoma": "Nadie sabe de dónde salió una cifra"
+          },
+          {
+            "slug": "modelo-demasiado-bueno",
+            "sintoma": "Un modelo parece acertar demasiado"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
@@ -2607,7 +3061,17 @@
             "diferencia": "Si falta una entrada de la fórmula, lo correcto es no responder, como en la abstención."
           }
         ],
-        "limites": "Las fórmulas viven en el propio módulo; no cubre ventanas de tiempo, frescura ni la comprobación entre cálculo en línea y fuera de línea."
+        "limites": "Las fórmulas viven en el propio módulo; no cubre ventanas de tiempo, frescura ni la comprobación entre cálculo en línea y fuera de línea.",
+        "sintomas": [
+          {
+            "slug": "cifra-sin-origen",
+            "sintoma": "Nadie sabe de dónde salió una cifra"
+          },
+          {
+            "slug": "codigo-cambio-significado",
+            "sintoma": "Un código o una fórmula cambió y los informes viejos ya no dicen lo mismo"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Establecido y adaptado",
@@ -2794,7 +3258,17 @@
             "diferencia": "Un índice de búsqueda es un derivado más; el presupuesto decide si vale lo que cuesta."
           }
         ],
-        "limites": "El «parecido» es contar palabras en común; no usa vectores ni modelos y no muestra cómo se asigna el ámbito a la persona."
+        "limites": "El «parecido» es contar palabras en común; no usa vectores ni modelos y no muestra cómo se asigna el ámbito a la persona.",
+        "sintomas": [
+          {
+            "slug": "datos-de-otra-organizacion",
+            "sintoma": "Una consulta devolvió datos de otra reserva u organización"
+          },
+          {
+            "slug": "asistente-invento",
+            "sintoma": "Un asistente respondió con seguridad algo que no sabía"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
@@ -2972,7 +3446,13 @@
             "diferencia": "Cuenta después qué se propuso, quién lo aprobó y qué pasó."
           }
         ],
-        "limites": "La aprobación es un valor verdadero o falso que se recibe; no muestra quién aprueba, cómo se autentica ni la ejecución posterior."
+        "limites": "La aprobación es un valor verdadero o falso que se recibe; no muestra quién aprueba, cómo se autentica ni la ejecución posterior.",
+        "sintomas": [
+          {
+            "slug": "asistente-actuo-solo",
+            "sintoma": "Un asistente hizo un cambio sin que nadie lo aprobara"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Experimental",
@@ -3139,7 +3619,17 @@
             "diferencia": "Es el lado de escritura: el único lugar donde se cambian los datos."
           }
         ],
-        "limites": "La cuenta usa costos por operación ya medidos; no los mide ni incluye almacenamiento, personal o riesgo."
+        "limites": "La cuenta usa costos por operación ya medidos; no los mide ni incluye almacenamiento, personal o riesgo.",
+        "sintomas": [
+          {
+            "slug": "copia-desviada",
+            "sintoma": "Una copia ya no coincide con la fuente o alguien la corrigió a mano"
+          },
+          {
+            "slug": "consulta-lenta",
+            "sintoma": "Una consulta es lenta y la primera idea es crear otra copia"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Experimental con evidencia",
@@ -3300,7 +3790,17 @@
             "diferencia": "Las mediciones deben fecharse: una decisión correcta hoy puede no serlo con otro volumen."
           }
         ],
-        "limites": "Recibe las mediciones ya hechas; no crea índices, no mide tiempos ni compara respuestas por sí mismo."
+        "limites": "Recibe las mediciones ya hechas; no crea índices, no mide tiempos ni compara respuestas por sí mismo.",
+        "sintomas": [
+          {
+            "slug": "demasiadas-copias",
+            "sintoma": "Hay demasiadas copias y nadie sabe quién las usa"
+          },
+          {
+            "slug": "consulta-lenta",
+            "sintoma": "Una consulta es lenta y la primera idea es crear otra copia"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Adaptación COBRIA",
@@ -3459,7 +3959,13 @@
             "diferencia": "Los consumidores se cuentan por ámbito; una copia puede retirarse en una reserva y seguir en otra."
           }
         ],
-        "limites": "Recibe el número de consumidores ya contado; no muestra cómo se mide el uso, los avisos ni el borrado real."
+        "limites": "Recibe el número de consumidores ya contado; no muestra cómo se mide el uso, los avisos ni el borrado real.",
+        "sintomas": [
+          {
+            "slug": "demasiadas-copias",
+            "sintoma": "Hay demasiadas copias y nadie sabe quién las usa"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Contrato compuesto",
@@ -3622,7 +4128,13 @@
             "diferencia": "Los valores de un catálogo (como el código de un sendero) tienen versión; la identidad del documento no cambia con ellos."
           }
         ],
-        "limites": "El contador vive en memoria y en un solo proceso; no cubre la asignación de códigos entre varios servidores ni la fusión de duplicados ya existentes."
+        "limites": "El contador vive en memoria y en un solo proceso; no cubre la asignación de códigos entre varios servidores ni la fusión de duplicados ya existentes.",
+        "sintomas": [
+          {
+            "slug": "referencias-rotas",
+            "sintoma": "Al mover o renombrar algo, se rompieron las referencias"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Identidad y migración",
@@ -3785,7 +4297,13 @@
             "diferencia": "Como todo lo guardado ya pasó la frontera, la proyección no tiene que volver a validar ni corregir."
           }
         ],
-        "limites": "No comprueba que la especie exista en el catálogo ni que el punto caiga dentro de la reserva; eso se valida aparte. El almacén es una lista en memoria."
+        "limites": "No comprueba que la especie exista en el catálogo ni que el punto caiga dentro de la reserva; eso se valida aparte. El almacén es una lista en memoria.",
+        "sintomas": [
+          {
+            "slug": "datos-imposibles",
+            "sintoma": "Entraron datos imposibles y cada informe los trata distinto"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Contrato verificable",
@@ -3945,7 +4463,17 @@
             "diferencia": "Copia solo algunos campos; si el contrato cambia, la proyección debe declarar de qué versión toma esos campos."
           }
         ],
-        "limites": "Solo muestra un salto de versión y un campo renombrado; no cubre cambios de significado sin cambio de nombre ni la escritura de documentos en la versión vieja."
+        "limites": "Solo muestra un salto de versión y un campo renombrado; no cubre cambios de significado sin cambio de nombre ni la escritura de documentos en la versión vieja.",
+        "sintomas": [
+          {
+            "slug": "datos-imposibles",
+            "sintoma": "Entraron datos imposibles y cada informe los trata distinto"
+          },
+          {
+            "slug": "app-vieja-no-lee",
+            "sintoma": "Tras una actualización, se perdieron datos de quienes usan la versión anterior"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Compatibilidad demostrada",
@@ -4132,7 +4660,17 @@
             "diferencia": "Produce una versión completa de un derivado; la lectura coherente combina varios derivados en una misma revisión."
           }
         ],
-        "limites": "Las fuentes se simulan con funciones; no muestra cómo un almacén sirve revisiones anteriores ni cuánto tiempo las conserva."
+        "limites": "Las fuentes se simulan con funciones; no muestra cómo un almacén sirve revisiones anteriores ni cuánto tiempo las conserva.",
+        "sintomas": [
+          {
+            "slug": "dos-pantallas-distintas",
+            "sintoma": "Dos pantallas muestran valores distintos del mismo dato"
+          },
+          {
+            "slug": "publico-vio-a-medias",
+            "sintoma": "El público vio datos a medio actualizar"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Consistencia observable",
@@ -4294,7 +4832,13 @@
             "diferencia": "Es una forma de mantener el tablero dentro de la ventana sin reconstruir todo."
           }
         ],
-        "limites": "Calcula la edad en minutos con relojes que se suponen sincronizados; no muestra la revisión aplicada ni cómo se acuerda la ventana con los usuarios."
+        "limites": "Calcula la edad en minutos con relojes que se suponen sincronizados; no muestra la revisión aplicada ni cómo se acuerda la ventana con los usuarios.",
+        "sintomas": [
+          {
+            "slug": "datos-viejos-sin-avisar",
+            "sintoma": "Un tablero muestra datos viejos sin decirlo"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Acuerdo medible",
@@ -4471,7 +5015,13 @@
             "diferencia": "Decide cuándo una versión se ve; el manifiesto explica de qué está hecha esa versión."
           }
         ],
-        "limites": "Solo comprueba que la huella tenga la forma de un SHA-256; no la calcula ni la compara con el archivo real, y no guarda parámetros ni semilla."
+        "limites": "Solo comprueba que la huella tenga la forma de un SHA-256; no la calcula ni la compara con el archivo real, y no guarda parámetros ni semilla.",
+        "sintomas": [
+          {
+            "slug": "cifra-sin-origen",
+            "sintoma": "Nadie sabe de dónde salió una cifra"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Procedencia completa",
@@ -4655,7 +5205,13 @@
             "diferencia": "Evita filas duplicadas por reenvíos, que también pueden colar la misma entidad a ambos lados."
           }
         ],
-        "limites": "Solo separa por entidad; no muestra la separación por tiempo ni por ámbito, ni el cálculo de métricas."
+        "limites": "Solo separa por entidad; no muestra la separación por tiempo ni por ámbito, ni el cálculo de métricas.",
+        "sintomas": [
+          {
+            "slug": "modelo-demasiado-bueno",
+            "sintoma": "Un modelo parece acertar demasiado"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Evaluación válida",
@@ -4832,7 +5388,13 @@
             "diferencia": "Rechaza escrituras basadas en datos viejos; la abstención rechaza respuestas basadas en evidencia débil."
           }
         ],
-        "limites": "La confianza llega ya calculada y se supone calibrada; no muestra citas, cobertura ni cómo se elige el umbral."
+        "limites": "La confianza llega ya calculada y se supone calibrada; no muestra citas, cobertura ni cómo se elige el umbral.",
+        "sintomas": [
+          {
+            "slug": "asistente-invento",
+            "sintoma": "Un asistente respondió con seguridad algo que no sabía"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Seguridad y honestidad",
@@ -4994,7 +5556,13 @@
             "diferencia": "Cada derivado nuevo suele añadir consumidores de eventos; su costo entra en el presupuesto."
           }
         ],
-        "limites": "Usa montos ya estimados en la misma unidad; no muestra cómo se estiman ni el responsable o la fecha de revisión."
+        "limites": "Usa montos ya estimados en la misma unidad; no muestra cómo se estiman ni el responsable o la fecha de revisión.",
+        "sintomas": [
+          {
+            "slug": "demasiadas-copias",
+            "sintoma": "Hay demasiadas copias y nadie sabe quién las usa"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Costo gobernado",
@@ -5178,7 +5746,21 @@
             "diferencia": "Una reparación debe dejar eventos completos; la auditoría es la forma de explicar después qué se reparó y por qué."
           }
         ],
-        "limites": "No comprueba la política aplicada ni la firma de los eventos, y asume relojes sincronizados. Los eventos se reciben ya reunidos en una lista."
+        "limites": "No comprueba la política aplicada ni la firma de los eventos, y asume relojes sincronizados. Los eventos se reciben ya reunidos en una lista.",
+        "sintomas": [
+          {
+            "slug": "correccion-borro-historia",
+            "sintoma": "Una corrección tardía borró lo que se sabía antes"
+          },
+          {
+            "slug": "asistente-actuo-solo",
+            "sintoma": "Un asistente hizo un cambio sin que nadie lo aprobara"
+          },
+          {
+            "slug": "decision-sin-explicacion",
+            "sintoma": "Nadie puede explicar por qué se tomó una decisión"
+          }
+        ]
       },
       "procedencia": {
         "clasificacion": "Explicación reproducible",

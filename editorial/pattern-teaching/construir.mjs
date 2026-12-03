@@ -64,6 +64,22 @@ for (const slug of slugs.filter(s => porSlug.has(s))) {
   salidas.push({ slug, svg: renderDiagrama(d, patron.nombre, slug) });
 }
 
+// Síntomas: cada uno lleva a patrones existentes y, entre todos, alcanzan los 30.
+const sintomas = JSON.parse(await readFile(path.join(aqui, "sintomas.json"), "utf8")).sintomas;
+const vistos = new Set(), alcanzados = new Set();
+for (const x of sintomas) {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(x.slug) || vistos.has(x.slug)) fallo(`síntoma ${x.slug}`, "slug inválido o repetido");
+  vistos.add(x.slug);
+  for (const campo of ["sintoma", "comoSeVe", "pregunta"]) if (typeof x[campo] !== "string" || x[campo].trim().length < 15) fallo(`síntoma ${x.slug}`, `${campo} vacío o corto`);
+  if (!Array.isArray(x.patrones) || x.patrones.length === 0) fallo(`síntoma ${x.slug}`, "sin patrones");
+  for (const p of x.patrones ?? []) {
+    if (!porSlug.has(p.slug)) fallo(`síntoma ${x.slug}`, `patrón desconocido ${p.slug}`);
+    if (!p.porque || p.porque.length < 15) fallo(`síntoma ${x.slug}`, `falta el porqué de ${p.slug}`);
+    alcanzados.add(p.slug);
+  }
+}
+if (!parcial) for (const slug of porSlug.keys()) if (!alcanzados.has(slug)) fallo(slug, "ningún síntoma lleva a este patrón");
+
 if (errores.length) { console.error(`Fichas didácticas con errores:\n- ${errores.join("\n- ")}`); process.exit(1); }
 for (const destino of ["editorial/generated/pattern-diagrams", "sitio/public/patrones/diagramas"]) {
   await mkdir(path.join(raiz, destino), { recursive: true });
@@ -75,4 +91,4 @@ for (const destino of ["editorial/generated/pattern-diagrams", "sitio/public/pat
     } else await writeFile(ruta, svg, "utf8");
   }
 }
-console.log(`Fichas didácticas válidas: ${salidas.length}${parcial ? " (modo parcial)" : ""}; diagramas ${comprobar ? "comprobados" : "generados"}.`);
+console.log(`Fichas didácticas válidas: ${salidas.length}; síntomas: ${sintomas.length}${parcial ? " (modo parcial)" : ""}; diagramas ${comprobar ? "comprobados" : "generados"}.`);

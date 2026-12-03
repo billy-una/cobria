@@ -279,8 +279,12 @@ pre, code, .contract { font-family: 'COBRIA Mono', monospace !important; font-va
 .before-after-page .ba-check { font-size: 7.8pt; }
 .before-after-page footer { margin-top: 0; padding-top: 1.5mm; }
 .before-after-page.ba-largo .ba-diagram { width: 54%; }
+/* Índice de síntomas: una tabla compacta en una sola página. */
+.symptom-index-page p { font-size: 9pt; margin: 0 0 2mm; }
+.symptom-index-page table { margin: 2mm 0; font-size: 7.8pt; line-height: 1.25; }
+.symptom-index-page th, .symptom-index-page td { padding: 1.3mm 2mm; vertical-align: top; }
 </style></head><body>
-<section class="cover"><img src="assets/ecosistema-cobria-panoramico-v4.png" alt="Ecosistema COBRIA ilustrado"><div class="cover-title"><div class="kicker">Edición ecosistema 1.0.0-rc6</div><h1>COBRIA</h1><h2>Proyecto conductor recuperable</h2></div><div class="cover-author">Billy Jak Cordero Porras<br>Coto Brus, Costa Rica · 2026</div><div class="edition-chip">Propuesta independiente · 1.0.0-rc6</div></section>
+<section class="cover"><img src="assets/ecosistema-cobria-panoramico-v4.png" alt="Ecosistema COBRIA ilustrado"><div class="cover-title"><div class="kicker">Edición ecosistema 1.0.0-rc7</div><h1>COBRIA</h1><h2>Proyecto conductor recuperable</h2></div><div class="cover-author">Billy Jak Cordero Porras<br>Coto Brus, Costa Rica · 2026</div><div class="edition-chip">Propuesta independiente · 1.0.0-rc7</div></section>
 <main id="contenido-principal"><section class="book-page ep3-page" id="proyecto-integral-1"><p class="eyebrow">Proyecto conductor · 1 de 5</p><h1>Ejecutar desde una copia del repositorio</h1><p>Requisitos: Node 22.13 o posterior, npm y espacio para dependencias y bases temporales. Desde la raíz:</p><pre><code>npm ci --prefix replication
 node replication/examples/integral-c8/recorrido-ep4.mjs
 node replication/examples/integral-c8/recorrido-ep4.mjs 4

@@ -240,7 +240,7 @@ test("C1 muestra directorio, comando, resultado y práctica en módulo y lecció
 
 test("la publicación conserva un sitio, 25 rutas editoriales, 85 lecciones y 30 fichas", async () => {
   const [sitemap,pattern,robots,archive]=await Promise.all([read("../public/sitemap.xml"),read("../public/patrones/objeto-canonico/index.html"),read("../public/robots.txt"),read("../public/archivo/index.html")]);
-  assert.equal((sitemap.match(/<url>/g)||[]).length,141);
+  assert.equal((sitemap.match(/<url>/g)||[]).length,142);
   assert.match(sitemap,/\/comenzar\/desde-cero<\/loc>/);
   for(const route of ["comenzar","arquitectura","codigo","documentacion"]) assert.match(sitemap,new RegExp(`/${route}</loc>`));
   for(const obsolete of ["core-1-1","core-1-2","caso","rutas","errores","decidir","archivo","engineering"]) assert.doesNotMatch(sitemap,new RegExp(`/${obsolete}`));
@@ -401,4 +401,19 @@ test('C3 muestra el mapa de responsabilidades y diez prácticas del mismo caso',
       for(const marker of ['Práctica verificable','capas-c3.test.mjs','Resultado esperado'])assert.ok(lesson.includes(marker),`${courseKey}/${number}: ${marker}`);
     }
   }
+});
+
+test("la página de síntomas lleva de cada problema a sus patrones", async () => {
+  const worker = await loadWorker("sintomas");
+  const catalog = JSON.parse(await read("../public/pattern-catalog.json"));
+  const response = await worker.fetch(new Request("http://localhost/sintomas", {headers:{accept:"text/html"}}), env, ctx);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.ok(catalog.sintomas.length >= 20);
+  for (const sintoma of catalog.sintomas) {
+    assert.ok(html.includes(`id="${sintoma.slug}"`), sintoma.slug);
+    for (const patron of sintoma.patrones) assert.ok(html.includes(`/patrones/${patron.slug}`), `${sintoma.slug}: ${patron.slug}`);
+  }
+  const alcanzados = new Set(catalog.sintomas.flatMap(s => s.patrones.map(p => p.slug)));
+  assert.equal(alcanzados.size, 30);
 });

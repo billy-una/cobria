@@ -7,6 +7,19 @@ semántico y distingue candidatas de versiones estables.
 
 Nada todavía.
 
+## 1.0.0-rc7 — 2026-12-03
+
+### Añadido
+
+- Páginas de síntomas (`editorial/pattern-teaching/sintomas.json`): 21 problemas que se
+  reconocen en un sistema, con una pregunta para confirmarlo y los patrones que lo resuelven;
+  entre todos llevan a los 30 patrones. En la web, `/sintomas`; cada ficha de patrón muestra
+  los síntomas que llevan a ella. En el libro, un índice de síntomas (502 páginas).
+
+### Estado
+
+- candidata preparada localmente, no estable y no certificada; sustituye a rc6.
+
 ## 1.0.0-rc6 — 2026-12-02
 
 ### Añadido
