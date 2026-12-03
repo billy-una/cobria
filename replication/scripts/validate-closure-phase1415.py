@@ -24,9 +24,10 @@ EXPECTED = {
     # C10 añade guía de lectura y tres páginas para separar lenguajes, sin reducir fuente.
     # D14 divide la unidad 09 del taller: dos páginas más.
     # Edición rc3 inspeccionada: 471 páginas. Las fichas didácticas añaden una página
-    # «Antes y después» por patrón: 501. El conteo no sustituye la paridad
+    # «Antes y después» por patrón: 501. El índice de síntomas añade una: 502.
+    # El conteo no sustituye la paridad
     # de las 85 lecciones, verificada por review-pc7-pdf.py.
-    "COBRIA-ecosistema-manual-completo.pdf": (501, 501, "COBRIA: patrones, capas, datos y software verificable"),
+    "COBRIA-ecosistema-manual-completo.pdf": (502, 502, "COBRIA: patrones, capas, datos y software verificable"),
     "COBRIA-cuaderno-de-trabajo.pdf": (8, 40, "COBRIA: cuaderno de trabajo"),
     "COBRIA-anexo-tecnico.pdf": (8, 40, "COBRIA: anexo técnico"),
     "COBRIA-articulo-cientifico-actualizado.pdf": (8, 30, "Contratos reconstruibles"),

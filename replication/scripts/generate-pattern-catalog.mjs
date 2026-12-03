@@ -28,9 +28,12 @@ async function didactica(slug) {
     medir: ficha.medir,
     comandoPrueba: `node --test editorial/pattern-teaching/${slug}/prueba.test.mjs`,
     relacionados: ficha.relacionados,
-    limites: ficha.limites
+    limites: ficha.limites,
+    sintomas: sintomasDe(slug)
   };
 }
+const sintomasFuente = JSON.parse(await readFile(path.join(root, "editorial/pattern-teaching/sintomas.json"), "utf8"));
+const sintomasDe = slug => sintomasFuente.sintomas.filter(x => x.patrones.some(p => p.slug === slug)).map(x => ({ slug: x.slug, sintoma: x.sintoma }));
 const didacticas = new Map(await Promise.all(source.items.map(async (item) => [item.slug, await didactica(item.slug)])));
 
 const sourcesByFamily = {
@@ -107,6 +110,7 @@ const catalog = {
   source: taxonomy.source,
   itemCount: items.length,
   families: taxonomy.families,
+  sintomas: sintomasFuente.sintomas,
   items
 };
 
