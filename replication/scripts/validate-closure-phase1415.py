@@ -74,6 +74,7 @@ if "COBRIA-tesis.pdf" in actual_downloads:
 required_routes = [
     "core/page.tsx", "explorar/page.tsx", "mapa/page.tsx", "laboratorio/page.tsx",
     "recursos/page.tsx", "historia/page.tsx", "privacidad/page.tsx", "evidencia/page.tsx",
+    "sintomas/page.tsx",
 ]
 for route in required_routes:
     if not (ROOT / "sitio" / "app" / route).is_file():
@@ -94,7 +95,7 @@ origin = "https://cobria-atlas.sectagpt.chatgpt.site"
 canonical_routes = [
     "", "comenzar", "comenzar/desde-cero", "comenzar/proyecto-integral", "fundamentos", "arquitectura", "capas", "codigo", "documentacion", "patrones-diseno", "datos", "api-ux",
     "seguridad", "calidad", "operaciones", "ia", "construir", "herramientas",
-    "evidencia", "explorar", "mapa", "laboratorio", "recursos",
+    "evidencia", "explorar", "sintomas", "mapa", "laboratorio", "recursos",
     "core", "historia", "privacidad",
 ]
 expected_urls = {f"{origin}/{route}" for route in canonical_routes}
