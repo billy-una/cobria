@@ -64,6 +64,8 @@ const items = source.items.map((item) => {
     nombre: item.nombre,
     familia: item.familia,
     tipo: item.tipo,
+    tipoDescripcion: source.tipos.find(t => t.nombre === item.tipo).descripcion,
+    tipoOriginal: item.tipoOriginal,
     estado: "documentado",
     decision,
     autoridad: `Ejemplo pedagógico; no es una declaración de conformidad con Core 1.0. ${example.resultado}`,
@@ -110,6 +112,7 @@ const catalog = {
   source: taxonomy.source,
   itemCount: items.length,
   families: taxonomy.families,
+  tipos: source.tipos,
   sintomas: sintomasFuente.sintomas,
   items
 };

@@ -11,8 +11,10 @@ orden de secciones, tipo de ejemplos). No se copia su texto ni sus imágenes.
 
 El mismo día se aplicaron las propuestas 1, 2, 3, 4 y 7 a las 30 fichas: fuente en
 `editorial/pattern-teaching/`, comprobación con `make verificar-fichas-didacticas`, página web en
-orden fijo y una página «Antes y después» por patrón en el libro. Quedan pendientes las propuestas
-5 (tipos), 6 (páginas de síntomas) y 8 (lecciones).
+orden fijo y una página «Antes y después» por patrón en el libro. El 3 de diciembre se añadieron
+las páginas de síntomas (propuesta 6) y el 4 de diciembre los cuatro tipos de patrón según EP3
+(propuesta 5) y los campos propios de las 85 lecciones (propuesta 8). Queda pendiente la lectura
+con personas reales.
 
 ## Resumen en una frase
 

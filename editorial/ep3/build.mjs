@@ -23,7 +23,7 @@ export function buildEp3(){
   const patternReview=reviews.map(([id,category,reason,reference])=>{
     const original=catalog.items.find(item=>item.id===id),example=practical.find(item=>item.id===id);
     if(!original||!example)throw new Error('Ficha sin fuente o implementación: '+id);
-    return {id,name:original.nombre,originalType:original.tipo,category,reason,
+    return {id,name:original.nombre,originalType:original.tipoOriginal??original.tipo,category,reason,
       antecedent:reference?antecedents[reference]:null,exampleSources:example.languagesVerified,
       alternative:original.decision.alternativa,limit:original.decision.limite};
   });

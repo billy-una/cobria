@@ -1,4 +1,7 @@
 // Fuente editorial: ejercicios específicos, no resultados de ejecución ni evaluación humana.
+import { readFileSync } from 'node:fs';
+// Término, criterio y requisito propios de cada lección, y responsabilidad de cada archivo.
+const specifics=JSON.parse(readFileSync(new URL('./lesson-specifics.json',import.meta.url),'utf8'));
 const activities={
   codigo:[
     ['Renombre contar(x) para expresar que cuenta aves por reserva y declare su unidad.','contarAvesPorReserva(observaciones, ambito) expresa entrada y alcance; devuelve individuos, no documentos.','Si duda entre aves y documentos, pruebe a mano con dos observaciones de la misma reserva con cantidades 3 y 2: un buen nombre anuncia 5 individuos, no 2 documentos. Cambie solo el nombre y los parámetros, no el cuerpo.'],
@@ -89,12 +92,17 @@ const activities={
 export function practiceFor(module,lesson,index){
   const pair=activities[module.key]?.[index];
   if(!pair && !lesson.execution)throw Error(`Práctica ausente ${module.key}/${index+1}`);
+  const specific=specifics.lecciones[`${module.key}/${index+1}`];
+  if(!specific?.termino?.[0]||!specific.criterio||!specific.antes)throw Error(`Faltan término, criterio o requisito en ${module.key}/${index+1}`);
   return {
     kind:lesson.execution?'ejecucion-y-explicacion':'artefacto-con-rubrica',
-    prerequisites:lesson.execution?.prerequisites ?? ['Leer la situación y el ejemplo de esta lección.','Tener el repositorio abierto; para redactar la decisión no necesita nube ni credenciales.'],
-    vocabulary:[{term:'ámbito',meaning:'Reserva o frontera a la que pertenece la operación.'},
+    prerequisites:[specific.antes,...(lesson.execution?.prerequisites ?? ['Tener el repositorio abierto; para redactar la decisión no necesita nube ni credenciales.'])],
+    vocabulary:[{term:specific.termino[0],meaning:specific.termino[1]},
       {term:module.title,meaning:lesson.simple}],
-    files:module.sources.map(file=>({path:file,responsibility:'Fuente de consulta de esta parte; abrir antes de cambiar su contrato.'})),
+    files:module.sources.map(file=>{
+      if(!specifics.archivos[file])throw Error(`Falta la responsabilidad de ${file}`);
+      return {path:file,responsibility:specifics.archivos[file]};
+    }),
     steps:lesson.steps,
     exercise:pair?.[0] ?? `Ejecute la práctica «${lesson.title}» y explique qué rechazo evita un dato incorrecto.`,
     expected:lesson.execution?.expected ?? lesson.evidence,
@@ -102,7 +110,7 @@ export function practiceFor(module,lesson,index){
     recovery:pair?.[2] ?? `Si la salida no coincide, compruebe que la terminal está en la raíz de COBRIA y revise con git diff si quedó un cambio suyo en ${lesson.execution.tests[0]} o en el código que prueba; si no quiere conservarlo, restáurelo con git restore. Vuelva a ejecutar el comando hasta obtener ${lesson.execution.expected.includes('\n')?'el resultado esperado de la práctica.':`esto: ${lesson.execution.expected}`} Si persiste, siga ${lesson.guide}; no cambie la regla ni la prueba para obtener verde.`,
     solution:pair?.[1] ?? `${lesson.example} La comprobación debe coincidir con el resultado esperado; si no coincide, revise el primer error sin desactivar la validación.`,
     rubric:[`Responde al ejercicio: ${pair?.[0] ?? lesson.title}`,`Justifica la decisión con el ejemplo: ${lesson.example}`,
-      `Detecta el error: ${lesson.mistake}`,'Distingue lo observado de lo propuesto; anota qué no ha ejecutado.'],
+      `Detecta el error: ${lesson.mistake}`,specific.criterio],
     assessment:'autoevaluacion; no comprension validada con participantes'
   };
 }
