@@ -1,18 +1,18 @@
 {
   "phase": "EP10",
   "policyVersion": "2.0-local",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "authorization": "Instrucción directa del autor: el repositorio sí; GitHub Actions no se usa.",
   "verificationMode": "local-reproducible",
   "githubActionsAllowed": false,
   "remoteCiRequired": false,
-  "scope": "candidata-educativa-y-preprint-documental-rc7",
-  "candidateCommit": "89f66b2e6cc56d4988a1d8ecf597d80b14f0a702",
-  "candidateTree": "ce39ad9506bb3fd2dcef126d83fca9eaa6975123",
+  "scope": "candidata-educativa-y-preprint-documental-rc8",
+  "candidateCommit": "5be470ec0e058b3702362cba73289d380c0002be",
+  "candidateTree": "c384e66d5d36bbca401ec4f4d5af45221e7c4988",
   "coreSha256": "9db3b0fffdee83ddf6c7ec8ede7e8f5d675d1e152e0614cadecba884eae1c179",
-  "evidenceRoot": "editorial/ep10/evidencia/89f66b2",
-  "packagePath": "output/review/ep10/20261203T205610378100Z/paquete-identificado/COBRIA-documentos-candidata-local.zip",
-  "packageSha256": "7f8475429d0d2e045a3d4c9e3f8ef396cc7d674b2359eaabaf7a017f25088249",
+  "evidenceRoot": "editorial/ep10/evidencia/5be470e",
+  "packagePath": "output/review/ep10/20261204T211217417888Z/paquete-identificado/COBRIA-documentos-candidata-local.zip",
+  "packageSha256": "1eaac8366b2e5dacaf335ad9b79309abba377604c8c7084d35f054ccc48762a6",
   "pdfPages": {
     "articulo": 19,
     "maestro": 205,
@@ -33,6 +33,6 @@
     "Este cierre no acredita otros commits ni el árbol de trabajo posterior.",
     "No se envían cambios remotos mientras ese envío pueda activar workflows existentes."
   ],
-  "auditDirectory": "auditorias-20261203",
+  "auditDirectory": "auditorias-20261204",
   "previousPolicy": "editorial/ep10/historico/2026-10-29-politica-local.json"
 }
