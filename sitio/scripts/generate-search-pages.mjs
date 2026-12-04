@@ -34,7 +34,7 @@ function patternArticle(pattern, detail) {
   const [, , ancho, alto] = svg.match(/viewBox="([^"]+)"/)[1].split(" ").map(Number);
   const link = name => { const match = patterns.find(p => p.nombre === name); return match ? `<a href="/patrones/${match.slug}">${esc(name)}</a>` : esc(name); };
   const filas = Array.from({ length: Math.max(d.pros.length, d.contras.length) }, (_, i) => `<tr><td>${esc(d.pros[i] ?? "")}</td><td>${esc(d.contras[i] ?? "")}</td></tr>`).join("");
-  return `<article><header><p class="eyebrow">${esc(pattern.familia)} · Patrón ${String(pattern.id).padStart(2,"0")}</p><h1>${esc(pattern.nombre)}</h1><p class="lead">${esc(d.paraQueSirve)}</p></header>`
+  return `<article><header><p class="eyebrow">${esc(pattern.familia)} · Patrón ${String(pattern.id).padStart(2,"0")}</p><h1>${esc(pattern.nombre)}</h1><p class="lead">${esc(d.paraQueSirve)}</p><p class="pattern-type"><strong>Tipo: ${esc(detail.tipo)}.</strong> ${esc(detail.tipoDescripcion)}</p></header>`
     + `<section><h2>El problema</h2><p>${esc(d.problema)}</p>${box("Antes", d.codigoAntes, "antes")}<p class="result"><strong>Resultado:</strong> ${esc(d.resultadoAntes)}</p></section>`
     + `<section><h2>La solución</h2><p>${esc(d.solucion)}</p>${box("Después", d.codigoDespues, "despues")}<figure class="diagram"><img src="${d.diagrama}" width="${ancho}" height="${alto}" alt="${esc(d.diagramaDescripcion)}" loading="lazy"><figcaption>Estructura del patrón: los números siguen el recorrido de un cambio.</figcaption></figure>${box("Contrato", pattern.contrato, "contrato")}</section>`
     + `<section class="analogy"><h2>Analogía</h2><p>${esc(pattern.analogia)}</p></section>`

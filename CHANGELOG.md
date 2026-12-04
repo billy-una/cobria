@@ -7,6 +7,22 @@ semántico y distingue candidatas de versiones estables.
 
 Nada todavía.
 
+## 1.0.0-rc8 — 2026-12-04
+
+### Cambiado
+
+- Tipos de patrón: de 16 etiquetas a cuatro, con una definición cada uno (patrón conocido,
+  regla COBRIA, criterio de decisión y experimental), asignados según la revisión EP3. El
+  catálogo conserva la etiqueta anterior en `tipoOriginal`. La web muestra el tipo y su
+  significado en cada patrón; el libro lo usa en la insignia y explica los cuatro tipos.
+- Lecciones (`editorial/lesson-specifics.json`): las 85 tienen un término propio, un criterio
+  de rúbrica observable y un requisito previo concreto, y cada archivo enlazado dice qué
+  responsabilidad tiene. Sustituyen cuatro textos genéricos repetidos.
+
+### Estado
+
+- candidata preparada localmente, no estable y no certificada; sustituye a rc7.
+
 ## 1.0.0-rc7 — 2026-12-03
 
 ### Añadido

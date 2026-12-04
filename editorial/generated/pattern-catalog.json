@@ -15,6 +15,24 @@
     "Analítica reproducible",
     "IA con procedencia"
   ],
+  "tipos": [
+    {
+      "nombre": "Patrón conocido",
+      "descripcion": "Adapta a documentos una idea con antecedente reconocido en la literatura o la práctica; la ficha cita de dónde viene."
+    },
+    {
+      "nombre": "Regla COBRIA",
+      "descripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia."
+    },
+    {
+      "nombre": "Criterio de decisión",
+      "descripcion": "Ayuda a decidir si conviene crear, mantener o retirar algo; se aplica midiendo, no construyendo."
+    },
+    {
+      "nombre": "Experimental",
+      "descripcion": "Propuesta con evidencia todavía insuficiente; se usa con cautela y no como norma."
+    }
+  ],
   "sintomas": [
     {
       "slug": "dos-pantallas-distintas",
@@ -367,7 +385,9 @@
       "slug": "objeto-canonico",
       "nombre": "Objeto canónico",
       "familia": "Modelado documental",
-      "tipo": "Contrato compuesto",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Contrato compuesto",
       "estado": "documentado",
       "decision": {
         "id": 1,
@@ -543,7 +563,9 @@
       "slug": "dato-fechado",
       "nombre": "Dato fechado",
       "familia": "Modelado documental",
-      "tipo": "Adaptación COBRIA",
+      "tipo": "Patrón conocido",
+      "tipoDescripcion": "Adapta a documentos una idea con antecedente reconocido en la literatura o la práctica; la ficha cita de dónde viene.",
+      "tipoOriginal": "Adaptación COBRIA",
       "estado": "documentado",
       "decision": {
         "id": 2,
@@ -715,7 +737,9 @@
       "slug": "repositorio-con-ambito",
       "nombre": "Repositorio con ámbito",
       "familia": "Seguridad por ámbito",
-      "tipo": "Patrón adaptado",
+      "tipo": "Patrón conocido",
+      "tipoDescripcion": "Adapta a documentos una idea con antecedente reconocido en la literatura o la práctica; la ficha cita de dónde viene.",
+      "tipoOriginal": "Patrón adaptado",
       "estado": "documentado",
       "decision": {
         "id": 3,
@@ -894,7 +918,9 @@
       "slug": "catalogo-versionado",
       "nombre": "Catálogo versionado",
       "familia": "Catálogos y vocabularios",
-      "tipo": "Contrato",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Contrato",
       "estado": "documentado",
       "decision": {
         "id": 4,
@@ -1074,7 +1100,9 @@
       "slug": "proyeccion-de-lectura",
       "nombre": "Proyección de lectura",
       "familia": "Proyecciones de lectura",
-      "tipo": "Patrón adaptado",
+      "tipo": "Patrón conocido",
+      "tipoDescripcion": "Adapta a documentos una idea con antecedente reconocido en la literatura o la práctica; la ficha cita de dónde viene.",
+      "tipoOriginal": "Patrón adaptado",
       "estado": "documentado",
       "decision": {
         "id": 5,
@@ -1269,7 +1297,9 @@
       "slug": "proyeccion-de-cobertura",
       "nombre": "Proyección de cobertura",
       "familia": "Proyecciones de lectura",
-      "tipo": "Mecanismo",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Mecanismo",
       "estado": "documentado",
       "decision": {
         "id": 6,
@@ -1452,7 +1482,9 @@
       "slug": "reconstruccion-total",
       "nombre": "Reconstrucción total",
       "familia": "Reconstrucción",
-      "tipo": "Contrato",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Contrato",
       "estado": "documentado",
       "decision": {
         "id": 7,
@@ -1644,7 +1676,9 @@
       "slug": "reconstruccion-incremental",
       "nombre": "Reconstrucción incremental",
       "familia": "Reconstrucción",
-      "tipo": "Mecanismo",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Mecanismo",
       "estado": "documentado",
       "decision": {
         "id": 8,
@@ -1835,7 +1869,9 @@
       "slug": "publicacion-por-version",
       "nombre": "Publicación por versión",
       "familia": "Eventos y consistencia",
-      "tipo": "Mecanismo",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Mecanismo",
       "estado": "documentado",
       "decision": {
         "id": 9,
@@ -2010,7 +2046,9 @@
       "slug": "procesamiento-idempotente",
       "nombre": "Procesamiento idempotente",
       "familia": "Eventos y consistencia",
-      "tipo": "Patrón de mensajería",
+      "tipo": "Patrón conocido",
+      "tipoDescripcion": "Adapta a documentos una idea con antecedente reconocido en la literatura o la práctica; la ficha cita de dónde viene.",
+      "tipoOriginal": "Patrón de mensajería",
       "estado": "documentado",
       "decision": {
         "id": 10,
@@ -2198,7 +2236,9 @@
       "slug": "revision-obsoleta-rechazada",
       "nombre": "Revisión obsoleta rechazada",
       "familia": "Eventos y consistencia",
-      "tipo": "Control de concurrencia",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Control de concurrencia",
       "estado": "documentado",
       "decision": {
         "id": 11,
@@ -2371,7 +2411,9 @@
       "slug": "cola-de-salida-transaccional",
       "nombre": "Cola de salida transaccional",
       "familia": "Eventos y consistencia",
-      "tipo": "Patrón de integración",
+      "tipo": "Patrón conocido",
+      "tipoDescripcion": "Adapta a documentos una idea con antecedente reconocido en la literatura o la práctica; la ficha cita de dónde viene.",
+      "tipoOriginal": "Patrón de integración",
       "estado": "documentado",
       "decision": {
         "id": 12,
@@ -2543,7 +2585,9 @@
       "slug": "reparacion-verificable",
       "nombre": "Reparación verificable",
       "familia": "Reconstrucción",
-      "tipo": "Mecanismo",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Mecanismo",
       "estado": "documentado",
       "decision": {
         "id": 13,
@@ -2727,7 +2771,9 @@
       "slug": "conjunto-de-datos-reproducible",
       "nombre": "Conjunto de datos reproducible",
       "familia": "Analítica reproducible",
-      "tipo": "Contrato analítico",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Contrato analítico",
       "estado": "documentado",
       "decision": {
         "id": 14,
@@ -2915,7 +2961,9 @@
       "slug": "caracteristica-versionada",
       "nombre": "Característica versionada",
       "familia": "Analítica reproducible",
-      "tipo": "Contrato de IA",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Contrato de IA",
       "estado": "documentado",
       "decision": {
         "id": 15,
@@ -3087,7 +3135,9 @@
       "slug": "recuperacion-limitada-por-ambito",
       "nombre": "Recuperación limitada por ámbito",
       "familia": "IA con procedencia",
-      "tipo": "Control de IA",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Control de IA",
       "estado": "documentado",
       "decision": {
         "id": 16,
@@ -3284,7 +3334,9 @@
       "slug": "herramienta-de-agente-gobernada",
       "nombre": "Herramienta de agente gobernada",
       "familia": "IA con procedencia",
-      "tipo": "Control de IA",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Control de IA",
       "estado": "documentado",
       "decision": {
         "id": 17,
@@ -3468,7 +3520,9 @@
       "slug": "frontera-lectura-escritura",
       "nombre": "Frontera lectura—escritura",
       "familia": "Gobernanza del ciclo de vida",
-      "tipo": "Regla de decisión",
+      "tipo": "Criterio de decisión",
+      "tipoDescripcion": "Ayuda a decidir si conviene crear, mantener o retirar algo; se aplica midiendo, no construyendo.",
+      "tipoOriginal": "Regla de decisión",
       "estado": "documentado",
       "decision": {
         "id": 18,
@@ -3645,7 +3699,9 @@
       "slug": "indice-antes-que-proyeccion",
       "nombre": "Índice antes que proyección",
       "familia": "Gobernanza del ciclo de vida",
-      "tipo": "Heurística",
+      "tipo": "Criterio de decisión",
+      "tipoDescripcion": "Ayuda a decidir si conviene crear, mantener o retirar algo; se aplica midiendo, no construyendo.",
+      "tipoOriginal": "Heurística",
       "estado": "documentado",
       "decision": {
         "id": 19,
@@ -3816,7 +3872,9 @@
       "slug": "retiro-de-proyeccion",
       "nombre": "Retiro de proyección",
       "familia": "Gobernanza del ciclo de vida",
-      "tipo": "Mecanismo de ciclo de vida",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Mecanismo de ciclo de vida",
       "estado": "documentado",
       "decision": {
         "id": 20,
@@ -3981,7 +4039,9 @@
       "slug": "identidad-documental-estable",
       "nombre": "Identidad documental estable",
       "familia": "Modelado documental",
-      "tipo": "Adaptación COBRIA",
+      "tipo": "Patrón conocido",
+      "tipoDescripcion": "Adapta a documentos una idea con antecedente reconocido en la literatura o la práctica; la ficha cita de dónde viene.",
+      "tipoOriginal": "Adaptación COBRIA",
       "estado": "documentado",
       "decision": {
         "id": 21,
@@ -4151,7 +4211,9 @@
       "slug": "validacion-en-frontera",
       "nombre": "Validación en frontera",
       "familia": "Modelado documental",
-      "tipo": "Patrón establecido",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Patrón establecido",
       "estado": "documentado",
       "decision": {
         "id": 22,
@@ -4320,7 +4382,9 @@
       "slug": "contrato-documental-versionado",
       "nombre": "Contrato documental versionado",
       "familia": "Modelado documental",
-      "tipo": "Adaptación COBRIA",
+      "tipo": "Patrón conocido",
+      "tipoDescripcion": "Adapta a documentos una idea con antecedente reconocido en la literatura o la práctica; la ficha cita de dónde viene.",
+      "tipoOriginal": "Adaptación COBRIA",
       "estado": "documentado",
       "decision": {
         "id": 23,
@@ -4490,7 +4554,9 @@
       "slug": "lectura-coherente-por-revision",
       "nombre": "Lectura coherente por revisión",
       "familia": "Eventos y consistencia",
-      "tipo": "Contrato compuesto",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Contrato compuesto",
       "estado": "documentado",
       "decision": {
         "id": 24,
@@ -4686,7 +4752,9 @@
       "slug": "ventana-de-frescura-declarada",
       "nombre": "Ventana de frescura declarada",
       "familia": "Eventos y consistencia",
-      "tipo": "Adaptación COBRIA",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Adaptación COBRIA",
       "estado": "documentado",
       "decision": {
         "id": 25,
@@ -4854,7 +4922,9 @@
       "slug": "manifiesto-de-proyeccion",
       "nombre": "Manifiesto de proyección",
       "familia": "Reconstrucción",
-      "tipo": "Adaptación COBRIA",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Adaptación COBRIA",
       "estado": "documentado",
       "decision": {
         "id": 26,
@@ -5037,7 +5107,9 @@
       "slug": "particion-analitica-sin-fuga",
       "nombre": "Partición analítica sin fuga",
       "familia": "Analítica reproducible",
-      "tipo": "Contrato compuesto",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Contrato compuesto",
       "estado": "documentado",
       "decision": {
         "id": 27,
@@ -5227,7 +5299,9 @@
       "slug": "abstencion-con-evidencia",
       "nombre": "Abstención con evidencia",
       "familia": "IA con procedencia",
-      "tipo": "Control de IA",
+      "tipo": "Regla COBRIA",
+      "tipoDescripcion": "Contrato o mecanismo que COBRIA compone y verifica con su caso adverso; puede usar piezas conocidas, pero la combinación es propia.",
+      "tipoOriginal": "Control de IA",
       "estado": "documentado",
       "decision": {
         "id": 28,
@@ -5410,7 +5484,9 @@
       "slug": "presupuesto-de-derivados",
       "nombre": "Presupuesto de derivados",
       "familia": "Gobernanza del ciclo de vida",
-      "tipo": "Adaptación COBRIA",
+      "tipo": "Criterio de decisión",
+      "tipoDescripcion": "Ayuda a decidir si conviene crear, mantener o retirar algo; se aplica midiendo, no construyendo.",
+      "tipoOriginal": "Adaptación COBRIA",
       "estado": "documentado",
       "decision": {
         "id": 29,
@@ -5579,6 +5655,8 @@
       "nombre": "Auditoría narrativa reconstruible",
       "familia": "Modelado documental",
       "tipo": "Experimental",
+      "tipoDescripcion": "Propuesta con evidencia todavía insuficiente; se usa con cautela y no como norma.",
+      "tipoOriginal": "Experimental",
       "estado": "documentado",
       "decision": {
         "id": 30,

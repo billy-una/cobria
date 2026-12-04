@@ -24,7 +24,7 @@ export default async function PatternPage({ params }: Props) {
   const d = detail.didactica;
   const filas = Array.from({ length: Math.max(d.pros.length, d.contras.length) }, (_, i) => [d.pros[i] ?? "", d.contras[i] ?? ""]);
   return <SiteFrame><div className="page-shell pattern-detail"><nav className="breadcrumbs" aria-label="Ruta"><Link href="/">Inicio</Link><span>/</span><Link href="/explorar">Patrones</Link><span>/</span><strong>{pattern.nombre}</strong></nav><article>
-    <header><p className="eyebrow">{pattern.familia} · Patrón {String(pattern.id).padStart(2,"0")}</p><h1>{pattern.nombre}</h1><p className="lead">{d.paraQueSirve}</p></header>
+    <header><p className="eyebrow">{pattern.familia} · Patrón {String(pattern.id).padStart(2,"0")}</p><h1>{pattern.nombre}</h1><p className="lead">{d.paraQueSirve}</p><p className="pattern-type"><strong>Tipo: {detail.tipo}.</strong> {detail.tipoDescripcion}</p></header>
     <section><h2>El problema</h2><p>{d.problema}</p><h3>Antes</h3><CopyCode code={d.codigoAntes}/><p className="pattern-result"><strong>Resultado:</strong> {d.resultadoAntes}</p></section>
     <section><h2>La solución</h2><p>{d.solucion}</p><h3>Después</h3><CopyCode code={d.codigoDespues}/><figure className="pattern-diagram">
       {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático generado; no requiere optimización. */}
