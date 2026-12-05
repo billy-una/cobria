@@ -1,0 +1,268 @@
+{
+  "kind": "contraste-HTTP-local",
+  "candidateCommit": "b22d7d3d50ec73362071561b145038d21dc28e12",
+  "payloadDigest": "0cbad4c7a7bfea9259c898012ebb84607b2d98c95cdf01af090f087c511368a5",
+  "baseUrl": "http://127.0.0.1:52235",
+  "passed": true,
+  "checks": [
+    {
+      "path": "/",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/comenzar",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/comenzar/desde-cero",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/comenzar/proyecto-integral",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/fundamentos",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/arquitectura",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/capas",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/codigo",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/datos",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/core",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/patrones-diseno",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/api-ux",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/documentacion",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/seguridad",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/calidad",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/operaciones",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/ia",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/construir",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/herramientas",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/evidencia",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/explorar",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/mapa",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/laboratorio",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/recursos",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/historia",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/privacidad",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/manifest.json",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/COBRIA-libro-web.pdf",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/COBRIA-cuaderno.pdf",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/COBRIA-anexo-tecnico.pdf",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/COBRIA-articulo.pdf",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/COBRIA-documento-maestro.pdf",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/COBRIA-especificacion.pdf",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/lecturas/anexo.html",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/lecturas/articulo.html",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/lecturas/cuaderno.html",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/lecturas/especificacion.html",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/lecturas/libro.html",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/lecturas/maestro.html",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/core-1-1",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/core-1-2",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/caso",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/rutas",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/errores",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/decidir",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/engineering",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/COBRIA-tesis.pdf",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/no-existe-ep12",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/downloads/no-existe-ep12.pdf",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/index.html",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "path": "/recursos.html",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "matchingPublicContentObserved": false,
+  "publicationPerformedByThisTool": false,
+  "publicationAuthorized": false,
+  "humanValidationAsserted": false
+}
