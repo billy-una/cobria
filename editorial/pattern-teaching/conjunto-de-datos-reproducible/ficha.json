@@ -1,6 +1,7 @@
 {
   "slug": "conjunto-de-datos-reproducible",
   "paraQueSirve": "Poder volver a generar exactamente el mismo conjunto de datos de un estudio, meses o años después.",
+  "enPalabrasSimples": "Anota exactamente qué datos, qué fecha y qué fórmula usaste, para que otra persona obtenga el mismo resultado.",
   "problema": "El estudio anual de presencia de aves toma las observaciones «de hoy» y elige una muestra al azar. Cuando un revisor pide repetir el análisis, sale otra muestra con otro número de filas y no hay forma de saber cuál se usó.",
   "resultadoAntes": "Cada ejecución da un número de filas distinto; el estudio no se puede repetir.",
   "solucion": "El conjunto se define por sus fuentes (en orden fijo), un corte de tiempo, una semilla y la versión de la transformación. Ese manifiesto se guarda con el estudio; con la misma semilla la muestra es idéntica.",

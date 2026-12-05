@@ -495,6 +495,29 @@
       },
       "didactica": {
         "paraQueSirve": "Que un dato tenga una sola copia que manda, y que todo lo demás se lea de ella.",
+        "enPalabrasSimples": "Cuando varias pantallas cambian el mismo dato, elige una sola copia oficial y haz que todas las demás lean de ella.",
+        "terminos": [
+          {
+            "termino": "ámbito",
+            "significado": "La reserva u organización a la que pertenece un dato; marca quién puede verlo."
+          },
+          {
+            "termino": "canónico",
+            "significado": "La copia oficial de un dato; las demás se sacan de ella."
+          },
+          {
+            "termino": "copia derivada",
+            "significado": "Copia que se calcula a partir de la oficial para leer más rápido o resumir."
+          },
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          },
+          {
+            "termino": "migración",
+            "significado": "Cambio ordenado de los datos de un formato viejo a uno nuevo."
+          }
+        ],
         "problema": "El expediente de un árbol patrimonial se edita desde la pantalla de campo y desde la oficina. Cada una guarda su propia copia, así que el mismo árbol termina con dos especies distintas.",
         "codigoAntes": "// ANTES: cada pantalla guarda su propia copia del expediente del árbol.\nconst copiaCampo = new Map();\nconst copiaOficina = new Map();\n\nexport function editarEnCampo(id, especie) {\n  copiaCampo.set(id, { id, especie });        // escribe su copia\n}\n\nexport function editarEnOficina(id, especie) {\n  copiaOficina.set(id, { id, especie });      // escribe OTRA copia\n}\n\nexport function leer(id) {\n  return { campo: copiaCampo.get(id)?.especie, oficina: copiaOficina.get(id)?.especie };\n}",
         "resultadoAntes": "{ campo: 'roble', oficina: 'encino' }: dos verdades del mismo árbol y ninguna regla para elegir.",
@@ -669,6 +692,13 @@
       },
       "didactica": {
         "paraQueSirve": "Separar cuándo ocurrió un hecho de cuándo el sistema se enteró, para poder corregir sin reescribir la historia.",
+        "enPalabrasSimples": "Guarda dos fechas para cada dato: cuándo pasó y cuándo te enteraste; así una corrección no borra lo que sabías antes.",
+        "terminos": [
+          {
+            "termino": "procedencia",
+            "significado": "De dónde salió un dato: quién o qué lo produjo y cómo."
+          }
+        ],
         "problema": "Tras una tormenta, la estación del río envía el nivel con retraso y luego llega una corrección. Con un solo campo de fecha, la corrección pisa el valor anterior y la fecha ya no dice si es la de la medición o la del envío.",
         "codigoAntes": "// ANTES: una sola fecha por lectura, y la corrección pisa la anterior.\nconst lecturas = new Map();\n\nexport function registrar(estacion, nivelCm, fecha) {\n  lecturas.set(estacion, { nivelCm, fecha });   // ¿fecha de la medición o del envío?\n}\n\nexport function leer(estacion) {\n  return lecturas.get(estacion);\n}",
         "resultadoAntes": "{ nivelCm: 210, fecha: '07:00' }: el 180 que se conocía a las 06:16 desapareció y la medición parece de las 07:00.",
@@ -855,6 +885,17 @@
       },
       "didactica": {
         "paraQueSirve": "Que ninguna lectura ni escritura pueda hacerse sin decir de qué reserva u organización es.",
+        "enPalabrasSimples": "Antes de buscar o guardar algo, pregunta siempre de qué reserva es, y no muestres nada de otra reserva.",
+        "terminos": [
+          {
+            "termino": "ámbito",
+            "significado": "La reserva u organización a la que pertenece un dato; marca quién puede verlo."
+          },
+          {
+            "termino": "índice",
+            "significado": "Estructura que ayuda a la base de datos a encontrar rápido lo que se busca."
+          }
+        ],
         "problema": "Las observaciones de varias reservas viven en el mismo almacén. El repositorio busca solo por id y confía en que cada pantalla filtre por reserva. Una pantalla lo olvida y alguien de Las Tablas ve el registro sensible de un jaguar en Corcovado.",
         "codigoAntes": "// ANTES: el repositorio busca por id y el ámbito es un filtro que cada pantalla «recuerda».\nconst observaciones = new Map([\n  ['obs-184', { id: 'obs-184', ambito: 'corcovado', especie: 'jaguar' }]   // dato sensible de otra reserva\n]);\n\nexport function buscar(id) {\n  return observaciones.get(id);      // no sabe de qué reserva es quien pregunta\n}",
         "resultadoAntes": "buscar('obs-184') devuelve el documento de corcovado a quien pregunta desde las-tablas.",
@@ -1037,6 +1078,17 @@
       },
       "didactica": {
         "paraQueSirve": "Que los códigos (de especies, estados o tipos) cambien de significado sin reescribir la historia ni el programa.",
+        "enPalabrasSimples": "Cuando un código cambia de significado, crea una edición nueva de la lista de códigos en lugar de editar la vieja.",
+        "terminos": [
+          {
+            "termino": "catálogo",
+            "significado": "Lista oficial de códigos y su significado, por ejemplo de especies."
+          },
+          {
+            "termino": "consumidor",
+            "significado": "Persona, pantalla o sistema que usa un dato."
+          }
+        ],
         "problema": "Los códigos de especies se usan desde hace diez años. En 2024 el código AV-03 pasó de «ave migratoria» a «ave residente» y alguien lo cambió dentro del programa. Los informes de 2019 ahora dicen algo distinto de lo que decían, y un código mal escrito se convierte en «otro» sin avisar.",
         "codigoAntes": "// ANTES: el significado de cada código está escrito dentro del programa.\nconst SIGNIFICADOS = {\n  'AV-03': 'ave migratoria',      // en 2024 se reclasificó como «ave residente» y se editó aquí\n};\n\nexport function describir(clave) {\n  return SIGNIFICADOS[clave] ?? 'otro';   // un código desconocido se convierte en «otro» sin avisar\n}",
         "resultadoAntes": "describir('AV-03') da el significado de hoy aunque el dato sea de 2019, y describir('AV-99') devuelve 'otro'.",
@@ -1230,6 +1282,17 @@
       },
       "didactica": {
         "paraQueSirve": "Tener una copia preparada para una consulta concreta, sin que esa copia se convierta en otra fuente de verdad.",
+        "enPalabrasSimples": "Si una pantalla necesita un resumen rápido, calcúlalo a partir de los datos oficiales y nunca lo corrijas a mano.",
+        "terminos": [
+          {
+            "termino": "ámbito",
+            "significado": "La reserva u organización a la que pertenece un dato; marca quién puede verlo."
+          },
+          {
+            "termino": "frescura",
+            "significado": "Cuánto tiempo pasó desde que se calculó un dato; cuánto atraso tiene."
+          }
+        ],
         "problema": "El panel diario de avistamientos va sumando conteos por su cuenta. Mezcla reservas porque nadie filtró, y cuando alguien ve un número raro lo corrige a mano en el panel. El panel ya no coincide con ninguna observación.",
         "codigoAntes": "// ANTES: el panel guarda sus propios conteos y además se corrigen a mano.\nconst panel = { tucan: 0 };\n\nexport function alRegistrarAvistamiento(observacion) {\n  panel[observacion.especie] = (panel[observacion.especie] ?? 0) + observacion.cantidad;   // de todas las reservas\n}\n\nexport function corregirPanel(especie, cantidad) {\n  panel[especie] = cantidad;       // el panel se vuelve una segunda «verdad»\n}\n\nexport function leerPanel() {\n  return { ...panel };\n}",
         "resultadoAntes": "El panel muestra 11 tucanes (incluye otra reserva) y después de la corrección muestra 3, que no sale de ningún dato.",
@@ -1419,6 +1482,13 @@
       },
       "didactica": {
         "paraQueSirve": "Responder una consulta con una copia mínima que lleva justo los campos necesarios.",
+        "enPalabrasSimples": "Para consultar sin conexión, llévate solo los campos que vas a mirar, ni uno más.",
+        "terminos": [
+          {
+            "termino": "índice",
+            "significado": "Estructura que ayuda a la base de datos a encontrar rápido lo que se busca."
+          }
+        ],
         "problema": "Los guardaparques consultan el riesgo de cada zona sin conexión. La tableta se lleva el documento completo, con notas internas que no necesitan y que no deberían salir de la oficina.",
         "codigoAntes": "// ANTES: la tableta sin conexión se lleva el documento completo de cada zona.\nexport function prepararFichaOffline(documento) {\n  return { ...documento };    // incluye detalle interno que el guardaparque no necesita\n}",
         "resultadoAntes": "La ficha offline incluye detalle: 'interno'.",
@@ -1609,6 +1679,17 @@
       },
       "didactica": {
         "paraQueSirve": "Volver a generar una copia derivada desde cero, de forma segura, sin dejar al público viendo algo a medio hacer.",
+        "enPalabrasSimples": "Para rehacer un resumen dañado, constrúyelo de nuevo aparte, revísalo y solo entonces muéstralo.",
+        "terminos": [
+          {
+            "termino": "copia derivada",
+            "significado": "Copia que se calcula a partir de la oficial para leer más rápido o resumir."
+          },
+          {
+            "termino": "candidata",
+            "significado": "Versión nueva preparada aparte, que todavía no ve nadie."
+          }
+        ],
         "problema": "El mapa de calor de nacientes se recalcula encima del que está publicado. Mientras corre, el público ve un mapa vacío; y si una fuente trae un dato inválido, el mapa queda roto con un total imposible.",
         "codigoAntes": "// ANTES: el mapa se reconstruye encima del que está publicado.\nexport const mapa = { version: 'v2', total: 5 };\n\nexport function reconstruir(fuentes, version) {\n  mapa.version = version;\n  mapa.total = 0;                                     // el público ya ve un mapa vacío\n  for (const fuente of fuentes) mapa.total += fuente.cantidad;   // y si un dato es malo, queda roto\n}",
         "resultadoAntes": "{ version: 'v3', total: -2 }: el mapa publicado quedó con un valor imposible.",
@@ -1802,6 +1883,25 @@
       },
       "didactica": {
         "paraQueSirve": "Actualizar una copia derivada procesando solo lo que cambió, sin perder ni repetir cambios.",
+        "enPalabrasSimples": "Recuerda hasta dónde llegaste la última vez y procesa solo lo nuevo, para no contar dos veces lo mismo.",
+        "terminos": [
+          {
+            "termino": "copia derivada",
+            "significado": "Copia que se calcula a partir de la oficial para leer más rápido o resumir."
+          },
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          },
+          {
+            "termino": "corte",
+            "significado": "Momento fijo hasta el que se toman los datos para un cálculo."
+          },
+          {
+            "termino": "cursor",
+            "significado": "Marca que recuerda hasta dónde se llegó la última vez."
+          }
+        ],
         "problema": "El conteo de visitantes por sendero se actualiza sumando los pasos que llegan. Tras un corte de luz, la misma pasada se repite y los visitantes se cuentan dos veces, porque nadie recuerda hasta dónde se llegó.",
         "codigoAntes": "// ANTES: cada pasada suma todos los cambios recibidos, aunque ya se hubieran contado.\nexport const conteo = { visitantes: 0 };\n\nexport function aplicar(cambios) {\n  for (const cambio of cambios) conteo.visitantes += 1;   // no recuerda hasta dónde llegó\n}",
         "resultadoAntes": "El conteo dice 4 visitantes cuando fueron 2.",
@@ -1983,6 +2083,17 @@
       },
       "didactica": {
         "paraQueSirve": "Que nadie vea una versión a medio construir: se publica completa o no se publica.",
+        "enPalabrasSimples": "Prepara la versión nueva aparte y cámbiala de golpe, para que nadie vea un trabajo a medias.",
+        "terminos": [
+          {
+            "termino": "puntero",
+            "significado": "Referencia que dice cuál versión es la activa; cambiarla es cambiar de versión."
+          },
+          {
+            "termino": "candidata",
+            "significado": "Versión nueva preparada aparte, que todavía no ve nadie."
+          }
+        ],
         "problema": "La nueva clasificación del estado del bosque se escribe parcela por parcela en la misma tabla que lee el público. Si algo falla a mitad, la tabla queda con parcelas nuevas, parcelas viejas y valores vacíos.",
         "codigoAntes": "// ANTES: la nueva clasificación se escribe directamente en la tabla que lee el público.\nexport const coberturaPublica = new Map([['parcela-1', 'bosque maduro'], ['parcela-2', 'bosque maduro']]);\n\nexport function migrar(nuevaClasificacion) {\n  for (const [parcela, valor] of nuevaClasificacion) {\n    coberturaPublica.set(parcela, valor);      // a mitad de camino, el público ve una mezcla\n    if (valor === undefined) throw new Error('fallo a mitad de la migración');\n  }\n}",
         "resultadoAntes": "El público ve ['bosque secundario', undefined]: ni la versión 6 ni la 7.",
@@ -2173,6 +2284,17 @@
       },
       "didactica": {
         "paraQueSirve": "Que recibir el mismo mensaje dos veces tenga el mismo efecto que recibirlo una vez.",
+        "enPalabrasSimples": "Dale un número a cada mensaje y, si llega repetido, reconócelo y no lo apliques otra vez.",
+        "terminos": [
+          {
+            "termino": "transacción",
+            "significado": "Grupo de cambios que se guardan todos juntos o ninguno."
+          },
+          {
+            "termino": "consumidor",
+            "significado": "Persona, pantalla o sistema que usa un dato."
+          }
+        ],
         "problema": "El sensor de humedad no recibe confirmación y reenvía la misma lectura. El sistema la guarda otra vez y el promedio del día queda inflado.",
         "codigoAntes": "// ANTES: cada entrega del sensor se aplica, aunque sea la misma lectura reenviada.\nexport const lecturas = [];\n\nexport function recibir(eventoId, payload) {\n  lecturas.push({ eventoId, ...payload });     // un reenvío crea una segunda lectura\n}",
         "resultadoAntes": "Dos lecturas guardadas para un único evento sensor-17:8842.",
@@ -2348,6 +2470,13 @@
       },
       "didactica": {
         "paraQueSirve": "Impedir que un cambio basado en datos viejos borre un cambio más reciente.",
+        "enPalabrasSimples": "Si alguien guarda un cambio hecho sobre datos viejos, detenlo y pídele que mire primero lo último.",
+        "terminos": [
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          }
+        ],
         "problema": "Dos brigadas editan el mismo sendero. La brigada A lo cierra por un derrumbe; la brigada B, que abrió el formulario antes, guarda después la dificultad. Su formulario todavía decía «abierto», así que el cierre desaparece.",
         "codigoAntes": "// ANTES: gana la última escritura, aunque esté basada en datos viejos.\nexport const sendero = { dificultad: 'media', cerrado: false, revision: 12 };\n\nexport function editar(cambio) {\n  Object.assign(sendero, cambio, { revision: sendero.revision + 1 });\n}",
         "resultadoAntes": "El sendero vuelve a figurar abierto: el cierre de la brigada A se perdió sin aviso.",
@@ -2522,6 +2651,21 @@
       },
       "didactica": {
         "paraQueSirve": "Guardar un cambio y su aviso a otros sistemas sin que uno exista sin el otro.",
+        "enPalabrasSimples": "Guarda el cambio y el aviso pendiente al mismo tiempo, y envía el aviso después, reintentando si falla.",
+        "terminos": [
+          {
+            "termino": "idempotente",
+            "significado": "Que hacerlo dos veces deja el mismo resultado que hacerlo una."
+          },
+          {
+            "termino": "transacción",
+            "significado": "Grupo de cambios que se guardan todos juntos o ninguno."
+          },
+          {
+            "termino": "consumidor",
+            "significado": "Persona, pantalla o sistema que usa un dato."
+          }
+        ],
         "problema": "Un sensor detecta movimiento de tierra. El sistema guarda la medición y luego llama al servicio de alertas. Si ese servicio está caído, la medición queda guardada pero la alerta de deslizamiento nunca sale, y no queda nada que la reintente.",
         "codigoAntes": "// ANTES: se guarda la medición y LUEGO se envía la alerta; si el envío falla, la alerta se pierde.\nexport const mediciones = [];\n\nexport function registrar(medicion, enviarAlerta) {\n  mediciones.push(medicion);           // 1) guardado\n  enviarAlerta(medicion);              // 2) si esto falla, nadie se entera del deslizamiento\n}",
         "resultadoAntes": "Hay una medición guardada y ninguna alerta, ni pendiente ni enviada.",
@@ -2708,6 +2852,21 @@
       },
       "didactica": {
         "paraQueSirve": "Arreglar una copia derivada que se desvió de su fuente, de forma comprobable y dejando constancia.",
+        "enPalabrasSimples": "Antes de arreglar una copia, compárala con el original, arregla solo lo que difiere y anota qué cambiaste.",
+        "terminos": [
+          {
+            "termino": "copia derivada",
+            "significado": "Copia que se calcula a partir de la oficial para leer más rápido o resumir."
+          },
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          },
+          {
+            "termino": "índice",
+            "significado": "Estructura que ayuda a la base de datos a encontrar rápido lo que se busca."
+          }
+        ],
         "problema": "El índice de especies quedó incompleto. Alguien añade a mano la especie que cree que falta, sin comparar con la fuente. Sigue faltando una, ahora sobra otra y no queda registro de qué se cambió.",
         "codigoAntes": "// ANTES: cuando el índice falla, alguien añade a mano lo que cree que falta.\nexport const indice = ['a'];\n\nexport function arreglarAMano(especie) {\n  indice.push(especie);      // sin comparar con la fuente ni dejar constancia\n}",
         "resultadoAntes": "El índice queda ['a', 'c']: falta 'b', sobra 'c' y nadie sabe qué pasó.",
@@ -2894,6 +3053,25 @@
       },
       "didactica": {
         "paraQueSirve": "Poder volver a generar exactamente el mismo conjunto de datos de un estudio, meses o años después.",
+        "enPalabrasSimples": "Anota exactamente qué datos, qué fecha y qué fórmula usaste, para que otra persona obtenga el mismo resultado.",
+        "terminos": [
+          {
+            "termino": "huella",
+            "significado": "Código corto calculado a partir de un archivo; si el archivo cambia, la huella cambia."
+          },
+          {
+            "termino": "manifiesto",
+            "significado": "Lista guardada de con qué datos, versión y parámetros se produjo algo."
+          },
+          {
+            "termino": "catálogo",
+            "significado": "Lista oficial de códigos y su significado, por ejemplo de especies."
+          },
+          {
+            "termino": "corte",
+            "significado": "Momento fijo hasta el que se toman los datos para un cálculo."
+          }
+        ],
         "problema": "El estudio anual de presencia de aves toma las observaciones «de hoy» y elige una muestra al azar. Cuando un revisor pide repetir el análisis, sale otra muestra con otro número de filas y no hay forma de saber cuál se usó.",
         "codigoAntes": "// ANTES: el estudio toma «lo que haya hoy» en el orden en que llegue.\nexport function prepararEstudio(observaciones) {\n  const muestra = observaciones.filter(() => Math.random() < 0.5);   // otra muestra en cada ejecución\n  return { filas: muestra.length };                                  // sin corte, sin semilla, sin fuentes\n}",
         "resultadoAntes": "Cada ejecución da un número de filas distinto; el estudio no se puede repetir.",
@@ -3068,6 +3246,17 @@
       },
       "didactica": {
         "paraQueSirve": "Que una variable calculada (como un índice de riesgo) tenga una fórmula con nombre y versión.",
+        "enPalabrasSimples": "Ponle nombre y número a cada fórmula, y guarda junto a cada resultado qué fórmula lo produjo.",
+        "terminos": [
+          {
+            "termino": "índice",
+            "significado": "Estructura que ayuda a la base de datos a encontrar rápido lo que se busca."
+          },
+          {
+            "termino": "frescura",
+            "significado": "Cuánto tiempo pasó desde que se calculó un dato; cuánto atraso tiene."
+          }
+        ],
         "problema": "El índice de sequedad para riesgo de incendio se calcula con una fórmula escrita en el código. Alguien la ajusta para que la lluvia pese el doble. Con el mismo clima, el índice pasa de 65 a 61 y nadie sabe si bajó el riesgo o cambió la fórmula.",
         "codigoAntes": "// ANTES: alguien «mejoró» la fórmula en el mismo lugar; los valores viejos y nuevos se mezclan.\nexport const historico = [{ parcela: 'p-1', indice: 65 }];   // calculado con la fórmula anterior\n\nexport function indiceSequedad(humedad, lluvia7d) {\n  return Math.max(0, 100 - humedad - lluvia7d * 2);         // antes era: 100 - humedad - lluvia7d\n}",
         "resultadoAntes": "Histórico 65, hoy 61, con los mismos datos: la serie mezcla dos fórmulas sin decirlo.",
@@ -3267,6 +3456,25 @@
       },
       "didactica": {
         "paraQueSirve": "Que un asistente con búsqueda solo use documentos que quien pregunta está autorizado a ver.",
+        "enPalabrasSimples": "Un asistente solo debe buscar entre los documentos que la persona tiene permiso de ver.",
+        "terminos": [
+          {
+            "termino": "ámbito",
+            "significado": "La reserva u organización a la que pertenece un dato; marca quién puede verlo."
+          },
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          },
+          {
+            "termino": "índice",
+            "significado": "Estructura que ayuda a la base de datos a encontrar rápido lo que se busca."
+          },
+          {
+            "termino": "abstención",
+            "significado": "Responder «no lo sé» con una razón, en vez de inventar."
+          }
+        ],
         "problema": "El asistente de una estación biológica busca en todo el corpus los textos más parecidos a la pregunta y después intenta filtrar. El fragmento más parecido es de otra estación e incluye claves de acceso.",
         "codigoAntes": "// ANTES: el asistente busca los fragmentos más parecidos en TODO el corpus y filtra después.\nexport function recuperar(pregunta, corpus, parecido) {\n  return corpus\n    .map(doc => ({ ...doc, puntaje: parecido(pregunta, doc.texto) }))\n    .sort((a, b) => b.puntaje - a.puntaje)\n    .slice(0, 1);                       // el mejor puede ser de otra estación\n}",
         "resultadoAntes": "La mejor coincidencia es doc-2, de otra estación.",
@@ -3457,6 +3665,8 @@
       },
       "didactica": {
         "paraQueSirve": "Dejar que un asistente proponga acciones sin que pueda saltarse permisos, evidencia ni la aprobación de una persona.",
+        "enPalabrasSimples": "Un asistente puede sugerir una acción, pero una persona la aprueba y el sistema la hace con sus reglas normales.",
+        "terminos": [],
         "problema": "Un asistente decide que hay que cerrar un sendero y su herramienta escribe directamente en los datos. No comprueba si puede hacerlo, no deja la evidencia y nadie lo aprueba.",
         "codigoAntes": "// ANTES: el asistente tiene acceso directo y ejecuta lo que decide.\nexport const senderos = { 'los-monos': 'abierto' };\n\nexport function herramientaCerrar(sendero) {\n  senderos[sendero] = 'cerrado';      // sin permiso, sin evidencia, sin una persona que apruebe\n  return 'hecho';\n}",
         "resultadoAntes": "El sendero los-monos queda cerrado por decisión del modelo, sin rastro de por qué.",
@@ -3632,6 +3842,8 @@
       },
       "didactica": {
         "paraQueSirve": "Decidir con números si conviene una copia de lectura y, si existe, que nunca reciba escrituras.",
+        "enPalabrasSimples": "Una copia para leer rápido nunca se edita: los cambios se hacen en el original, y la copia solo existe si ahorra más de lo que cuesta.",
+        "terminos": [],
         "problema": "El resumen público de calidad del agua se puede editar. Alguien cambia «regular» por «buena» en el resumen, pero las muestras siguen diciendo «regular». Ya no se sabe qué es verdad, y nadie había comprobado si ese resumen ahorraba algo.",
         "codigoAntes": "// ANTES: el resumen público también se edita, y deja de coincidir con las muestras.\nexport const muestras = [{ punto: 'rio-1', calidad: 'regular' }];\nexport const resumen = { calidad: 'regular' };\n\nexport function editarResumen(cambio) {\n  Object.assign(resumen, cambio);     // ahora el resumen dice una cosa y las muestras otra\n}",
         "resultadoAntes": "Resumen 'buena', muestras 'regular': la copia se volvió una segunda verdad.",
@@ -3805,6 +4017,13 @@
       },
       "didactica": {
         "paraQueSirve": "Probar primero la solución más barata (un buen índice) antes de crear otra copia de los datos.",
+        "enPalabrasSimples": "Antes de crear otra copia para acelerar una búsqueda, mide si basta con ayudar a la base de datos a buscar mejor.",
+        "terminos": [
+          {
+            "termino": "índice",
+            "significado": "Estructura que ayuda a la base de datos a encontrar rápido lo que se busca."
+          }
+        ],
         "problema": "La búsqueda de viveros por cantón es lenta. La reacción es crear una copia optimizada, y luego otra para buscar por especie. Nadie probó si un índice sobre la colección original bastaba, y ahora hay dos copias que mantener.",
         "codigoAntes": "// ANTES: la consulta es lenta y se crea una copia nueva sin probar nada más barato.\nexport const derivados = [];\n\nexport function acelerarBusqueda(nombre) {\n  derivados.push({ nombre, tipo: 'proyeccion' });   // otra copia que mantener para siempre\n  return 'proyeccion';\n}",
         "resultadoAntes": "Dos copias nuevas y ninguna medición que las justifique.",
@@ -3976,6 +4195,13 @@
       },
       "didactica": {
         "paraQueSirve": "Quitar copias que ya no aportan, sin romper a nadie y pudiendo volver atrás.",
+        "enPalabrasSimples": "Quita las copias que nadie usa, poco a poco y con forma de volver atrás.",
+        "terminos": [
+          {
+            "termino": "consumidor",
+            "significado": "Persona, pantalla o sistema que usa un dato."
+          }
+        ],
         "problema": "Un mapa de 2019 parece que nadie lo consulta y alguien lo borra. Al día siguiente se rompe un informe mensual que todavía lo leía, y la fuente con la que se construyó ya no está.",
         "codigoAntes": "// ANTES: el mapa viejo se borra sin mirar quién lo usa ni si se puede rehacer.\nexport const derivados = new Map([['mapa-2019', { consumidores: 1 }]]);\n\nexport function borrar(nombre) {\n  derivados.delete(nombre);     // el informe que aún lo leía se rompe mañana\n}",
         "resultadoAntes": "El mapa tenía 1 consumidor y se borró igual.",
@@ -4147,6 +4373,17 @@
       },
       "didactica": {
         "paraQueSirve": "Que un documento conserve el mismo identificador aunque cambien su nombre, su lugar o su colección.",
+        "enPalabrasSimples": "Dale a cada cosa un código que no cambie, aunque cambien su nombre o su lugar.",
+        "terminos": [
+          {
+            "termino": "ámbito",
+            "significado": "La reserva u organización a la que pertenece un dato; marca quién puede verlo."
+          },
+          {
+            "termino": "migración",
+            "significado": "Cambio ordenado de los datos de un formato viejo a uno nuevo."
+          }
+        ],
         "problema": "Una cámara trampa se identifica por su ubicación. Cuando la mueven de sendero, el sistema crea «otra» cámara y las fotos que apuntaban a la anterior quedan huérfanas.",
         "codigoAntes": "// ANTES: la identidad de la cámara se arma con su ubicación.\nconst camaras = new Map();\n\nexport function instalar(ubicacion, modelo) {\n  const id = `camara@${ubicacion}`;                  // la ubicación ES la identidad\n  camaras.set(id, { id, ubicacion, modelo });\n  return id;\n}\n\nexport function mover(id, nuevaUbicacion) {\n  const camara = camaras.get(id);\n  camaras.delete(id);\n  return instalar(nuevaUbicacion, camara.modelo);    // nace «otra» cámara\n}\n\nexport const buscar = id => camaras.get(id);",
         "resultadoAntes": "El id pasa de camara@sendero-sur a camara@sendero-norte y buscar() de la foto devuelve undefined.",
@@ -4318,6 +4555,13 @@
       },
       "didactica": {
         "paraQueSirve": "Comprobar los datos una sola vez, en la puerta de entrada, para que adentro todo esté limpio.",
+        "enPalabrasSimples": "Revisa los datos en la puerta de entrada; si algo está mal, no guardes nada y explica todos los errores.",
+        "terminos": [
+          {
+            "termino": "catálogo",
+            "significado": "Lista oficial de códigos y su significado, por ejemplo de especies."
+          }
+        ],
         "problema": "El formulario ciudadano de avistamientos guarda lo que llega. Una latitud de 100 entra al almacén, el mapa la descarta, el informe la cuenta y cada uno escribe la especie de otra forma.",
         "codigoAntes": "// ANTES: se guarda lo que llega; cada lector «arregla» los datos a su manera.\nconst almacen = [];\n\nexport function recibir(formulario) {\n  almacen.push(formulario);                       // sin revisar nada\n}\n\nexport function especiesParaMapa() {\n  return almacen.filter(f => Math.abs(f.latitud) <= 90).map(f => f.especie.toLowerCase());\n}\n\nexport function especiesParaInforme() {\n  return almacen.map(f => f.especie);             // otro lector, otra regla\n}",
         "resultadoAntes": "El mapa muestra ['tucan-pico-iris'] y el informe ['TUCAN-PICO-IRIS', 'tucan']: dos lectores, dos reglas, dos respuestas.",
@@ -4486,6 +4730,21 @@
       },
       "didactica": {
         "paraQueSirve": "Cambiar la forma de un documento sin romper a quienes todavía usan la forma anterior.",
+        "enPalabrasSimples": "Cuando cambies la forma de un documento, marca cada uno con su versión y convierte los viejos al leerlos.",
+        "terminos": [
+          {
+            "termino": "migración",
+            "significado": "Cambio ordenado de los datos de un formato viejo a uno nuevo."
+          },
+          {
+            "termino": "consumidor",
+            "significado": "Persona, pantalla o sistema que usa un dato."
+          },
+          {
+            "termino": "esquema",
+            "significado": "La forma que debe tener un documento: qué campos lleva y de qué tipo."
+          }
+        ],
         "problema": "El campo codigoEspecie pasó a llamarse especieCodigo. Las tabletas de campo que no se han actualizado siguen enviando el nombre viejo, y el lector nuevo pierde la especie sin dar ningún error.",
         "codigoAntes": "// ANTES: se renombró el campo y el lector solo entiende el formato nuevo.\nexport function leerObservacion(documento) {\n  return { especie: documento.especieCodigo };   // las tabletas viejas aún envían codigoEspecie\n}",
         "resultadoAntes": "{ especie: undefined }: el dato se perdió en silencio.",
@@ -4685,6 +4944,13 @@
       },
       "didactica": {
         "paraQueSirve": "Que todas las partes de una respuesta (mapa, cifras, tablas) vengan de la misma versión de los datos.",
+        "enPalabrasSimples": "Todas las partes de un informe deben salir del mismo momento de los datos, o no deben mezclarse.",
+        "terminos": [
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          }
+        ],
         "problema": "Un informe combina un mapa y unas estadísticas. Se piden por separado y, entre una y otra petición, llega una actualización. El mapa es de la revisión 884 y las cifras de la 885: no cuadran y nadie lo advierte.",
         "codigoAntes": "// ANTES: el informe pide cada parte por separado y toma «lo último» de cada una.\nexport function armarInforme(obtenerMapa, obtenerEstadisticas) {\n  const mapa = obtenerMapa();                     // revisión 884\n  const estadisticas = obtenerEstadisticas();     // entretanto llegó la 885\n  return { mapa, estadisticas };                  // el mapa no coincide con las cifras\n}",
         "resultadoAntes": "Un informe con mapa de la revisión 884 y estadísticas de la 885.",
@@ -4859,6 +5125,21 @@
       },
       "didactica": {
         "paraQueSirve": "Decir claramente cuánto atraso tolera una lectura y qué hacer cuando los datos son más viejos.",
+        "enPalabrasSimples": "Muestra cuándo se calculó cada dato y avisa si es demasiado viejo para confiar en él.",
+        "terminos": [
+          {
+            "termino": "copia derivada",
+            "significado": "Copia que se calcula a partir de la oficial para leer más rápido o resumir."
+          },
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          },
+          {
+            "termino": "frescura",
+            "significado": "Cuánto tiempo pasó desde que se calculó un dato; cuánto atraso tiene."
+          }
+        ],
         "problema": "El tablero de incendios forestales muestra tres focos activos. No dice cuándo se calculó: pueden ser datos de hace cinco minutos o de hace dos horas, y la brigada decide a dónde ir con esa cifra.",
         "codigoAntes": "// ANTES: el tablero muestra lo que haya, sin decir de cuándo es.\nexport function mostrarTablero(tablero) {\n  return { focos: tablero.focos };     // ¿de hace 5 minutos o de hace 2 horas?\n}",
         "resultadoAntes": "{ focos: 3 }: ningún dato de cuándo se generó ni de si sigue vigente.",
@@ -5044,6 +5325,21 @@
       },
       "didactica": {
         "paraQueSirve": "Que cada copia derivada diga con qué datos exactos, qué versión y quién la produjo.",
+        "enPalabrasSimples": "Junto a cada mapa o informe, guarda de qué archivos exactos salió y quién lo hizo.",
+        "terminos": [
+          {
+            "termino": "copia derivada",
+            "significado": "Copia que se calcula a partir de la oficial para leer más rápido o resumir."
+          },
+          {
+            "termino": "huella",
+            "significado": "Código corto calculado a partir de un archivo; si el archivo cambia, la huella cambia."
+          },
+          {
+            "termino": "manifiesto",
+            "significado": "Lista guardada de con qué datos, versión y parámetros se produjo algo."
+          }
+        ],
         "problema": "Se publica el mapa de corredores biológicos con solo un número de versión. Meses después alguien pregunta qué capa de bosque se usó, y nadie puede decir qué archivo exacto fue ni si ha cambiado desde entonces.",
         "codigoAntes": "// ANTES: el mapa se publica sin decir de qué datos salió.\nexport function publicarMapa(version) {\n  return { version };      // ¿qué capa de bosque? ¿qué archivo exacto? ¿quién lo hizo?\n}",
         "resultadoAntes": "{ version: 'corredores-12' }: no hay fuentes, ni huellas, ni responsable.",
@@ -5236,6 +5532,21 @@
       },
       "didactica": {
         "paraQueSirve": "Separar los datos de entrenamiento y de evaluación sin que la evaluación «vea» lo que ya se aprendió.",
+        "enPalabrasSimples": "Para probar si un modelo funciona, evalúalo con casos que nunca vio al aprender.",
+        "terminos": [
+          {
+            "termino": "ámbito",
+            "significado": "La reserva u organización a la que pertenece un dato; marca quién puede verlo."
+          },
+          {
+            "termino": "partición",
+            "significado": "Separación de los datos en grupos, por ejemplo para entrenar y para evaluar."
+          },
+          {
+            "termino": "fuga",
+            "significado": "Cuando información que no debería verse se cuela donde no corresponde."
+          }
+        ],
         "problema": "Para predecir la floración se reparten las filas al azar. El mismo árbol tiene filas en entrenamiento y en evaluación, así que el modelo parece acertar mucho: en realidad reconoce árboles que ya vio.",
         "codigoAntes": "// ANTES: se reparten las FILAS al azar; el mismo árbol cae en entrenamiento y en evaluación.\nexport function partir(filas) {\n  const entrenamiento = [], evaluacion = [];\n  filas.forEach((fila, i) => (i % 2 === 0 ? entrenamiento : evaluacion).push(fila));\n  return { entrenamiento, evaluacion };\n}",
         "resultadoAntes": "arbol-a aparece en los dos lados; la precisión medida es engañosa.",
@@ -5421,6 +5732,17 @@
       },
       "didactica": {
         "paraQueSirve": "Que un asistente diga «no lo sé» cuando la evidencia no alcanza, en vez de inventar una respuesta.",
+        "enPalabrasSimples": "Un asistente debe decir «no lo sé» cuando no tiene pruebas suficientes, en lugar de adivinar.",
+        "terminos": [
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          },
+          {
+            "termino": "abstención",
+            "significado": "Responder «no lo sé» con una razón, en vez de inventar."
+          }
+        ],
         "problema": "Un asistente identifica especies en fotos. Con una foto borrosa su confianza es 0,41, pero igual responde «tangara». Quien lo usa no sabe que la respuesta es casi un volado y la registra como dato.",
         "codigoAntes": "// ANTES: el asistente siempre responde con su mejor candidato, aunque apenas esté seguro.\nexport function identificar({ confianza, candidatos }) {\n  return { especie: candidatos[0], confianza };     // con 0.41 también «responde»\n}",
         "resultadoAntes": "Responde 'tangara' con 0,41 de confianza, como si fuera seguro.",
@@ -5591,6 +5913,25 @@
       },
       "didactica": {
         "paraQueSirve": "Poner un límite a cuántas copias optimizadas (tableros, índices, resúmenes) puede mantener el sistema.",
+        "enPalabrasSimples": "Antes de crear otro tablero o resumen, pregunta quién lo usará, cuánto aporta y cuánto cuesta mantenerlo.",
+        "terminos": [
+          {
+            "termino": "copia derivada",
+            "significado": "Copia que se calcula a partir de la oficial para leer más rápido o resumir."
+          },
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          },
+          {
+            "termino": "índice",
+            "significado": "Estructura que ayuda a la base de datos a encontrar rápido lo que se busca."
+          },
+          {
+            "termino": "consumidor",
+            "significado": "Persona, pantalla o sistema que usa un dato."
+          }
+        ],
         "problema": "Cada equipo pide su propio tablero y siempre se aprueba. Al año hay docenas de tableros, varios casi iguales, sin responsable, y el costo de mantenerlos crece sin que nadie lo vea.",
         "codigoAntes": "// ANTES: cada equipo pide su tablero y se aprueba siempre.\nexport const tableros = [];\n\nexport function solicitarTablero(equipo) {\n  tableros.push({ equipo });          // sin costo, sin beneficio, sin responsable ni fecha de revisión\n  return 'aprobado';\n}",
         "resultadoAntes": "Cuatro tableros aprobados sin costo, beneficio, responsable ni fecha de revisión.",
@@ -5783,6 +6124,13 @@
       },
       "didactica": {
         "paraQueSirve": "Poder contar, con evidencia, qué pasó, en qué orden, con qué datos y quién lo decidió.",
+        "enPalabrasSimples": "Guarda cada paso con quién lo hizo y cuándo pasó, para poder contar después por qué se tomó una decisión.",
+        "terminos": [
+          {
+            "termino": "revisión",
+            "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien."
+          }
+        ],
         "problema": "Hay que explicar por qué se cerró una reserva. Los sistemas dejaron líneas sueltas: «aprobó cierre», «detectó lluvia». Llegaron en otro orden y no dicen quién actuó ni con qué versión de los datos.",
         "codigoAntes": "// ANTES: cada sistema escribe líneas sueltas; nadie puede contar la historia completa.\nconst registro = [];\n\nexport function anotar(texto) {\n  registro.push(texto);      // sin hora del hecho, sin responsable, sin revisión\n}\n\nexport function historia() {\n  return registro;           // en el orden en que llegaron las líneas\n}",
         "resultadoAntes": "['aprobó cierre', 'detectó lluvia']: la historia sale al revés y sin responsables.",

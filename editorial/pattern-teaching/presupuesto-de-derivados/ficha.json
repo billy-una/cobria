@@ -1,6 +1,7 @@
 {
   "slug": "presupuesto-de-derivados",
   "paraQueSirve": "Poner un límite a cuántas copias optimizadas (tableros, índices, resúmenes) puede mantener el sistema.",
+  "enPalabrasSimples": "Antes de crear otro tablero o resumen, pregunta quién lo usará, cuánto aporta y cuánto cuesta mantenerlo.",
   "problema": "Cada equipo pide su propio tablero y siempre se aprueba. Al año hay docenas de tableros, varios casi iguales, sin responsable, y el costo de mantenerlos crece sin que nadie lo vea.",
   "resultadoAntes": "Cuatro tableros aprobados sin costo, beneficio, responsable ni fecha de revisión.",
   "solucion": "Toda propuesta declara beneficio mensual, costo mensual y consumidores. Sin consumidores no se evalúa; se aprueba solo si deja margen y si, sumada a lo existente, cabe en el presupuesto total del sistema.",

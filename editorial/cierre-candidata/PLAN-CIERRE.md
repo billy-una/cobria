@@ -73,7 +73,7 @@ acta privada y los puntos abiertos, y `aprobacion-plan-plantilla.json` continúa
 
 | ID | Preferencia | Falta para cerrarla |
 |---|---|---|
-| D1 | Libro y web v21 sin cambios; paquete ELW21-P2 generado; ELW21-P1 se conserva | Revisar el paquete y aprobarlo en el acta |
+| D1 | **Cambiada el 5 de diciembre de 2026:** las sesiones usan el material de rc8 (`5be470e`). ELW21-P2 y ELW21-P1 se conservan como históricos; ver [borrador rc8](../evaluacion-libro-web/BORRADOR-RC8.md) | Decidir si se publica la v22 o se usa una copia local; revisar las tareas nuevas; preparar ELW21-P3 con orden expresa y aprobarlo en el acta |
 | D2 | Piloto de 6 sesiones (4 sin experiencia, 2 con experiencia inicial) + 2 de accesibilidad; 3 en cada orden. Planificación, no muestra real | Acta |
 | D3 | 75 minutos la principal y 60 accesibilidad, con pausas | Acta |
 | D4 | Criterios vigentes; el 80 % H0 solo avisa para revisar y siempre se informa n/N | Acta |
@@ -121,6 +121,7 @@ contactado. Los perfiles son los propuestos en [TAREAS](../ep11/TAREAS.md).
 | T6 | Réplica externa | Otra persona en otra computadora | Candidata identificada | Equipo, entorno, comandos, salidas y divergencias |
 | T7 | Transferencia con participantes | Equipo que no diseñó COBRIA, con consentimiento | Plan EP11 | Implementación propia, pruebas, consultas al autor, asistencia etiquetada |
 | T8 | Revisión de privacidad y derechos, si se distribuyen fuentes | Persona competente | D19 | Dictamen privado y autorización |
+| T9 | Ilustraciones explicativas del problema y la solución de los 30 patrones | Persona ilustradora (decisión de Billy del 5 de diciembre de 2026: no las hace Claude) | Fichas didácticas y síntomas de rc8 | Dos escenas por patrón con su autoría y licencia declaradas en la procedencia visual |
 
 El orden es T1 y T2 primero porque dependen solo de decisiones de Billy. T3–T7 pueden
 avanzar en paralelo y no se cierran con las sesiones T1. Todo cambio material posterior

@@ -1,6 +1,7 @@
 {
   "slug": "reconstruccion-total",
   "paraQueSirve": "Volver a generar una copia derivada desde cero, de forma segura, sin dejar al público viendo algo a medio hacer.",
+  "enPalabrasSimples": "Para rehacer un resumen dañado, constrúyelo de nuevo aparte, revísalo y solo entonces muéstralo.",
   "problema": "El mapa de calor de nacientes se recalcula encima del que está publicado. Mientras corre, el público ve un mapa vacío; y si una fuente trae un dato inválido, el mapa queda roto con un total imposible.",
   "resultadoAntes": "{ version: 'v3', total: -2 }: el mapa publicado quedó con un valor imposible.",
   "solucion": "La reconstrucción produce una candidata aparte desde las fuentes, rechaza datos inválidos y la verifica contra un cálculo independiente. La versión activa sigue visible hasta que la candidata se publique por separado.",

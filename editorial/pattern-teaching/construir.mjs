@@ -14,6 +14,10 @@ const parcial = process.argv.includes("--parcial");
 const base = JSON.parse(await readFile(path.join(raiz, "sitio/public/catalogo.json"), "utf8"));
 const ejemplos = JSON.parse(await readFile(path.join(raiz, "libro-cobria/practical-examples.json"), "utf8"));
 const porSlug = new Map(base.items.map(i => [i.slug, i]));
+// Palabras técnicas con su explicación sencilla; la frase «en palabras simples» no puede usarlas.
+const terminos = JSON.parse(await readFile(path.join(aqui, "terminos.json"), "utf8")).terminos;
+const contieneForma = (texto, forma) => new RegExp(`(?<![\\p{L}\\p{N}])${forma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(texto);
+for (const t of terminos) if (!t.termino || !t.formas?.length || !t.significado || t.significado.length < 20) errores.push(`terminos.json: ${t.termino ?? "?"} incompleto`);
 const ROLES = new Set(["entrada", "control", "autoridad", "derivado", "rechazo"]);
 const errores = [];
 const fallo = (slug, msg) => errores.push(`${slug}: ${msg}`);
@@ -29,6 +33,8 @@ for (const slug of slugs.filter(s => porSlug.has(s))) {
   const ejemplo = ejemplos.find(e => e.id === patron.id);
   const ficha = JSON.parse(await readFile(path.join(dir, "ficha.json"), "utf8"));
   if (ficha.slug !== slug) fallo(slug, "ficha.slug no coincide con la carpeta");
+  if (typeof ficha.enPalabrasSimples !== "string" || ficha.enPalabrasSimples.length < 30) fallo(slug, "falta la frase en palabras simples");
+  for (const t of terminos) for (const forma of t.formas) if (contieneForma(ficha.enPalabrasSimples ?? "", forma)) fallo(slug, `la frase en palabras simples usa «${forma}»; explíquela sin esa palabra`);
   for (const campo of ["paraQueSirve", "problema", "resultadoAntes", "solucion", "limites"]) {
     if (typeof ficha[campo] !== "string" || ficha[campo].trim().length < 20) fallo(slug, `${campo} vacío o demasiado corto`);
   }

@@ -1,6 +1,7 @@
 {
   "slug": "indice-antes-que-proyeccion",
   "paraQueSirve": "Probar primero la solución más barata (un buen índice) antes de crear otra copia de los datos.",
+  "enPalabrasSimples": "Antes de crear otra copia para acelerar una búsqueda, mide si basta con ayudar a la base de datos a buscar mejor.",
   "problema": "La búsqueda de viveros por cantón es lenta. La reacción es crear una copia optimizada, y luego otra para buscar por especie. Nadie probó si un índice sobre la colección original bastaba, y ahora hay dos copias que mantener.",
   "resultadoAntes": "Dos copias nuevas y ninguna medición que las justifique.",
   "solucion": "Se mide el ahorro del mejor índice razonable y el de la copia, y se resta lo que cuesta mantener la copia. La copia solo gana si su ahorro neto supera al índice y responde exactamente lo mismo que la fuente.",

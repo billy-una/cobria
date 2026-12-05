@@ -1,6 +1,7 @@
 {
   "slug": "objeto-canonico",
   "paraQueSirve": "Que un dato tenga una sola copia que manda, y que todo lo demás se lea de ella.",
+  "enPalabrasSimples": "Cuando varias pantallas cambian el mismo dato, elige una sola copia oficial y haz que todas las demás lean de ella.",
   "problema": "El expediente de un árbol patrimonial se edita desde la pantalla de campo y desde la oficina. Cada una guarda su propia copia, así que el mismo árbol termina con dos especies distintas.",
   "resultadoAntes": "{ campo: 'roble', oficina: 'encino' }: dos verdades del mismo árbol y ninguna regla para elegir.",
   "solucion": "Un único expediente canónico por ámbito e identificador. Solo guardar() escribe: exige identidad y la revisión que la persona vio, para que un cambio viejo no pise uno nuevo. Pantallas, mapas y resúmenes leen de ahí.",

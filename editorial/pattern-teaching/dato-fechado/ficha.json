@@ -1,6 +1,7 @@
 {
   "slug": "dato-fechado",
   "paraQueSirve": "Separar cuándo ocurrió un hecho de cuándo el sistema se enteró, para poder corregir sin reescribir la historia.",
+  "enPalabrasSimples": "Guarda dos fechas para cada dato: cuándo pasó y cuándo te enteraste; así una corrección no borra lo que sabías antes.",
   "problema": "Tras una tormenta, la estación del río envía el nivel con retraso y luego llega una corrección. Con un solo campo de fecha, la corrección pisa el valor anterior y la fecha ya no dice si es la de la medición o la del envío.",
   "resultadoAntes": "{ nivelCm: 210, fecha: '07:00' }: el 180 que se conocía a las 06:16 desapareció y la medición parece de las 07:00.",
   "solucion": "Cada lectura guarda dos tiempos (observadoEn y conocidoEn) y su procedencia, y el historial solo crece. Una corrección es una lectura nueva con el mismo observadoEn y un conocidoEn posterior, así que se puede preguntar qué se sabía en cualquier momento.",

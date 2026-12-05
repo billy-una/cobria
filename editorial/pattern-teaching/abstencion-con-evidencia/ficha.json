@@ -1,6 +1,7 @@
 {
   "slug": "abstencion-con-evidencia",
   "paraQueSirve": "Que un asistente diga «no lo sé» cuando la evidencia no alcanza, en vez de inventar una respuesta.",
+  "enPalabrasSimples": "Un asistente debe decir «no lo sé» cuando no tiene pruebas suficientes, en lugar de adivinar.",
   "problema": "Un asistente identifica especies en fotos. Con una foto borrosa su confianza es 0,41, pero igual responde «tangara». Quien lo usa no sabe que la respuesta es casi un volado y la registra como dato.",
   "resultadoAntes": "Responde 'tangara' con 0,41 de confianza, como si fuera seguro.",
   "solucion": "Se fija un umbral mínimo de confianza. Por encima, el asistente responde; por debajo, devuelve una abstención con su causa (EVIDENCIA_INSUFICIENTE). Un umbral mal configurado es un error, no una respuesta.",

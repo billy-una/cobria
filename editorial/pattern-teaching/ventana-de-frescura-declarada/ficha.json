@@ -1,6 +1,7 @@
 {
   "slug": "ventana-de-frescura-declarada",
   "paraQueSirve": "Decir claramente cuánto atraso tolera una lectura y qué hacer cuando los datos son más viejos.",
+  "enPalabrasSimples": "Muestra cuándo se calculó cada dato y avisa si es demasiado viejo para confiar en él.",
   "problema": "El tablero de incendios forestales muestra tres focos activos. No dice cuándo se calculó: pueden ser datos de hace cinco minutos o de hace dos horas, y la brigada decide a dónde ir con esa cifra.",
   "resultadoAntes": "{ focos: 3 }: ningún dato de cuándo se generó ni de si sigue vigente.",
   "solucion": "El tablero publica cuándo se generó y cuál es su ventana de frescura (10 minutos). Al leerlo se calcula su edad: si está dentro de la ventana se muestra con la edad; si no, se muestra con un aviso claro en lugar de pasar por actual.",

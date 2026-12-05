@@ -1,0 +1,29 @@
+{
+  "descripcion": "Palabras técnicas de las fichas explicadas en una línea, para quien empieza. Cada término lista las formas en que aparece en el texto. Complementa el glosario del libro; no define requisitos.",
+  "terminos": [
+    { "termino": "ámbito", "formas": ["ámbito", "ámbitos"], "significado": "La reserva u organización a la que pertenece un dato; marca quién puede verlo." },
+    { "termino": "canónico", "formas": ["canónico", "canónica", "canónicos"], "significado": "La copia oficial de un dato; las demás se sacan de ella." },
+    { "termino": "copia derivada", "formas": ["derivado", "derivada", "derivados", "derivadas"], "significado": "Copia que se calcula a partir de la oficial para leer más rápido o resumir." },
+    { "termino": "proyección", "formas": ["proyección", "proyecciones"], "significado": "Copia derivada preparada para una consulta concreta, como un panel o una ficha." },
+    { "termino": "revisión", "formas": ["revisión", "revisiones"], "significado": "Número que sube cada vez que un dato cambia; sirve para saber qué versión vio cada quien." },
+    { "termino": "idempotente", "formas": ["idempotente", "idempotentes", "idempotencia"], "significado": "Que hacerlo dos veces deja el mismo resultado que hacerlo una." },
+    { "termino": "procedencia", "formas": ["procedencia"], "significado": "De dónde salió un dato: quién o qué lo produjo y cómo." },
+    { "termino": "huella", "formas": ["huella", "huellas", "SHA-256"], "significado": "Código corto calculado a partir de un archivo; si el archivo cambia, la huella cambia." },
+    { "termino": "manifiesto", "formas": ["manifiesto"], "significado": "Lista guardada de con qué datos, versión y parámetros se produjo algo." },
+    { "termino": "catálogo", "formas": ["catálogo"], "significado": "Lista oficial de códigos y su significado, por ejemplo de especies." },
+    { "termino": "contrato", "formas": ["contrato", "contratos"], "significado": "Acuerdo escrito de qué recibe una operación, qué devuelve y cómo falla." },
+    { "termino": "corte", "formas": ["corte"], "significado": "Momento fijo hasta el que se toman los datos para un cálculo." },
+    { "termino": "cursor", "formas": ["cursor"], "significado": "Marca que recuerda hasta dónde se llegó la última vez." },
+    { "termino": "índice", "formas": ["índice", "índices"], "significado": "Estructura que ayuda a la base de datos a encontrar rápido lo que se busca." },
+    { "termino": "migración", "formas": ["migración", "migraciones", "migrar"], "significado": "Cambio ordenado de los datos de un formato viejo a uno nuevo." },
+    { "termino": "frescura", "formas": ["frescura"], "significado": "Cuánto tiempo pasó desde que se calculó un dato; cuánto atraso tiene." },
+    { "termino": "partición", "formas": ["partición", "particiones"], "significado": "Separación de los datos en grupos, por ejemplo para entrenar y para evaluar." },
+    { "termino": "fuga", "formas": ["fuga"], "significado": "Cuando información que no debería verse se cuela donde no corresponde." },
+    { "termino": "abstención", "formas": ["abstención", "abstiene", "abstenerse"], "significado": "Responder «no lo sé» con una razón, en vez de inventar." },
+    { "termino": "puntero", "formas": ["puntero"], "significado": "Referencia que dice cuál versión es la activa; cambiarla es cambiar de versión." },
+    { "termino": "candidata", "formas": ["candidata"], "significado": "Versión nueva preparada aparte, que todavía no ve nadie." },
+    { "termino": "transacción", "formas": ["transacción"], "significado": "Grupo de cambios que se guardan todos juntos o ninguno." },
+    { "termino": "consumidor", "formas": ["consumidor", "consumidores"], "significado": "Persona, pantalla o sistema que usa un dato." },
+    { "termino": "esquema", "formas": ["esquema", "versionEsquema"], "significado": "La forma que debe tener un documento: qué campos lleva y de qué tipo." }
+  ]
+}

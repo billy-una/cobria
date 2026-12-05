@@ -1,6 +1,7 @@
 {
   "slug": "publicacion-por-version",
   "paraQueSirve": "Que nadie vea una versión a medio construir: se publica completa o no se publica.",
+  "enPalabrasSimples": "Prepara la versión nueva aparte y cámbiala de golpe, para que nadie vea un trabajo a medias.",
   "problema": "La nueva clasificación del estado del bosque se escribe parcela por parcela en la misma tabla que lee el público. Si algo falla a mitad, la tabla queda con parcelas nuevas, parcelas viejas y valores vacíos.",
   "resultadoAntes": "El público ve ['bosque secundario', undefined]: ni la versión 6 ni la 7.",
   "solucion": "La versión nueva se construye y verifica aparte. Publicar es cambiar un puntero de cobertura-v6 a cobertura-v7 en un solo paso, y la versión anterior se conserva para volver atrás con otro cambio de puntero.",

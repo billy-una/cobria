@@ -1,6 +1,7 @@
 {
   "slug": "caracteristica-versionada",
   "paraQueSirve": "Que una variable calculada (como un índice de riesgo) tenga una fórmula con nombre y versión.",
+  "enPalabrasSimples": "Ponle nombre y número a cada fórmula, y guarda junto a cada resultado qué fórmula lo produjo.",
   "problema": "El índice de sequedad para riesgo de incendio se calcula con una fórmula escrita en el código. Alguien la ajusta para que la lluvia pese el doble. Con el mismo clima, el índice pasa de 65 a 61 y nadie sabe si bajó el riesgo o cambió la fórmula.",
   "resultadoAntes": "Histórico 65, hoy 61, con los mismos datos: la serie mezcla dos fórmulas sin decirlo.",
   "solucion": "Cada fórmula se registra con una versión (is-1, is-2). Calcular exige indicar la versión y devuelve el valor junto con ella; las versiones desconocidas se rechazan y solo se comparan valores de la misma versión.",

@@ -1,6 +1,7 @@
 {
   "slug": "recuperacion-limitada-por-ambito",
   "paraQueSirve": "Que un asistente con búsqueda solo use documentos que quien pregunta está autorizado a ver.",
+  "enPalabrasSimples": "Un asistente solo debe buscar entre los documentos que la persona tiene permiso de ver.",
   "problema": "El asistente de una estación biológica busca en todo el corpus los textos más parecidos a la pregunta y después intenta filtrar. El fragmento más parecido es de otra estación e incluye claves de acceso.",
   "resultadoAntes": "La mejor coincidencia es doc-2, de otra estación.",
   "solucion": "El ámbito se aplica antes de buscar parecidos: solo los documentos autorizados llegan a compararse. Cada cita conserva su fuente y revisión, y si no hay evidencia suficiente dentro del ámbito, el asistente se abstiene.",

@@ -1,6 +1,7 @@
 {
   "slug": "validacion-en-frontera",
   "paraQueSirve": "Comprobar los datos una sola vez, en la puerta de entrada, para que adentro todo esté limpio.",
+  "enPalabrasSimples": "Revisa los datos en la puerta de entrada; si algo está mal, no guardes nada y explica todos los errores.",
   "problema": "El formulario ciudadano de avistamientos guarda lo que llega. Una latitud de 100 entra al almacén, el mapa la descarta, el informe la cuenta y cada uno escribe la especie de otra forma.",
   "resultadoAntes": "El mapa muestra ['tucan-pico-iris'] y el informe ['TUCAN-PICO-IRIS', 'tucan']: dos lectores, dos reglas, dos respuestas.",
   "solucion": "recibir() comprueba coordenadas y especie antes de escribir, normaliza el texto y, si algo falla, devuelve todos los motivos sin guardar nada. Los lectores ya no validan: confían en lo que hay adentro.",

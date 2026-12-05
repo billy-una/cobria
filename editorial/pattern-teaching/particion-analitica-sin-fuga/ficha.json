@@ -1,6 +1,7 @@
 {
   "slug": "particion-analitica-sin-fuga",
   "paraQueSirve": "Separar los datos de entrenamiento y de evaluación sin que la evaluación «vea» lo que ya se aprendió.",
+  "enPalabrasSimples": "Para probar si un modelo funciona, evalúalo con casos que nunca vio al aprender.",
   "problema": "Para predecir la floración se reparten las filas al azar. El mismo árbol tiene filas en entrenamiento y en evaluación, así que el modelo parece acertar mucho: en realidad reconoce árboles que ya vio.",
   "resultadoAntes": "arbol-a aparece en los dos lados; la precisión medida es engañosa.",
   "solucion": "Se reparten entidades, no filas: todas las filas de un árbol van al mismo lado. Antes de calcular métricas, una auditoría comprueba que ninguna entidad de evaluación aparezca en entrenamiento.",

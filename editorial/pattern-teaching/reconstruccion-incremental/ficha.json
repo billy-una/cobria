@@ -1,6 +1,7 @@
 {
   "slug": "reconstruccion-incremental",
   "paraQueSirve": "Actualizar una copia derivada procesando solo lo que cambió, sin perder ni repetir cambios.",
+  "enPalabrasSimples": "Recuerda hasta dónde llegaste la última vez y procesa solo lo nuevo, para no contar dos veces lo mismo.",
   "problema": "El conteo de visitantes por sendero se actualiza sumando los pasos que llegan. Tras un corte de luz, la misma pasada se repite y los visitantes se cuentan dos veces, porque nadie recuerda hasta dónde se llegó.",
   "resultadoAntes": "El conteo dice 4 visitantes cuando fueron 2.",
   "solucion": "Un cursor guarda la última revisión aplicada. Cada pasada toma solo los cambios con revisión mayor, en orden, y devuelve el nuevo cursor junto con el resultado. De vez en cuando se compara con un conteo total para detectar desvíos.",
