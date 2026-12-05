@@ -1,6 +1,7 @@
 {
   "slug": "procesamiento-idempotente",
   "paraQueSirve": "Que recibir el mismo mensaje dos veces tenga el mismo efecto que recibirlo una vez.",
+  "enPalabrasSimples": "Dale un número a cada mensaje y, si llega repetido, reconócelo y no lo apliques otra vez.",
   "problema": "El sensor de humedad no recibe confirmación y reenvía la misma lectura. El sistema la guarda otra vez y el promedio del día queda inflado.",
   "resultadoAntes": "Dos lecturas guardadas para un único evento sensor-17:8842.",
   "solucion": "Cada evento trae una identidad estable. El consumidor recuerda qué identidades ya aplicó: un reenvío idéntico se reconoce y no hace nada, y el mismo id con otro contenido se rechaza como conflicto.",

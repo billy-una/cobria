@@ -1,6 +1,7 @@
 {
   "slug": "lectura-coherente-por-revision",
   "paraQueSirve": "Que todas las partes de una respuesta (mapa, cifras, tablas) vengan de la misma versión de los datos.",
+  "enPalabrasSimples": "Todas las partes de un informe deben salir del mismo momento de los datos, o no deben mezclarse.",
   "problema": "Un informe combina un mapa y unas estadísticas. Se piden por separado y, entre una y otra petición, llega una actualización. El mapa es de la revisión 884 y las cifras de la 885: no cuadran y nadie lo advierte.",
   "resultadoAntes": "Un informe con mapa de la revisión 884 y estadísticas de la 885.",
   "solucion": "Cada parte informa su revisión. El informe solo se arma si todas coinciden; si no, falla con MIXED_REVISIONS. Mejor aún, se fija una revisión objetivo y se piden todas las partes en esa revisión.",

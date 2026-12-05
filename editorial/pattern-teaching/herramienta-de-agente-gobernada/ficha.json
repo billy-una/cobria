@@ -1,6 +1,7 @@
 {
   "slug": "herramienta-de-agente-gobernada",
   "paraQueSirve": "Dejar que un asistente proponga acciones sin que pueda saltarse permisos, evidencia ni la aprobación de una persona.",
+  "enPalabrasSimples": "Un asistente puede sugerir una acción, pero una persona la aprueba y el sistema la hace con sus reglas normales.",
   "problema": "Un asistente decide que hay que cerrar un sendero y su herramienta escribe directamente en los datos. No comprueba si puede hacerlo, no deja la evidencia y nadie lo aprueba.",
   "resultadoAntes": "El sendero los-monos queda cerrado por decisión del modelo, sin rastro de por qué.",
   "solucion": "La herramienta comprueba que el asistente tenga la capacidad declarada, que traiga evidencia y que una persona haya aprobado. Aun así, solo deja una propuesta validada: la acción la ejecuta el caso de uso normal, con sus propias reglas.",

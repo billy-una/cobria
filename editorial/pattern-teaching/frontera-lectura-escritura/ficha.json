@@ -1,6 +1,7 @@
 {
   "slug": "frontera-lectura-escritura",
   "paraQueSirve": "Decidir con números si conviene una copia de lectura y, si existe, que nunca reciba escrituras.",
+  "enPalabrasSimples": "Una copia para leer rápido nunca se edita: los cambios se hacen en el original, y la copia solo existe si ahorra más de lo que cuesta.",
   "problema": "El resumen público de calidad del agua se puede editar. Alguien cambia «regular» por «buena» en el resumen, pero las muestras siguen diciendo «regular». Ya no se sabe qué es verdad, y nadie había comprobado si ese resumen ahorraba algo.",
   "resultadoAntes": "Resumen 'buena', muestras 'regular': la copia se volvió una segunda verdad.",
   "solucion": "Hay una frontera clara: el resumen solo se lee y cualquier intento de escribir en él se rechaza; los cambios van a las muestras. Además, la copia solo se justifica si lecturas × ahorro por lectura supera escrituras × costo por escritura.",

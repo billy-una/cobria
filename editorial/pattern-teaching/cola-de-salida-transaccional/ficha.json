@@ -1,6 +1,7 @@
 {
   "slug": "cola-de-salida-transaccional",
   "paraQueSirve": "Guardar un cambio y su aviso a otros sistemas sin que uno exista sin el otro.",
+  "enPalabrasSimples": "Guarda el cambio y el aviso pendiente al mismo tiempo, y envía el aviso después, reintentando si falla.",
   "problema": "Un sensor detecta movimiento de tierra. El sistema guarda la medición y luego llama al servicio de alertas. Si ese servicio está caído, la medición queda guardada pero la alerta de deslizamiento nunca sale, y no queda nada que la reintente.",
   "resultadoAntes": "Hay una medición guardada y ninguna alerta, ni pendiente ni enviada.",
   "solucion": "En la misma transacción se guarda la medición y un mensaje pendiente en una tabla de salida. Un publicador aparte recorre los pendientes, los envía y los marca como entregados; si el envío falla, el mensaje sigue pendiente para la próxima pasada.",

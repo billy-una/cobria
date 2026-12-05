@@ -1,6 +1,7 @@
 {
   "slug": "reparacion-verificable",
   "paraQueSirve": "Arreglar una copia derivada que se desvió de su fuente, de forma comprobable y dejando constancia.",
+  "enPalabrasSimples": "Antes de arreglar una copia, compárala con el original, arregla solo lo que difiere y anota qué cambiaste.",
   "problema": "El índice de especies quedó incompleto. Alguien añade a mano la especie que cree que falta, sin comparar con la fuente. Sigue faltando una, ahora sobra otra y no queda registro de qué se cambió.",
   "resultadoAntes": "El índice queda ['a', 'c']: falta 'b', sobra 'c' y nadie sabe qué pasó.",
   "solucion": "Primero se calculan las diferencias con la fuente (faltantes y sobrantes). Si las hay, el índice se regenera desde la fuente, se vuelve a comparar y se guarda qué se reparó y qué se retiró como evidencia del incidente.",

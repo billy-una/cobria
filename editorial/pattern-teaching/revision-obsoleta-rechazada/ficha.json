@@ -1,6 +1,7 @@
 {
   "slug": "revision-obsoleta-rechazada",
   "paraQueSirve": "Impedir que un cambio basado en datos viejos borre un cambio más reciente.",
+  "enPalabrasSimples": "Si alguien guarda un cambio hecho sobre datos viejos, detenlo y pídele que mire primero lo último.",
   "problema": "Dos brigadas editan el mismo sendero. La brigada A lo cierra por un derrumbe; la brigada B, que abrió el formulario antes, guarda después la dificultad. Su formulario todavía decía «abierto», así que el cierre desaparece.",
   "resultadoAntes": "El sendero vuelve a figurar abierto: el cierre de la brigada A se perdió sin aviso.",
   "solucion": "Cada edición dice qué revisión vio. Si la revisión actual ya es otra, el cambio se rechaza con STALE_REVISION; la persona recarga, ve el cierre y vuelve a aplicar su cambio sobre datos actuales.",

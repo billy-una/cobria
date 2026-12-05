@@ -1,6 +1,7 @@
 {
   "slug": "catalogo-versionado",
   "paraQueSirve": "Que los códigos (de especies, estados o tipos) cambien de significado sin reescribir la historia ni el programa.",
+  "enPalabrasSimples": "Cuando un código cambia de significado, crea una edición nueva de la lista de códigos en lugar de editar la vieja.",
   "problema": "Los códigos de especies se usan desde hace diez años. En 2024 el código AV-03 pasó de «ave migratoria» a «ave residente» y alguien lo cambió dentro del programa. Los informes de 2019 ahora dicen algo distinto de lo que decían, y un código mal escrito se convierte en «otro» sin avisar.",
   "resultadoAntes": "describir('AV-03') da el significado de hoy aunque el dato sea de 2019, y describir('AV-99') devuelve 'otro'.",
   "solucion": "El catálogo vive fuera del código, con una versión por edición. Quien traduce un código dice qué versión usa y lo deja registrado. Un código o una versión desconocidos se rechazan con un error claro.",

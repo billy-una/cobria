@@ -1,6 +1,7 @@
 {
   "slug": "retiro-de-proyeccion",
   "paraQueSirve": "Quitar copias que ya no aportan, sin romper a nadie y pudiendo volver atrás.",
+  "enPalabrasSimples": "Quita las copias que nadie usa, poco a poco y con forma de volver atrás.",
   "problema": "Un mapa de 2019 parece que nadie lo consulta y alguien lo borra. Al día siguiente se rompe un informe mensual que todavía lo leía, y la fuente con la que se construyó ya no está.",
   "resultadoAntes": "El mapa tenía 1 consumidor y se borró igual.",
   "solucion": "Solo se propone retirar si no quedan consumidores y la fuente sigue disponible para rehacerlo. El retiro avanza por fases: detener a quienes lo actualizan, observar un tiempo sin uso con posibilidad de volver atrás y, al final, borrar los datos.",

@@ -7,6 +7,26 @@ semántico y distingue candidatas de versiones estables.
 
 Nada todavía.
 
+## 1.0.0-rc9 — 2026-12-05
+
+### Cambiado
+
+- Cada patrón tiene una frase «En palabras simples» escrita sin términos técnicos; el
+  validador la rechaza si usa alguno de los 24 de `editorial/pattern-teaching/terminos.json`.
+  Aparece en la ficha web y en la página «Antes y después» del libro.
+- La ficha web muestra «Palabras de esta ficha»: los términos técnicos que usa, explicados en
+  una línea para quien empieza.
+- La evidencia completa del proyecto (código de referencia y entradas de prueba) queda plegada
+  en «Ver la evidencia completa del proyecto»; la ficha muestra primero el problema, el antes,
+  el después y el diagrama.
+- Sesiones con lectores: se registra que usarán el material de rc8 o posterior (D1) y un
+  borrador con tareas nuevas, sin aprobar. Las ilustraciones explicativas quedan para una
+  persona ilustradora (T9).
+
+### Estado
+
+- candidata preparada localmente, no estable y no certificada; sustituye a rc8.
+
 ## 1.0.0-rc8 — 2026-12-04
 
 ### Cambiado

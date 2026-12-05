@@ -10,7 +10,7 @@ if (process.env.COBRIA_DETERMINISTIC_BUILD === "1") {
   const { syncBuiltinESMExports } = require("node:module");
   const seed = crypto
     .createHash("sha256")
-    .update("COBRIA|ecosistema-1.0.0-rc8|vinext-rsc-build-identity")
+    .update("COBRIA|ecosistema-1.0.0-rc9|vinext-rsc-build-identity")
     .digest();
 
   crypto.randomBytes = function deterministicRandomBytes(size, callback) {

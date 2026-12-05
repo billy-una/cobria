@@ -4,6 +4,9 @@
 participantes, consentimientos, sesiones ni resultados. La evaluación no ha comenzado.
 Este archivo no forma parte de ningún ZIP y no aprueba nada.
 
+**Actualización del 5 de diciembre de 2026:** Billy decidió que las sesiones usen el material
+de rc8. Ver [BORRADOR-RC8.md](BORRADOR-RC8.md), que propone tareas nuevas y redacciones para estos puntos.
+
 ## Decisiones pendientes de Billy
 
 Todos los puntos están **pendientes**. Los valores reales y las actas se guardan fuera de Git;

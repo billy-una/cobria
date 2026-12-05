@@ -9,12 +9,22 @@ const examples = JSON.parse(await readFile(path.join(root, "libro-cobria/practic
 const taxonomy = JSON.parse(await readFile(path.join(root, "specification/pattern-taxonomy.json"), "utf8"));
 const byId = new Map(examples.map((item) => [item.id, item]));
 
+// Palabras técnicas que usa cada ficha, con su explicación sencilla (editorial/pattern-teaching/terminos.json).
+const terminosFuente = JSON.parse(await readFile(path.join(root, "editorial/pattern-teaching/terminos.json"), "utf8")).terminos;
+const contieneForma = (texto, forma) => new RegExp(`(?<![\\p{L}\\p{N}])${forma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(texto);
+const terminosDe = ficha => {
+  const texto = [ficha.paraQueSirve, ficha.problema, ficha.resultadoAntes, ficha.solucion, ...ficha.pasos, ...ficha.pros, ...ficha.contras, ficha.medir, ficha.limites].join(" ");
+  return terminosFuente.filter(t => t.formas.some(forma => contieneForma(texto, forma))).map(t => ({ termino: t.termino, significado: t.significado }));
+};
+
 // Ficha didáctica (editorial/pattern-teaching): antes/después, pasos, pros y contras, diagrama.
 async function didactica(slug) {
   const dir = path.join(root, "editorial/pattern-teaching", slug);
   const ficha = JSON.parse(await readFile(path.join(dir, "ficha.json"), "utf8"));
   return {
     paraQueSirve: ficha.paraQueSirve,
+    enPalabrasSimples: ficha.enPalabrasSimples,
+    terminos: terminosDe(ficha),
     problema: ficha.problema,
     codigoAntes: (await readFile(path.join(dir, "antes.mjs"), "utf8")).trimEnd(),
     resultadoAntes: ficha.resultadoAntes,

@@ -1,6 +1,7 @@
 {
   "slug": "identidad-documental-estable",
   "paraQueSirve": "Que un documento conserve el mismo identificador aunque cambien su nombre, su lugar o su colección.",
+  "enPalabrasSimples": "Dale a cada cosa un código que no cambie, aunque cambien su nombre o su lugar.",
   "problema": "Una cámara trampa se identifica por su ubicación. Cuando la mueven de sendero, el sistema crea «otra» cámara y las fotos que apuntaban a la anterior quedan huérfanas.",
   "resultadoAntes": "El id pasa de camara@sendero-sur a camara@sendero-norte y buscar() de la foto devuelve undefined.",
   "solucion": "La identidad es un código opaco asignado dentro del ámbito (cam-0091) que no dice nada del lugar. La ubicación es un atributo con historial: puede cambiar sin tocar la identidad ni las referencias.",

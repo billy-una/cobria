@@ -1,6 +1,7 @@
 {
   "slug": "repositorio-con-ambito",
   "paraQueSirve": "Que ninguna lectura ni escritura pueda hacerse sin decir de qué reserva u organización es.",
+  "enPalabrasSimples": "Antes de buscar o guardar algo, pregunta siempre de qué reserva es, y no muestres nada de otra reserva.",
   "problema": "Las observaciones de varias reservas viven en el mismo almacén. El repositorio busca solo por id y confía en que cada pantalla filtre por reserva. Una pantalla lo olvida y alguien de Las Tablas ve el registro sensible de un jaguar en Corcovado.",
   "resultadoAntes": "buscar('obs-184') devuelve el documento de corcovado a quien pregunta desde las-tablas.",
   "solucion": "Todas las operaciones del repositorio piden el ámbito como primer dato. La clave del almacén incluye el ámbito, así que buscar en otra reserva no encuentra nada, y sin ámbito la consulta falla antes de tocar el almacén.",

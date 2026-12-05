@@ -1,6 +1,7 @@
 {
   "slug": "auditoria-narrativa-reconstruible",
   "paraQueSirve": "Poder contar, con evidencia, qué pasó, en qué orden, con qué datos y quién lo decidió.",
+  "enPalabrasSimples": "Guarda cada paso con quién lo hizo y cuándo pasó, para poder contar después por qué se tomó una decisión.",
   "problema": "Hay que explicar por qué se cerró una reserva. Los sistemas dejaron líneas sueltas: «aprobó cierre», «detectó lluvia». Llegaron en otro orden y no dicen quién actuó ni con qué versión de los datos.",
   "resultadoAntes": "['aprobó cierre', 'detectó lluvia']: la historia sale al revés y sin responsables.",
   "solucion": "narrar() solo acepta eventos completos (cuándo ocurrió, revisión, responsable y acción), los ordena por la hora del hecho y devuelve una historia legible con el detalle enlazado. La historia explica; no es autoridad ni corrige los datos.",

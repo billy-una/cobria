@@ -1,6 +1,7 @@
 {
   "slug": "contrato-documental-versionado",
   "paraQueSirve": "Cambiar la forma de un documento sin romper a quienes todavía usan la forma anterior.",
+  "enPalabrasSimples": "Cuando cambies la forma de un documento, marca cada uno con su versión y convierte los viejos al leerlos.",
   "problema": "El campo codigoEspecie pasó a llamarse especieCodigo. Las tabletas de campo que no se han actualizado siguen enviando el nombre viejo, y el lector nuevo pierde la especie sin dar ningún error.",
   "resultadoAntes": "{ especie: undefined }: el dato se perdió en silencio.",
   "solucion": "Cada documento declara versionEsquema. El lector acepta un rango conocido, convierte las versiones viejas paso a paso con migraciones deterministas y rechaza con un código claro lo que no conoce o no declara versión.",

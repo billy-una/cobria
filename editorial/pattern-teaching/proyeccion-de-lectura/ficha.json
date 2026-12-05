@@ -1,6 +1,7 @@
 {
   "slug": "proyeccion-de-lectura",
   "paraQueSirve": "Tener una copia preparada para una consulta concreta, sin que esa copia se convierta en otra fuente de verdad.",
+  "enPalabrasSimples": "Si una pantalla necesita un resumen rápido, calcúlalo a partir de los datos oficiales y nunca lo corrijas a mano.",
   "problema": "El panel diario de avistamientos va sumando conteos por su cuenta. Mezcla reservas porque nadie filtró, y cuando alguien ve un número raro lo corrige a mano en el panel. El panel ya no coincide con ninguna observación.",
   "resultadoAntes": "El panel muestra 11 tucanes (incluye otra reserva) y después de la corrección muestra 3, que no sale de ningún dato.",
   "solucion": "El panel se construye desde las observaciones de un ámbito con una función pura. Declara de dónde sale y que no es autoridad: no se edita; si está mal, se corrige la fuente y se vuelve a construir.",

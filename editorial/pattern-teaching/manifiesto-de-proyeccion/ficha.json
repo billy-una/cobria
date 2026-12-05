@@ -1,6 +1,7 @@
 {
   "slug": "manifiesto-de-proyeccion",
   "paraQueSirve": "Que cada copia derivada diga con qué datos exactos, qué versión y quién la produjo.",
+  "enPalabrasSimples": "Junto a cada mapa o informe, guarda de qué archivos exactos salió y quién lo hizo.",
   "problema": "Se publica el mapa de corredores biológicos con solo un número de versión. Meses después alguien pregunta qué capa de bosque se usó, y nadie puede decir qué archivo exacto fue ni si ha cambiado desde entonces.",
   "resultadoAntes": "{ version: 'corredores-12' }: no hay fuentes, ni huellas, ni responsable.",
   "solucion": "Junto al mapa se guarda un manifiesto que no cambia: versión, fuentes, la huella SHA-256 de cada fuente y el responsable. Sin esos datos, el manifiesto no se crea y el mapa no se publica.",

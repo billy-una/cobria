@@ -1,6 +1,7 @@
 {
   "slug": "proyeccion-de-cobertura",
   "paraQueSirve": "Responder una consulta con una copia mínima que lleva justo los campos necesarios.",
+  "enPalabrasSimples": "Para consultar sin conexión, llévate solo los campos que vas a mirar, ni uno más.",
   "problema": "Los guardaparques consultan el riesgo de cada zona sin conexión. La tableta se lleva el documento completo, con notas internas que no necesitan y que no deberían salir de la oficina.",
   "resultadoAntes": "La ficha offline incluye detalle: 'interno'.",
   "solucion": "La ficha copia solo los campos que la consulta usa (riesgo y ubicación). Si a la fuente le falta uno, falla en lugar de rellenar con vacío, y una comprobación confirma que la ficha responde igual que la fuente.",
