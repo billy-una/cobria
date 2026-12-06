@@ -14,7 +14,7 @@ export const metadata = { title: "Evidencia y reproducibilidad · COBRIA", descr
 
 export default function Evidencia() {
   return <main className="manual-page" id="contenido">
-    <header className="nav"><Link className="brand" href="/">COBRIA <span>guía de software</span></Link><nav aria-label="Navegación principal"><Link href="/">Inicio</Link><Link href="/comenzar">Guía</Link><Link href="/explorar">Patrones</Link><Link href="/mapa">Mapa</Link><Link href="/laboratorio">Laboratorio</Link><Link href="/recursos">Recursos</Link></nav></header>
+    <header className="nav"><Link className="brand" href="/">COBRIA <span>guía de software</span></Link><nav aria-label="Navegación principal"><Link href="/">Inicio</Link><Link href="/comenzar">Guía</Link><Link href="/sintomas">Síntomas</Link><Link href="/patrones">Patrones</Link><Link href="/laboratorio">Laboratorio</Link><Link href="/recursos">Recursos</Link><Link className="nav-buscar" href="/explorar" aria-label="Buscar en todo COBRIA" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg></Link></nav></header>
     <div className="manual-shell">
       <aside><b>17</b><p>Evidencia</p><nav><a href="#aprender">Aprender</a><a href="#estado">Estado</a><a href="#experimentos">Experimentos</a><a href="#trazabilidad">Trazabilidad</a><a href="#limites">Límites</a></nav></aside>
       <article>

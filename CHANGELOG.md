@@ -7,6 +7,36 @@ semántico y distingue candidatas de versiones estables.
 
 Nada todavía.
 
+## 1.0.0-rc10 — 2026-12-06
+
+### Añadido
+
+- Página «Prepara tu equipo» (`/comenzar/preparar`): instalar Node.js, descargar el código
+  (ZIP o `git clone`), abrir la terminal en su carpeta y comprobar que todo funciona, con los
+  tropiezos más comunes. Se enlaza desde la Guía, el taller desde cero y cada práctica.
+- Atajo `npm --prefix replication/examples/ecosistema-app run leccion 01.1` para las 25
+  prácticas ejecutables; ejecuta exactamente la misma prueba que el comando completo, que
+  sigue disponible. Prueba propia en `replication/tests/leccion-atajo.test.mjs`.
+- Índice `/patrones` con los 30 patrones por familia y su frase «para qué sirve».
+- Cada lección indica «Lección X de Y» y unos minutos, repartiendo el tiempo declarado de
+  su parte.
+
+### Cambiado
+
+- Todo el material para lectores trata de «tú»: currículo, prácticas, talleres, guía de
+  lectura, libro y sitio.
+- La lección 01.1 explica en la misma frase identidad, capacidad, ámbito, finalidad y clave
+  de idempotencia, sin omitir ninguno.
+- Las prácticas ejecutables ya no repiten los requisitos técnicos en «Antes de empezar».
+- Menú: «Patrones» abre el índice, la búsqueda es una lupa y «Mapa» pasa al pie de página.
+- Identidad visual del bosque en las páginas internas, pie de página por grupos, selectores
+  propios, sin subrayados y Privacidad reescrita en lenguaje claro; correo de contacto
+  dev@bcordero.com.
+
+### Estado
+
+- candidata preparada localmente, no estable y no certificada; sustituye a rc9.
+
 ## 1.0.0-rc9 — 2026-12-05
 
 ### Cambiado

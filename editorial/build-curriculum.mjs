@@ -16,7 +16,7 @@ export function buildCurriculum() {
   const architectureLessons = JSON.parse(fs.readFileSync(path.join(here, "architecture-lessons.json"), "utf8"));
   const workshops = [dataLessons, ...architectureLessons.modules.map(module=>({...module,
     guide:architectureLessons.guide,testFile:architectureLessons.testFile}))];
-  const modules = base.modules.map(module => {
+  const modules = base.modules.map((module, moduleIndex) => {
     const original = module.key === "operaciones" ? module.lessons.slice(0, 2) : module.lessons;
     const extra = extension.extraLessons[module.key] ?? [];
     const meta = extension.moduleMeta[module.key];
@@ -30,9 +30,9 @@ export function buildCurriculum() {
         command:`node --test --test-reporter=tap --test-name-pattern='^${lesson.testName}$' ${testFile}`,
         kind:'prueba-local', minimumPassed:1, expected:lesson.expected,
         prerequisites:['Node.js 22.13 o superior.', 'Terminal en la raíz de COBRIA; no requiere instalar paquetes ni conectar un motor.'],
-        tests:[testFile], troubleshooting:['pass 0 no demuestra el caso: revise el nombre exacto de la prueba.',
-          workshop.module === 'datos' ? 'Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde.' :
-            'Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo.']
+        tests:[testFile], troubleshooting:['pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.',
+          workshop.module === 'datos' ? 'Si hay fail, lee el primer error y compáralo con el diccionario; no cambies la regla para obtener verde.' :
+            'Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo.']
       }};
     }) : [...original, ...extra];
     if (module.key === dataLessons.module) meta.sources = [dataLessons.guide,
@@ -55,7 +55,11 @@ export function buildCurriculum() {
       throw new Error(`${module.key} solo tiene ${lessons.length} lecciones`);
     }
     const contextual = {...module,...meta};
-    return {...contextual, lessons:lessons.map((lesson,index)=>({...lesson,
+    // Atajo legible para principiantes: ejecuta el mismo argv desde scripts/leccion.mjs.
+    const atajo = (execution, index) => execution?.tests.every(file=>file.startsWith('replication/examples/ecosistema-app/'))
+      ? {...execution, shortCommand:`npm --prefix replication/examples/ecosistema-app run leccion ${String(moduleIndex+1).padStart(2,'0')}.${index+1}`}
+      : execution;
+    return {...contextual, lessons:lessons.map((lesson,index)=>({...lesson, execution:atajo(lesson.execution,index),
       guide:lesson.guide ?? meta.sources[0],practice:practiceFor(contextual,lesson,index)}))};
   });
   const known = new Set(modules.map(module => module.key));

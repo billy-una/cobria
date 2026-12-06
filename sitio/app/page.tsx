@@ -1,31 +1,64 @@
-import { cobria } from "./cobria-canonical";
+import Link from "next/link";
 import { SiteFrame } from "./site-frame";
+import { cobria } from "./cobria-canonical";
 import pedagogy from "../../editorial/curriculum.json";
-import {EntryPoints} from './entry-points';
-import {CopyCode} from './copy-code';
+import enriched from "../public/pattern-catalog.json";
+import { EntryPoints } from "./entry-points";
+import { AntesDespuesVivo } from "./antes-despues-vivo";
 
+// Portada «Bosque» (6-12-2026): habla primero a quien empieza y muestra el antes y el después de un patrón real.
 const modules = pedagogy.modules;
-
-const patterns = [
-  ["Entidad canónica", "Una identidad y una autoridad para cada hecho."],
-  ["Repositorio con ámbito", "El límite de acceso forma parte de cada operación."],
-  ["Caso de uso explícito", "Una intención del usuario, una entrada y un resultado."],
-  ["Proyección reconstruible", "Una lectura optimizada que puede borrarse y rehacerse."],
-  ["Catálogo versionado", "Datos de referencia que evolucionan sin romper el pasado."],
-  ["Publicación segura", "La nueva lectura se hace visible solo después de verificarla."],
+const ejemploSlug = "procesamiento-idempotente";
+const patron = enriched.items.find(item => item.slug === ejemploSlug)!;
+const sintoma = enriched.sintomas.find(s => s.patrones[0].slug === ejemploSlug)!;
+const ejemplo = {
+  sintoma: sintoma.sintoma, nombre: patron.nombre, problema: patron.didactica.problema,
+  enPalabrasSimples: patron.didactica.enPalabrasSimples, resultadoAntes: patron.didactica.resultadoAntes,
+  antes: patron.didactica.codigoAntes.split("\n"), despues: patron.didactica.codigoDespues.split("\n"),
+  comando: patron.didactica.comandoPrueba, href: `/patrones/${patron.slug}`
+};
+const columnas = [
+  ["01", "Empieza por lo que te pasa", `${enriched.sintomas.length} síntomas que reconoces, como «se duplicó un registro», te llevan al patrón que lo resuelve.`, "/sintomas"],
+  ["02", "Mira el antes y el después", `Cada uno de los ${enriched.items.length} patrones muestra el código que falla y el que funciona, cortos y completos.`, "/explorar"],
+  ["03", "Compruébalo tú", "Cada patrón se prueba solo con un comando, sin instalar nada más que Node.js.", "/patrones/procesamiento-idempotente"],
+  ["04", "En palabras simples", "Cada patrón cabe en una frase sin jerga, y las palabras técnicas se explican donde aparecen.", "/explorar"],
 ];
+const cifras = [[String(pedagogy.lessonCount), "lecciones"], [String(enriched.items.length), "patrones con antes y después"], [String(enriched.sintomas.length), "síntomas"], [String(pedagogy.labs.length), "laboratorios"]];
 
 export default function Home() {
   return <SiteFrame>
-    <section className="hero" id="home"><div className="hero-copy"><p className="eyebrow">De cero a software mantenible</p><h1>Aprende a crear programas que puedan <em>entenderse, probarse y evolucionar.</em></h1><p className="lead">No necesitas ser ingeniero en sistemas. COBRIA explica cada decisión con una situación, una idea sencilla, pasos, código, un error frecuente y una forma de comprobar el resultado.</p><div className="actions"><a className="primary" href="/comenzar">Comenzar desde cero</a><a className="secondary" href="#modules">Ver las 17 partes</a></div></div><div className="ecosystem" role="img" aria-label="Mapa de aprendizaje: fundamentos, datos y calidad sostienen capas, operación, inteligencia artificial y patrones"><div className="canopy">Patrones y decisiones</div><div className="bird" aria-hidden="true">✦</div><div className="trunk">Software<br/><b>verificable</b></div><div className="root r1">Fundamentos</div><div className="root r2">Datos</div><div className="root r3">Calidad</div><div className="projection p1">Capas</div><div className="projection p2">Operación</div><div className="projection p3">IA</div></div></section>
-    <EntryPoints/>
-    <section className="learning" id="path"><div><p className="eyebrow">Ruta para principiantes</p><h2>No necesitas dominar arquitectura para empezar.</h2><p>Recorre {cobria.ecosystem.moduleCount} estaciones. En cada una encontrarás una explicación sencilla, una decisión concreta, código legible y una prueba que demuestra el resultado.</p></div><ol><li><b>1</b><span>Comprende el problema y nombra las responsabilidades.</span></li><li><b>2</b><span>Separa dominio, aplicación, infraestructura y presentación.</span></li><li><b>3</b><span>Elige patrones por necesidad, no por moda.</span></li><li><b>4</b><span>Construye, prueba, mide y conserva evidencia.</span></li></ol></section>
-    <section className="modules" id="modules"><div className="section-head"><div><p className="eyebrow">Ecosistema COBRIA</p><h2>Diecisiete partes, un proyecto conductor.</h2></div><span>{cobria.ecosystem.moduleCount} módulos conectados</span></div><div className="module-grid">{modules.map((item)=><a className="module-card" href={item.route} key={item.number}><b>{item.number}</b><div><h3>{item.title}</h3><p>{item.intro}</p></div><span aria-hidden="true">→</span></a>)}</div></section>
-    <section className="layers" id="layers"><div><p className="eyebrow">Manual de capas</p><h2>Cada pieza sabe qué hacer y qué no debe hacer.</h2></div><div className="layer-stack"><article><b>Presentación</b><span>Traduce HTTP, interfaz o consola.</span></article><article><b>Aplicación</b><span>Coordina un caso de uso.</span></article><article><b>Dominio</b><span>Protege reglas e invariantes.</span></article><article><b>Puertos</b><span>Declara dependencias necesarias.</span></article><article><b>Infraestructura</b><span>Habla con motores y servicios.</span></article></div></section>
-    <section className="catalog" id="patterns"><div className="section-head"><div><p className="eyebrow">Patrones de diseño</p><h2>Patrones contados como situaciones reales.</h2></div><span>Problema · solución · costo · prueba</span></div><div className="cards">{patterns.map(([t,d],i)=><article key={t}><div className="card-top"><b>{String(i+1).padStart(2,"0")}</b><span>Patrón práctico</span></div><h3>{t}</h3><p>{d}</p><a href="/patrones-diseno">Abrir el catálogo <span aria-hidden="true">→</span></a></article>)}</div></section>
-    <section className="data-quality" id="data"><article><p className="eyebrow">Bases de datos</p><h2>Modela desde las consultas y las reglas.</h2><p>Aprende cuándo incrustar, referenciar, indexar o proyectar documentos; cómo versionar catálogos y cómo migrar sin perder trazabilidad.</p></article><article id="quality"><p className="eyebrow">Calidad y operación</p><h2>Un sistema terminado también se puede recuperar.</h2><p>Pruebas de contrato, casos negativos, métricas, respaldo, publicación gradual y procedimientos de reconstrucción.</p></article></section>
-    <section className="ai" id="ai"><div><p className="eyebrow">IA y analítica responsables</p><h2>La respuesta importa. Su procedencia también.</h2><p>COBRIA separa el documento autoritativo de índices, vectores y conjuntos analíticos. Cada resultado declara origen, versión y ámbito; cuando la evidencia no basta, el sistema se abstiene.</p></div><ul><li>Particiones sin fuga</li><li>Conjuntos reproducibles</li><li>Recuperación autorizada</li><li>Auditoría narrativa</li></ul></section>
-    <section className="build" id="build"><div><p className="eyebrow">COBRIA Build</p><h2>Una aplicación que puedes ejecutar y romper.</h2><p>El ejemplo de biodiversidad registra observaciones, evita duplicados, bloquea ámbitos no autorizados y reconstruye un resumen desde documentos canónicos.</p><p>Este fragmento supone un caso de uso y un contexto ya compuestos. Ejecuta el proyecto completo desde su guía.</p><div className="actions"><a className="primary" href="/construir">Estudiar el código</a><a className="secondary" href="/recursos">Descargar materiales</a></div></div><CopyCode code={'const resultado = await registrar.ejecutar({\n  id: "obs-001",\n  ambito: "reserva-sur",\n  especie: "colibri",\n  cantidad: 3,\n  revision: 1,\n  observadaEn: "2026-10-17T12:00:00Z"\n}, contextoAutorizado);'}/></section>
-    <section className="closing" id="operations"><p className="eyebrow">Una regla de salida</p><h2>Si otra persona no puede comprenderlo, probarlo y recuperarlo, todavía no está terminado.</h2><a className="primary" href="/comenzar">Comenzar la guía</a></section>
+    <section className="inicio-portada" id="home">
+      <div className="inicio-portada-texto">
+        <p className="eyebrow">De cero a software que se entiende</p>
+        <h1 className="inicio-frase"><span>Antes se rompía</span> <span>en silencio.</span> <span className="inicio-resalte">Ahora se prueba.</span></h1>
+        <p className="lead">No necesitas ser ingeniero en sistemas. COBRIA te enseña a construir programas que se entienden, se prueban y se recuperan, con un proyecto real: una reserva natural de Coto Brus que registra colibríes.</p>
+        <div className="actions"><Link className="primary" href="/comenzar">Empezar desde cero</Link><Link className="secondary" href="/sintomas">Tengo un problema</Link></div>
+      </div>
+      <figure className="inicio-portada-imagen">
+        {/* eslint-disable-next-line @next/next/no-img-element -- Imagen estática con srcset propio; no se usa el optimizador. */}
+        <img src="/images/ecosistema-panoramico-1200.webp" srcSet="/images/ecosistema-panoramico-800.webp 800w, /images/ecosistema-panoramico-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 46vw" width={1200} height={800} alt="Ilustración del libro: un árbol del bosque documental con nidos de documentos en sus ramas, un colibrí que lleva un cambio y una persona que lo observa." fetchPriority="high" />
+        <figcaption>El bosque documental: las raíces guardan los documentos oficiales; los nidos, las copias para leer.</figcaption>
+      </figure>
+    </section>
+
+    <AntesDespuesVivo ejemplo={ejemplo} />
+
+    <section className="inicio-columnas" aria-label="Cómo enseña COBRIA">
+      {columnas.map(([n, t, d, h]) => <Link className="inicio-columna" href={h} key={n}><span className="inicio-numero">{n}</span><h3>{t}</h3><p>{d}</p></Link>)}
+    </section>
+
+    <EntryPoints />
+
+    <section className="inicio-oscuro" aria-labelledby="inicio-verdad">
+      <h2 id="inicio-verdad"><span>Un dato.</span> <span>Una verdad.</span> <span>Todo lo demás se lee de ella.</span></h2>
+      <p>Es la idea del primer patrón, Objeto canónico, y del resto del libro: que tu programa tenga claro qué copia manda.</p>
+      <Link className="inicio-boton-ambar" href="/patrones/objeto-canonico">Ver el primer patrón</Link>
+    </section>
+
+    <section className="inicio-cifras" aria-label="COBRIA en cifras">{cifras.map(([n, t]) => <div key={t}><strong>{n}</strong><span>{t}</span></div>)}</section>
+
+    <section className="modules" id="modules"><div className="section-head"><div><p className="eyebrow">El recorrido completo</p><h2>Diecisiete partes, un proyecto conductor.</h2></div><span>{cobria.ecosystem.moduleCount} partes conectadas</span></div><div className="module-grid">{modules.map((item) => <Link className="module-card" href={item.route} key={item.number}><b>{item.number}</b><div><h3>{item.title}</h3><p>{item.intro}</p></div><span aria-hidden="true">→</span></Link>)}</div></section>
+
+    <section className="inicio-cierre"><h2>Empieza con una observación, una regla y una prueba.</h2><Link className="primary" href="/comenzar">Empezar desde cero</Link></section>
   </SiteFrame>;
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "release": "1.0.0-rc9",
+  "release": "1.0.0-rc10",
   "status": "candidate-non-stable",
   "proposalIndependent": true,
   "licenses": {"code":"Apache-2.0","content":"CC-BY-4.0","syntheticData":"CC-BY-4.0","thirdParty":"license-of-origin"},
@@ -18,6 +18,8 @@
     {"path":"libro-cobria/assets/taller-colaborativo-coto-brus-v1.png","bytes":3241356,"sha256":"6500161298a96726a0ccd7910f65a3ca3ad268c5e1fcd9318ff792edb4a83be4","dimensions":[1672,941],"method":"ai-assisted-original","license":"CC-BY-4.0"},
     {"path":"sitio/public/images/analitica-ia.png","bytes":3345943,"sha256":"8663c98bad5e9245cdbfc577e8e9ededfca6242eba11c55c81013a5c1aa5845b","source":"libro-cobria/assets/familia-analitica-ia-v1.png","method":"exact-copy","license":"CC-BY-4.0"},
     {"path":"sitio/public/images/ecosistema-panoramico.png","bytes":3780863,"sha256":"ddc2a1ca28fc35a1a79d358ba2fc1537da54481fd1fb8565b090636643e0b43c","source":"libro-cobria/assets/ecosistema-cobria-panoramico-v4.png","method":"exact-copy","license":"CC-BY-4.0"},
+    {"path":"sitio/public/images/ecosistema-panoramico-800.webp","bytes":133236,"sha256":"811c5335dd9e8277b09b209d0f56f0a93c00fa0ce71962af57785be6f4659876","derivedFrom":"sitio/public/images/ecosistema-panoramico.png","method":"derived-webp-resize","tool":"cwebp 1.6.0 -q 80 -resize 800 0 -metadata none","license":"CC-BY-4.0"},
+    {"path":"sitio/public/images/ecosistema-panoramico-1200.webp","bytes":258578,"sha256":"79c2d05005ae41fce2364d9c7ca246e049057461eaa0a6ca4332477011a0bccf","derivedFrom":"sitio/public/images/ecosistema-panoramico.png","method":"derived-webp-resize","tool":"cwebp 1.6.0 -q 80 -resize 1200 0 -metadata none","license":"CC-BY-4.0"},
     {"path":"sitio/public/images/eventos.png","bytes":3119672,"sha256":"9bfe181177908af34429bab038251dfa1063d285052264d20cbe2a46063efcd6","source":"libro-cobria/assets/familia-eventos-consistencia-v1.png","method":"exact-copy","license":"CC-BY-4.0"},
     {"path":"sitio/public/images/gobernanza.png","bytes":3405774,"sha256":"17f128f5760df57cc9405da8e7299e74fb45fa1bc045b45881c88a5f9576edff","source":"libro-cobria/assets/familia-gobernanza-retiro-v1.png","method":"exact-copy","license":"CC-BY-4.0"},
     {"path":"sitio/public/images/modelado.png","bytes":3253840,"sha256":"983559631511d2df2b58870142cdb0ce502a024c3d2e3bd14a0a5a839e8dc861","source":"libro-cobria/assets/familia-modelado-validacion-v1.png","method":"exact-copy","license":"CC-BY-4.0"},

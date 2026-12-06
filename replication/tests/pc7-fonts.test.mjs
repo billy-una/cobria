@@ -6,7 +6,7 @@ import test from 'node:test';
 const root=path.resolve(import.meta.dirname,'../..');
 test('PC7 fuentes y licencias locales coinciden en libro y web',()=>{
   const manifest=JSON.parse(fs.readFileSync(path.join(root,'editorial/fonts.json')));
-  assert.equal(manifest.license,'OFL-1.1');assert.equal(manifest.files.length,4);
+  assert.equal(manifest.license,'OFL-1.1');assert.equal(manifest.files.length,8);
   const derived=JSON.parse(fs.readFileSync(path.join(root,'editorial/fonts-static.json')));
   assert.equal(derived.files.length,6);
   for(const item of [...manifest.files,...derived.files])for(const directory of ['libro-cobria/fonts','sitio/public/fonts']){

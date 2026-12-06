@@ -2,14 +2,14 @@
 
 ## Versiones cubiertas
 
-La candidata `ecosistema-1.0.0-rc9` recibe correcciones de seguridad mientras se evalúa.
+La candidata `ecosistema-1.0.0-rc10` recibe correcciones de seguridad mientras se evalúa.
 No existe todavía una versión estable del ecosistema. Los borradores y materiales
 históricos no reciben soporte operativo.
 
 ## Reportar una vulnerabilidad
 
 No publique secretos, datos personales ni instrucciones de explotación en una incidencia
-pública. Envíe una descripción privada a **cbilly137@gmail.com** con:
+pública. Envíe una descripción privada a **dev@bcordero.com** con:
 
 - componente y versión;
 - impacto observado;

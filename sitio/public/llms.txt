@@ -2,27 +2,27 @@
 
 COBRIA es una propuesta independiente de Billy Jak Cordero Porras para construir software comprensible, verificable y recuperable, con especialización científica en sistemas NoSQL documentales. No es un estándar oficial ni una certificación.
 
-Estado: 1.0.0-rc9, Candidata pública RC9, 2026-12-05.
+Estado: 1.0.0-rc10, Candidata pública RC10, 2026-12-06.
 
 ## Currículo público
 
-- /comenzar — Primeros pasos: Abra una terminal, ejecute una aplicación pequeña en memoria y compruebe qué ocurre cuando una entrada es válida, repetida o rechazada.
-- /fundamentos — Fundamentos de software: Aprenda el vocabulario mínimo para hablar de datos, reglas, contratos y evidencia sin depender de tecnicismos.
+- /comenzar — Primeros pasos: Abre una terminal, ejecuta una aplicación pequeña en memoria y comprueba qué ocurre cuando una entrada es válida, repetida o rechazada.
+- /fundamentos — Fundamentos de software: Aprende el vocabulario mínimo para hablar de datos, reglas, contratos y evidencia sin depender de tecnicismos.
 - /arquitectura — Arquitectura de software: La arquitectura no es un dibujo elegante: son decisiones que limitan dependencias y hacen posible cambiar una pieza sin romper todas las demás.
-- /capas — Capas, carpetas y responsabilidades: Organice el proyecto para que una persona pueda encontrar una regla, una entrada o un adaptador sin adivinar.
-- /codigo — Código, nombres y comentarios: Escriba código que explique la intención, reserve comentarios para decisiones y produzca errores que ayuden a actuar.
-- /datos — Bases de datos y diccionario de datos: Diseñe documentos NoSQL desde reglas y consultas; documente significado, tiempo, ámbito y evolución desde el primer campo.
-- /core — COBRIA Core: Aplique autoridad, ámbito, revisión, reconstrucción y procedencia en sistemas documentales sin imponer un proveedor.
-- /patrones-diseno — Patrones de diseño: Use patrones como respuestas comparables a tensiones repetidas, no como adornos ni recetas obligatorias.
+- /capas — Capas, carpetas y responsabilidades: Organiza el proyecto para que una persona pueda encontrar una regla, una entrada o un adaptador sin adivinar.
+- /codigo — Código, nombres y comentarios: Escribe código que explique la intención, reserva comentarios para decisiones y produce errores que ayuden a actuar.
+- /datos — Bases de datos y diccionario de datos: Diseña documentos NoSQL desde reglas y consultas; documenta significado, tiempo, ámbito y evolución desde el primer campo.
+- /core — COBRIA Core: Aplica autoridad, ámbito, revisión, reconstrucción y procedencia en sistemas documentales sin imponer un proveedor.
+- /patrones-diseno — Patrones de diseño: Usa patrones como respuestas comparables a tensiones repetidas, no como adornos ni recetas obligatorias.
 - /api-ux — API, experiencia e internacionalización: Una interfaz correcta comunica estados, errores y decisiones en el idioma del usuario sin filtrar detalles internos.
-- /documentacion — Documentación y comunicación: Documente para que otra persona pueda comprender, ejecutar, operar y modificar el sistema sin depender de una conversación privada.
-- /seguridad — Seguridad y privacidad: Proteja cada flujo con identidad, capacidad, ámbito, validación, mínimo privilegio y evidencia sin prometer seguridad absoluta.
-- /calidad — Calidad, pruebas y rendimiento: Convierta requisitos en pruebas y optimice a partir de mediciones comparables, no de intuiciones.
-- /operaciones — Nube, ambientes y operaciones: Diseñe desarrollo, pruebas, staging y producción como ambientes aislados que promueven el mismo artefacto y pueden recuperarse.
-- /ia — Analítica e inteligencia artificial: Prepare conjuntos, características, recuperación y herramientas con procedencia, separación temporal, ámbito y abstención.
+- /documentacion — Documentación y comunicación: Documenta para que otra persona pueda comprender, ejecutar, operar y modificar el sistema sin depender de una conversación privada.
+- /seguridad — Seguridad y privacidad: Protege cada flujo con identidad, capacidad, ámbito, validación, mínimo privilegio y evidencia sin prometer seguridad absoluta.
+- /calidad — Calidad, pruebas y rendimiento: Convierte requisitos en pruebas y optimiza a partir de mediciones comparables, no de intuiciones.
+- /operaciones — Nube, ambientes y operaciones: Diseña desarrollo, pruebas, staging y producción como ambientes aislados que promueven el mismo artefacto y pueden recuperarse.
+- /ia — Analítica e inteligencia artificial: Prepara conjuntos, características, recuperación y herramientas con procedencia, separación temporal, ámbito y abstención.
 - /construir — Aplicación completa: Una aplicación neutral conecta requisitos, carpetas, documentos, API, seguridad, pruebas, operación e IA en un recorrido ejecutable.
-- /herramientas — Herramientas para personas e IA: Automatice generación, validación y auditoría sin sobrescribir trabajo, ocultar diferencias ni convertir una herramienta en autoridad.
-- /evidencia — Evidencia, evolución y publicación: Termine el proyecto enlazando afirmaciones, requisitos, pruebas, resultados, límites y versiones sin presentar una propuesta como estándar oficial.
+- /herramientas — Herramientas para personas e IA: Automatiza generación, validación y auditoría sin sobrescribir trabajo, ocultar diferencias ni convertir una herramienta en autoridad.
+- /evidencia — Evidencia, evolución y publicación: Termina el proyecto enlazando afirmaciones, requisitos, pruebas, resultados, límites y versiones sin presentar una propuesta como estándar oficial.
 
 ## Recursos
 

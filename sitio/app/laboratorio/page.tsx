@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import curriculum from "../../../editorial/curriculum.json";
 import { CopyCode } from "../copy-code";
 import { SiteFrame } from "../site-frame";
+import { Selector } from "../selector";
 
 const storageKey = "cobria-laboratorios-1.0";
 
@@ -83,20 +84,13 @@ export default function Page() {
               placeholder="Buscar por problema o resultado…"
             />
           </label>
-          <label>
-            <span className="sr-only">Módulo</span>
-            <select
-              value={selectedModule}
-              onChange={(event) => setSelectedModule(event.target.value)}
-            >
-              <option value="todos">Todos los módulos</option>
-              {modules.map((item) => (
-                <option value={item.key} key={item.key}>
-                  {item.title}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Selector
+            etiqueta="Módulo"
+            ocultarEtiqueta
+            valor={selectedModule}
+            alCambiar={setSelectedModule}
+            opciones={[{ valor: "todos", etiqueta: "Todos los módulos" }, ...modules.map((item) => ({ valor: item.key, etiqueta: item.title }))]}
+          />
         </div>
         <p className="search-count" aria-live="polite">
           {done.length} de {curriculum.labCount} laboratorios marcados por ti

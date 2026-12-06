@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc9",
+  "version": "1.0.0-rc10",
   "status": "candidate-non-stable",
   "products": [
     {"id": "specification", "authority": "normative", "source": "specification/", "build": "make construir-especificacion", "output": "output/pdf/COBRIA-especificacion-ecosistema-1.0.pdf"},

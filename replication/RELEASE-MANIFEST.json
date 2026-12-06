@@ -1,7 +1,7 @@
 {
   "package": "Paquete de reproducci\u00f3n COBRIA",
-  "version": "1.0.0-rc9",
-  "release": "ecosistema-1.0.0-rc9",
+  "version": "1.0.0-rc10",
+  "release": "ecosistema-1.0.0-rc10",
   "status": "candidate-non-stable",
   "proposalIndependent": true,
   "manifestFormat": "cobria-release-manifest-1",
@@ -10,8 +10,8 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "bytes": 655,
-      "sha256": "bbd666c78b684e57b1d493b005c16327bbe38f1df65f1f8760e5de32f859713c"
+      "bytes": 656,
+      "sha256": "165ecfd697ce7e1f5ba39482b80eaa43b7141abea14a090dc27c898cdcdf74de"
     },
     {
       "path": "AGENTS.md",
@@ -20,8 +20,8 @@
     },
     {
       "path": "CITATION.cff",
-      "bytes": 612,
-      "sha256": "f3189f9f9d159d5c8dfbfd86ac7ba8c9f6fc38730b760aa11ed1bf4b0bf14cc0"
+      "bytes": 613,
+      "sha256": "a4bdb9e08f9dd07a4385b3dbab77ac73285df12622eb71b2284dbed3fd1ee93a"
     },
     {
       "path": "DATA-LICENSE",
@@ -225,8 +225,13 @@
     },
     {
       "path": "examples/ecosistema-app/package.json",
-      "bytes": 179,
-      "sha256": "611d68e5cf34ed6baff0186ba9727d98b4946da45154cf6d3ed70901ffc4565e"
+      "bytes": 222,
+      "sha256": "44ef43d33de24771f97e2473d348c89d8d25e000350f12a3d02f8653efef8f20"
+    },
+    {
+      "path": "examples/ecosistema-app/scripts/leccion.mjs",
+      "bytes": 2287,
+      "sha256": "a4129f8a840a33f4cf259da84f8c25f7d23c99245579424e320fee8d5bd1f95b"
     },
     {
       "path": "examples/ecosistema-app/src/application/ai/evaluar-deriva.mjs",
@@ -715,8 +720,8 @@
     },
     {
       "path": "examples/patterns-r4/package.json",
-      "bytes": 271,
-      "sha256": "1026249fd220fcddb89acaf7684a0919e9d22d54562842c566ab662b39215391"
+      "bytes": 272,
+      "sha256": "d6a3ab2ebe87a8c0ab02fab06c129443338d9daab01b48c91c90a79d98cd6147"
     },
     {
       "path": "examples/patterns-r4/src/patrones.ts",
@@ -1620,8 +1625,8 @@
     },
     {
       "path": "scripts/audit-ep5-browser.mjs",
-      "bytes": 7538,
-      "sha256": "f5ec7df9ce0072b1e5c22b941b5e7e88fe4f0ce7595964b2a2adb0afe35de552"
+      "bytes": 7589,
+      "sha256": "52dcce9741e86f09227526fd4aba301dbcb40fb80b083b29672c2340a1b26642"
     },
     {
       "path": "scripts/audit-public-r9.py",
@@ -2669,6 +2674,11 @@
       "sha256": "d3ff5437dc8fa3953bdcb171abf7ff82a1140327a6dda2dee7d8ab125d5d30da"
     },
     {
+      "path": "tests/leccion-atajo.test.mjs",
+      "bytes": 2007,
+      "sha256": "20e1c01c6ad37caab546650e11f23b428f4b969ea2a578a83085abbbd4b0336c"
+    },
+    {
       "path": "tests/opensearch.test.mjs",
       "bytes": 1061,
       "sha256": "722015b1b8625ecb53b68d2c154a84c6bcf8b539633042f22c48ec0c079a1389"
@@ -2711,7 +2721,7 @@
     {
       "path": "tests/pc7-fonts.test.mjs",
       "bytes": 1018,
-      "sha256": "e90c160a6514a1badcaeb1237b3054c47c6688c67736eee75c68ac437f9d9bb7"
+      "sha256": "7c1e0063da10853e20bc1ea27620fbf3b452746f41a5e6728163d706de35583a"
     },
     {
       "path": "tests/pc8-portability.test.mjs",

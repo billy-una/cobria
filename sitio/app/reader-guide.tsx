@@ -48,8 +48,8 @@ export function ModuleReview({ courseKey }: { courseKey: string }) {
       <h2>Antes de continuar</h2>
       <p>{review.question}</p>
       <p>
-        Intente responder antes de abrir la orientación. Explique también qué
-        prueba añadiría.
+        Intenta responder antes de abrir la orientación. Explica también qué
+        prueba añadirías.
       </p>
       <details>
         <summary>Comparar con una respuesta orientativa</summary>

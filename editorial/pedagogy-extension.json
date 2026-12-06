@@ -153,12 +153,12 @@
       {
         "title": "Elegir una primera entrega pequeña",
         "situation": "Una lista de funciones crece antes de que exista una conducta comprobable.",
-        "simple": "Elija una acción que produzca valor completo y pueda terminarse en pocas horas.",
+        "simple": "Elige una acción que produzca valor completo y pueda terminarse en pocas horas.",
         "steps": [
-          "Liste necesidades, no pantallas.",
-          "Ordene por valor y riesgo.",
-          "Seleccione una entrada y una salida.",
-          "Posponga todo lo demás."
+          "Lista necesidades, no pantallas.",
+          "Ordena por valor y riesgo.",
+          "Selecciona una entrada y una salida.",
+          "Pospón todo lo demás."
         ],
         "example": "Registrar una observación y consultarla; mapas e IA quedan para hitos posteriores.",
         "mistake": "Incluir autenticación, informes y nube en la primera tarea.",
@@ -185,9 +185,9 @@
             "replication/examples/ecosistema-app/test/app.test.mjs"
           ],
           "troubleshooting": [
-            "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-            "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-            "No cambie la regla para obtener verde; compare la entrada con el contrato."
+            "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+            "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+            "No cambies la regla para obtener verde; compara la entrada con el contrato."
           ]
         },
         "codeKind": "lectura-guiada",
@@ -196,13 +196,13 @@
       {
         "title": "Preparar un entorno que otra persona pueda repetir",
         "situation": "El programa funciona únicamente en la computadora de quien lo creó.",
-        "simple": "Declare versiones, comandos y datos de ejemplo antes de añadir dependencias.",
+        "simple": "Declara versiones, comandos y datos de ejemplo antes de añadir dependencias.",
         "steps": [
-          "Instale Node.js y abra de nuevo la terminal si node no existe.",
-          "Compruebe node --version y npm --version.",
-          "Abra la raíz de COBRIA: contiene README.md, manuales/ y replication/.",
-          "Ejecute npm --prefix replication/examples/ecosistema-app test.",
-          "Ejecute npm --prefix replication/examples/ecosistema-app start y compare los mensajes."
+          "Instala Node.js y abre de nuevo la terminal si node no existe.",
+          "Comprueba node --version y npm --version.",
+          "Abre la raíz de COBRIA: contiene README.md, manuales/ y replication/.",
+          "Ejecuta npm --prefix replication/examples/ecosistema-app test.",
+          "Ejecuta npm --prefix replication/examples/ecosistema-app start y compara los mensajes."
         ],
         "example": "La aplicación no tiene dependencias externas: no necesita npm install, una cuenta cloud ni una base de datos.",
         "mistake": "Depender de variables privadas sin plantilla ni explicación.",
@@ -227,8 +227,8 @@
             "replication/examples/ecosistema-app/test/primer-recorrido.test.mjs"
           ],
           "troubleshooting": [
-            "Si no se encuentra npm, compruebe la instalación de Node.js y vuelva a abrir la terminal.",
-            "Si no se encuentra package.json, abra la raíz de COBRIA; no ejecute estos comandos desde una lección o un archivo.",
+            "Si no se encuentra npm, comprueba la instalación de Node.js y vuelve a abrir la terminal.",
+            "Si no se encuentra package.json, abre la raíz de COBRIA; no ejecutes estos comandos desde una lección o un archivo.",
             "La demostración no abre una web ni guarda datos en disco."
           ]
         },
@@ -240,10 +240,10 @@
         "situation": "Un mensaje como ‘algo salió mal’ no permite corregir la entrada.",
         "simple": "Un fallo útil identifica código, causa segura y siguiente acción.",
         "steps": [
-          "Conserve un código estable.",
-          "Explique qué condición falló.",
+          "Conserva un código estable.",
+          "Explica qué condición falló.",
           "No revele secretos.",
-          "Pruebe el mensaje rechazado."
+          "Prueba el mensaje rechazado."
         ],
         "example": "AMBITO_REQUERIDO indica que falta el límite de la operación.",
         "mistake": "Mostrar la traza interna completa a la persona usuaria.",
@@ -270,9 +270,9 @@
             "replication/examples/ecosistema-app/test/app.test.mjs"
           ],
           "troubleshooting": [
-            "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-            "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-            "No cambie la regla para obtener verde; compare la entrada con el contrato."
+            "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+            "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+            "No cambies la regla para obtener verde; compara la entrada con el contrato."
           ]
         },
         "codeKind": "lectura-guiada",
@@ -285,10 +285,10 @@
         "situation": "Dos observaciones iguales en contenido pueden pertenecer a momentos y autores distintos.",
         "simple": "La identidad responde cuál es; el valor describe cómo es; la referencia conecta sin copiar autoridad.",
         "steps": [
-          "Defina identidad estable.",
-          "Separe atributos reemplazables.",
-          "Declare referencias por identidad.",
-          "Pruebe igualdad y cambio."
+          "Define identidad estable.",
+          "Separa atributos reemplazables.",
+          "Declara referencias por identidad.",
+          "Prueba igualdad y cambio."
         ],
         "example": "obs-001 conserva identidad aunque se corrija la cantidad en revisión 2.",
         "mistake": "Usar la posición de un arreglo como identidad permanente.",
@@ -315,9 +315,9 @@
             "replication/examples/ecosistema-app/test/app.test.mjs"
           ],
           "troubleshooting": [
-            "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-            "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-            "No cambie la regla para obtener verde; compare la entrada con el contrato."
+            "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+            "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+            "No cambies la regla para obtener verde; compara la entrada con el contrato."
           ]
         },
         "codeKind": "lectura-guiada",
@@ -328,10 +328,10 @@
         "situation": "Una regla duplicada en web, móvil y tareas termina comportándose de tres maneras.",
         "simple": "La regla que siempre debe cumplirse vive junto al modelo de dominio.",
         "steps": [
-          "Escriba la regla en lenguaje natural.",
-          "Construya un caso válido.",
-          "Construya un caso límite.",
-          "Haga que todas las entradas llamen la misma regla."
+          "Escribe la regla en lenguaje natural.",
+          "Construye un caso válido.",
+          "Construye un caso límite.",
+          "Haz que todas las entradas llamen la misma regla."
         ],
         "example": "La cantidad observada es un entero positivo sin importar la interfaz.",
         "mistake": "Validar solamente con atributos HTML.",
@@ -358,9 +358,9 @@
             "replication/examples/ecosistema-app/test/app.test.mjs"
           ],
           "troubleshooting": [
-            "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-            "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-            "No cambie la regla para obtener verde; compare la entrada con el contrato."
+            "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+            "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+            "No cambies la regla para obtener verde; compara la entrada con el contrato."
           ]
         },
         "codeKind": "lectura-guiada",
@@ -372,9 +372,9 @@
         "simple": "El comando intenta cambiar; la consulta observa; el evento informa algo que ya ocurrió.",
         "steps": [
           "Nombre la intención.",
-          "Separe lectura y cambio.",
-          "Emita el evento después del hecho.",
-          "No use el evento como orden oculta."
+          "Separa lectura y cambio.",
+          "Emite el evento después del hecho.",
+          "No uses el evento como orden oculta."
         ],
         "example": "RegistrarObservacion cambia; ListarObservaciones consulta; ObservacionRegistrada informa.",
         "mistake": "Hacer que una consulta modifique datos para ‘actualizar caché’ sin contrato.",
@@ -401,9 +401,9 @@
             "replication/examples/ecosistema-app/test/app.test.mjs"
           ],
           "troubleshooting": [
-            "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-            "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-            "No cambie la regla para obtener verde; compare la entrada con el contrato."
+            "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+            "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+            "No cambies la regla para obtener verde; compara la entrada con el contrato."
           ]
         },
         "codeKind": "lectura-guiada",
@@ -416,10 +416,10 @@
         "situation": "La palabra estado significa publicación en un módulo y condición biológica en otro.",
         "simple": "Una frontera protege significado además de código.",
         "steps": [
-          "Liste capacidades del negocio.",
-          "Agrupe reglas que cambian juntas.",
-          "Defina vocabulario por contexto.",
-          "Documente traducciones entre contextos."
+          "Lista capacidades del negocio.",
+          "Agrupa reglas que cambian juntas.",
+          "Define vocabulario por contexto.",
+          "Documenta traducciones entre contextos."
         ],
         "example": "Observaciones y Catálogos se comunican mediante especieId y versión, no compartiendo clases.",
         "mistake": "Crear un modelo universal con todos los significados.",
@@ -431,10 +431,10 @@
         "situation": "Meses después nadie recuerda por qué se eligió una cola o una proyección.",
         "simple": "Un ADR conserva contexto, alternativas, decisión y consecuencias.",
         "steps": [
-          "Describa la presión observable.",
-          "Compare opciones.",
-          "Anote la decisión y su fecha.",
-          "Defina cuándo revisarla."
+          "Describe la presión observable.",
+          "Compara opciones.",
+          "Anota la decisión y su fecha.",
+          "Define cuándo revisarla."
         ],
         "example": "ADR-004 elige índice compuesto antes que proyección por cumplir el objetivo de latencia.",
         "mistake": "Escribir solo ‘se decidió usar MongoDB’.",
@@ -446,10 +446,10 @@
         "situation": "El diagrama promete capas, pero los imports reales atraviesan todas las fronteras.",
         "simple": "Una regla arquitectónica importante debe poder fallar automáticamente.",
         "steps": [
-          "Declare dependencia permitida.",
-          "Inspeccione imports.",
-          "Bloquee SDK en dominio.",
-          "Ejecute la prueba en integración continua."
+          "Declara dependencia permitida.",
+          "Inspecciona imports.",
+          "Bloquea SDK en dominio.",
+          "Ejecuta la prueba en integración continua."
         ],
         "example": "domain no puede importar infrastructure ni presentation.",
         "mistake": "Confiar únicamente en revisión manual.",
@@ -463,10 +463,10 @@
         "situation": "El caso de uso conoce el cliente de base de datos y tres servicios cambian la misma regla.",
         "simple": "El puerto declara una capacidad. Catalog gobierna vocabulario y versión; Indexer construye lecturas derivadas; Connector encapsula red y SDK. Ninguno reemplaza la autoridad del caso de uso.",
         "steps": [
-          "Declare guardar y obtenerPorId en el puerto del repositorio.",
-          "Separe Catalog de textos visuales y configuración mutable.",
-          "Haga que Indexer conserve fuente, ámbito y revisión.",
-          "Limite Connector al protocolo; pruebe dos adaptadores con el mismo contrato."
+          "Declara guardar y obtenerPorId en el puerto del repositorio.",
+          "Separa Catalog de textos visuales y configuración mutable.",
+          "Haz que Indexer conserve fuente, ámbito y revisión.",
+          "Limita Connector al protocolo; prueba dos adaptadores con el mismo contrato."
         ],
         "example": "En la reserva, Catalog valida especieCodigo, Indexer prepara el resumen y Connector accede al proveedor. La observación conserva la autoridad de dominio.",
         "mistake": "Copiar el SDK completo al puerto o permitir que un índice cambie la cantidad observada.",
@@ -478,10 +478,10 @@
         "situation": "Cada archivo crea sus dependencias y vuelve imposible sustituirlas en pruebas.",
         "simple": "La raíz de composición construye adaptadores y los entrega a los casos de uso.",
         "steps": [
-          "Cree configuración validada.",
-          "Construya infraestructura.",
-          "Inyecte puertos.",
-          "Exponga controladores."
+          "Crea configuración validada.",
+          "Construye infraestructura.",
+          "Inyecta puertos.",
+          "Expón controladores."
         ],
         "example": "composition.mjs elige memoria, MongoDB o CouchDB sin modificar dominio.",
         "mistake": "Usar un contenedor global accesible desde cualquier capa.",
@@ -491,12 +491,12 @@
       {
         "title": "Evitar el cajón de utilidades",
         "situation": "utils acumula autorización, fechas, conversión y reglas sin propietario.",
-        "simple": "Ubique cada función junto al concepto que protege o cree un módulo con contrato preciso.",
+        "simple": "Ubica cada función junto al concepto que protege o crea un módulo con contrato preciso.",
         "steps": [
-          "Busque quién usa la función.",
+          "Busca quién usa la función.",
           "Nombre la responsabilidad.",
-          "Mueva la regla al dueño.",
-          "Elimine dependencias circulares."
+          "Mueve la regla al dueño.",
+          "Elimina dependencias circulares."
         ],
         "example": "normalizarEspecie pertenece al catálogo; autorizarCapacidad pertenece a seguridad.",
         "mistake": "Renombrar utils como common sin separar responsabilidades.",
@@ -510,10 +510,10 @@
         "situation": "Atrapar cualquier error y devolver 500 oculta rechazos esperados.",
         "simple": "Los errores esperados poseen código estable y se traducen en la frontera.",
         "steps": [
-          "Defina catálogo de errores.",
-          "Separe rechazo de fallo técnico.",
-          "Traduzca a protocolo.",
-          "Registre sin datos sensibles."
+          "Define catálogo de errores.",
+          "Separa rechazo de fallo técnico.",
+          "Traduce a protocolo.",
+          "Registra sin datos sensibles."
         ],
         "example": "REVISION_OBSOLETA se traduce a conflicto 409.",
         "mistake": "Comparar mensajes de texto en pruebas.",
@@ -523,12 +523,12 @@
       {
         "title": "Funciones pequeñas alrededor de efectos visibles",
         "situation": "Una función valida, persiste, llama red y formatea respuesta sin límites.",
-        "simple": "Separe cálculo puro de efectos y haga explícitas las dependencias.",
+        "simple": "Separa cálculo puro de efectos y haz explícitas las dependencias.",
         "steps": [
-          "Extraiga transformaciones puras.",
-          "Inyecte reloj y generador de identidad.",
-          "Agrupe el efecto en el caso de uso.",
-          "Pruebe fallo parcial."
+          "Extrae transformaciones puras.",
+          "Inyecta reloj y generador de identidad.",
+          "Agrupa el efecto en el caso de uso.",
+          "Prueba fallo parcial."
         ],
         "example": "crearObservacion calcula; repositorio.guardar realiza el efecto.",
         "mistake": "Dividir cada línea en una función sin significado.",
@@ -538,12 +538,12 @@
       {
         "title": "Formato automático y revisión humana",
         "situation": "Las discusiones de estilo consumen la revisión y esconden riesgos reales.",
-        "simple": "Automatice formato y lint; reserve la revisión para intención, seguridad y diseño.",
+        "simple": "Automatiza formato y lint; reserva la revisión para intención, seguridad y diseño.",
         "steps": [
-          "Fije formateador.",
-          "Active lint estricto.",
-          "Ejecute antes de integrar.",
-          "Revise nombres y efectos manualmente."
+          "Fija formateador.",
+          "Activa lint estricto.",
+          "Ejecuta antes de integrar.",
+          "Revisa nombres y efectos manualmente."
         ],
         "example": "El gate corrige espacios, pero una persona cuestiona una ruta de escritura paralela.",
         "mistake": "Tratar cero advertencias como prueba de buen diseño.",
@@ -557,10 +557,10 @@
         "situation": "Un documento crece sin límite porque todo dato relacionado se incrusta.",
         "simple": "Un agregado protege cambios atómicos; un nodo independiente conserva su propio ciclo de vida.",
         "steps": [
-          "Identifique reglas atómicas.",
-          "Estime cardinalidad.",
-          "Observe frecuencia de cambio.",
-          "Defina referencia y consistencia."
+          "Identifica reglas atómicas.",
+          "Estima cardinalidad.",
+          "Observa frecuencia de cambio.",
+          "Define referencia y consistencia."
         ],
         "example": "La ubicación capturada se incrusta; la especie de catálogo se referencia por identidad y versión.",
         "mistake": "Separar o incrustar únicamente por costumbre relacional.",
@@ -572,10 +572,10 @@
         "situation": "Claves compactas como a, b y c llegan al dominio y vuelven ilegible el programa.",
         "simple": "El adaptador conoce el formato físico; el resto trabaja con nombres de negocio.",
         "steps": [
-          "Documente cada clave.",
-          "Implemente ida y vuelta.",
-          "Pruebe ausencia y valor nulo.",
-          "Versione el mapeo."
+          "Documenta cada clave.",
+          "Implementa ida y vuelta.",
+          "Prueba ausencia y valor nulo.",
+          "Versiona el mapeo."
         ],
         "example": "a se traduce a identidad y b a ámbito solamente dentro de observacion-dater.",
         "mistake": "Usar las claves compactas en servicios o controladores.",
@@ -585,12 +585,12 @@
       {
         "title": "Migrar documentos sin detener el mundo",
         "situation": "Cambiar un campo exige reescribir inmediatamente millones de documentos.",
-        "simple": "Lea varias versiones, escriba la nueva y migre de forma idempotente.",
+        "simple": "Lee varias versiones, escribe la nueva y migra de forma idempotente.",
         "steps": [
-          "Añada versionEsquema.",
-          "Defina lectores compatibles.",
-          "Migre por lotes.",
-          "Cuente errores y conserve reversión."
+          "Añade versionEsquema.",
+          "Define lectores compatibles.",
+          "Migra por lotes.",
+          "Cuenta errores y conserva reversión."
         ],
         "example": "codigoEspecie de versión 1 se convierte en especieCodigo de versión 2.",
         "mistake": "Inferir versión por presencia de campos ambiguos.",
@@ -605,9 +605,9 @@
         "simple": "La conformidad es acumulativa y se declara únicamente para requisitos probados.",
         "steps": [
           "Comience por C1.",
-          "Añada reconstrucción para C2.",
-          "Añada gobierno operacional para C3.",
-          "Publique límites y pruebas."
+          "Añade reconstrucción para C2.",
+          "Añade gobierno operacional para C3.",
+          "Publica límites y pruebas."
         ],
         "example": "Una colección sin derivados puede quedarse responsablemente en C1.",
         "mistake": "Adoptar C3 por prestigio sin necesidad operacional.",
@@ -619,10 +619,10 @@
         "situation": "Dos proyecciones pueden diferir en orden o metadatos y representar la misma lectura.",
         "simple": "La equivalencia compara aquello que el consumidor necesita, no bytes accidentales.",
         "steps": [
-          "Declare campos observables.",
-          "Normalice orden permitido.",
-          "Compare conteos y huellas.",
-          "Pruebe una divergencia real."
+          "Declara campos observables.",
+          "Normaliza orden permitido.",
+          "Compara conteos y huellas.",
+          "Prueba una divergencia real."
         ],
         "example": "El resumen por especie compara pares especie-cantidad, no fecha interna de construcción.",
         "mistake": "Declarar equivalencia solo porque coinciden los conteos totales.",
@@ -634,10 +634,10 @@
         "situation": "Cada nueva proyección queda para siempre aunque nadie la consulte.",
         "simple": "Todo derivado declara beneficio, costo, responsable y condición de retiro.",
         "steps": [
-          "Mida alternativa simple.",
-          "Estime escritura y almacenamiento.",
-          "Declare propietario.",
-          "Revise uso y retire seguro."
+          "Mide alternativa simple.",
+          "Estima escritura y almacenamiento.",
+          "Declara propietario.",
+          "Revisa uso y retira seguro."
         ],
         "example": "Se elimina resumen-regional cuando el índice nativo cumple el objetivo y no quedan consumidores.",
         "mistake": "Medir solo latencia de lectura.",
@@ -651,10 +651,10 @@
         "situation": "Dos equipos tienen el mismo problema pero diferentes requisitos de frescura y costo.",
         "simple": "Un patrón explica tensiones; la implementación depende del contexto.",
         "steps": [
-          "Liste fuerzas.",
-          "Marque cuáles compiten.",
-          "Compare consecuencias.",
-          "Decida y mida."
+          "Lista fuerzas.",
+          "Marca cuáles compiten.",
+          "Compara consecuencias.",
+          "Decide y mide."
         ],
         "example": "Proyección mejora lectura pero añade atraso, escritura y recuperación.",
         "mistake": "Copiar el diagrama sin registrar costos.",
@@ -667,9 +667,9 @@
         "simple": "El antipatrón se documenta con el daño observable y una prueba que lo revela.",
         "steps": [
           "Nombre el atajo.",
-          "Describa el fallo.",
-          "Construya caso adverso.",
-          "Proponga reparación gradual."
+          "Describe el fallo.",
+          "Construye caso adverso.",
+          "Propón reparación gradual."
         ],
         "example": "La proyección editable crea dos autoridades y una corrección irreconciliable.",
         "mistake": "Llamar antipatrón a cualquier estilo distinto.",
@@ -679,12 +679,12 @@
       {
         "title": "Construir un lenguaje de patrones",
         "situation": "Las fichas aisladas no muestran qué patrón prepara o limita a otro.",
-        "simple": "Conecte patrones mediante relaciones explícitas y conserve un patrón principal por decisión.",
+        "simple": "Conecta patrones mediante relaciones explícitas y conserva un patrón principal por decisión.",
         "steps": [
-          "Elija problema inicial.",
-          "Identifique precondiciones.",
-          "Añada colaboradores.",
-          "Evite ciclos de responsabilidad."
+          "Elige problema inicial.",
+          "Identifica precondiciones.",
+          "Añade colaboradores.",
+          "Evita ciclos de responsabilidad."
         ],
         "example": "Objeto canónico prepara Reconstrucción; Publicación por versión reduce su riesgo.",
         "mistake": "Convertir el catálogo entero en una arquitectura obligatoria.",
@@ -698,10 +698,10 @@
         "situation": "La página 8 cambia mientras llegan documentos y repite u omite resultados.",
         "simple": "El cursor conserva la posición estable sin revelar claves físicas.",
         "steps": [
-          "Fije orden total.",
-          "Codifique última posición.",
-          "Valide cursor.",
-          "Limite tamaño."
+          "Fija orden total.",
+          "Codifica última posición.",
+          "Valida cursor.",
+          "Limita tamaño."
         ],
         "example": "fecha descendente e identidad resuelven empates.",
         "mistake": "Aceptar tamaño ilimitado o cursor manipulable.",
@@ -713,10 +713,10 @@
         "situation": "Un reintento móvil registra dos veces la misma observación.",
         "simple": "La intención lleva una clave y repetir la misma entrada devuelve el mismo efecto.",
         "steps": [
-          "Reciba Idempotency-Key.",
-          "Vincule clave a actor y entrada.",
-          "Devuelva resultado previo.",
-          "Rechace reutilización distinta."
+          "Recibe Idempotency-Key.",
+          "Vincula clave a actor y entrada.",
+          "Devuelve resultado previo.",
+          "Rechaza reutilización distinta."
         ],
         "example": "obs-001 repetida conserva identidad; otra cantidad con la misma clave devuelve conflicto.",
         "mistake": "Deduplicar solamente por una ventana de segundos.",
@@ -728,10 +728,10 @@
         "situation": "La interfaz funciona con ratón y pantalla grande, pero no con teclado ni móvil.",
         "simple": "Accesibilidad y adaptación se verifican en cada estado, no al final.",
         "steps": [
-          "Use HTML semántico.",
-          "Conserve foco visible.",
-          "Pruebe 320 px.",
-          "Revise lector y movimiento reducido."
+          "Usa HTML semántico.",
+          "Conserva foco visible.",
+          "Prueba 320 px.",
+          "Revisa lector y movimiento reducido."
         ],
         "example": "El error mueve foco al resumen y conserva detalle junto al campo.",
         "mistake": "Usar aria para corregir controles no semánticos.",
@@ -745,10 +745,10 @@
         "situation": "El repositorio explica la visión, pero no cómo instalar y comprobar el programa.",
         "simple": "El README ofrece propósito, inicio rápido, estructura, pruebas y siguientes documentos.",
         "steps": [
-          "Explique para quién es.",
-          "Añada comando mínimo.",
-          "Muestre resultado esperado.",
-          "Enlace decisiones y operación."
+          "Explica para quién es.",
+          "Añade comando mínimo.",
+          "Muestra resultado esperado.",
+          "Enlaza decisiones y operación."
         ],
         "example": "La suite debe ejecutar sus casos actuales, con pass mayor que cero y fail 0; no se asume un conteo histórico fijo.",
         "mistake": "Convertir README en toda la documentación.",
@@ -775,10 +775,10 @@
         "situation": "El libro afirma una prueba que cambió de nombre o dejó de existir.",
         "simple": "Una afirmación importante enlaza fuente, código, prueba y resultado versionado.",
         "steps": [
-          "Asigne identificador.",
-          "Declare fuente.",
-          "Compruebe ruta y prueba.",
-          "Falle si el enlace desaparece."
+          "Asigna identificador.",
+          "Declara fuente.",
+          "Comprueba ruta y prueba.",
+          "Falla si el enlace desaparece."
         ],
         "example": "B09 enlaza reconstrucción con archivo y nombre de prueba.",
         "mistake": "Usar capturas como única evidencia.",
@@ -790,12 +790,12 @@
       {
         "title": "Modelar amenazas desde el flujo",
         "situation": "Una lista genérica de controles no muestra dónde puede cruzarse un ámbito.",
-        "simple": "Siga el dato desde la entrada hasta registros, colas, cachés y derivados.",
+        "simple": "Sigue el dato desde la entrada hasta registros, colas, cachés y derivados.",
         "steps": [
-          "Dibuje activos y fronteras.",
-          "Identifique actor y capacidad.",
-          "Enumere abuso y fallo.",
-          "Asocie control y prueba negativa."
+          "Dibuja activos y fronteras.",
+          "Identifica actor y capacidad.",
+          "Enumera abuso y fallo.",
+          "Asocia control y prueba negativa."
         ],
         "example": "El filtro de ámbito ocurre antes de buscar candidatos semánticos.",
         "mistake": "Limitar el modelo a ataques externos.",
@@ -807,10 +807,10 @@
         "situation": "Conocer la identidad no significa poder ejecutar una acción en cualquier reserva.",
         "simple": "La frontera confiable deriva actor, capacidad, ámbito y finalidad.",
         "steps": [
-          "Verifique identidad.",
-          "Resuelva capacidades.",
-          "Fije ámbito confiable.",
-          "Rechace antes del repositorio."
+          "Verifica identidad.",
+          "Resuelve capacidades.",
+          "Fija ámbito confiable.",
+          "Rechaza antes del repositorio."
         ],
         "example": "observaciones:registrar en reserva-sur no autoriza leer reserva-norte.",
         "mistake": "Aceptar ámbito enviado por el cuerpo sin contrastarlo.",
@@ -822,10 +822,10 @@
         "situation": "Una dependencia o credencial comprometida evita todas las reglas del dominio.",
         "simple": "Los secretos no viven en Git y cada dependencia tiene origen, versión y revisión.",
         "steps": [
-          "Use gestor de secretos.",
-          "Fije lockfile.",
-          "Revise vulnerabilidades.",
-          "Genere inventario y plan de respuesta."
+          "Usa gestor de secretos.",
+          "Fija lockfile.",
+          "Revisa vulnerabilidades.",
+          "Genera inventario y plan de respuesta."
         ],
         "example": "Staging y producción usan identidades distintas y permisos mínimos.",
         "mistake": "Guardar secretos codificados en base64.",
@@ -836,18 +836,18 @@
     "calidad": [
       {
         "title": "Del reporte al cierre verificable",
-        "situation": "Un guardaparque ve datos de otra sede. Revise vista, permisos, caché, función y proyección.",
-        "simple": "Reproduzca, siga las capas, corrija la causa y conserve evidencia de seguridad y entrega.",
+        "situation": "Un guardaparque ve datos de otra sede. Revisa vista, permisos, caché, función y proyección.",
+        "simple": "Reproduce, sigue las capas, corrige la causa y conserva evidencia de seguridad y entrega.",
         "steps": [
-          "Extraiga síntoma, ruta, rol, ámbito y expectativa; contraste defecto o protección válida.",
-          "Reproduzca con roles autorizados y sin permiso; inspeccione registros y datos.",
-          "Siga las capas y la autorización por la ruta de ejecución real.",
-          "Corrija la causa mínima; evite duplicar lógica, scans o listeners.",
-          "Alinee interfaz y seguridad; ocultar botones no bloquea operaciones.",
-          "Añada regresiones, ejecute gates y reteste staging por rol.",
-          "Entregue por SHA; registre verificación, riesgos y pendientes."
+          "Extrae síntoma, ruta, rol, ámbito y expectativa; contraste defecto o protección válida.",
+          "Reproduce con roles autorizados y sin permiso; inspecciona registros y datos.",
+          "Sigue las capas y la autorización por la ruta de ejecución real.",
+          "Corrige la causa mínima; evita duplicar lógica, scans o listeners.",
+          "Alinea interfaz y seguridad; ocultar botones no bloquea operaciones.",
+          "Añade regresiones, ejecuta gates y retesta staging por rol.",
+          "Entrega por SHA; registra verificación, riesgos y pendientes."
         ],
-        "example": "La sede permitida funciona; la ajena se rechaza al invocar directamente el endpoint. Distinga acceso cliente con Rules y Function con autorización propia.",
+        "example": "La sede permitida funciona; la ajena se rechaza al invocar directamente el endpoint. Distingue acceso cliente con Rules y Function con autorización propia.",
         "mistake": "Obedecer un reporte sin contrastarlo, ampliar permisos para ocultar un fallo o cerrar sin retest.",
         "evidence": "El reporte enlaza causa, pruebas positivas y negativas, ambiente, SHA, registros, retest y riesgo residual.",
         "code": "# Si el proyecto define este script:\nnpm run verify:all\ngit diff --check\n# COBRIA usa make verificar"
@@ -857,10 +857,10 @@
         "situation": "Tres ejemplos felices no exploran revisiones, cantidades y tiempos extraños.",
         "simple": "Una propiedad genera entradas y busca contraejemplos dentro de límites declarados.",
         "steps": [
-          "Defina invariante.",
-          "Genere entradas.",
-          "Reduzca el fallo.",
-          "Conserve semilla."
+          "Define invariante.",
+          "Genera entradas.",
+          "Reduce el fallo.",
+          "Conserva semilla."
         ],
         "example": "Ninguna secuencia de revisiones puede hacer retroceder el estado visible.",
         "mistake": "Usar aleatoriedad sin semilla ni límite.",
@@ -870,13 +870,13 @@
       {
         "title": "Evaluar calidad con SQuaRE y medir sin engañarse",
         "situation": "La reserva promete ser rápida, segura y fácil sin especificar qué se comprobará.",
-        "simple": "SQuaRE ayuda a elegir atributos; conviértalos en requisitos y medidas antes de probar. Citar ISO no certifica el producto.",
+        "simple": "SQuaRE ayuda a elegir atributos; conviértelos en requisitos y medidas antes de probar. Citar ISO no certifica el producto.",
         "steps": [
-          "Distinga producto (25010:2023), uso (25019:2023) y datos (25012:2008).",
-          "Fije responsable, contexto, medida, unidad y criterio antes de ejecutar.",
-          "Congele carga, calentamiento, orden, ambiente y datos.",
+          "Distingue producto (25010:2023), uso (25019:2023) y datos (25012:2008).",
+          "Fija responsable, contexto, medida, unidad y criterio antes de ejecutar.",
+          "Congela carga, calentamiento, orden, ambiente y datos.",
           "Informe p50, p95, p99, dispersión e intervalos cuando procedan.",
-          "Conserve rechazos, evidencia pendiente y límites; no mezcle conformidad Core e ISO."
+          "Conserva rechazos, evidencia pendiente y límites; no mezcles conformidad Core e ISO."
         ],
         "example": "CAL-002 propone p95 <=500 ms con carga declarada; CAL-003 exige cero cruces en los casos adversos definidos. Son criterios locales, no umbrales ISO.",
         "mistake": "Promediar una fuga de ámbito con buena latencia o afirmar certificación por pasar npm test.",
@@ -890,10 +890,10 @@
         "situation": "Una configuración se copia entre ambientes y lleva datos o permisos indebidos.",
         "simple": "Cada ambiente tiene finalidad, datos, identidad y puerta de promoción explícitos.",
         "steps": [
-          "Defina propósito.",
-          "Separe secretos.",
-          "Use datos sintéticos en staging.",
-          "Promueva el mismo artefacto."
+          "Define propósito.",
+          "Separa secretos.",
+          "Usa datos sintéticos en staging.",
+          "Promueve el mismo artefacto."
         ],
         "example": "firebase-staging y firebase-production no comparten proyecto ni cuenta de servicio.",
         "mistake": "Recompilar con cambios manuales para producción.",
@@ -905,10 +905,10 @@
         "situation": "Un lote mezcla un borrador local y una modificación sensible cuando no hay conexión.",
         "simple": "Solo las capacidades aprobadas entran a una cola acotada; el resto necesita su autoridad online.",
         "steps": [
-          "Clasifique borradores y operaciones sensibles.",
-          "Valide todas las rutas antes de encolar.",
-          "Acote capacidad, TTL e intentos.",
-          "Muestre vencidos y revalide permisos al sincronizar."
+          "Clasifica borradores y operaciones sensibles.",
+          "Valida todas las rutas antes de encolar.",
+          "Acota capacidad, TTL e intentos.",
+          "Muestra vencidos y revalida permisos al sincronizar."
         ],
         "example": "La reserva guarda una nota de campo, pero rechaza el lote completo si incluye una asignación de inventario.",
         "mistake": "Aceptar nodos desconocidos o reproducir fallos definitivos automáticamente.",
@@ -920,9 +920,9 @@
         "situation": "La nueva versión compila, pero no existe forma rápida de detectar o revertir una degradación.",
         "simple": "La entrega define humo, métricas, umbrales, rollback y responsable antes de publicar.",
         "steps": [
-          "Construya artefacto inmutable.",
-          "Ejecute pruebas de humo.",
-          "Observe SLO y errores.",
+          "Construye artefacto inmutable.",
+          "Ejecuta pruebas de humo.",
+          "Observa SLO y errores.",
           "Revierte por digest si falla."
         ],
         "example": "La publicación conserva la versión anterior hasta superar verificación.",
@@ -935,12 +935,12 @@
       {
         "title": "Evitar fuga temporal y por entidad",
         "situation": "El conjunto de prueba contiene información futura o registros del mismo sujeto usado al entrenar.",
-        "simple": "Particione antes de transformar y respete entidad, tiempo y ámbito.",
+        "simple": "Particiona antes de transformar y respeta entidad, tiempo y ámbito.",
         "steps": [
-          "Declare corte.",
-          "Agrupe por entidad.",
-          "Separe particiones.",
-          "Pruebe intersección vacía."
+          "Declara corte.",
+          "Agrupa por entidad.",
+          "Separa particiones.",
+          "Prueba intersección vacía."
         ],
         "example": "Todas las observaciones de una reserva y periodo quedan en una sola partición.",
         "mistake": "Barajar filas después de calcular características globales.",
@@ -952,10 +952,10 @@
         "situation": "La búsqueda vectorial encuentra un fragmento de otro ámbito antes de filtrarlo.",
         "simple": "Autorización limita candidatos antes de similitud y cada respuesta conserva citas.",
         "steps": [
-          "Derive ámbito confiable.",
-          "Filtre candidatos.",
-          "Recupere evidencia.",
-          "Genere con citas y versión."
+          "Deriva ámbito confiable.",
+          "Filtra candidatos.",
+          "Recupera evidencia.",
+          "Genera con citas y versión."
         ],
         "example": "La consulta de reserva-sur nunca considera vectores de reserva-norte.",
         "mistake": "Filtrar después de obtener top-k global.",
@@ -967,10 +967,10 @@
         "situation": "Un agente ejecuta una acción de alto riesgo porque el texto parecía una orden.",
         "simple": "Cada herramienta declara capacidad mínima, validación, confirmación y auditoría; sin evidencia se abstiene.",
         "steps": [
-          "Defina esquema de entrada.",
-          "Asigne capacidad.",
-          "Exija confirmación de riesgo.",
-          "Registre resultado o abstención."
+          "Define esquema de entrada.",
+          "Asigna capacidad.",
+          "Exige confirmación de riesgo.",
+          "Registra resultado o abstención."
         ],
         "example": "El asistente puede consultar observaciones, pero no eliminarlas.",
         "mistake": "Dar a una herramienta credenciales generales.",
@@ -982,12 +982,12 @@
       {
         "title": "Ejecutar el proyecto conductor",
         "situation": "Los conceptos parecen separados porque nunca se observan trabajando juntos.",
-        "simple": "Ejecute la aplicación neutral y siga una solicitud desde la presentación hasta el documento.",
+        "simple": "Ejecuta la aplicación neutral y sigue una solicitud desde la presentación hasta el documento.",
         "steps": [
-          "Instale dependencias.",
-          "Ejecute todas las pruebas actuales y registre el conteo real.",
-          "Ejecute la demostración.",
-          "Siga obs-001 por las capas."
+          "Instala dependencias.",
+          "Ejecuta todas las pruebas actuales y registra el conteo real.",
+          "Ejecuta la demostración.",
+          "Sigue obs-001 por las capas."
         ],
         "example": "Registrar, repetir, listar, retirar y reconstruir el resumen.",
         "mistake": "Leer todo el código antes de ejecutar un comportamiento.",
@@ -997,12 +997,12 @@
       {
         "title": "Cambiar el adaptador sin cambiar el núcleo",
         "situation": "El ejemplo en memoria funciona, pero no demuestra una frontera intercambiable.",
-        "simple": "Implemente el mismo puerto y ejecute la misma suite contra otro motor documental.",
+        "simple": "Implementa el mismo puerto y ejecuta la misma suite contra otro motor documental.",
         "steps": [
-          "Revise el puerto.",
-          "Configure MongoDB o CouchDB.",
-          "Ejecute contrato.",
-          "Compare errores y límites."
+          "Revisa el puerto.",
+          "Configura MongoDB o CouchDB.",
+          "Ejecuta contrato.",
+          "Compara errores y límites."
         ],
         "example": "composition selecciona repositorio-mongodb sin modificar RegistrarObservacion.",
         "mistake": "Añadir condicionales del proveedor dentro del caso de uso.",
@@ -1014,10 +1014,10 @@
         "situation": "El proyecto tiene código, pero carece de manual, seguridad y recuperación.",
         "simple": "Terminado incluye ejecución, prueba, documentación, operación y límite conocido.",
         "steps": [
-          "Complete los 14 hitos.",
-          "Ejecute gates.",
-          "Produzca manifiesto.",
-          "Revise con otra persona."
+          "Completa los 14 hitos.",
+          "Ejecuta gates.",
+          "Produce manifiesto.",
+          "Revisa con otra persona."
         ],
         "example": "HITOS.json conecta cada aprendizaje con archivo y prueba.",
         "mistake": "Declarar terminado porque la pantalla principal funciona.",
@@ -1031,10 +1031,10 @@
         "situation": "Un auditor adivina carpetas y produce falsos positivos.",
         "simple": "El proyecto declara productos, contratos, rutas y autoridad de forma legible por humanos y herramientas.",
         "steps": [
-          "Identifique proyecto y versión.",
-          "Enumere contratos.",
-          "Enlace evidencia.",
-          "Valide esquema."
+          "Identifica proyecto y versión.",
+          "Enumera contratos.",
+          "Enlaza evidencia.",
+          "Valida esquema."
         ],
         "example": "El manifiesto Engineering apunta a archivos congelados y huellas.",
         "mistake": "Incluir resultados manuales como hechos ejecutados.",
@@ -1046,10 +1046,10 @@
         "situation": "Un generador reemplaza un archivo modificado y borra trabajo.",
         "simple": "La automatización muestra plan, detecta conflicto y produce cambios idempotentes.",
         "steps": [
-          "Ejecute simulación.",
-          "Liste archivos.",
-          "Compare huellas.",
-          "Aplique solo cambios seguros."
+          "Ejecuta simulación.",
+          "Lista archivos.",
+          "Compara huellas.",
+          "Aplica solo cambios seguros."
         ],
         "example": "La segunda ejecución no modifica ningún archivo.",
         "mistake": "Usar --force como comportamiento predeterminado.",
@@ -1059,12 +1059,12 @@
       {
         "title": "Preparar contexto seguro para una IA",
         "situation": "Un agente recibe todo el repositorio, secretos y autoridad de escritura innecesaria.",
-        "simple": "Entregue objetivo, fuentes, límites, invariantes, pruebas y permisos mínimos.",
+        "simple": "Entrega objetivo, fuentes, límites, invariantes, pruebas y permisos mínimos.",
         "steps": [
-          "Declare alcance.",
-          "Ordene autoridades.",
-          "Proteja rutas.",
-          "Exija gate y reporte."
+          "Declara alcance.",
+          "Ordena autoridades.",
+          "Protege rutas.",
+          "Exige gate y reporta."
         ],
         "example": "El agente puede editar el libro, pero no Core ni resultados.",
         "mistake": "Confiar en un prompt sin controles ejecutables.",
@@ -1078,10 +1078,10 @@
         "situation": "Una conclusión no permite localizar el requisito o resultado que la sostiene.",
         "simple": "Cada afirmación enlaza requisito, patrón, implementación, prueba, resultado, amenaza y producto.",
         "steps": [
-          "Asigne identificador.",
-          "Enlace artefactos.",
-          "Compruebe existencia.",
-          "Declare vacíos."
+          "Asigna identificador.",
+          "Enlaza artefactos.",
+          "Comprueba existencia.",
+          "Declara vacíos."
         ],
         "example": "CLAIM-R7-270 apunta al resumen generado y a su límite interno.",
         "mistake": "Marcar pendiente como incumplido o ejecutado.",
@@ -1093,10 +1093,10 @@
         "situation": "Los resultados dependen de archivos locales no incluidos en Git.",
         "simple": "Una réplica comienza desde commit, versiones y comandos declarados.",
         "steps": [
-          "Clone commit.",
-          "Instale de forma determinista.",
-          "Ejecute protocolo.",
-          "Compare manifiestos y huellas."
+          "Clona commit.",
+          "Instala de forma determinista.",
+          "Ejecuta protocolo.",
+          "Compara manifiestos y huellas."
         ],
         "example": "Otra computadora ejecuta P1, P2, R1, S1 y A1 sin consultar al autor.",
         "mistake": "Copiar manualmente archivos generados.",
@@ -1108,10 +1108,10 @@
         "situation": "Una URL cambia silenciosamente y mezcla candidata con estable.",
         "simple": "La publicación identifica versión, autoridad, huella, cambios y evidencia pendiente.",
         "steps": [
-          "Congele fuentes.",
-          "Genere artefactos.",
-          "Verifique checkout limpio.",
-          "Publique candidato y conserve retiro."
+          "Congela fuentes.",
+          "Genera artefactos.",
+          "Verifica checkout limpio.",
+          "Publica candidato y conserva retiro."
         ],
         "example": "RC2 no se presenta como 1.0 estable ni como certificación.",
         "mistake": "Cambiar PDF sin actualizar manifiesto y llms.txt.",

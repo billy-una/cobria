@@ -88,13 +88,18 @@ export default async function LessonPage({ params }: Props) {
             </p>
             <h1>{lesson.title}</h1>
             <p className="lead">{lesson.simple}</p>
+            {/* Tiempo por lección: reparto del tiempo estimado declarado para la parte. */}
+            <p className="lesson-progreso">
+              <span>Lección {Number(value.leccion)} de {module.lessons.length} de esta parte</span>
+              <span>Unos {Math.round(module.estimatedMinutes / module.lessons.length)} minutos</span>
+            </p>
           </header>
           <section>
             <h2>La situación</h2>
             <p>{lesson.situation}</p>
           </section>
           <section>
-            <h2>Hágalo paso a paso</h2>
+            <h2>Hazlo paso a paso</h2>
             <ol>
               {lesson.steps.map((step) => (
                 <li key={step}>{step}</li>

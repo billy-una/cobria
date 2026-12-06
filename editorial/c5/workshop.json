@@ -4,11 +4,11 @@
   "command": "npm start --prefix replication/examples/api-ux-c5",
   "testCommand": "npm test --prefix replication/examples/api-ux-c5",
   "steps": [
-    "Abra la dirección 127.0.0.1 que muestra la terminal y copie la sesión DEMO en el campo indicado. Caduca en 30 minutos.",
-    "Consulte el ámbito vacío, registre una observación ficticia y vuelva a consultar. El resultado contiene un solo documento.",
-    "Cambie el ámbito a reserva-norte. La API responde 403 sin consultar el repositorio, aunque se envíe la petición sin usar el formulario.",
-    "Envíe cantidad cero directamente a la API: se rechaza sin guardar. Repetir la misma clave con otro contenido devuelve 409.",
-    "Cierre el proceso para descartar los documentos y sesiones. No introduzca datos personales ni ubicaciones sensibles."
+    "Abre la dirección 127.0.0.1 que muestra la terminal y copia la sesión DEMO en el campo indicado. Caduca en 30 minutos.",
+    "Consulta el ámbito vacío, registra una observación ficticia y vuelve a consultar. El resultado contiene un solo documento.",
+    "Cambia el ámbito a reserva-norte. La API responde 403 sin consultar el repositorio, aunque se envíe la petición sin usar el formulario.",
+    "Envía cantidad cero directamente a la API: se rechaza sin guardar. Repetir la misma clave con otro contenido devuelve 409.",
+    "Cierre el proceso para descartar los documentos y sesiones. No introduzcas datos personales ni ubicaciones sensibles."
   ],
   "controls": [
     "Identidad y permisos proceden de sesiones inyectadas en el servidor; el cuerpo rechaza actor, permisos y finalidad.",

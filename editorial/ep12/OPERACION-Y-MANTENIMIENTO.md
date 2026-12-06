@@ -47,7 +47,7 @@ el canal de incidencias y la capacidad de respuesta se confirman antes de public
 no se atribuye disponibilidad garantizada al autor ni a participantes de revisión.
 
 `MAINTENANCE.md` conserva las líneas mantenidas, versionado, migraciones y metas
-comunitarias. `SECURITY.md` conserva el contacto privado `cbilly137@gmail.com` para
+comunitarias. `SECURITY.md` conserva el contacto privado `dev@bcordero.com` para
 reportes sin secretos. Esos canales no constituyen un SLA ni un servicio profesional.
 
 Después de cada cambio autorizado se comprueban recursos y límites afectados,

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node src/demo.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "leccion": "node scripts/leccion.mjs"
   }
 }

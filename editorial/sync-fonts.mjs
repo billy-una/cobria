@@ -4,7 +4,10 @@ import {createHash} from 'node:crypto';
 const root=path.resolve(import.meta.dirname,'..');
 const revision='47d54ca1ebb14fd864695f1d39dc734f39017c33';
 const assets=[['inter/Inter[opsz,wght].ttf','Inter-variable.ttf'],['inter/OFL.txt','Inter-OFL.txt'],
-  ['robotomono/RobotoMono[wght].ttf','RobotoMono-variable.ttf'],['robotomono/OFL.txt','RobotoMono-OFL.txt']];
+  ['robotomono/RobotoMono[wght].ttf','RobotoMono-variable.ttf'],['robotomono/OFL.txt','RobotoMono-OFL.txt'],
+  // Tipografías de la web (propuesta «Bosque», 6-12-2026): títulos y texto del sitio.
+  ['bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf','BricolageGrotesque-variable.ttf'],['bricolagegrotesque/OFL.txt','BricolageGrotesque-OFL.txt'],
+  ['manrope/Manrope[wght].ttf','Manrope-variable.ttf'],['manrope/OFL.txt','Manrope-OFL.txt']];
 const records=[];
 for(const [source,name] of assets){
   const url=`https://raw.githubusercontent.com/google/fonts/${revision}/ofl/${source}`;

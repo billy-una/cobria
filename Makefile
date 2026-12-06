@@ -178,6 +178,7 @@ verificar-publico: verificar-pc9-pc10
 verificar-ecosistema-11-12:
 	npm test --prefix replication/examples/ecosistema-app
 	node --test replication/tests/ecosystem-build-toolkit.test.mjs
+	node --test replication/tests/leccion-atajo.test.mjs
 probar-instalacion-toolkit:
 	node replication/scripts/verify-ecosystem-build-toolkit.mjs
 verificar: verificar-ecosistema-11-12

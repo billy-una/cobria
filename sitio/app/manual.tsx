@@ -1,3 +1,4 @@
+import { PiePagina } from "./pie-pagina";
 import Link from "next/link";
 import {LessonExecution, type LessonExecutionData} from "./lesson-execution";
 import pedagogy from "../../editorial/curriculum.json";
@@ -27,15 +28,17 @@ export function ManualPage({ kind }: { kind: string }) {
   const next = modules[position + 1];
   const previous = modules[position - 1];
   return <main className="manual-page" id="contenido">
-    <header className="nav"><Link className="brand" href="/">COBRIA <span>guía de software</span></Link><nav aria-label="Navegación principal"><Link href="/">Inicio</Link><Link href="/comenzar">Guía</Link><Link href="/explorar">Patrones</Link><Link href="/mapa">Mapa</Link><Link href="/laboratorio">Laboratorio</Link><Link href="/recursos">Recursos</Link></nav></header>
+    <header className="nav"><Link className="brand" href="/">COBRIA <span>guía de software</span></Link><nav aria-label="Navegación principal"><Link href="/">Inicio</Link><Link href="/comenzar">Guía</Link><Link href="/sintomas">Síntomas</Link><Link href="/patrones">Patrones</Link><Link href="/laboratorio">Laboratorio</Link><Link href="/recursos">Recursos</Link><Link className="nav-buscar" href="/explorar" aria-label="Buscar en todo COBRIA" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg></Link></nav></header>
     <div className="manual-shell">
       <aside aria-label="Índice del manual"><b>{page.number}</b><p>{page.part}</p><nav aria-label="Módulos COBRIA">{modules.map((item) => <a href={item.route} aria-current={item.key === page.key ? "page" : undefined} key={item.number}>{item.number} · {item.title}</a>)}</nav></aside>
       <article>
         <p className="eyebrow">Ruta práctica · Parte {page.number} de {modules.length}</p><h1>{page.title}</h1><p className="manual-intro">{page.intro}</p>
         <div className="outcomes" aria-label="Resultados de aprendizaje">{page.outcomes.map((item) => <span key={item}>{item}</span>)}</div>
+        {kind==='inicio'&&<section className="module-project preparar-aviso"><h2>Antes de empezar: prepara tu equipo</h2><p>Instala Node.js, descarga el código y comprueba que funciona. Son cuatro pasos y no necesitas cuentas ni contraseñas.</p><Link href="/comenzar/preparar">Preparar mi equipo</Link></section>}
+        {kind==='inicio'&&<section className="module-project desde-cero"><h2>¿Nunca has programado?</h2><p>Empieza por dato, variable, condición, función y objeto. Cambia archivos reales, provoca errores y escribe tu primera prueba antes de recorrer las capas.</p><Link href="/comenzar/desde-cero">Abrir el taller desde cero: once unidades</Link></section>}
         {kind==='inicio'&&<ReaderGuide/>}
         {kind==='inicio'&&<section className="module-project"><h2>El proyecto completo, de memoria a disco</h2><p>Comprueba permisos, catálogo, proyección, analítica y recuperación sobre la misma observación.</p><Link href="/comenzar/proyecto-integral">Abrir el proyecto integral recuperable</Link></section>}
-        {kind==='inicio'&&<section className="module-project"><h2>¿Nunca has programado?</h2><p>Empieza por dato, variable, condición, función y objeto. Cambia archivos reales, provoca errores y escribe tu primera prueba antes de recorrer las capas.</p><Link href="/comenzar/desde-cero">Abrir el taller desde cero: once unidades</Link></section>}
+        
         <nav className="lesson-index" aria-label="En esta parte"><h2>En esta parte</h2><ol>{page.lessons.map((lesson,index)=><li key={lesson.title}><a href={`#leccion-${index+1}`}>{lesson.title}</a></li>)}</ol><a href="#caso-desarrollado">Abrir el caso desarrollado de esta área</a><a href="#repaso">Repasar antes de continuar</a></nav>
         <section className="module-project" aria-labelledby={`proyecto-${page.key}`}><p className="lesson-label">Proyecto conductor · {page.lessons.length} lecciones · {page.estimatedMinutes} min</p><h2 id={`proyecto-${page.key}`}>{page.project}</h2><p><strong>Entrega comprobable:</strong> {page.deliverable}</p><p><strong>Hito ejecutable:</strong> {page.checkpoint}</p><p className="source-note"><strong>Fuentes:</strong> {page.sources.join(" · ")}</p></section>
         {kind === 'datos' && <DataDictionary/>}
@@ -60,6 +63,6 @@ export function ManualPage({ kind }: { kind: string }) {
         <div className="manual-next"><b>{next ? `Siguiente: ${next.title}` : "Ruta completa"}</b><p>{next ? next.intro : "Ya puede recorrer el catálogo de patrones, ejecutar el laboratorio y descargar los documentos verificables."}</p><a href={next?.route ?? "/recursos"}>{next ? "Continuar la ruta" : "Abrir recursos"} <span aria-hidden="true">→</span></a></div>
       </article>
     </div>
-    <footer><b>COBRIA</b><span>Billy Jak Cordero Porras · Coto Brus, Costa Rica</span><nav aria-label="Enlaces editoriales"><a href="/historia">Historia</a><a href="/privacidad">Privacidad y uso</a></nav></footer>
+    <PiePagina/>
   </main>;
 }

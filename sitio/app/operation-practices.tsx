@@ -9,7 +9,7 @@ export function OperationPractices({ kind }: { kind: string }) {
   return <section className="operation-practices" aria-labelledby={`practicas-${kind}`}>
     <p className="eyebrow">Prácticas de organización y operación</p>
     <h2 id={`practicas-${kind}`}>{all ? "Del proyecto organizado a una entrega verificable" : "Aplique esta parte al proyecto"}</h2>
-    <p>{all ? "Doce prácticas conectan las partes del manual. Los fragmentos son contratos orientativos; cinco mecanismos tienen un ejemplo ejecutable con pruebas." : "Continúe con estas prácticas del mismo libro y su ejemplo de una reserva natural digital."}</p>
+    <p>{all ? "Doce prácticas conectan las partes del manual. Los fragmentos son contratos orientativos; cinco mecanismos tienen un ejemplo ejecutable con pruebas." : "Continúa con estas prácticas del mismo libro y su ejemplo de una reserva natural digital."}</p>
     {all && <><nav className="practice-index" aria-label="Índice de prácticas">{practices.map(practice => <a key={practice.id} href={`#practica-${practice.id.toLowerCase()}`}>{practice.id} · {practice.title}</a>)}</nav><CopyCode code="npm test --prefix replication/examples/operacion-documental\nnpm start --prefix replication/examples/operacion-documental"/></>}
     {practices.map(practice => all ? <article className="operation-practice" id={`practica-${practice.id.toLowerCase()}`} key={practice.id}>
       <p className="lesson-label">{practice.id}</p><h3>{practice.title}</h3>

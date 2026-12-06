@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import catalog from "../../public/catalogo.json";
 import curriculum from "../../../editorial/curriculum.json";
 import { SiteFrame } from "../site-frame";
+import { Selector } from "../selector";
 import guide from "../../../editorial/c10/reader-guide.json";
 import { buscar, learningIndex } from "../../../editorial/ep5/search.mjs";
 import areas from "../../../editorial/ep3/areas.json";
@@ -35,14 +36,7 @@ export default function Page() {
           <p>Incluye también los {areas.areas.length} casos desarrollados del libro, las {initial.units.length} unidades iniciales y el proyecto integral con código completo.</p>
           <p>¿Reconoces un problema pero no sabes qué patrón buscar? <a href="/sintomas">Empieza por el síntoma</a>.</p>
           <nav className="search-topics" aria-label="Búsquedas sugeridas">
-            {[
-              "datos",
-              "capas",
-              "seguridad",
-              "reconstruccion",
-              "documentacion",
-              "IA",
-            ].map((topic) => (
+            {["Datos", "Capas", "Seguridad", "Reconstrucción", "Documentación", "IA"].map((topic) => (
               <button
                 type="button"
                 key={topic}
@@ -68,28 +62,12 @@ export default function Page() {
               placeholder="Ej.: ambito, persistencia, comentarios…"
             />
           </label>
-          <label>
-            <span id="tipo-busqueda-label">Tipo</span>
-            <select
-              aria-labelledby="tipo-busqueda-label"
-              value={kind}
-              onChange={(event) => setKind(event.target.value)}
-            >
-              {[
-                "Todos",
-                "Lección",
-                "Patrón",
-                "Laboratorio",
-                "Práctica",
-                "Taller",
-                "Caso desarrollado",
-                "Unidad inicial",
-                "Proyecto",
-              ].map((value) => (
-                <option key={value}>{value}</option>
-              ))}
-            </select>
-          </label>
+          <Selector
+            etiqueta="Tipo"
+            valor={kind}
+            alCambiar={setKind}
+            opciones={["Todos", "Lección", "Patrón", "Laboratorio", "Práctica", "Taller", "Caso desarrollado", "Unidad inicial", "Proyecto"].map((v) => ({ valor: v, etiqueta: v }))}
+          />
           <button type="button" onClick={reset}>
             Limpiar búsqueda
           </button>
@@ -101,7 +79,7 @@ export default function Page() {
           <section className="search-empty">
             <h2>No encontramos coincidencias</h2>
             <p>
-              Pruebe una palabra más general o quite el filtro. No encontrarla
+              Prueba una palabra más general o quita el filtro. No encontrarla
               no significa que el tema no exista.
             </p>
             <a href="/comenzar">Volver a la guía de lectura</a>

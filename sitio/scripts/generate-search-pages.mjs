@@ -64,6 +64,8 @@ for (const pattern of patterns) {
 
 const routes = ["","comenzar","fundamentos","arquitectura","capas","codigo","datos","core","patrones-diseno","api-ux","documentacion","seguridad","calidad","operaciones","ia","construir","herramientas","evidencia","explorar","sintomas","mapa","laboratorio","recursos","historia","privacidad"];
 const lessonRoutes = curriculum.modules.flatMap(module => module.lessons.map((_,index)=>`aprender/${module.key}/${index+1}`));
+routes.push('comenzar/preparar');
+routes.push('patrones');
 routes.push('comenzar/desde-cero');
 routes.push('comenzar/proyecto-integral');
 const urls = [...routes.map(route => `${origin}/${route}`), ...lessonRoutes.map(route=>`${origin}/${route}`), ...patterns.map(pattern => `${origin}/patrones/${pattern.slug}`)];

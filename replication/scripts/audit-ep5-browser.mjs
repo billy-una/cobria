@@ -35,7 +35,7 @@ export async function auditEp5Browser(page,base,check,output){
 
   await page.goto(base+'/explorar',{waitUntil:'networkidle'});
   await page.getByRole('textbox',{name:'Buscar',exact:true}).fill('pouchdb reconstruccion');
-  await page.getByRole('combobox',{name:'Tipo'}).selectOption('Proyecto');
+  await page.getByRole('combobox',{name:'Tipo'}).click();await page.getByRole('option',{name:'Proyecto',exact:true}).click();
   check('EP5 búsqueda encuentra proyecto integrado',await page.locator('.search-card').count()===1);
   await page.locator('.search-card a').click();await page.waitForURL('**/comenzar/proyecto-integral');
   check('EP5 resultado navega al capítulo',await page.locator('h1').innerText().then(t=>t.includes('aplicación recuperable')));

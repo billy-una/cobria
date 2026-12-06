@@ -6,13 +6,13 @@
     "LICENSE-CODE.txt": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
     "LICENSE-CONTENT.md": "a69def581ef99bea019586989dbda7e60d81aa4ba15b89ba143e223f0578055a",
     "LICENSES.md": "75985af12119a2f0bf3810b8379146d2a2b97993fbc6a4e4586ade4a3401ba18",
-    "PROVENANCE.md": "3720136ec23dfa990550e1c56304ec50e172368996a940497b88037c74aa000f",
-    "editorial/provenance.json": "928b2b401b0ef9907ff318ccbc6d50c04307731bf1c52f76800c8c3bf4524df1",
-    "editorial/fonts.json": "f0072891e3a32863bc88489b8e37da571ef5eece40a397c14bd84ddb8ba2acfb",
+    "PROVENANCE.md": "2f93c24fb0fb2ea67609f9a934e32f453269660b7b64ca362befbaa5f69c381c",
+    "editorial/provenance.json": "55c1e7105a4efa992b10e4307c7ef1849aee1012a27d5f766be4b18694a4a97a",
+    "editorial/fonts.json": "1b74deb734a1af7f7cfc60dff3d1e0d97d0c2cc3e38cadd685f2d8baef7fec30",
     "editorial/fonts-static.json": "c98c79a67f44fd58bd607b775822195b7cc65e0246363b2aee4abbea01f63d76",
     "replication/SBOM.cdx.json": "eaaa6bfdc2f19018b49a7e7c594667e32a450f27f030dd067d91dc4866a2251f",
     "replication/package-lock.json": "a49e63b177cbbcc6269d033fec07b04253221b674d4065aa585b8f288a671e72",
-    "libro-cobria/package-lock.json": "267cc05640a351225d1f79583c99e50f555ec05fb148ae3895747a14a3b1c77e",
+    "libro-cobria/package-lock.json": "f7ccc3da0999e7b1aee5658c915742827d7ce8c690bb0e5011997591850ef940",
     "sitio/package-lock.json": "2aa47234e592762089ff4a94279f49ba16c0d9d7e384616d851b776c849a9aa9",
     "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
     "editorial/ep7/selection.json": "49fe7157c8f05772704d72590a083595114bc893b9febc34f55ae770b433e24d",
@@ -133,6 +133,24 @@
       "sha256": "ddc2a1ca28fc35a1a79d358ba2fc1537da54481fd1fb8565b090636643e0b43c",
       "source": "libro-cobria/assets/ecosistema-cobria-panoramico-v4.png",
       "method": "exact-copy",
+      "license": "CC-BY-4.0",
+      "generationReceipt": null
+    },
+    {
+      "path": "sitio/public/images/ecosistema-panoramico-800.webp",
+      "bytes": 133236,
+      "sha256": "811c5335dd9e8277b09b209d0f56f0a93c00fa0ce71962af57785be6f4659876",
+      "source": null,
+      "method": "derived-webp-resize",
+      "license": "CC-BY-4.0",
+      "generationReceipt": null
+    },
+    {
+      "path": "sitio/public/images/ecosistema-panoramico-1200.webp",
+      "bytes": 258578,
+      "sha256": "79c2d05005ae41fce2364d9c7ca246e049057461eaa0a6ca4332477011a0bccf",
+      "source": null,
+      "method": "derived-webp-resize",
       "license": "CC-BY-4.0",
       "generationReceipt": null
     },
@@ -363,6 +381,62 @@
       "sha256": "50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215",
       "bytes": 4395,
       "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/robotomono/OFL.txt",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "libro-cobria/fonts/BricolageGrotesque-variable.ttf",
+      "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682",
+      "bytes": 408496,
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "sitio/public/fonts/BricolageGrotesque-variable.ttf",
+      "sha256": "413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682",
+      "bytes": 408496,
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "libro-cobria/fonts/BricolageGrotesque-OFL.txt",
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba",
+      "bytes": 4403,
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/bricolagegrotesque/OFL.txt",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "sitio/public/fonts/BricolageGrotesque-OFL.txt",
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba",
+      "bytes": 4403,
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/bricolagegrotesque/OFL.txt",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "libro-cobria/fonts/Manrope-variable.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "bytes": 164700,
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/manrope/Manrope[wght].ttf",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "sitio/public/fonts/Manrope-variable.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "bytes": 164700,
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/manrope/Manrope[wght].ttf",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "libro-cobria/fonts/Manrope-OFL.txt",
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "bytes": 4387,
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/manrope/OFL.txt",
+      "license": "OFL-1.1"
+    },
+    {
+      "path": "sitio/public/fonts/Manrope-OFL.txt",
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+      "bytes": 4387,
+      "source": "https://raw.githubusercontent.com/google/fonts/47d54ca1ebb14fd864695f1d39dc734f39017c33/ofl/manrope/OFL.txt",
       "license": "OFL-1.1"
     },
     {

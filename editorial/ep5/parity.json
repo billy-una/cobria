@@ -8,7 +8,7 @@
     "editorial/ep4/recorrido.json"
   ],
   "sourcesSha256": {
-    "curriculum": "96612b93a3d301fc39f455cfabc7f2aa77905352aead31ab5c25f4cbeda78cf4",
+    "curriculum": "262d29b4bfccc916f016724e5b30ad019244313d5b0d662b5c37bed62d4fc3cd",
     "areas": "f7bee302441b18c489cc93f58a4242907d0c5c9ca88ae330a843e364d51a27fd",
     "project": "217fbf85d8f3ec42b2069328d9c5ca89950303de6661b220e53a60a5db721b0f"
   },
@@ -28,7 +28,7 @@
         {
           "title": "De una idea a una conducta observable",
           "route": "/aprender/inicio/1",
-          "sharedContentSha256": "c63834bea4e34c32de15e855076cc93af45e97bf72c5c066f653ffeafe222387",
+          "sharedContentSha256": "782525aa29d75b18cbb43afd034db5724f5506feb4bd626168ca406e06a438bd",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -50,16 +50,17 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 01.1"
           }
         },
         {
           "title": "El recorrido vertical más pequeño",
           "route": "/aprender/inicio/2",
-          "sharedContentSha256": "ea50449c862e15a5762a3c5cc4c1c58319ce5ac3f794fc443ec2341786da0f43",
+          "sharedContentSha256": "88c1f5b3d5e5370fd9bf4ee2107c60757b3b460b02c9032fab2237d1df5a0f44",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -81,16 +82,17 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 01.2"
           }
         },
         {
           "title": "Elegir una primera entrega pequeña",
           "route": "/aprender/inicio/3",
-          "sharedContentSha256": "6b183ed246e9d75a73b197fec43fe7d37b6758a75814891d62dde68359cd4493",
+          "sharedContentSha256": "36550cb2a0715092ba73c3275c2ae929824631cfed72a583e232752bb0f8aa86",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -112,16 +114,17 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 01.3"
           }
         },
         {
           "title": "Preparar un entorno que otra persona pueda repetir",
           "route": "/aprender/inicio/4",
-          "sharedContentSha256": "87b45a85a86b14c7ce9fd1a6ccbcf4e6909f3ad1082ba15e86d55c0cca8525f9",
+          "sharedContentSha256": "f90f07f756fcf358f957f01cd9fde78687afe8fd08248daca0d0410591951539",
           "execution": {
             "cwd": ".",
             "binary": "npm",
@@ -141,16 +144,17 @@
               "replication/examples/ecosistema-app/test/primer-recorrido.test.mjs"
             ],
             "troubleshooting": [
-              "Si no se encuentra npm, compruebe la instalación de Node.js y vuelva a abrir la terminal.",
-              "Si no se encuentra package.json, abra la raíz de COBRIA; no ejecute estos comandos desde una lección o un archivo.",
+              "Si no se encuentra npm, comprueba la instalación de Node.js y vuelve a abrir la terminal.",
+              "Si no se encuentra package.json, abre la raíz de COBRIA; no ejecutes estos comandos desde una lección o un archivo.",
               "La demostración no abre una web ni guarda datos en disco."
-            ]
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 01.4"
           }
         },
         {
           "title": "Leer un fallo sin adivinar",
           "route": "/aprender/inicio/5",
-          "sharedContentSha256": "9ebb4056f86e8dd07901b8411924c0ed71f65ac1d35fdcd72f7202eb5e291f16",
+          "sharedContentSha256": "7a39c8ebd66d303648229d68e8b41c356c144b5b15d60fb08270862b0ea31e86",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -172,10 +176,11 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 01.5"
           }
         }
       ],
@@ -196,7 +201,7 @@
         {
           "title": "Dato, objeto y regla",
           "route": "/aprender/fundamentos/1",
-          "sharedContentSha256": "2fd7b0c10b8ad49c570eefbb6a6507293088ee0ce7636333c5e1733a08cb908d",
+          "sharedContentSha256": "79650dd234502eed6f40598c8082cfd63c4ea1016fa52fd62151c1d00b70d111",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -218,16 +223,17 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 02.1"
           }
         },
         {
           "title": "Contrato y evidencia",
           "route": "/aprender/fundamentos/2",
-          "sharedContentSha256": "e0e208f55380a8e1e39314326113c1c4a032cb570f93a98ce01df6732f878317",
+          "sharedContentSha256": "2796231734d6fab8693c1e8d353466eda04caa262889efef08e13c0e3397fcd2",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -249,16 +255,17 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 02.2"
           }
         },
         {
           "title": "Identidad, valor y referencia",
           "route": "/aprender/fundamentos/3",
-          "sharedContentSha256": "fc9bd2f92935652ecbdf2d4e95501e14134dd24e92dcc4f25531ff5dca8591ad",
+          "sharedContentSha256": "4bb55eff93db5a0cb18034b47060193678ea47e54a4781753e30d226af32eb8d",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -280,16 +287,17 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 02.3"
           }
         },
         {
           "title": "Invariantes antes que formularios",
           "route": "/aprender/fundamentos/4",
-          "sharedContentSha256": "b39236ec7c547c06856c2be1098c5b4a07694fb0fdd3e7a5e92bd68b016783aa",
+          "sharedContentSha256": "aa5281bcad51c39d9d8fcfee54a0c80af9e94c3a3f7cc09e739d4a1e6f0420d0",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -311,16 +319,17 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 02.4"
           }
         },
         {
           "title": "Comandos, consultas y eventos",
           "route": "/aprender/fundamentos/5",
-          "sharedContentSha256": "220aaa24ae2f2d7703e4af390e1392df49c32be114460ae7e709b661be5afed1",
+          "sharedContentSha256": "431ea1c0edc7eff14f9e6ce50df357bf8077249f26bf1745ab78d48282bd64df",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -342,10 +351,11 @@
               "replication/examples/ecosistema-app/test/app.test.mjs"
             ],
             "troubleshooting": [
-              "fail distinto de cero indica un fallo: lea el primer mensaje, no solamente la última línea.",
-              "pass 0 no demuestra la conducta: revise el nombre exacto de la prueba y la ruta.",
-              "No cambie la regla para obtener verde; compare la entrada con el contrato."
-            ]
+              "fail distinto de cero indica un fallo: lee el primer mensaje, no solamente la última línea.",
+              "pass 0 no demuestra la conducta: revisa el nombre exacto de la prueba y la ruta.",
+              "No cambies la regla para obtener verde; compara la entrada con el contrato."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 02.5"
           }
         }
       ],
@@ -366,7 +376,7 @@
         {
           "title": "Fronteras que protegen cambios",
           "route": "/aprender/arquitectura/1",
-          "sharedContentSha256": "5dd094266c6841e7ca127b80b67309a8125756320934a410233f2d9a97805a08",
+          "sharedContentSha256": "37e4f74942024e00da556aa2970553d9aaff67a22a320406a8e30f45be67337a",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -388,15 +398,16 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 03.1"
           }
         },
         {
           "title": "Decidir con alternativas y costo",
           "route": "/aprender/arquitectura/2",
-          "sharedContentSha256": "3ef0e5c3f1ae12073c5e3985416e320d65d2ca33ddef9469b472aa7e36bf10cf",
+          "sharedContentSha256": "736d78414aa636175de5d37ba9ea8d057eb8c5a757c9775e0d4256bdd06820c2",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -418,15 +429,16 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 03.2"
           }
         },
         {
           "title": "Delimitar contextos y vocabularios",
           "route": "/aprender/arquitectura/3",
-          "sharedContentSha256": "7a6f79831aa106b4f1c5ffe236d6f05618b06895d479076604d5743df6b5b550",
+          "sharedContentSha256": "23f30592b48d16734509688ffc3c13519d77f31038ad306faa244e5d6c801cc0",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -448,15 +460,16 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 03.3"
           }
         },
         {
           "title": "Registrar una decisión arquitectónica",
           "route": "/aprender/arquitectura/4",
-          "sharedContentSha256": "d77edb9f46503a677d1c5bd95337a0b31e96485170a1a7a6b62d98de8ae1c63b",
+          "sharedContentSha256": "e9f0d96dfa281c7ab7b1fbfe6e835eb2eec074898d4e40840d6d70066e0cdae2",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -478,15 +491,16 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 03.4"
           }
         },
         {
           "title": "Comprobar arquitectura con funciones de aptitud",
           "route": "/aprender/arquitectura/5",
-          "sharedContentSha256": "a14f71ef906f87f8cc35f8610119cd69564c5e5286eb3e1240d7880d766915af",
+          "sharedContentSha256": "74278a0f073d74c1ff9e884bcdfc70f38eec862d30c2a83a545dd499c1b40a85",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -508,9 +522,10 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 03.5"
           }
         }
       ],
@@ -531,7 +546,7 @@
         {
           "title": "Una carpeta responde una pregunta",
           "route": "/aprender/capas/1",
-          "sharedContentSha256": "0cdcf28b4bd0d3294fb3921dbac2abb6f614f62a76009f03def4858b68a7c573",
+          "sharedContentSha256": "1c9d0505e3847f24756bbe49be86907f726c4a0585b95be9f77113c54005458c",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -553,15 +568,16 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 04.1"
           }
         },
         {
           "title": "Quién puede importar a quién",
           "route": "/aprender/capas/2",
-          "sharedContentSha256": "7f0da272ab17986f41a005ee3bc51903f2d97617efe0533dab6f2e3eb7a149c3",
+          "sharedContentSha256": "a223368914de5389dbeaf64e4a0cf5ecfbb226b77f0f04c2ad3f79489103c408",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -583,15 +599,16 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 04.2"
           }
         },
         {
           "title": "Puertos y adaptadores: Catalog, Indexer y Connector",
           "route": "/aprender/capas/3",
-          "sharedContentSha256": "5f927c1969516248e9b185404d8cb71fb4b6b5049c17a203415e12f389585df6",
+          "sharedContentSha256": "b174f2404fa6a05adcbc67d46984a07378963c8fcab7fe3f28a398094aeb3355",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -613,15 +630,16 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 04.3"
           }
         },
         {
           "title": "Composición en una única frontera",
           "route": "/aprender/capas/4",
-          "sharedContentSha256": "225fa8292b10db415870b5679cb2da55909e4bcaa49842f20d6792948e834b41",
+          "sharedContentSha256": "2086567a5f9bd68473eeead9d95175f2f29dea4418fea9cd6467f15d069d696e",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -643,15 +661,16 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 04.4"
           }
         },
         {
           "title": "Evitar el cajón de utilidades",
           "route": "/aprender/capas/5",
-          "sharedContentSha256": "806eedace55c14813f293f2f842670c0fc7827721f473c1941711853cfdf83dc",
+          "sharedContentSha256": "d22a30349c3a89c5e41ac0b24c985ab4922d8d350bb7da8f9915484cfc62ffd6",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -673,9 +692,10 @@
               "replication/examples/ecosistema-app/test/capas-c3.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el contrato y el mapa de responsabilidades; no oculte el rechazo."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el contrato y el mapa de responsabilidades; no ocultes el rechazo."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 04.5"
           }
         }
       ],
@@ -696,31 +716,31 @@
         {
           "title": "Nombres que cuentan una historia",
           "route": "/aprender/codigo/1",
-          "sharedContentSha256": "fc27e8f9528118dad4b141cef59f06e10e9dfa8dc420bff8f67e08dbb89b0275",
+          "sharedContentSha256": "50f33c4fb22bcdfdc1093e956d05164dad89cb99d95e1d9dde8d7b972082435b",
           "execution": null
         },
         {
           "title": "Comentarios que explican por qué",
           "route": "/aprender/codigo/2",
-          "sharedContentSha256": "63ec090d2bc39e9f4b3ea85bd28572ea8968a23192a37d2d2435b9f766db6171",
+          "sharedContentSha256": "83cf7065f5a655ec67927940cc647e8152d598f685092aacd0a76587db5b285e",
           "execution": null
         },
         {
           "title": "Errores de dominio que permiten actuar",
           "route": "/aprender/codigo/3",
-          "sharedContentSha256": "e8f8f9f998b482608159a92b4c3287b0e8ef8f63181374089150399174d58436",
+          "sharedContentSha256": "00fb50fb22bca313150c1d65a713a98ad9a352cc38506767cb3d42aa6aeeb2eb",
           "execution": null
         },
         {
           "title": "Funciones pequeñas alrededor de efectos visibles",
           "route": "/aprender/codigo/4",
-          "sharedContentSha256": "f36f11a4a5c9867895ac2c46f529a7a046c962b9d5e7e18adfc5dcdfbfa7711d",
+          "sharedContentSha256": "a88df63b1f67fea3d12032b25a0e22c0fd5bfd1aa497d18fef78c15f2f723ccf",
           "execution": null
         },
         {
           "title": "Formato automático y revisión humana",
           "route": "/aprender/codigo/5",
-          "sharedContentSha256": "9e0816898307d7731f6f484f907ef0ccbe9846dca35bc75921ffafdb38f81c25",
+          "sharedContentSha256": "0ba340d0bb65582d933c32276868dd7c7b497d7bdb0aebbb082a00f638ac2674",
           "execution": null
         }
       ],
@@ -741,7 +761,7 @@
         {
           "title": "Diccionario de datos desde cero",
           "route": "/aprender/datos/1",
-          "sharedContentSha256": "b9b9f34b89061c9aa1d38944c4c488c4e449ccbe8ea25e13cb08972ba72c0644",
+          "sharedContentSha256": "c01644876c7b8b35ead10ef1f04d13843bc28ce4e0944961d70432f911078a2d",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -763,15 +783,16 @@
               "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el diccionario; no cambies la regla para obtener verde."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 06.1"
           }
         },
         {
           "title": "Incrustar, referenciar e indexar",
           "route": "/aprender/datos/2",
-          "sharedContentSha256": "07f3f1f3248e491f73d130d8a778aea114eaf1c763338d1f144fd4cbf0455828",
+          "sharedContentSha256": "479b0b4fcb96006233a507a9562262e86bfa70fb6c01da09ac634c39bf54cf98",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -793,15 +814,16 @@
               "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el diccionario; no cambies la regla para obtener verde."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 06.2"
           }
         },
         {
           "title": "Diseñar agregados y separar nodos",
           "route": "/aprender/datos/3",
-          "sharedContentSha256": "e939bdac7c10c3b090d5de81b2cf8ac720a6f87a9bd3dc8cbb117885bf967962",
+          "sharedContentSha256": "d4d8a64ad8bffb21ce1dedc96fad023ec1ab05c4c7c1471bb74e9d73dbf574ed",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -823,15 +845,16 @@
               "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el diccionario; no cambies la regla para obtener verde."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 06.3"
           }
         },
         {
           "title": "Traducir claves físicas en el Dater",
           "route": "/aprender/datos/4",
-          "sharedContentSha256": "535e73cd4d9cad31a100527889fb42044d62208fb5f2a5fbe93ff4ecd4defb25",
+          "sharedContentSha256": "c1474436f7720c51101c2995a56d3c5fa27805a248a0fd323793bb8b36aff447",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -853,15 +876,16 @@
               "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el diccionario; no cambies la regla para obtener verde."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 06.4"
           }
         },
         {
           "title": "Migrar documentos sin detener el mundo",
           "route": "/aprender/datos/5",
-          "sharedContentSha256": "735de740443083b308508dc43a7944da8f5d7ade79507e9a23ad069d67e85683",
+          "sharedContentSha256": "c13d8498937d4a17868f2aab121b5eab23182f05bf4566252fac0e20a47295bd",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -883,9 +907,10 @@
               "replication/examples/ecosistema-app/test/datos-c2.test.mjs"
             ],
             "troubleshooting": [
-              "pass 0 no demuestra el caso: revise el nombre exacto de la prueba.",
-              "Si hay fail, lea el primer error y compárelo con el diccionario; no cambie la regla para obtener verde."
-            ]
+              "pass 0 no demuestra el caso: revisa el nombre exacto de la prueba.",
+              "Si hay fail, lee el primer error y compáralo con el diccionario; no cambies la regla para obtener verde."
+            ],
+            "shortCommand": "npm --prefix replication/examples/ecosistema-app run leccion 06.5"
           }
         }
       ],
@@ -906,31 +931,31 @@
         {
           "title": "Autoridad y ámbito",
           "route": "/aprender/core/1",
-          "sharedContentSha256": "d343f3edc3cad5964d7014a268e7120819f441364f7379102500e3bcf0dbb16d",
+          "sharedContentSha256": "3576852d02e519a5ea8e22a5c9986db171e74e7f1ec952c7bc659bceabb5e7a1",
           "execution": null
         },
         {
           "title": "Reconstrucción y publicación segura",
           "route": "/aprender/core/2",
-          "sharedContentSha256": "52696aafd22ccc5d1c2da8523e1e9ab474a591bc5500eb846368960523e6fb28",
+          "sharedContentSha256": "bbdf2f92dcd5514267240901bac8e484d42cb6fc0b0e95cc7fb914023dcae75f",
           "execution": null
         },
         {
           "title": "Elegir nivel C1, C2 o C3",
           "route": "/aprender/core/3",
-          "sharedContentSha256": "4da56f292b2621b263c26e22ddccc44b8ba8f1ea2464715ea3368468b9a0359e",
+          "sharedContentSha256": "c7870cf8135da6f17741e3a12fe29829bfbd7f082f00f80e136d2760f709a633",
           "execution": null
         },
         {
           "title": "Definir equivalencia útil",
           "route": "/aprender/core/4",
-          "sharedContentSha256": "775cb469337ee4d5edad7aa2832d783cb69495ebdaf1ee49b411daeea11caf42",
+          "sharedContentSha256": "3459c8bcd1aad793da2731999ef7b0dca6485d49a29e15550434d4f1cc083d52",
           "execution": null
         },
         {
           "title": "Presupuestar y retirar derivados",
           "route": "/aprender/core/5",
-          "sharedContentSha256": "df3a39da8e7bb0eb2c733082ded6d21bb1db2788f38d18fc2b69d57129eac3e3",
+          "sharedContentSha256": "d583f5bba70a8a24ad2c92f53b81336d238f4cf8159cd1f73ddfa9639414e85a",
           "execution": null
         }
       ],
@@ -951,31 +976,31 @@
         {
           "title": "Cómo leer una ficha",
           "route": "/aprender/patrones/1",
-          "sharedContentSha256": "4cf29ee5d0fbed9112a5766aaf29f4b758375140befeb24003765b1c5271c2cd",
+          "sharedContentSha256": "9e3a5d1594442c812103f5b225655013edefdd91dd02f1985a7e2b420cb634af",
           "execution": null
         },
         {
           "title": "Combinar patrones sin crear una megasolución",
           "route": "/aprender/patrones/2",
-          "sharedContentSha256": "1222b4eeaf68e8c79c18a3aa9b8122c45fea8d6b1b1a7a29ef5c86aa7eaa899b",
+          "sharedContentSha256": "f5eef8dd9fdcae4c154e495773d84e93e6557ba4ecfb4b7a0d32a8a5f03ef278",
           "execution": null
         },
         {
           "title": "Fuerzas y consecuencias antes que recetas",
           "route": "/aprender/patrones/3",
-          "sharedContentSha256": "d05c8c1c51b5674d2953685ea8a7f929c675438888880483a2250db8c1effeba",
+          "sharedContentSha256": "3f18f7070f429b6a6b05bd8af6acb81a33539094ddf23a93622f526238f51180",
           "execution": null
         },
         {
           "title": "Reconocer antipatrones por su fallo",
           "route": "/aprender/patrones/4",
-          "sharedContentSha256": "ba341d0c1137a1e611f3ac73564b3dc9163d7b7d9078b9468bb58955cb0b3274",
+          "sharedContentSha256": "9053c1a54c609e776eb0e944e0120d754070b47c7ea23996a17fa5015eb885aa",
           "execution": null
         },
         {
           "title": "Construir un lenguaje de patrones",
           "route": "/aprender/patrones/5",
-          "sharedContentSha256": "6c0dfe0be75605003de930bcc7f12a4f072a4a58e9dd6ea4a35aa74432a89357",
+          "sharedContentSha256": "3cae0cdcb4b5d8250147ceb98102cc3053547db38ee4731aa0b527b5c154534d",
           "execution": null
         }
       ],
@@ -996,31 +1021,31 @@
         {
           "title": "Una API expresa intención",
           "route": "/aprender/apiux/1",
-          "sharedContentSha256": "c1f0ed2ee52a28340265dbaf0ac11a8f6536cc178a0ba332fa4007c74c42222a",
+          "sharedContentSha256": "31f4f3d4d03f608596a7d4263f6e240ee975f926c2c07f2e4cfa13adcd507f34",
           "execution": null
         },
         {
           "title": "Estados visibles, idioma y accesibilidad",
           "route": "/aprender/apiux/2",
-          "sharedContentSha256": "dbb527806017b80b5b526b4290014bcd3a7856537b8bf4119c0f12546120f8d9",
+          "sharedContentSha256": "10d4290bb35a8aed02f1b0bddf2c415f6b4815f06633299a3e0abce1ccee49aa",
           "execution": null
         },
         {
           "title": "Paginar con cursores opacos",
           "route": "/aprender/apiux/3",
-          "sharedContentSha256": "665686ac149bc037bd8636313128849b47c51104307e0ea4a08e32e857c721ea",
+          "sharedContentSha256": "5f77ee63aa9f1dc9117b021b7d8dda704233bee596eef0be30690ef37f33e266",
           "execution": null
         },
         {
           "title": "Diseñar acciones idempotentes",
           "route": "/aprender/apiux/4",
-          "sharedContentSha256": "cc464a6866ea8b3e4c72027861b8ef0b0605324581650895cbfb54528e6063d7",
+          "sharedContentSha256": "6009a80eecf545aa3eddf9da2ff2e9e7ef3f44efde4d7072cf56a14e97452300",
           "execution": null
         },
         {
           "title": "Probar experiencia adaptable y accesible",
           "route": "/aprender/apiux/5",
-          "sharedContentSha256": "fe1b49bc3406d0eb06ff51fb6e5af77f9f85fb6afeedd7a136d714fb6f8f5878",
+          "sharedContentSha256": "4dc10e566f995d30761af71e6e2fd241a55a3dbbb3d186059a68b174109e8fd2",
           "execution": null
         }
       ],
@@ -1041,31 +1066,31 @@
         {
           "title": "Cuatro documentos, cuatro necesidades",
           "route": "/aprender/documentacion/1",
-          "sharedContentSha256": "3538c05a1b5ac20c60d9f51bde4865803f78dcc052d954ea78566063db6febd3",
+          "sharedContentSha256": "f824b225ab973dfd5d261b62379478224464605adf12d9014d8f689ea9823ea2",
           "execution": null
         },
         {
           "title": "Documentación que no se desactualiza en silencio",
           "route": "/aprender/documentacion/2",
-          "sharedContentSha256": "e30ebe38f094c12eff35c0b88f9b0142c03be5e4ecc169b22dce6b9a629040ad",
+          "sharedContentSha256": "9ac5b5013559e3feb122e4b7aba6cb9f3b43ddc58d4c9fb3b9002a629f695368",
           "execution": null
         },
         {
           "title": "Escribir un README que permita comenzar",
           "route": "/aprender/documentacion/3",
-          "sharedContentSha256": "12d18026a55277f97a5946969c94d348ee949d7b1666f226e55313575669d4e0",
+          "sharedContentSha256": "f2859e04920cb18b6014935ca9426475cc240e4399167bb8782ae98a0ba08ee2",
           "execution": null
         },
         {
           "title": "Separar ADR, referencia y runbook",
           "route": "/aprender/documentacion/4",
-          "sharedContentSha256": "6c469db069c6f68eba41730dfc8d6601d428855f37ddf7e927ae5f4a968e33e4",
+          "sharedContentSha256": "1b436ded2df98dc9d52c4d6c51b8a6fb3ef7a6ae338a32a528add5e8ca01aa41",
           "execution": null
         },
         {
           "title": "Mantener trazabilidad entre texto y ejecución",
           "route": "/aprender/documentacion/5",
-          "sharedContentSha256": "3acf34222b154616af6cdd3317f5e0dcb8da2e910eb7fcf78aefc7398bd6cc9a",
+          "sharedContentSha256": "0c08c5214e26ffb66a6107ef1dd80d515353f85973fb4740b011867a47aac4f2",
           "execution": null
         }
       ],
@@ -1086,31 +1111,31 @@
         {
           "title": "Amenazas desde el flujo",
           "route": "/aprender/seguridad/1",
-          "sharedContentSha256": "1a19844106e9c527b275554b752fd0b523f1007fe067ae4057515837a5d0ede6",
+          "sharedContentSha256": "5a0be7bd9e861ab5f58a3dfaadd3940f88217ad6a8f4f3be48a17c15f7d8c9b1",
           "execution": null
         },
         {
           "title": "Secretos, suministro y respuesta",
           "route": "/aprender/seguridad/2",
-          "sharedContentSha256": "7cc89e72bd151adc45285489e0ade695f189ea690375be39c8ba1464f72db4cf",
+          "sharedContentSha256": "b08c6d91cc657b5c735312d877b9c8a0bd14a57b5388a6823fa1189ddcad1620",
           "execution": null
         },
         {
           "title": "Modelar amenazas desde el flujo",
           "route": "/aprender/seguridad/3",
-          "sharedContentSha256": "c8422469b11c5dc68f099292ddad4a4450e4aeb5a34523fe7e87021a9f448b2f",
+          "sharedContentSha256": "2c3fa09715daec77e2aaf7cf4742f21bf184aaf64ceac06153f6c10c51b1e896",
           "execution": null
         },
         {
           "title": "Autenticar actor y autorizar capacidad",
           "route": "/aprender/seguridad/4",
-          "sharedContentSha256": "f0dc64bcd1e9dbae095a24fd82400cde852458c3ca511379a4770daa0a5a11a8",
+          "sharedContentSha256": "04a35d3ffa601d8518aecb75a6c855651bb2b575108091f46796d2233a0c19ac",
           "execution": null
         },
         {
           "title": "Proteger secretos y cadena de suministro",
           "route": "/aprender/seguridad/5",
-          "sharedContentSha256": "216debdef16fc642d2638d766530bc088c633fb66b46fa52af82a909e01202f3",
+          "sharedContentSha256": "c923361e232cf18ce8788e186ab02fcb93e1c9d82f93fa493e8f3de61eb93ef4",
           "execution": null
         }
       ],
@@ -1131,31 +1156,31 @@
         {
           "title": "Pruebas que cubren decisiones",
           "route": "/aprender/calidad/1",
-          "sharedContentSha256": "b7cd9e6ddcad6a8f82142c5009b99c06f41811ceb7de29cbcf168bcda3c5b4a9",
+          "sharedContentSha256": "83cf0aa47243e4fa88856a8d57d830548e8dc1444dfc25f25c3b5d20da969776",
           "execution": null
         },
         {
           "title": "Optimizar sin engañarse",
           "route": "/aprender/calidad/2",
-          "sharedContentSha256": "78a9e86a7e1b79154ffc8e2881b606c33eef48da615f142ea554007fe94e2d2d",
+          "sharedContentSha256": "b7c43e1ebc0337498e700b98a337bec2bdf6f089b24c666b8271ff33aa8f2382",
           "execution": null
         },
         {
           "title": "Del reporte al cierre verificable",
           "route": "/aprender/calidad/3",
-          "sharedContentSha256": "12e9ef781557dc9a9cc411c89fca966c6afab8f4072be297af784b4e4a76ee5b",
+          "sharedContentSha256": "6fa4803152b077f8cbd28a214bd05e0f4578c85be3a79377c965d2f56005b566",
           "execution": null
         },
         {
           "title": "Probar propiedades y casos adversos",
           "route": "/aprender/calidad/4",
-          "sharedContentSha256": "d4ce0e8011d0f5f32d6b66bac35f433a9e6be3572a9042c76a5cf83e7d884a81",
+          "sharedContentSha256": "6d80f65c5f616f827ab1f5d2cc559fcca6ca928b4c45a5bb5b91d5ab5048270e",
           "execution": null
         },
         {
           "title": "Evaluar calidad con SQuaRE y medir sin engañarse",
           "route": "/aprender/calidad/5",
-          "sharedContentSha256": "8779792f57dd9cb47bc6894dd621191207e41541ff258ba7fdf599b04fe416d2",
+          "sharedContentSha256": "e4687de11726c75db86a3a6db30257ad86f3fe4a65f27af43d374c17eb911eba",
           "execution": null
         }
       ],
@@ -1176,31 +1201,31 @@
         {
           "title": "Del desarrollo a producción",
           "route": "/aprender/operaciones/1",
-          "sharedContentSha256": "a3e895cc76e2c65d8f0d7f8552c7760ea2e4b99950d135dab81efe7fefd58a40",
+          "sharedContentSha256": "ccab93fe081f59a6fa9ee6a0a0159e756ff74205baf7edd6dbee1a1edefcdaf5",
           "execution": null
         },
         {
           "title": "Funciones, colas y tareas idempotentes",
           "route": "/aprender/operaciones/2",
-          "sharedContentSha256": "7278f18567fea0b5c772e9b3b1c6ed051cb03ea3b1f8bc41a07ddbb865984170",
+          "sharedContentSha256": "f5dd835047685aa9922908cba6d76e8af30a5710f70a090b861dc06d73be3dc0",
           "execution": null
         },
         {
           "title": "Separar desarrollo, preview, staging y producción",
           "route": "/aprender/operaciones/3",
-          "sharedContentSha256": "2dd528de215b7467e1b0afc403de89d47931cfb616d9269398b2e546f7df1bf7",
+          "sharedContentSha256": "a9f29bfad92dae7067cbf5d96f2095243f5728e7fc23f47c90d95834c480c743",
           "execution": null
         },
         {
           "title": "Offline con fronteras explícitas",
           "route": "/aprender/operaciones/4",
-          "sharedContentSha256": "4b62a3edcc0535ac86e254330f1dad4ac5ea7924a31fcb0693454e9d65dbf03c",
+          "sharedContentSha256": "649b1390945492255c08809a2b685cc295baef9afda056a77e4d350278d5259d",
           "execution": null
         },
         {
           "title": "Desplegar, observar y revertir",
           "route": "/aprender/operaciones/5",
-          "sharedContentSha256": "e1f008c43343511e473783467c80e2bd2a50220e60b5074abb4dc93817928f85",
+          "sharedContentSha256": "16f12a57de5adf51d726f8013dcf6639675ed34dd132379f675a614326f0b703",
           "execution": null
         }
       ],
@@ -1221,31 +1246,31 @@
         {
           "title": "Conjuntos reproducibles y sin fuga",
           "route": "/aprender/ia/1",
-          "sharedContentSha256": "0db10bc3e0bd92432ff71d8f8e40cc878a94ffe6804d63b10aae6b945f89ed9a",
+          "sharedContentSha256": "2b5f215f00bb2fbcceaea486bddb1345d8f8c8fc1bcc5afdc63b0550380c7e4b",
           "execution": null
         },
         {
           "title": "IA con procedencia y capacidad mínima",
           "route": "/aprender/ia/2",
-          "sharedContentSha256": "57b133523d963b313e4ee7968cca47c641589583a370f06e95a8f1d7126f08e9",
+          "sharedContentSha256": "dc01f28d8ab75d0772dc971a543da0d88866b03cc26f093cc27de568c86a3887",
           "execution": null
         },
         {
           "title": "Evitar fuga temporal y por entidad",
           "route": "/aprender/ia/3",
-          "sharedContentSha256": "09f5e6c3ab81dcd72e10506c5a728471323be54473ada7059387e3d023a33ece",
+          "sharedContentSha256": "3ec4969e1d436fafb887b7e41dcfed96fa325ed41640eceb04ca7dc1d125f4dc",
           "execution": null
         },
         {
           "title": "Construir RAG con recuperación autorizada",
           "route": "/aprender/ia/4",
-          "sharedContentSha256": "27aac767ca185e65b8528f58da10f300a5f2871a985a45eb7a31c8321bff2673",
+          "sharedContentSha256": "a17345aefc14f555d1791de293b28e9031b049b4b05c89ffe82a098d41244d4c",
           "execution": null
         },
         {
           "title": "Gobernar herramientas y abstención",
           "route": "/aprender/ia/5",
-          "sharedContentSha256": "0a899ec5cccc5d479a67a7e3b471b6cf854b4a093372ed69be1a29d9317554a6",
+          "sharedContentSha256": "e38c901dabde9b43a8af8f226a64a43b7119cb13f88ab69940d1ab9bca5f64ae",
           "execution": null
         }
       ],
@@ -1266,31 +1291,31 @@
         {
           "title": "Del caso de uso al adaptador",
           "route": "/aprender/construir/1",
-          "sharedContentSha256": "5e0a8f8013fb3d24b3c5829f8d5eed572f2d56bb99e9eded52c06328da6aeac6",
+          "sharedContentSha256": "b0c106c26956ad5fa0e55922ddb78c02fee77cba66d2e6e2407e17772d8417ba",
           "execution": null
         },
         {
           "title": "Extender sin romper contratos",
           "route": "/aprender/construir/2",
-          "sharedContentSha256": "cf7354423519fe187c114baf623a39435b7f7f26ef1f4f97177850fe2016f9ae",
+          "sharedContentSha256": "81142bc731e833c490034df477888199c3fb409528de7aea88a9fe638179617b",
           "execution": null
         },
         {
           "title": "Ejecutar el proyecto conductor",
           "route": "/aprender/construir/3",
-          "sharedContentSha256": "fbe4066aa49d6e6942f3e606641d0fc23fce2c1ae6f098a5df797d438facfc0b",
+          "sharedContentSha256": "5de81b94e25ee36ef17e757ef4bd0df37d30de5aaaacbd4220b7090698994c4a",
           "execution": null
         },
         {
           "title": "Cambiar el adaptador sin cambiar el núcleo",
           "route": "/aprender/construir/4",
-          "sharedContentSha256": "b9b1b5dfd298420bb89ac95da12d4c60cce983388aaf259ff5d9f520b228fb7e",
+          "sharedContentSha256": "e95a19fdd07eb9b62948a81ecec54a06ce256c9cf7ece24ffd6945986d4a38b9",
           "execution": null
         },
         {
           "title": "Cerrar una entrega demostrable",
           "route": "/aprender/construir/5",
-          "sharedContentSha256": "d9c6939fe070e9445ad0a82188d3934bb85f47dee4b486b4d687e6dedbe2f05d",
+          "sharedContentSha256": "c34acdfea689b16ce1fd96932a0b50179e731ceaf542008068fb934ee4c49430",
           "execution": null
         }
       ],
@@ -1311,31 +1336,31 @@
         {
           "title": "Automatización conservadora",
           "route": "/aprender/toolkit/1",
-          "sharedContentSha256": "00550601eaed57f820b54541a2b37f3d0d3ca717a6012206a46e2bd25445531d",
+          "sharedContentSha256": "5dc4909ade7fc1d2a77f90c70ea10f8573fc5f8e8c4edc31fef6da4f7fbc56d5",
           "execution": null
         },
         {
           "title": "Contexto seguro para agentes",
           "route": "/aprender/toolkit/2",
-          "sharedContentSha256": "f9697a369cf89e0674b3c4dcaf0d76259cc5296d14131a5b3382d2b614c49d8c",
+          "sharedContentSha256": "e2824925acdd0621d1540d753197c952884b1f357c2efef4ed0c21008e7612f9",
           "execution": null
         },
         {
           "title": "Declarar el proyecto mediante un manifiesto",
           "route": "/aprender/toolkit/3",
-          "sharedContentSha256": "7367192a8e468bc700ddf0b98007b9a66dedfcf71f1c8ca09edf2e2d54a28d51",
+          "sharedContentSha256": "58e21413ea8c453e32185a1080a98fb07bdc1bb171da5aa2b512c053f889b5b5",
           "execution": null
         },
         {
           "title": "Generar sin sobrescribir decisiones humanas",
           "route": "/aprender/toolkit/4",
-          "sharedContentSha256": "f6445b5b7f07abdfd471f0fa917bf76402a605007a32d41602c2b1690aa37656",
+          "sharedContentSha256": "5776f9cacbdd42473c734b0dd628285c6ad8968c070e78ff9a7ca82104af748e",
           "execution": null
         },
         {
           "title": "Preparar contexto seguro para una IA",
           "route": "/aprender/toolkit/5",
-          "sharedContentSha256": "99ae8bd094e699201214ab84b10152ad3c0debb40d07b2f900c62b153a44ff2b",
+          "sharedContentSha256": "fd29f66d99d819d5288848a99522f97c6dab0d0338de5506d4424b3fa1112fbc",
           "execution": null
         }
       ],
@@ -1356,31 +1381,31 @@
         {
           "title": "De una afirmación a su evidencia",
           "route": "/aprender/evidencia/1",
-          "sharedContentSha256": "ec102c4bcceb2f020cff68b348befe6682eeb579880ec350957997233eea9b44",
+          "sharedContentSha256": "14fd6f23f8621711ea57fb838ac1e617e7f6fb46c0be58c58a56c8d793077b37",
           "execution": null
         },
         {
           "title": "Versionar, retirar y comunicar",
           "route": "/aprender/evidencia/2",
-          "sharedContentSha256": "f1ad31b618887baebd41441668b77aa3fbbd8498c9fd1fdb7104615a6e62a0e7",
+          "sharedContentSha256": "91d9c17e25eb2e3429b2146ad340b3db8c8ab2397538fb12ddc8c3f1bda38cf7",
           "execution": null
         },
         {
           "title": "Construir una matriz de trazabilidad integral",
           "route": "/aprender/evidencia/3",
-          "sharedContentSha256": "b6433e6f88d5434591b2ff0ad8e88a6037395d06cc2983c8bb47fde9b11134f2",
+          "sharedContentSha256": "395cf7c52d513841b267740bdd09c4a9228b220befddc67030c2667a8d56fd2b",
           "execution": null
         },
         {
           "title": "Reproducir desde un checkout limpio",
           "route": "/aprender/evidencia/4",
-          "sharedContentSha256": "310d38952d53b671bd774c0d9a78fca19bfe213e992c8df357969450b30471a9",
+          "sharedContentSha256": "081a7f7258377edad1f78611a37faa8ef8a26b9ec98ddd8a3e45a301506eac9c",
           "execution": null
         },
         {
           "title": "Publicar con versión, límites y retiro",
           "route": "/aprender/evidencia/5",
-          "sharedContentSha256": "1c090c445ff8ac6c08cda16afd036e9a2e5239a1a14e90697bf5aa4d09c1a880",
+          "sharedContentSha256": "6dc5bbac006f737fb5992840a753d10e234c03b2455707b306e7742e165eb49b",
           "execution": null
         }
       ],

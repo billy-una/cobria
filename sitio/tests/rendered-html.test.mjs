@@ -134,7 +134,7 @@ test('PC6 las 85 lecciones publican su ejercicio y solución propios',async()=>{
     const response=await worker.fetch(new Request(`http://localhost/aprender/${course.key}/${i+1}`,{headers:{accept:'text/html'}}),env,ctx);
     assert.equal(response.status,200);
     const html=(await response.text()).replace(/<!--[\s\S]*?-->/g,'');
-    for(const text of ['Ahora inténtelo','Ver solución explicada','Revise su entrega',lesson.practice.exercise,lesson.practice.solution])assert.ok(html.includes(text),`${course.key}/${i+1}: ${text}`);
+    for(const text of ['Ahora inténtalo','Ver solución explicada','Revisa tu entrega',lesson.practice.exercise,lesson.practice.solution])assert.ok(html.includes(text),`${course.key}/${i+1}: ${text}`);
     const decoded=html.replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
     for(const value of [lesson.title,lesson.situation,lesson.simple,lesson.example,lesson.mistake,lesson.evidence,lesson.code,...lesson.steps,lesson.practice.recovery])assert.ok(decoded.includes(value),`${course.key}/${i+1}: ${value}`);
   }
@@ -240,7 +240,9 @@ test("C1 muestra directorio, comando, resultado y práctica en módulo y lecció
 
 test("la publicación conserva un sitio, 25 rutas editoriales, 85 lecciones y 30 fichas", async () => {
   const [sitemap,pattern,robots,archive]=await Promise.all([read("../public/sitemap.xml"),read("../public/patrones/objeto-canonico/index.html"),read("../public/robots.txt"),read("../public/archivo/index.html")]);
-  assert.equal((sitemap.match(/<url>/g)||[]).length,142);
+  assert.equal((sitemap.match(/<url>/g)||[]).length,144);
+  assert.match(sitemap,/\/patrones<\/loc>/);
+  assert.match(sitemap,/\/comenzar\/preparar<\/loc>/);
   assert.match(sitemap,/\/comenzar\/desde-cero<\/loc>/);
   for(const route of ["comenzar","arquitectura","codigo","documentacion"]) assert.match(sitemap,new RegExp(`/${route}</loc>`));
   for(const obsolete of ["core-1-1","core-1-2","caso","rutas","errores","decidir","archivo","engineering"]) assert.doesNotMatch(sitemap,new RegExp(`/${obsolete}`));

@@ -8,7 +8,7 @@ export const metadata:Metadata={title:'Programar desde cero · COBRIA',descripti
 export default function FirstSteps(){
   return <SiteFrame><div className="page-shell lesson-page ep2-workshop"><article>
     <header><p className="eyebrow">Taller para principiantes · once unidades</p><h1>{workshop.title}</h1><p className="lead">{workshop.introduction}</p></header>
-    <section><h2>Preparar tu copia de trabajo</h2>{workshop.preparation.map(text=><p key={text}>{text}</p>)}<CopyCode code={'node --version\nnpm --version'}/></section>
+    <section><h2>Preparar tu copia de trabajo</h2><p>Si aún no tienes Node.js o el código de COBRIA, sigue primero <Link href="/comenzar/preparar">Prepara tu equipo</Link>.</p>{workshop.preparation.map(text=><p key={text}>{text}</p>)}<CopyCode code={'node --version\nnpm --version'}/></section>
     <nav aria-label="Unidades del taller"><h2>El camino</h2><ol>{workshop.units.map(unit=><li key={unit.id}><a href={`#unidad-${unit.id}`}>{unit.title}</a></li>)}</ol></nav>
     {workshop.units.map(unit=><section className="manual-lesson" id={`unidad-${unit.id}`} key={unit.id}>
       <p className="eyebrow">Unidad {unit.id}</p><h2>{unit.title}</h2>{unit.paragraphs.map(text=><p key={text}>{text}</p>)}

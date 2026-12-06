@@ -1,6 +1,6 @@
 # Política de mantenimiento de COBRIA
 
-**Estado:** vigente para la candidata pública 1.0.0-rc9
+**Estado:** vigente para la candidata pública 1.0.0-rc10
 **Naturaleza:** propuesta independiente; no constituye estándar ni certificación.
 
 ## Versiones mantenidas
@@ -8,7 +8,8 @@
 | Línea | Estado | Alcance |
 |---|---|---|
 | Core 1.0 | congelada | correcciones editoriales que no cambien requisitos |
-| Ecosistema 1.0.0-rc9 | candidata pública | correcciones, reproducción y revisión externa |
+| Ecosistema 1.0.0-rc10 | candidata pública | correcciones, reproducción y revisión externa |
+| Ecosistema 1.0.0-rc9 | candidata anterior | sustituida por rc10, que facilita el primer paso: preparar el equipo, trato en «tú», atajo de práctica e índice de patrones |
 | Ecosistema 1.0.0-rc8 | candidata anterior | sustituida por rc9, que explica en palabras simples cada patrón y define sus términos técnicos |
 | Ecosistema 1.0.0-rc7 | candidata anterior | sustituida por rc8, que simplifica los tipos de patrón y concreta los campos de las lecciones |
 | Ecosistema 1.0.0-rc6 | candidata anterior | sustituida por rc7, que añade las páginas de síntomas |
