@@ -93,9 +93,9 @@ if catalog.get("schemaVersion") != "1.0.0" or len(catalog.get("items", [])) != 3
 # vez de conservar un umbral histórico que incluía páginas ya retiradas.
 origin = "https://cobria-atlas.sectagpt.chatgpt.site"
 canonical_routes = [
-    "", "comenzar", "comenzar/desde-cero", "comenzar/proyecto-integral", "fundamentos", "arquitectura", "capas", "codigo", "documentacion", "patrones-diseno", "datos", "api-ux",
+    "", "comenzar", "comenzar/preparar", "comenzar/desde-cero", "comenzar/proyecto-integral", "fundamentos", "arquitectura", "capas", "codigo", "documentacion", "patrones-diseno", "datos", "api-ux",
     "seguridad", "calidad", "operaciones", "ia", "construir", "herramientas",
-    "evidencia", "explorar", "sintomas", "mapa", "laboratorio", "recursos",
+    "evidencia", "explorar", "sintomas", "patrones", "mapa", "laboratorio", "recursos",
     "core", "historia", "privacidad",
 ]
 expected_urls = {f"{origin}/{route}" for route in canonical_routes}
