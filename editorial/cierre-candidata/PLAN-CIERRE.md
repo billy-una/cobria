@@ -122,7 +122,7 @@ contactado. Los perfiles son los propuestos en [TAREAS](../ep11/TAREAS.md).
 | T6 | Réplica externa | Otra persona en otra computadora | Candidata identificada | Equipo, entorno, comandos, salidas y divergencias |
 | T7 | Transferencia con participantes | Equipo que no diseñó COBRIA, con consentimiento | Plan EP11 | Implementación propia, pruebas, consultas al autor, asistencia etiquetada |
 | T8 | Revisión de privacidad y derechos, si se distribuyen fuentes | Persona competente | D19 | Dictamen privado y autorización |
-| T9 | Ilustraciones explicativas del problema y la solución de los 30 patrones | Persona ilustradora (decisión de Billy del 5 de diciembre de 2026: no las hace Claude) | Fichas didácticas y síntomas de rc8 | Dos escenas por patrón con su autoría y licencia declaradas en la procedencia visual |
+| T9 | Ilustraciones explicativas del problema y la solución de los 30 patrones | Persona ilustradora (decisión de Billy del 5 de diciembre de 2026: no las hace Claude) | Fichas didácticas y síntomas de rc8; [encargo](../ilustraciones/ENCARGO.md) preparado el 6-12-2026 | Dos escenas por patrón con su autoría y licencia declaradas en la procedencia visual; piloto de dos patrones antes de los 28 restantes |
 
 El orden es T1 y T2 primero porque dependen solo de decisiones de Billy. T3–T7 pueden
 avanzar en paralelo y no se cierran con las sesiones T1. Todo cambio material posterior
