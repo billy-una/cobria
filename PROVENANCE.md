@@ -1,7 +1,7 @@
 # Procedencia y derechos del material COBRIA
 
 **Versión del inventario:** 1.0.0  
-**Corte:** COBRIA `1.0.0-rc10`  
+**Corte:** COBRIA `1.0.0-rc11`  
 **Autor responsable:** Billy Jak Cordero Porras  
 **Naturaleza:** propuesta independiente, no certificada
 

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "identity": {
     "name": "COBRIA",
-    "ecosystemVersion": "1.0.0-rc10",
+    "ecosystemVersion": "1.0.0-rc11",
     "coreVersion": "1.0",
     "author": "Billy Jak Cordero Porras",
     "place": "Coto Brus, Costa Rica",
@@ -11,11 +11,11 @@
     "language": "es"
   },
   "release": {
-    "tag": "ecosistema-1.0.0-rc10",
-    "candidateDate": "2026-12-06",
+    "tag": "ecosistema-1.0.0-rc11",
+    "candidateDate": "2026-12-07",
     "stableTarget": "ecosistema-1.0.0",
     "status": "candidate-non-stable",
-    "label": "Candidata pública RC10",
+    "label": "Candidata pública RC11",
     "proposalIndependent": true,
     "officialCertification": false,
     "stablePublished": false

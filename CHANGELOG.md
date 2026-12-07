@@ -3,7 +3,7 @@
 Los cambios relevantes del Ecosistema COBRIA se registran aquí. El proyecto usa versionado
 semántico y distingue candidatas de versiones estables.
 
-## Sin publicar
+## 1.0.0-rc11 — 2026-12-07
 
 ### Retirado
 
