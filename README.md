@@ -121,7 +121,7 @@ equivale a comprensión por lectores ni a una edición terminada.
   evidencia, paquetes de revisión e históricos.
 - `LICENSE`, `LICENSE-CODE.txt`, `LICENSE-CONTENT.md`, `LICENSES.md`, `NOTICE` y
   `PROVENANCE.md`: derechos, exclusiones y
-  procedencia verificable del código, textos, datos, ilustraciones y referencias.
+  procedencia verificable del código, textos, datos y referencias.
 - `archivo/artefactos/`: construcciones antiguas conservadas fuera de las rutas canónicas.
 - `MAINTENANCE.md`, `CONTRIBUTING.md` y `SECURITY.md`: mantenimiento, colaboración y
   reporte responsable de vulnerabilidades.

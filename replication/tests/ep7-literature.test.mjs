@@ -35,5 +35,5 @@ test('EP7 analizador de BibTeX conserva llaves internas y autores corporativos',
   const r=parseBib('@book{a, author={{W3C}}, title={T{é}cnica}, year={2020}, url={https://example.test}}');assert.equal(r[0].author,'{W3C}');assert.equal(r[0].title,'T{é}cnica');
 });
 test('EP7 procedencia incluye originales, copias, fuentes y límites de IA',()=>{
-  const p=JSON.parse(read('editorial/ep7/provenance-audit.json'));assert.ok(p.assets.length>=20);assert.ok(p.fonts.length>=16);assert.ok(p.assets.some(x=>x.generationReceipt==='no-acreditado-por-este-inventario'));assert.ok(p.limits.some(x=>x.includes('no peritaje legal')));
+  const p=JSON.parse(read('editorial/ep7/provenance-audit.json'));assert.ok(p.assets.length>=2);assert.ok(p.fonts.length>=16);assert.ok(!p.assets.some(x=>x.path.startsWith('libro-cobria/assets/')||x.path.startsWith('sitio/public/images/')));assert.ok(!p.assets.some(x=>x.generationReceipt));assert.ok(p.limits.some(x=>x.includes('no peritaje legal')));
 });

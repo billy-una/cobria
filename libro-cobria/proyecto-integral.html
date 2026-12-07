@@ -34,7 +34,6 @@ h1, h2, h3, .sans { font-family: inherit; }
   height: 279.4mm; position: relative; overflow: hidden; color: white;
   page-break-after: always; background: var(--bosque);
 }
-.cover img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) brightness(.68); }
 .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(23,74,58,.78) 0%,rgba(23,74,58,.1) 48%,rgba(20,36,31,.72) 100%); }
 .cover-title { position: absolute; z-index: 2; inset: 17mm 18mm auto; }
 .cover-title .kicker { color: var(--guaria); letter-spacing: .18em; font: 700 9pt/1.2 Inter,Arial,sans-serif; text-transform: uppercase; }
@@ -73,17 +72,6 @@ h1, h2, h3, .sans { font-family: inherit; }
 .analogy { grid-column: 1 / -1; background: #eef4f7; border-radius: 4mm; padding: 4mm 5mm; border-left: 5px solid var(--rio); }
 .solution { grid-column: 1 / -1; background: #eef4ef; border-radius: 4mm; padding: 4mm 5mm; }
 .contract { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8.4pt; line-height: 1.5; background: var(--carbon); color: #f7f3e7; padding: 3mm 4mm; border-radius: 2mm; }
-.story-illustration { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 2fr; min-height: 65mm; margin: 1mm 0 3mm; border-radius: 4mm; overflow: hidden; border: 1px solid #bac9bd; background: var(--marfil); }
-.story-illustration img { display: block; width: 100%; height: 65mm; object-fit: contain; object-position: center; background: #dfe9e2; }
-.story-illustration figcaption { display: flex; align-items: center; padding: 6mm; color: var(--bosque); background: #edf3ef; border-left: 4px solid var(--jade); font: 650 10pt/1.45 Inter,Arial,sans-serif; }
-.pattern.illustrated { font-size: 9.1pt; line-height: 1.28; }
-.illustrated .story-illustration { margin-bottom: 1mm; }
-.illustrated .story-illustration { min-height: 61mm; }
-.illustrated .story-illustration img { height: 61mm; object-fit: contain; object-position: center; }
-.illustrated .story-illustration figcaption { padding: 5mm; font-size: 8.6pt; }
-.illustrated .pattern-grid { gap: 2.2mm 5mm; }
-.illustrated .analogy, .illustrated .solution { padding: 2.4mm 4mm; }
-.illustrated .block h2 { margin-bottom: .8mm; font-size: 10.2pt; }
 .lab-page { min-height: 240mm; }
 .lab-page h1 { margin: 2mm 0 3mm; color: var(--bosque); font-size: 27pt; line-height: 1.05; }
 .lab-lead { margin-bottom: 5mm; color: var(--bosque); font-size: 13.5pt; }
@@ -201,9 +189,6 @@ footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #b9c7be; color
 .family-summary { display: grid; grid-template-columns: 2fr 3fr; gap: 5mm; }
 .family-summary section { padding: 4mm 5mm; border-left: 5px solid var(--guaria); background: #fbf8ed; }
 .family-summary h2 { margin-top: 0; }
-.family-illustration { display: grid; grid-template-columns: 2fr 3fr; min-height: 67mm; margin: 7mm 0 0; overflow: hidden; border: 1px solid #bac9bd; border-radius: 4mm; background: #e4ece6; }
-.family-illustration img { width: 100%; height: 67mm; object-fit: contain; }
-.family-illustration figcaption { display: flex; align-items: center; margin: 0; padding: 6mm; color: var(--bosque); background: #edf3ef; font: 650 10pt/1.45 Inter,Arial,sans-serif; }
 .toc-page nav { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 5mm; margin: 5mm 0; }
 .toc-page nav a { display: block; padding: 2mm 4mm; border-left: 4px solid var(--jade); border-radius: 0 2mm 2mm 0; background: #edf4ef; font-weight: 700; text-decoration: none; }
 .compact-routes { grid-template-columns: 1fr 1fr; gap: 3mm; }
@@ -261,7 +246,7 @@ footer { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #b9c7be; color
 .lesson-practice-page li { margin-bottom: 1mm; }
 pre, code, .contract { font-family: 'COBRIA Mono', monospace !important; font-variant-ligatures: none; }
 @media screen and (max-width: 760px) {
-  .pattern-grid, .learning-grid, .family-summary, .family-illustration, .toc-page nav, .compact-routes, .code-grid, .lesson-columns, .lesson-proof { grid-template-columns: 1fr; }
+  .pattern-grid, .learning-grid, .family-summary, .toc-page nav, .compact-routes, .code-grid, .lesson-columns, .lesson-proof { grid-template-columns: 1fr; }
   .family-flow { flex-wrap: wrap; }
   .family-flow div { min-width: 28%; }
   .family-flow div::after { display: none; }
@@ -285,7 +270,7 @@ pre, code, .contract { font-family: 'COBRIA Mono', monospace !important; font-va
 .symptom-index-page th, .symptom-index-page td { padding: 1.3mm 2mm; vertical-align: top; }
 .before-after-page .ba-plain { margin: 0 0 1mm; padding: 0.8mm 3mm; border-left: 3px solid var(--jade); background: #edf4ef; font-size: 8pt; line-height: 1.25; }
 </style></head><body>
-<section class="cover"><img src="assets/ecosistema-cobria-panoramico-v4.png" alt="Ecosistema COBRIA ilustrado"><div class="cover-title"><div class="kicker">Edición ecosistema 1.0.0-rc10</div><h1>COBRIA</h1><h2>Proyecto conductor recuperable</h2></div><div class="cover-author">Billy Jak Cordero Porras<br>Coto Brus, Costa Rica · 2026</div><div class="edition-chip">Propuesta independiente · 1.0.0-rc10</div></section>
+<section class="cover"><div class="cover-title"><div class="kicker">Edición ecosistema 1.0.0-rc10</div><h1>COBRIA</h1><h2>Proyecto conductor recuperable</h2></div><div class="cover-author">Billy Jak Cordero Porras<br>Coto Brus, Costa Rica · 2026</div><div class="edition-chip">Propuesta independiente · 1.0.0-rc10</div></section>
 <main id="contenido-principal"><section class="book-page ep3-page" id="proyecto-integral-1"><p class="eyebrow">Proyecto conductor · 1 de 5</p><h1>Ejecutar desde una copia del repositorio</h1><p>Requisitos: Node 22.13 o posterior, npm y espacio para dependencias y bases temporales. Desde la raíz:</p><pre><code>npm ci --prefix replication
 node replication/examples/integral-c8/recorrido-ep4.mjs
 node replication/examples/integral-c8/recorrido-ep4.mjs 4

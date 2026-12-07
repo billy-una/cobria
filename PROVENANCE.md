@@ -16,7 +16,7 @@ huellas SHA-256.
 |---|---|---|
 | Código propio | Implementación escrita para COBRIA | Apache-2.0 |
 | Texto y documentación | Redacción de Billy Jak Cordero Porras, con apoyo de herramientas de IA bajo revisión y responsabilidad del autor | CC-BY-4.0 |
-| Ilustraciones | Generadas específicamente para COBRIA por encargo y dirección del autor mediante una herramienta generativa; seleccionadas, tituladas y maquetadas por el autor | CC-BY-4.0 sobre los derechos que correspondan al autor; no se garantiza exclusividad |
+| Ilustraciones | Ninguna. El autor las retiró del libro, del sitio y de los PDF el 7 de diciembre de 2026; las anteriores, generadas con una herramienta generativa, solo quedan en el historial de Git | No aplica |
 | Diagramas SVG y figuras | Generados desde datos y código propios | CC-BY-4.0 |
 | Datos experimentales | Cargas sintéticas y resultados producidos por los protocolos declarados | CC-BY-4.0 |
 | Dependencias | Paquetes declarados por lockfile y SBOM | Licencia original de cada dependencia |
@@ -26,11 +26,9 @@ huellas SHA-256.
 
 ## Ilustraciones
 
-Las escenas de flora, fauna, paisaje y documentos se crearon para explicar conceptos
-de COBRIA. No se utilizó una imagen de referencia de terceros como fuente declarada.
-Algunas copias del sitio son duplicados byte a byte de originales del libro; el JSON de
-procedencia enlaza cada copia con su archivo canónico. Las imágenes no deben
-interpretarse como representación científica exacta de especies o lugares.
+COBRIA no contiene ilustraciones desde el 7 de diciembre de 2026, por decisión del autor. El
+libro, el sitio y los PDF usan solo texto, código, diagramas generados desde código propio y
+gráficas de resultados. La imagen para redes sociales (`sitio/public/og.png`) es tipográfica.
 
 ## Repositorios de referencia
 
@@ -77,9 +75,7 @@ evaluación y no implica patrocinio.
 ### Corte bibliográfico y técnico EP7
 
 `editorial/ep7/provenance-audit.json` contrasta las huellas del inventario anterior
-y las fuentes tipográficas originales y derivadas. La declaración de origen de
-una ilustración asistida por IA no acredita por sí misma recibos, herramienta,
-modelo, fecha o prompt de generación; esos datos no se inventan desde el archivo.
+y las fuentes tipográficas originales y derivadas.
 El corpus de referencias y sus restricciones de consulta están en
 `editorial/ep7/references.json` y `editorial/ep7/link-check.json`.
 Las obras citadas se enlazan y parafrasean: no se relicencian ni se redistribuyen

@@ -91,8 +91,7 @@ tracked = subprocess.run(
 required_visuals = {
     path
     for path in tracked
-    if path.startswith("libro-cobria/assets/")
-    or path.startswith("sitio/public/images/")
+    if path.startswith(("libro-cobria/assets/", "sitio/public/images/"))
     or path in {"sitio/public/og.png", "sitio/public/favicon.svg"}
 }
 missing = sorted(required_visuals - declared)

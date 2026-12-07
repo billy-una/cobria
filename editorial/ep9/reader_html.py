@@ -119,7 +119,7 @@ def build(check=False):
         pdf=PdfReader(ROOT/item['pdf']);catalog=pdf.trailer['/Root']
         records.append({'id':item['id'],'href':'/lecturas/'+filename,'source':str(source.relative_to(ROOT)),'sourceSha256':sha(source),'htmlSha256':hashlib.sha256(outputs[filename]).hexdigest(),'pdf':item['pdf'],'pdfSha256':sha(ROOT/item['pdf']),'pdfTagged':bool(catalog.get('/StructTreeRoot')),'pdfUaCertified':False,**parity})
     assets=[]
-    for base,folder in [(ROOT/'libro-cobria/assets','assets'),(ROOT/'libro-cobria/fonts','fonts'),(ROOT/'editorial/ep9/generated/figuras','figuras')]:
+    for base,folder in [(ROOT/'libro-cobria/fonts','fonts'),(ROOT/'editorial/ep9/generated/figuras','figuras')]:
         for file in sorted(base.iterdir()):
             if not file.is_file() or file.is_symlink():continue
             if file.name.startswith('ciega-'):continue

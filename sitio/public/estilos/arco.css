@@ -1,3 +1,0 @@
-/* Imagen del arco en las cabeceras internas. Vive en public/ porque el compilador
-   reescribe las rutas de imagen de app/globals.css hacia una carpeta que no existe. */
-:is(.page-shell>header,.pattern-detail>article>header,.lesson-page>article>header)::after{background-image:url(/images/ecosistema-panoramico-800.webp)}

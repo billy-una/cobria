@@ -358,7 +358,6 @@ verificar: verificar-fichas-didacticas
 verificar-fichas-didacticas:
 	node editorial/pattern-teaching/construir.mjs --comprobar
 	node --test editorial/pattern-teaching/*/prueba.test.mjs
-	node editorial/ilustraciones/generar-encargo.mjs --comprobar
 
 verificar-cierre-4-5: generar-catalogo-patrones
 	python3 replication/scripts/validate-closure-phase45.py

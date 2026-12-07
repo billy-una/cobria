@@ -34,11 +34,6 @@ export default function Home() {
         <p className="lead">No necesitas ser ingeniero en sistemas. COBRIA te enseña a construir programas que se entienden, se prueban y se recuperan, con un proyecto real: una reserva natural de Coto Brus que registra colibríes.</p>
         <div className="actions"><Link className="primary" href="/comenzar">Empezar desde cero</Link><Link className="secondary" href="/sintomas">Tengo un problema</Link></div>
       </div>
-      <figure className="inicio-portada-imagen">
-        {/* eslint-disable-next-line @next/next/no-img-element -- Imagen estática con srcset propio; no se usa el optimizador. */}
-        <img src="/images/ecosistema-panoramico-1200.webp" srcSet="/images/ecosistema-panoramico-800.webp 800w, /images/ecosistema-panoramico-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 46vw" width={1200} height={800} alt="Ilustración del libro: un árbol del bosque documental con nidos de documentos en sus ramas, un colibrí que lleva un cambio y una persona que lo observa." fetchPriority="high" />
-        <figcaption>El bosque documental: las raíces guardan los documentos oficiales; los nidos, las copias para leer.</figcaption>
-      </figure>
     </section>
 
     <AntesDespuesVivo ejemplo={ejemplo} />

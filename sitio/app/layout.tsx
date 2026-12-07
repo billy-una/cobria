@@ -35,7 +35,6 @@ export default function RootLayout({
       <head>
         {/* eslint-disable-next-line @next/next/no-css-tags -- Hoja local sin transformación para conservar las rutas públicas de fuentes en Vinext. */}
         <link rel="stylesheet" href="/fonts/fonts.css" />
-        <link rel="stylesheet" href="/estilos/arco.css" />
       </head>
       <body
         className="antialiased"

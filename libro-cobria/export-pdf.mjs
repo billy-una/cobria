@@ -4,21 +4,12 @@ import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 
 const root = import.meta.dirname;
-const assetCache = new Map();
-for (const name of await fs.readdir(path.join(root, 'assets'))) {
-  if (name.endsWith('.png')) assetCache.set(`assets/${name}`, await fs.readFile(path.join(root, 'assets', name)));
-}
-const fallbackAssets = new Map([
-  ['assets/repositorio-ambito-sin-felinos-v2.png', 'assets/familia-modelado-validacion-v1.png'],
-  ['assets/linaje-ia-v1.png', 'assets/familia-analitica-ia-v1.png'],
-]);
 const server = http.createServer(async (request, response) => {
   try {
     const relative = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\/+/, '') || 'index.html';
     const target = path.resolve(root, relative);
     if (!target.startsWith(`${root}${path.sep}`)) throw new Error('ruta inválida');
-    const fallback = fallbackAssets.get(relative);
-    const data = assetCache.get(relative) ?? (fallback ? assetCache.get(fallback) : undefined) ?? await fs.readFile(target);
+    const data = await fs.readFile(target);
     const type = target.endsWith('.png') ? 'image/png' : target.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8';
     response.writeHead(200, {'content-type': type}); response.end(data);
   } catch { response.writeHead(404); response.end('No encontrado'); }

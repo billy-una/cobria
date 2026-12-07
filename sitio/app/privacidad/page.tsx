@@ -22,7 +22,7 @@ export default function Page(){return <SiteFrame><div className="page-shell"><he
 <section><h2>Lo que carga el sitio</h2><p>Las tipografías, imágenes y descargas se sirven desde el propio sitio; no se piden recursos a servicios de terceros. Como cualquier página publicada, el servicio de alojamiento puede registrar datos técnicos de cada conexión, como la dirección IP, según sus propias condiciones.</p></section>
 <section><h2>Si escribes al autor</h2><p>Si envías un correo o llamas, tu mensaje lo gestiona el servicio que elijas. Solo se usa para responderte. Contacto: <a href="mailto:dev@bcordero.com">dev@bcordero.com</a>.</p></section>
 <section><h2>Uso del material</h2><ul>
-<li><strong>Textos, diagramas e ilustraciones:</strong> Creative Commons Atribución 4.0 (CC BY 4.0). Puedes copiarlos y adaptarlos citando a COBRIA.</li>
+<li><strong>Textos y diagramas:</strong> Creative Commons Atribución 4.0 (CC BY 4.0). Puedes copiarlos y adaptarlos citando a COBRIA.</li>
 <li><strong>Código de los ejemplos:</strong> Apache 2.0. Puedes usarlo en tus proyectos conservando el aviso de licencia.</li>
 <li><strong>Tipografías:</strong> SIL Open Font License, incluida junto a cada archivo.</li>
 </ul><p>Los ejemplos enseñan una idea; antes de llevarlos a un sistema real, revisa su seguridad, privacidad, rendimiento y las leyes que te apliquen.</p></section>

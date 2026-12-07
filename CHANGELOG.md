@@ -5,7 +5,20 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
-Nada todavía.
+### Retirado
+
+- Todas las ilustraciones de COBRIA, por decisión del autor del 7 de diciembre de 2026: las
+  once del libro (portadas, aperturas de familia y fichas de patrón), las nueve del sitio
+  (portada de inicio y arco de las cabeceras) y el encargo de ilustraciones de los 30 patrones
+  (T9). Los diagramas generados desde código y las gráficas de resultados se conservan.
+- La página «Vocabulario visual» del libro, que describía la metáfora ilustrada.
+
+### Cambiado
+
+- Portadas del libro, el cuaderno, el anexo y los talleres en color sólido, sin imagen.
+- Imagen para redes (`og.png`) tipográfica.
+- Guion de sesión con una persona principiante para la tarea `revision-editorial`
+  (`editorial/ep11/SESION-PRINCIPIANTE.md`).
 
 ## 1.0.0-rc10 — 2026-12-06
 

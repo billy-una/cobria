@@ -6,8 +6,8 @@
     "LICENSE-CODE.txt": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
     "LICENSE-CONTENT.md": "a69def581ef99bea019586989dbda7e60d81aa4ba15b89ba143e223f0578055a",
     "LICENSES.md": "75985af12119a2f0bf3810b8379146d2a2b97993fbc6a4e4586ade4a3401ba18",
-    "PROVENANCE.md": "2f93c24fb0fb2ea67609f9a934e32f453269660b7b64ca362befbaa5f69c381c",
-    "editorial/provenance.json": "55c1e7105a4efa992b10e4307c7ef1849aee1012a27d5f766be4b18694a4a97a",
+    "PROVENANCE.md": "db5bc9259c502ded8e90eab56a17adc90ad684b09d13da2dcb36e8fb8cb6defc",
+    "editorial/provenance.json": "48f3c646592c435897482480d2619b084ba550b30d82ae33a46611484e23bbee",
     "editorial/fonts.json": "1b74deb734a1af7f7cfc60dff3d1e0d97d0c2cc3e38cadd685f2d8baef7fec30",
     "editorial/fonts-static.json": "c98c79a67f44fd58bd607b775822195b7cc65e0246363b2aee4abbea01f63d76",
     "replication/SBOM.cdx.json": "eaaa6bfdc2f19018b49a7e7c594667e32a450f27f030dd067d91dc4866a2251f",
@@ -20,193 +20,13 @@
   },
   "assets": [
     {
-      "path": "libro-cobria/assets/catalogo-versionado-v1.png",
-      "bytes": 3259873,
-      "sha256": "19aa387c2074db095227d43c57b803e145a8fadab775c2ec828d0dd023b864c9",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/ecosistema-cobria-panoramico-v4.png",
-      "bytes": 3780863,
-      "sha256": "ddc2a1ca28fc35a1a79d358ba2fc1537da54481fd1fb8565b090636643e0b43c",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/ecosistema-cobria-sin-felinos-v3.png",
-      "bytes": 3287056,
-      "sha256": "41f5e11e2cf460bef3db072f58bcd14c22064893defe85d72937584f11f9fe98",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/familia-analitica-ia-v1.png",
-      "bytes": 3345943,
-      "sha256": "8663c98bad5e9245cdbfc577e8e9ededfca6242eba11c55c81013a5c1aa5845b",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/familia-eventos-consistencia-v1.png",
-      "bytes": 3119672,
-      "sha256": "9bfe181177908af34429bab038251dfa1063d285052264d20cbe2a46063efcd6",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/familia-gobernanza-retiro-v1.png",
-      "bytes": 3405774,
-      "sha256": "17f128f5760df57cc9405da8e7299e74fb45fa1bc045b45881c88a5f9576edff",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/familia-modelado-validacion-v1.png",
-      "bytes": 3253840,
-      "sha256": "983559631511d2df2b58870142cdb0ce502a024c3d2e3bd14a0a5a839e8dc861",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/linaje-ia-v1.png",
-      "bytes": 3529048,
-      "sha256": "0f1dd4f3a772984710d8cfdb1280e55be5a2a0c5cd382f33115eb56aa85332cf",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/reconstruccion-total-v1.png",
-      "bytes": 3835333,
-      "sha256": "61a3495c13d886488278adc8921bed6b7b8ed1fce7b2267696ba98e0de745857",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/repositorio-ambito-sin-felinos-v2.png",
-      "bytes": 3553211,
-      "sha256": "2a2ac42557e64ce4b61b0f10e371f42a63797e8cbfc965bd44e70cb471b367da",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "libro-cobria/assets/taller-colaborativo-coto-brus-v1.png",
-      "bytes": 3241356,
-      "sha256": "6500161298a96726a0ccd7910f65a3ca3ad268c5e1fcd9318ff792edb4a83be4",
-      "source": null,
-      "method": "ai-assisted-original",
-      "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
-    },
-    {
-      "path": "sitio/public/images/analitica-ia.png",
-      "bytes": 3345943,
-      "sha256": "8663c98bad5e9245cdbfc577e8e9ededfca6242eba11c55c81013a5c1aa5845b",
-      "source": "libro-cobria/assets/familia-analitica-ia-v1.png",
-      "method": "exact-copy",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
-      "path": "sitio/public/images/ecosistema-panoramico.png",
-      "bytes": 3780863,
-      "sha256": "ddc2a1ca28fc35a1a79d358ba2fc1537da54481fd1fb8565b090636643e0b43c",
-      "source": "libro-cobria/assets/ecosistema-cobria-panoramico-v4.png",
-      "method": "exact-copy",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
-      "path": "sitio/public/images/ecosistema-panoramico-800.webp",
-      "bytes": 133236,
-      "sha256": "811c5335dd9e8277b09b209d0f56f0a93c00fa0ce71962af57785be6f4659876",
-      "source": null,
-      "method": "derived-webp-resize",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
-      "path": "sitio/public/images/ecosistema-panoramico-1200.webp",
-      "bytes": 258578,
-      "sha256": "79c2d05005ae41fce2364d9c7ca246e049057461eaa0a6ca4332477011a0bccf",
-      "source": null,
-      "method": "derived-webp-resize",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
-      "path": "sitio/public/images/eventos.png",
-      "bytes": 3119672,
-      "sha256": "9bfe181177908af34429bab038251dfa1063d285052264d20cbe2a46063efcd6",
-      "source": "libro-cobria/assets/familia-eventos-consistencia-v1.png",
-      "method": "exact-copy",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
-      "path": "sitio/public/images/gobernanza.png",
-      "bytes": 3405774,
-      "sha256": "17f128f5760df57cc9405da8e7299e74fb45fa1bc045b45881c88a5f9576edff",
-      "source": "libro-cobria/assets/familia-gobernanza-retiro-v1.png",
-      "method": "exact-copy",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
-      "path": "sitio/public/images/modelado.png",
-      "bytes": 3253840,
-      "sha256": "983559631511d2df2b58870142cdb0ce502a024c3d2e3bd14a0a5a839e8dc861",
-      "source": "libro-cobria/assets/familia-modelado-validacion-v1.png",
-      "method": "exact-copy",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
-      "path": "sitio/public/images/reconstruccion.png",
-      "bytes": 3835333,
-      "sha256": "61a3495c13d886488278adc8921bed6b7b8ed1fce7b2267696ba98e0de745857",
-      "source": "libro-cobria/assets/reconstruccion-total-v1.png",
-      "method": "exact-copy",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
-      "path": "sitio/public/images/seguridad.png",
-      "bytes": 3553211,
-      "sha256": "2a2ac42557e64ce4b61b0f10e371f42a63797e8cbfc965bd44e70cb471b367da",
-      "source": "libro-cobria/assets/repositorio-ambito-sin-felinos-v2.png",
-      "method": "exact-copy",
-      "license": "CC-BY-4.0",
-      "generationReceipt": null
-    },
-    {
       "path": "sitio/public/og.png",
-      "bytes": 2896337,
-      "sha256": "e4793be40956147aa27cceddb6eb6c2be52d481c33c3fbd4537c3a573f4b1b3e",
+      "bytes": 35188,
+      "sha256": "8e0fd73190c843a2d763004000ef8669faba039667f3e9119f7ea2fd452f25d1",
       "source": null,
-      "method": "ai-assisted-original-and-authored-composition",
+      "method": "authored-typographic",
       "license": "CC-BY-4.0",
-      "generationReceipt": "no-acreditado-por-este-inventario"
+      "generationReceipt": null
     },
     {
       "path": "sitio/public/favicon.svg",
