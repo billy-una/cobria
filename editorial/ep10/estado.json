@@ -1,10 +1,10 @@
 {
   "phase": "EP10",
   "policyVersion": "2.0-local",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "status": "cierre-tecnico-local-verificado-para-candidata-documental",
-  "candidateCommit": "cf1abda5496de5f0740c1281bd60c17b21ef4dcb",
-  "candidateTree": "ac6e681fb230f330effb2bc99a05cb52fd31f10c",
+  "candidateCommit": "9c92e15eeaaf8da6d21aecaede2c10e1283cffa8",
+  "candidateTree": "f51453fd8750241673a0fee96281217b17c97a8a",
   "technicalGatePassed": true,
   "githubActionsUsed": false,
   "remoteCiRequired": false,
@@ -16,10 +16,10 @@
   "dependencyAuditDate": "2026-10-29",
   "knownVulnerabilitiesReported": 0,
   "documentPackage": {
-    "path": "output/review/ep10/20261206T203311750403Z/COBRIA-documentos-candidata-local.zip",
-    "sha256": "71ff8c28bb03e1c9d0aaf9bf6c9143110c4a3f02ce560ea82f235e86a4b20f07",
-    "bytes": 87171501,
-    "files": 60,
+    "path": "output/review/ep10/20261207T172851823125Z/COBRIA-documentos-candidata-local.zip",
+    "sha256": "50db8ae511100bedb84f141efd1b91aee83f50a99a703441b53d88fecac6f8af",
+    "bytes": 7968330,
+    "files": 49,
     "published": false,
     "completeSourceReplica": false
   },

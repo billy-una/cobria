@@ -1,0 +1,16 @@
+{
+  "sourceFileSha256": "feb3e9bc4f58705f43605ddf8be3311e1567863612e7f665a30fb983c44e2caf",
+  "omittedFields": [
+    "site"
+  ],
+  "reason": "La ruta absoluta del equipo no forma parte de la evidencia pública necesaria. Original conservado en output/review/ep10/20261207T172851823125Z.",
+  "report": {
+    "kind": "servidor-Vinext-integral-local",
+    "checks": 13,
+    "earlyDisconnects": 20,
+    "lateDisconnects": 20,
+    "remote": false,
+    "status": "aprobado",
+    "limit": "Una instancia local y 40 cancelaciones; no demuestra ausencia de todo fallo de red ni rendimiento distribuido."
+  }
+}
