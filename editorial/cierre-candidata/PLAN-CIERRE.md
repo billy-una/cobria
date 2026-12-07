@@ -33,7 +33,7 @@ aquí no está aprobada ni ejecutada hasta que exista su evidencia de cierre.
 | Versión estable, certificación, validación oficial, PDF/UA, eficacia educativa | **No** | No hay evidencia ni autorización |
 | GitHub contiene el estado local | **No** | `origin/main` sigue en `10a1601`; `main` local va 4 commits por delante, más estos cambios sin confirmar |
 
-## 1. Trabajo que Claude puede completar en el repositorio
+## 1. Trabajo que puede completarse en el repositorio
 
 Prioridad A: necesario antes de una nueva candidata. B: mejora de calidad. Ninguna tarea
 cambia cifras ni Core sin una decisión de la sección 2.
@@ -112,7 +112,7 @@ formulario no es aprobar: la aprobación es el acta humana.
 
 ## 3. Trabajo que requiere terceros o participantes
 
-Ninguna de estas tareas puede completarla Claude ni el autor por sí solo. Nadie ha sido
+Ninguna de estas tareas puede completarla el autor por sí solo. Nadie ha sido
 contactado. Los perfiles son los propuestos en [TAREAS](../ep11/TAREAS.md).
 
 | ID | Tarea | Quién | Depende de | Evidencia de cierre (original privado, huella en EP11) |
@@ -148,7 +148,7 @@ Nada de esto se ha hecho ni está autorizado por este plan.
 1. Hecho: paquete ELW21-P2 generado con las preferencias registradas.
 2. Billy revisa el paquete, cierra los puntos abiertos de D1–D9 y conserva el acta privada.
 3. Billy recluta, obtiene consentimientos y realiza T1–T2.
-4. Billy decide D10–D13; Claude ejecuta C2–C4 y genera otra candidata con hallazgos de T1.
+4. Billy decide D10–D13; se ejecutan C2–C4 y genera otra candidata con hallazgos de T1.
 5. Paralelamente, Billy busca revisores para T3–T7.
 6. Publicar (P1–P4) solo con autorización expresa y evidencia.
 

@@ -363,18 +363,18 @@ Procedencia → Manifiesto → Requisitos → Datos → Nodos → Capas
 → Industrialización y operación verificable
 ```
 
-## ChatGPT con GitHub y sin comandos
+## Trabajo en GitHub sin comandos
 
-- Puede **cerrar razonablemente las fases 0–6**, sujeto a aprobación humana de dominio,
+- Se pueden **cerrar razonablemente las fases 0–6**, sujeto a aprobación humana de dominio,
   privacidad y publicación.
-- Puede **preparar las fases 7–11**, redactando controles, configuración, pipelines,
+- Se pueden **preparar las fases 7–11**, redactando controles, configuración, pipelines,
   planes, contratos y YAML; no puede demostrar que funcionan sin ejecución.
 - Desde la **fase 12 se necesitan comandos** para instalar, validar, compilar, probar,
   analizar y medir. Escribir código en GitHub no equivale a verificarlo.
-- La **fase 18 necesita personas o servicios externos**: una IA no sustituye revisión
+- La **fase 18 necesita personas o servicios externos**: ninguna herramienta sustituye revisión
   independiente, participantes, consentimiento, aprobación ética, firma o depósito.
 
-**Respuesta breve:** ChatGPT–GitHub puede trabajar documentalmente hasta la fase 11,
+**Respuesta breve:** desde GitHub, sin comandos, se puede trabajar documentalmente hasta la fase 11,
 pero sin comandos solo debería declarar cerradas, como máximo, las fases 0–6. Para cerrar
 7–17 hacen falta herramientas y ambientes; para cerrar 18 hacen falta terceros.
 

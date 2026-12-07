@@ -32,13 +32,13 @@ paquete no cumple ese requisito.
 
 ## Qué tarea corresponde a quién
 
-| Tarea | Quién | Claude puede hacerla |
+| Tarea | Quién | Puede hacerse en el repositorio |
 |---|---|---|
 | Decidir y aprobar los puntos 1–8 | Billy | No |
 | Determinar si aplica revisión institucional, ética o legal | Billy, con la instancia que corresponda | No |
 | Sesiones de libro, web y accesibilidad | Participantes reales, con consentimiento | No |
 | Revisión técnica y editorial, doble cribado, réplica y transferencia | Personas independientes del diseño | No |
-| Generar y comprobar bytes de un paquete | Claude o Billy, con orden expresa | Sí; no es aprobación |
+| Generar y comprobar bytes de un paquete | Billy, o por orden expresa suya | Sí; no es aprobación |
 
 ## Estado técnico medido
 

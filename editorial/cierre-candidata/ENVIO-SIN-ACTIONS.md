@@ -79,8 +79,8 @@ Billy, porque la política actual pide no consultarla.
 Tomada el 30 de noviembre de 2026.
 
 - **Mecanismo:** opción B. Billy deshabilita GitHub Actions en el repositorio (Settings →
-  Actions → General → «Actions permissions») y confirma en la conversación que lo hizo. Claude no
-  consulta ni cambia ese ajuste. Billy confirmó el 30 de noviembre de 2026 que GitHub se usa
+  Actions → General → «Actions permissions») y confirma por escrito que lo hizo. La automatización
+  local no consulta ni cambia ese ajuste. Billy confirmó el 30 de noviembre de 2026 que GitHub se usa
   solo como repositorio: Actions permanece deshabilitado y no se vuelve a habilitar.
 - **Contenido:** Billy acepta que lo enviado sea público: plan de cierre, auditoría, preferencias
   D1–D9, designación como coordinador y su correo institucional como autor, que ya figura en
