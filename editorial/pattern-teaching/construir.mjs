@@ -17,10 +17,11 @@ const porSlug = new Map(base.items.map(i => [i.slug, i]));
 // Palabras técnicas con su explicación sencilla; la frase «en palabras simples» no puede usarlas.
 const terminos = JSON.parse(await readFile(path.join(aqui, "terminos.json"), "utf8")).terminos;
 const contieneForma = (texto, forma) => new RegExp(`(?<![\\p{L}\\p{N}])${forma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(texto);
-for (const t of terminos) if (!t.termino || !t.formas?.length || !t.significado || t.significado.length < 20) errores.push(`terminos.json: ${t.termino ?? "?"} incompleto`);
 // Roles permitidos para las cajas del diagrama (cada uno tiene su estilo en diagrama.mjs).
 const ROLES = new Set(["entrada", "control", "autoridad", "derivado", "rechazo"]);
 const errores = [];
+// Un término incompleto se informa junto con los demás errores (después de declarar `errores`).
+for (const t of terminos) if (!t.termino || !t.formas?.length || !t.significado || t.significado.length < 20) errores.push(`terminos.json: ${t.termino ?? "?"} incompleto`);
 const fallo = (slug, msg) => errores.push(`${slug}: ${msg}`);
 const existe = async p => stat(p).then(() => true, () => false);
 
