@@ -1,3 +1,6 @@
+// Ruta /patrones/<slug>: ficha completa de un patrón. Se genera una página estática por patrón.
+// La misma ficha existe en HTML puro (public/patrones/<slug>/index.html), generada por
+// scripts/generate-search-pages.mjs para lectores sin JavaScript.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,9 +9,11 @@ import enriched from "../../../public/pattern-catalog.json";
 import { CopyCode } from "../../copy-code";
 import { SiteFrame } from "../../site-frame";
 
+// En el App Router los parámetros de la ruta llegan como promesa.
 type Props = { params: Promise<{ slug: string }> };
 const findPattern = (slug: string) => catalog.items.find(item => item.slug === slug);
 
+/** Título, descripción y URL canónica de la ficha; si el patrón no existe, un título de error. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pattern = findPattern((await params).slug);
   if (!pattern) return { title: "Patrón no encontrado · COBRIA" };
@@ -22,6 +27,7 @@ export default async function PatternPage({ params }: Props) {
   if (!pattern) notFound();
   const detail = enriched.items.find(item => item.id === pattern.id)!;
   const d = detail.didactica;
+  // Une pros y contras en filas de tabla; la lista más corta se completa con celdas vacías.
   const filas = Array.from({ length: Math.max(d.pros.length, d.contras.length) }, (_, i) => [d.pros[i] ?? "", d.contras[i] ?? ""]);
   return <SiteFrame><div className="page-shell pattern-detail"><nav className="breadcrumbs" aria-label="Ruta"><Link href="/">Inicio</Link><span>/</span><Link href="/patrones">Patrones</Link><span>/</span><strong>{pattern.nombre}</strong></nav><article>
     <header><p className="eyebrow">{pattern.familia} · Patrón {String(pattern.id).padStart(2,"0")}</p><h1>{pattern.nombre}</h1><p className="lead">{d.paraQueSirve}</p><p className="pattern-plain"><strong>En palabras simples:</strong> {d.enPalabrasSimples}</p><p className="pattern-type"><strong>Tipo: {detail.tipo}.</strong> {detail.tipoDescripcion}</p></header>

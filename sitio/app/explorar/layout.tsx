@@ -1,3 +1,5 @@
+// Diseño de /explorar: solo aporta metadatos, porque la página es componente de cliente
+// y los componentes de cliente no pueden exportar `metadata`.
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

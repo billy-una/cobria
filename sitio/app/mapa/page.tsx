@@ -1,7 +1,9 @@
+// Ruta /mapa: red de relaciones entre áreas, correspondencia libro-web y glosario.
 import { SiteFrame } from "../site-frame";
 import { SharedGlossary } from '../shared-glossary';
 import {BookConnections} from '../book-connections';
 export const metadata={title:"Mapa del ecosistema · COBRIA",description:"Relaciones entre fundamentos, capas, patrones, datos, calidad, operaciones, inteligencia artificial y evidencia.",alternates:{canonical:"/mapa"}};
+// Cada nodo es [título, qué aporta, ruta].
 const nodes=[
   ["Fundamentos","Nombra identidad, valor, regla, contrato y evidencia.","/fundamentos"],
   ["Capas","Separa presentación, aplicación, dominio, puertos e infraestructura.","/capas"],

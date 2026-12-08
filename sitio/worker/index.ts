@@ -1,8 +1,21 @@
-/** Cloudflare Worker entry point for the vinext-starter template. */
+/**
+ * Punto de entrada del servidor publicado (un Worker de Cloudflare).
+ *
+ * Recibe cada petición y decide, en este orden:
+ * 1. redirecciones permanentes de rutas antiguas (routing-policy.json);
+ * 2. archivos estáticos declarados (fuentes, PDF, lecturas, fichas HTML);
+ * 3. el índice del archivo histórico /archivo;
+ * 4. el optimizador de imágenes de Vinext;
+ * 5. todo lo demás lo dibuja la aplicación React (handler).
+ * Toda respuesta pasa por secure(), que añade las cabeceras de seguridad y caché.
+ * Lo prueban tests/rendered-html.test.mjs (cabeceras, rutas) y tests/stream-pc8.test.mjs.
+ */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 import routing from "./routing-policy.json";
 
+// Recursos que la plataforma entrega al Worker: ASSETS sirve archivos estáticos;
+// IMAGES transforma imágenes.
 interface Env {
   ASSETS: Fetcher;
   IMAGES: {
@@ -14,23 +27,24 @@ interface Env {
   };
 }
 
+// Contexto de ejecución. hostRuntime === "node" solo lo pone el servidor Node local,
+// nunca una cabecera del cliente.
 interface ExecutionContext {
   hostRuntime?: "node";
   waitUntil(promise: Promise<unknown>): void;
   passThroughOnException(): void;
 }
 
-// Image security config. SVG sources with .svg extension auto-skip the
-// optimization endpoint on the client side (served directly, no proxy).
-// To route SVGs through the optimizer (with security headers), set
-// dangerouslyAllowSVG: true in next.config.js and uncomment below:
-// const imageConfig: ImageConfig = { dangerouslyAllowSVG: true };
+// Imágenes SVG: los archivos .svg no pasan por el optimizador; se sirven directamente.
+// Para optimizarlos habría que activar dangerouslyAllowSVG en next.config.ts, lo que
+// no se hace porque un SVG puede contener código.
 
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const redirects: Record<string, string> = routing.redirects;
 
+    // 1. Rutas antiguas: redirección permanente (308 conserva el método HTTP).
     if (redirects[url.pathname]) {
       return secure(Response.redirect(new URL(redirects[url.pathname], url), 308));
     }
@@ -47,6 +61,7 @@ const worker = {
       return secure(await env.ASSETS.fetch(request), url.pathname.startsWith("/archivo/"));
     }
 
+    // 3. /archivo o /archivo/ sirve su index.html; el archivo histórico no se indexa en buscadores.
     if (/^\/archivo\/?$/.test(url.pathname)) {
       const assetUrl = new URL(url);
       assetUrl.pathname = `${url.pathname.replace(/\/$/, "")}/index.html`;
@@ -55,6 +70,7 @@ const worker = {
       if (asset.status !== 404) return secure(asset, url.pathname.startsWith("/archivo"));
     }
 
+    // 4. Optimizador de imágenes: solo acepta los anchos predefinidos.
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return secure(await handleImageOptimization(request, {
@@ -66,10 +82,19 @@ const worker = {
       }, allowedWidths));
     }
 
+    // 5. Páginas de la aplicación.
     return secure(await handler.fetch(request, env, ctx), url.pathname.startsWith("/archivo/"));
   },
 };
 
+/**
+ * Copia la respuesta y añade cabeceras de seguridad: política de contenido que solo
+ * permite recursos del propio sitio, HTTPS obligatorio, sin incrustar en marcos,
+ * permisos de cámara, micrófono y similares desactivados.
+ * Caché: el HTML y las redirecciones usan htmlCacheControl; PDF y JSON usan
+ * mutableCacheControl (ambos en routing-policy.json). Con `archive` se pide a los
+ * buscadores no indexar la página.
+ */
 function secure(response: Response, archive = false): Response {
   const headers = new Headers(response.headers);
   headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests");
@@ -79,6 +104,8 @@ function secure(response: Response, archive = false): Response {
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()");
   headers.set("Cross-Origin-Opener-Policy", "same-origin");
+  // Vinext marca los archivos estáticos con un símbolo interno; de ahí se lee su ruta
+  // para decidir la caché aunque la respuesta no traiga Content-Type.
   const signal = Symbol.for('vinext.static-file-signal');
   const descriptor = Object.getOwnPropertyDescriptor(response, signal);
   const staticPath = typeof descriptor?.value === 'string' ? descriptor.value : '';

@@ -10,6 +10,7 @@ controles públicos, seis PDF y seis lectores por SHA-256, y recuperación real.
 Las revisiones humanas siguen pendientes; publicar no equivale a validarlas.
 
 - **Leer o aprender:** sitio público, libro y proyecto conductor.
+- **Leer el código:** [guía del código](GUIA-DEL-CODIGO.md): organización, orden de lectura y cómo comprobarlo.
 - **Evaluar libro y web:** [protocolo y materiales preparados](editorial/evaluacion-libro-web/LEEME.md) · [entrega a coordinación](editorial/evaluacion-libro-web/ENTREGA-COORDINACION.md).
 - **Revisión independiente y ciencia:** [coordinación EP11](editorial/ep11/GUIA-COORDINACION.md).
 - **Entender las versiones y Git:** [consolidación del repositorio](CONSOLIDACION-20261102.md).

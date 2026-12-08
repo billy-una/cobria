@@ -1,9 +1,19 @@
+/**
+ * Diseño raíz: envuelve todas las páginas del sitio.
+ *
+ * Define los metadatos comunes (título, descripción, Open Graph, iconos), carga
+ * las hojas de estilo globales y escribe los datos estructurados de schema.org
+ * para buscadores. Los títulos, la versión y el autor salen de
+ * cobria-canonical.ts, que se genera desde la fuente canónica del repositorio.
+ */
 import type { Metadata } from "next";
 import "./globals.css";
 import "./manual.css";
 import { cobria } from "./cobria-canonical";
 import curriculum from "../../editorial/curriculum.json";
 
+// Metadatos que heredan todas las páginas; cada página puede reemplazar título y descripción.
+// metadataBase convierte rutas relativas (por ejemplo /og.png) en direcciones completas.
 export const metadata: Metadata = {
   metadataBase: new URL("https://cobria-atlas.sectagpt.chatgpt.site"),
   title: cobria.titles.site,
@@ -22,6 +32,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Descripción del sitio, la obra y el curso en formato JSON-LD (schema.org).
+  // Los buscadores la leen; no se muestra en pantalla.
   const datosEstructurados = {
     "@context": "https://schema.org",
     "@graph": [
@@ -39,6 +51,7 @@ export default function RootLayout({
       <body
         className="antialiased"
       >
+        {/* Primer elemento con foco: permite saltar la navegación con el teclado. */}
         <a className="skip-link" href="#contenido">Saltar al contenido principal</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }} />
         {children}

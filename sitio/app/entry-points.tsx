@@ -1,3 +1,8 @@
+/**
+ * «Elige tu entrada»: dos rejillas de enlaces, por nivel de partida y por
+ * problema que resolver. Los textos salen de
+ * editorial/ecosistema-15-16/entry-points.json.
+ */
 import entries from '../../editorial/ecosistema-15-16/entry-points.json';
 
 export function EntryPoints(){

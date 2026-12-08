@@ -1,3 +1,9 @@
+/**
+ * Taller local C5 (API y experiencia): explica cómo ejecutar en la propia computadora el ejemplo
+ * de replication/examples/api-ux-c5.
+ * Textos y comandos: editorial/c5/workshop.json. Esta página solo los muestra; no ejecuta
+ * nada ni envía datos. Cada comando se presenta con CopyCode para copiarlo.
+ */
 import workshop from '../../editorial/c5/workshop.json';
 import { CopyCode } from './copy-code';
 

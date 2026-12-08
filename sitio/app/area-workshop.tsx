@@ -1,9 +1,19 @@
+/**
+ * «Caso desarrollado» de un área: un problema resuelto de principio a fin con
+ * requisitos, vocabulario, razonamiento, traza, código, alternativa, caso adverso,
+ * ejercicio y solución plegada.
+ * Datos: editorial/ep3/areas.json, una entrada por módulo (campo `key`).
+ */
 import data from '../../editorial/ep3/areas.json';
 import {CopyCode} from './copy-code';
 
+/** Dibuja el caso del módulo `kind`; si el área no tiene caso, no dibuja nada. */
 export function AreaWorkshop({kind}:{kind:string}){
   const area=data.areas.find(item=>item.key===kind);
   if(!area)return null;
+  // Si el caso tiene `command` es código ejecutable (comando + función real + resultado
+  // esperado); si no, es un artefacto de diseño que se revisa con rúbrica.
+  // En el módulo «patrones» se añade además la clasificación editorial de las fichas.
   return <section className="area-workshop" id="caso-desarrollado" aria-label="Caso desarrollado del área">
     <p className="eyebrow">Un problema trabajado de principio a fin</p><h2>{area.title}</h2><p>{area.problem}</p>
     <h3>Antes de empezar</h3><p>{area.prerequisites}</p>

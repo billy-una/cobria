@@ -1,3 +1,9 @@
+/**
+ * Taller local C8 (aplicación integral): explica cómo ejecutar en la propia computadora el ejemplo
+ * de replication/examples/la aplicación integral indicada en la guía.
+ * Textos y comandos: editorial/c8/workshop.json. Esta página solo los muestra; no ejecuta
+ * nada ni envía datos. Cada comando se presenta con CopyCode para copiarlo.
+ */
 import workshop from '../../editorial/c8/workshop.json';
 import { CopyCode } from './copy-code';
 

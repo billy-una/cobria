@@ -1,3 +1,5 @@
+// Ruta /sintomas: problemas reconocibles y los patrones por los que conviene empezar.
+// Datos: public/pattern-catalog.json (generado por replication/scripts/generate-pattern-catalog.mjs).
 import type { Metadata } from "next";
 import Link from "next/link";
 import enriched from "../../public/pattern-catalog.json";
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 
 // Cada síntoma parte de algo que la persona reconoce y lleva a los patrones que lo resuelven.
 export default function SintomasPage() {
+  // Traduce el slug de un patrón a su nombre visible; si falta, muestra el slug.
   const nombre = (slug: string) => enriched.items.find(item => item.slug === slug)?.nombre ?? slug;
   return <SiteFrame><div className="page-shell symptoms-page">
     <nav className="breadcrumbs" aria-label="Ruta"><Link href="/">Inicio</Link><span>/</span><Link href="/patrones">Patrones</Link><span>/</span><strong>Síntomas</strong></nav>

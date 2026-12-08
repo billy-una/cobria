@@ -1,8 +1,11 @@
+// Ruta /comenzar/preparar: cuatro pasos para instalar Node.js, descargar el código,
+// abrir la terminal en la carpeta y comprobar con una prueba que todo funciona.
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {SiteFrame} from '../../site-frame';
 import {CopyCode} from '../../copy-code';
 
+// Direcciones y comandos que se muestran; se definen una vez para no repetirlos en el texto.
 const repositorio = 'https://github.com/billy-una/cobria';
 const zip = `${repositorio}/archive/refs/heads/main.zip`;
 const comprobar = 'npm --prefix replication/examples/ecosistema-app test';

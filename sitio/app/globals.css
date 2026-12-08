@@ -1,7 +1,14 @@
+/* Hoja de estilos global del sitio. Se lee de arriba abajo: las reglas posteriores
+   reemplazan a las anteriores, por eso la identidad «Bosque» (más abajo) se impone
+   sobre los estilos base. Tailwind aporta el reinicio y las utilidades. */
 @import "tailwindcss";
+/* Tipografías del sitio (definidas en public/fonts/fonts.css) y colores de acento. */
 :root{--font-geist-sans:Manrope;--font-titulos:'Bricolage Grotesque';--font-geist-mono:'COBRIA Mono';--ambar:#e3a83b;--helecho:#9cc68a;--crema-bosque:#f4efe2}
+/* El código se muestra sin ligaduras para que cada carácter se lea tal cual. */
 pre,code{font-family:var(--font-geist-mono),monospace;font-variant-ligatures:none}
 body{font-feature-settings:'calt' 0,'liga' 0}
+/* «Ahora inténtalo» (app/lesson-practice.tsx). Los resúmenes plegables miden al menos
+   44 px de alto para poder tocarlos con el dedo. */
 .lesson-practice{overflow-wrap:anywhere}
 .lesson-practice h3{font-size:1.2rem;font-weight:750;color:var(--forest);margin:1.8rem 0 .65rem;line-height:1.35}
 .lesson-practice p{margin:.65rem 0 1rem}
@@ -12,6 +19,7 @@ body{font-feature-settings:'calt' 0,'liga' 0}
 .lesson-practice dd{margin-left:0;margin-top:.4rem}
 .lesson-practice details{padding:1rem;border:1px solid var(--line);border-radius:12px;background:#edf5f0}
 .lesson-practice summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:750}
+/* Glosario compartido (app/shared-glossary.tsx). */
 .shared-glossary{margin-top:3rem;scroll-margin-top:7rem}
 .shared-glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
 .shared-glossary dl>div{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:#fff}
@@ -19,6 +27,7 @@ body{font-feature-settings:'calt' 0,'liga' 0}
 .shared-glossary dd{margin:.5rem 0 0;line-height:1.65}
 .shared-glossary a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 
+/* Prácticas de organización y operación (app/operation-practices.tsx). */
 .operation-practices { margin-block: 3rem; padding-top: 2rem; border-top: 2px solid #c8d7ce; }
 .practice-index { display: grid; gap: .7rem; margin-block: 1.5rem; }
 .practice-index a, .practice-teaser { padding: 1rem; border: 1px solid #c8d7ce; border-radius: 14px; background: #f4f8f4; }
@@ -28,16 +37,20 @@ body{font-feature-settings:'calt' 0,'liga' 0}
 .practice-limit { padding: 1rem; margin-top: 1rem; background: #faf2dc; border-radius: 12px; color: #293c31; }
 .practice-teaser { margin-block: 1rem; }
 .practice-teaser a { display: inline-block; min-height: 44px; padding-block: .65rem; font-weight: 700; }
+/* Paleta base: bosque, hoja, oro, coral, río, crema, papel, tinta y línea. */
 :root{--forest:#123d31;--deep:#082b23;--leaf:#2f7657;--gold:#e9b83f;--coral:#d96a4f;--river:#4e8bab;--cream:#f5efdf;--paper:#fffdf7;--ink:#23302c;--line:#d7ded8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-geist-sans),Inter,"Avenir Next",Avenir,"Segoe UI",sans-serif}
 a{color:inherit;text-decoration:none}
+/* Barra de navegación y marca. */
 .nav{min-height:76px;padding:12px clamp(24px,6vw,92px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,253,247,.96);backdrop-filter:blur(12px);z-index:5}
 .brand{font-weight:900;letter-spacing:.06em;color:var(--forest)}
 .brand span{display:inline-block;color:var(--coral);font-weight:700;margin-left:.55rem}
 .nav nav{display:flex;gap:25px;font-size:14px;font-weight:750}
 .nav nav a:hover{color:var(--coral)}
+/* Estilos de bloques de portada (héroe, ecosistema ilustrado, secciones de módulos,
+   capas, catálogo, datos, IA y cierre). */
 .hero{min-height:690px;padding:76px clamp(24px,6vw,92px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:6vw;background:linear-gradient(135deg,var(--cream),#edf3e9)}
 .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);font-weight:900}
 .hero h1,.learning h2,.modules h2,.layers h2,.catalog h2,.data-quality h2,.ai h2,.build h2,.closing h2{font-family:var(--font-geist-sans),Inter,sans-serif;color:var(--deep);font-size:clamp(38px,4.5vw,66px);line-height:1.04;letter-spacing:-.035em;margin:16px 0 25px}
@@ -101,6 +114,7 @@ a{color:inherit;text-decoration:none}
 .ai li{background:var(--paper);padding:24px;border-left:5px solid var(--river);font-weight:800}
 .build{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
 .build>*{min-width:0}
+/* Laboratorio, historia y «Elige tu entrada» (app/entry-points.tsx). */
 .lab-catalog,.lab-card{min-width:0}
 .lab-card{overflow-wrap:anywhere}
 .history-card .eyebrow{color:var(--gold)}
@@ -112,6 +126,7 @@ a{color:inherit;text-decoration:none}
 .entry-grid a:hover{border-color:var(--forest);background:#e9f1eb}
 .entry-grid strong{color:var(--forest);font-size:18px}
 .entry-grid span{line-height:1.55}
+/* Botones de búsqueda sugerida en /explorar. */
 .search-topics{display:flex;flex-wrap:wrap;gap:10px;margin-block:24px}
 .search-topics button{border:1px solid var(--forest);background:var(--paper);color:var(--forest);border-radius:24px;padding:10px 18px;min-height:44px;font:inherit;cursor:pointer}
 .search-topics button[aria-pressed=true]{background:var(--forest);color:white}
@@ -120,8 +135,10 @@ a{color:inherit;text-decoration:none}
 .closing{text-align:center;background:var(--cream)}
 .closing h2{max-width:1050px;margin:20px auto 35px}
 .wide{max-width:1400px}
+/* Pie de página base. */
 footer{background:var(--forest);color:white;padding:35px clamp(24px,6vw,92px);display:flex;justify-content:space-between;gap:18px}
 footer a{text-decoration:underline;text-underline-offset:4px}
+/* Tableta (hasta 900 px): se oculta el menú horizontal y las rejillas pasan a dos columnas. */
 @media(max-width:900px){.nav nav{display:none}
 .hero,.learning,.layers,.data-quality,.ai,.build{grid-template-columns:1fr}
 .ecosystem{height:420px}
@@ -130,6 +147,7 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 .section-head>span{margin:0 0 30px}
 .layer-stack article{margin-inline:0!important}
 }
+/* Celular (hasta 600 px): una columna y botones a todo lo ancho. */
 @media(max-width:600px){.module-grid,.cards,.ai ul{grid-template-columns:1fr}
 .hero{padding-top:52px}
 .actions{flex-direction:column}

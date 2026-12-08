@@ -1,3 +1,6 @@
+// Pruebas del sustituto de fast-glob (vendor/glob-compat): resultados equivalentes,
+// rechazo de opciones y patrones peligrosos, uso real por sus consumidores y
+// ausencia de la cadena vulnerable en package-lock.json.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';

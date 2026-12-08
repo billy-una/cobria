@@ -1,3 +1,6 @@
+// Ruta /comenzar/desde-cero: taller para quien nunca ha programado (once unidades).
+// Datos: editorial/ep2/recorrido.json. Cada unidad trae ejemplo, comando, resultado
+// esperado, cambio propuesto, fallo provocado con su recuperación y solución.
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {SiteFrame} from '../../site-frame';

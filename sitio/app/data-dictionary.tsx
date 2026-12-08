@@ -1,3 +1,9 @@
+/**
+ * Diccionario de datos del caso de la reserva: nombre lógico, clave física
+ * compacta, versión del formato en que aparece y regla de validación.
+ * Datos: replication/examples/ecosistema-app/data/. Ilustra que las claves
+ * cortas solo se traducen en el Dater (adaptador de datos), nunca en el dominio.
+ */
 import dictionary from '../../replication/examples/ecosistema-app/data/diccionario-observaciones.json';
 import catalogs from '../../replication/examples/ecosistema-app/data/catalogos-especies.json';
 

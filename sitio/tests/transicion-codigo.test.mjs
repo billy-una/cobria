@@ -1,3 +1,4 @@
+// Pruebas de la función pura de la portada (app/transicion-codigo.mjs).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { estadoTransicion, avanceSeccion } from "../app/transicion-codigo.mjs";

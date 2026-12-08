@@ -1,3 +1,5 @@
+// Ruta /: portada. Presenta el método con un ejemplo real «antes y después»,
+// cuatro pasos para empezar, cifras del curso y las entradas por necesidad.
 import Link from "next/link";
 import { SiteFrame } from "./site-frame";
 import { cobria } from "./cobria-canonical";
@@ -8,21 +10,26 @@ import { AntesDespuesVivo } from "./antes-despues-vivo";
 
 // Portada «Bosque» (6-12-2026): habla primero a quien empieza y muestra el antes y el después de un patrón real.
 const modules = pedagogy.modules;
+// Patrón que protagoniza la portada. Debe existir en pattern-catalog.json y ser el
+// primer patrón de algún síntoma; si no, el «!» hace fallar la construcción.
 const ejemploSlug = "procesamiento-idempotente";
 const patron = enriched.items.find(item => item.slug === ejemploSlug)!;
 const sintoma = enriched.sintomas.find(s => s.patrones[0].slug === ejemploSlug)!;
+// Datos que necesita AntesDespuesVivo; el código se parte en líneas para animarlo.
 const ejemplo = {
   sintoma: sintoma.sintoma, nombre: patron.nombre, problema: patron.didactica.problema,
   enPalabrasSimples: patron.didactica.enPalabrasSimples, resultadoAntes: patron.didactica.resultadoAntes,
   antes: patron.didactica.codigoAntes.split("\n"), despues: patron.didactica.codigoDespues.split("\n"),
   comando: patron.didactica.comandoPrueba, href: `/patrones/${patron.slug}`
 };
+// Cuatro pasos de la portada: [número, título, texto, ruta].
 const columnas = [
   ["01", "Empieza por lo que te pasa", `${enriched.sintomas.length} síntomas que reconoces, como «se duplicó un registro», te llevan al patrón que lo resuelve.`, "/sintomas"],
   ["02", "Mira el antes y el después", `Cada uno de los ${enriched.items.length} patrones muestra el código que falla y el que funciona, cortos y completos.`, "/explorar"],
   ["03", "Compruébalo tú", "Cada patrón se prueba solo con un comando, sin instalar nada más que Node.js.", "/patrones/procesamiento-idempotente"],
   ["04", "En palabras simples", "Cada patrón cabe en una frase sin jerga, y las palabras técnicas se explican donde aparecen.", "/explorar"],
 ];
+// Cifras calculadas desde los datos: nunca se escriben a mano.
 const cifras = [[String(pedagogy.lessonCount), "lecciones"], [String(enriched.items.length), "patrones con antes y después"], [String(enriched.sintomas.length), "síntomas"], [String(pedagogy.labs.length), "laboratorios"]];
 
 export default function Home() {

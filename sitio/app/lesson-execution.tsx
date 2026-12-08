@@ -1,11 +1,18 @@
+/**
+ * «Práctica verificable» de una lección: carpeta, requisitos, comando (o atajo),
+ * resultado esperado, qué hacer si no coincide y pruebas relacionadas.
+ * Los datos llegan dentro de cada lección de editorial/curriculum.json.
+ */
 import Link from 'next/link';
 import { CopyCode } from './copy-code';
 
+// cwd: carpeta desde la que se ejecuta ('.' es la raíz); shortCommand: atajo npm opcional.
 export type LessonExecutionData = {
   cwd: string; command: string; shortCommand?: string; expected: string;
   prerequisites: string[]; tests: string[]; troubleshooting: string[];
 };
 
+/** Si la lección no tiene comando ejecutable (execution vacío), no dibuja nada. */
 export function LessonExecution({execution}: {execution?: LessonExecutionData | null}) {
   if (!execution) return null;
   return <section className="lesson-execution">

@@ -1,3 +1,8 @@
+/**
+ * Enlaces a las seis lecturas en HTML (libro, cuaderno, anexo, artículo, maestro
+ * y especificación) con el estado de etiquetado de cada PDF.
+ * Datos: public/lecturas/manifest.json, generado por editorial/ep9/reader_html.py.
+ */
 import readings from '../public/lecturas/manifest.json';
 
 const titles:Record<string,string>={libro:'Libro',cuaderno:'Cuaderno de trabajo',anexo:'Anexo técnico',articulo:'Artículo científico',maestro:'Documento maestro',especificacion:'Especificación candidata'};

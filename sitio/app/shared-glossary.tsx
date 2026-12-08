@@ -1,3 +1,7 @@
+/**
+ * Glosario común del libro y la web: editorial/glossary.json es una lista de
+ * pares [término, definición]. Se muestra en /mapa.
+ */
 import Link from 'next/link';
 import glossary from '../../editorial/glossary.json';
 export function SharedGlossary(){

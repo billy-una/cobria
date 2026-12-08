@@ -1,3 +1,9 @@
+/**
+ * Taller local C9 (documentación y herramientas): explica cómo ejecutar en la propia computadora el ejemplo
+ * de replication/examples/la guía indicada en el JSON.
+ * Textos y comandos: editorial/c9/workshop.json. Esta página solo los muestra; no ejecuta
+ * nada ni envía datos. Cada comando se presenta con CopyCode para copiarlo.
+ */
 import workshop from '../../editorial/c9/workshop.json';
 import {CopyCode} from './copy-code';
 

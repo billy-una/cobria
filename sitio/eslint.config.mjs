@@ -1,3 +1,5 @@
+// Reglas de calidad del código: JavaScript y TypeScript recomendados, React, hooks,
+// accesibilidad (jsx-a11y) y Next.js. Se ejecuta con `npm run lint`.
 import { defineConfig, globalIgnores } from "eslint/config";
 import eslint from "@eslint/js";
 import next from "@next/eslint-plugin-next";

@@ -1,3 +1,5 @@
+// Pruebas del parche PC8 (scripts/patch-vinext-pc8.mjs): idempotencia, rechazo de una
+// fuente desconocida y comportamiento HTTP real con compresión y desconexiones.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';

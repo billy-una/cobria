@@ -1,3 +1,9 @@
+/**
+ * Taller local C7 (analítica e IA): explica cómo ejecutar en la propia computadora el ejemplo
+ * de replication/examples/analitica-c7.
+ * Textos y comandos: editorial/c7/workshop.json. Esta página solo los muestra; no ejecuta
+ * nada ni envía datos. Cada comando se presenta con CopyCode para copiarlo.
+ */
 import workshop from '../../editorial/c7/workshop.json';
 import { CopyCode } from './copy-code';
 

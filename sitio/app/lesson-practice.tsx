@@ -1,3 +1,8 @@
+/**
+ * «Ahora inténtalo»: ejercicio de una lección con vocabulario, archivos, ayuda,
+ * solución plegada y rúbrica de autoevaluación. `kind` distingue un ejercicio
+ * de diseño (se entrega una nota) de uno que se ejecuta.
+ */
 type Practice = {
   kind:string; prerequisites:string[]; vocabulary:{term:string;meaning:string}[];
   files:{path:string;responsibility:string}[]; exercise:string; recovery:string;

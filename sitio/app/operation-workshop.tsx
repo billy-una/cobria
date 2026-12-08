@@ -1,3 +1,9 @@
+/**
+ * Taller local C6 (calidad y operación): explica cómo ejecutar en la propia computadora el ejemplo
+ * de replication/examples/operacion-c6.
+ * Textos y comandos: editorial/c6/workshop.json. Esta página solo los muestra; no ejecuta
+ * nada ni envía datos. Cada comando se presenta con CopyCode para copiarlo.
+ */
 import workshop from '../../editorial/c6/workshop.json';
 import { CopyCode } from './copy-code';
 

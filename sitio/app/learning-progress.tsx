@@ -1,4 +1,13 @@
 "use client";
+/**
+ * «Tu cuaderno de lectura»: marcas personales de lecciones leídas.
+ *
+ * Las marcas se guardan solo en localStorage del navegador, con la clave que
+ * define editorial/ep5/progress.mjs. Nunca se envían a un servidor. Si el
+ * navegador bloquea el almacenamiento, se guardan en memoria y duran lo que
+ * dure la pestaña. La lógica de leer y alternar marcas es pura y vive en
+ * progress.mjs (con sus pruebas); este archivo solo conecta esa lógica con React.
+ */
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import curriculum from "../../editorial/curriculum.json";
@@ -8,11 +17,16 @@ import {
   toggleProgress,
   storageKey,
 } from "../../editorial/ep5/progress.mjs";
+// Lista lineal de lecciones e identificadores válidos: una marca con un id
+// desconocido (por ejemplo, de una versión anterior) se ignora al leer.
 const lessons = lessonsOf(curriculum),
   allowed = lessons.map((item) => item.id);
+// Copia en memoria para cuando localStorage no está disponible.
 let memory = "";
 let memoryOnly = false;
+// Evento propio para avisar a todos los componentes de esta pestaña que cambió el avance.
 const eventName = "cobria-progreso";
+/** Devuelve el texto guardado (o el de memoria) para useSyncExternalStore. */
 function snapshot() {
   if (memoryOnly) return memory;
   try {
@@ -21,6 +35,8 @@ function snapshot() {
     return memory;
   }
 }
+/** Se suscribe a cambios de esta pestaña (evento propio) y de otras pestañas
+ *  (evento «storage»). Devuelve la función que cancela la suscripción. */
 function subscribe(notify: () => void) {
   const external = (event: StorageEvent) => {
     if (event.key === storageKey || event.key === null) notify();
@@ -32,6 +48,8 @@ function subscribe(notify: () => void) {
     window.removeEventListener("storage", external);
   };
 }
+/** Guarda el avance. Devuelve true si quedó en localStorage y false si solo
+ *  quedó en memoria porque el navegador bloqueó el guardado. */
 function save(raw: string) {
   memory = raw;
   let persistent = true;
@@ -46,12 +64,16 @@ function save(raw: string) {
   window.dispatchEvent(new Event(eventName));
   return persistent;
 }
+/** Con `lessonId` muestra el botón para marcar esa lección; sin él, muestra el
+ *  resumen, el enlace a la siguiente lección pendiente y la opción de borrar. */
 export function LearningProgress({ lessonId }: { lessonId?: string }) {
+  // En el servidor no hay localStorage: se construye con avance vacío ("").
   const raw = useSyncExternalStore(subscribe, snapshot, () => ""),
     completed = readProgress(raw, allowed);
   const [notice, setNotice] = useState("");
   const done = lessonId ? completed.includes(lessonId) : false;
   const next = lessons.find((item) => !completed.includes(item.id));
+  // Marca o desmarca la lección actual y avisa si el guardado fue solo temporal.
   function toggle() {
     if (!lessonId) return;
     const persisted = save(toggleProgress(raw, lessonId, allowed));

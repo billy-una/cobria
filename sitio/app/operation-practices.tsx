@@ -1,8 +1,14 @@
+/**
+ * Prácticas de organización y operación (editorial/curriculum.json, `practices`).
+ * En /construir se muestran completas con índice; en las demás partes solo un
+ * resumen de las que pertenecen a ese módulo, con enlace a /construir.
+ */
 import Link from "next/link";
 import curriculum from "../../editorial/curriculum.json";
 import { CopyCode } from "./copy-code";
 
 export function OperationPractices({ kind }: { kind: string }) {
+  // all: la parte «construir» reúne todas las prácticas; las demás filtran por módulo.
   const all = kind === "construir";
   const practices = curriculum.practices.filter(practice => all || practice.modules.includes(kind));
   if (practices.length === 0) return null;

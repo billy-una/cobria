@@ -1,12 +1,19 @@
+/**
+ * Pie de página común: marca, tres grupos de enlaces y la línea con autor,
+ * lugar y etiqueta de la versión publicada (desde cobria-canonical.ts).
+ */
 import Link from "next/link";
 import { cobria } from "./cobria-canonical";
 
+// Cada grupo es [título, [[ruta, texto], …]]. Para añadir un enlace, agréguelo aquí.
 const grupos: [string, [string, string][]][] = [
   ["Aprender", [["/comenzar", "Guía desde cero"], ["/sintomas", "Síntomas"], ["/explorar", "Patrones"], ["/laboratorio", "Laboratorio"]]],
   ["Material", [["/recursos", "Libro y descargas"], ["/mapa", "Mapa del recorrido"], ["/evidencia", "Evidencia"]]],
   ["El proyecto", [["/historia", "Historia"], ["/privacidad", "Privacidad y uso"]]],
 ];
 
+/** Dibuja el pie. El grupo «El proyecto» recibe una etiqueta propia para que los
+ *  lectores de pantalla distingan las tres regiones de navegación. */
 export function PiePagina() {
   return <footer className="pie">
     <div className="pie-marca">

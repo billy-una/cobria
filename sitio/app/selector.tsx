@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 
+// Una opción visible del selector: `valor` se guarda, `etiqueta` se muestra.
 export type OpcionSelector = { valor: string; etiqueta: string };
 
 /**
@@ -15,14 +16,18 @@ export function Selector({ etiqueta, opciones, valor, alCambiar, ocultarEtiqueta
   alCambiar: (valor: string) => void;
   ocultarEtiqueta?: boolean;
 }) {
+  // id único para enlazar etiqueta, botón y lista con atributos ARIA.
   const id = useId();
   const [abierto, setAbierto] = useState(false);
+  // activa: opción resaltada con teclado o ratón; no es la elegida hasta pulsar Enter o clic.
   const [activa, setActiva] = useState(0);
   const caja = useRef<HTMLDivElement>(null);
   const lista = useRef<HTMLUListElement>(null);
+  // Posición del valor elegido; si no existe, se usa la primera opción.
   const indiceActual = Math.max(0, opciones.findIndex(o => o.valor === valor));
   const actual = opciones[indiceActual];
 
+  // Mientras la lista está abierta, un clic fuera del selector la cierra.
   useEffect(() => {
     if (!abierto) return;
     const fuera = (e: PointerEvent) => { if (!caja.current?.contains(e.target as Node)) setAbierto(false); };
@@ -30,13 +35,17 @@ export function Selector({ etiqueta, opciones, valor, alCambiar, ocultarEtiqueta
     return () => document.removeEventListener("pointerdown", fuera);
   }, [abierto]);
 
+  // Mantiene visible la opción activa cuando la lista tiene desplazamiento.
   useEffect(() => {
     if (abierto) lista.current?.querySelector<HTMLElement>(`[data-indice="${activa}"]`)?.scrollIntoView({ block: "nearest" });
   }, [abierto, activa]);
 
+  // Abrir resalta la opción elegida; elegir avisa al componente padre y cierra.
   function abrir() { setActiva(indiceActual); setAbierto(true); }
   function elegir(i: number) { alCambiar(opciones[i].valor); setAbierto(false); }
 
+  // Teclado según el patrón WAI-ARIA: cerrado abre con Enter, Espacio o flechas;
+  // abierto mueve la opción activa, elige con Enter/Espacio y cierra con Escape o Tab.
   function teclado(e: React.KeyboardEvent) {
     const ultimo = opciones.length - 1;
     if (!abierto) {

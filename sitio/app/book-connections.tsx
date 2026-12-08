@@ -1,3 +1,8 @@
+/**
+ * Correspondencia entre las partes del libro, sus páginas web y su caso.
+ * Datos: editorial/ep5/parity.json (lo genera editorial/ep5/build.mjs), que
+ * garantiza que libro y web enseñen lo mismo. Se usa en /mapa.
+ */
 import Link from "next/link";
 import parity from "../../editorial/ep5/parity.json";
 export function BookConnections() {

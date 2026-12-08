@@ -1,7 +1,10 @@
+// Ruta /privacidad: qué guarda el sitio en el navegador, qué no recoge, licencias y límites.
 import Link from "next/link";
 import { SiteFrame } from "../site-frame";
 export const metadata={title:"Privacidad, licencia y alcance · COBRIA",description:"Qué guarda COBRIA en tu navegador, qué no recoge, bajo qué licencias puedes usar el material y sus límites."};
 
+// Claves de localStorage que usa el sitio: [clave, para qué, cómo borrarla].
+// Si se añade una clave nueva en el código, debe declararse también aquí.
 const guardado: [string, string, string][] = [
   ["cobria.aprendizaje.v1", "Las lecciones que marcas como leídas en la guía.", "Botón «Borrar mis marcas» en la guía de inicio."],
   ["cobria-laboratorios-1.0", "Los laboratorios que marcas como hechos.", "Desmarcarlos en el laboratorio."],

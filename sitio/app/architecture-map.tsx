@@ -1,3 +1,9 @@
+/**
+ * Tabla de capas de la aplicación de referencia y responsabilidad de cada archivo.
+ * Datos: replication/examples/ecosistema-app/data/arquitectura.json, el mismo
+ * archivo que usa el control estático de dependencias de esa aplicación.
+ * Se muestra en las partes «arquitectura» y «capas» del manual.
+ */
 import map from '../../replication/examples/ecosistema-app/data/arquitectura.json';
 
 export function ArchitectureMap(){

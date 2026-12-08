@@ -1,10 +1,17 @@
 "use client";
+/**
+ * Ruta /laboratorio: lista de laboratorios con búsqueda, filtro por módulo y
+ * marca personal de «hecho».
+ * Las marcas se guardan en localStorage con la clave `storageKey`; nunca salen
+ * del navegador (ver /privacidad).
+ */
 import { useEffect, useState } from "react";
 import curriculum from "../../../editorial/curriculum.json";
 import { CopyCode } from "../copy-code";
 import { SiteFrame } from "../site-frame";
 import { Selector } from "../selector";
 
+// Clave de almacenamiento; cambiar el sufijo de versión descarta marcas antiguas.
 const storageKey = "cobria-laboratorios-1.0";
 
 export default function Page() {
@@ -12,6 +19,8 @@ export default function Page() {
   const [query, setQuery] = useState("");
   const [selectedModule, setSelectedModule] = useState("todos");
   const [storageNotice, setStorageNotice] = useState("");
+  // Lee las marcas después del primer dibujo (el servidor no tiene localStorage).
+  // Descarta textos enormes, JSON inválido e ids de laboratorios que ya no existen.
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
@@ -40,6 +49,7 @@ export default function Page() {
     key: item.key,
     title: item.title,
   }));
+  // Filtra por módulo y por texto (id, título u objetivo, sin distinguir mayúsculas).
   const labs = curriculum.labs.filter(
     (lab) =>
       (selectedModule === "todos" || lab.module === selectedModule) &&
@@ -47,6 +57,7 @@ export default function Page() {
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
+  // Marca o desmarca un laboratorio y avisa si el navegador no permitió guardarlo.
   const toggle = (id: string) => {
     const next = done.includes(id)
       ? done.filter((item) => item !== id)

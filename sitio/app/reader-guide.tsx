@@ -1,8 +1,14 @@
+/**
+ * Guía de lectura de la portada del manual y repaso al final de cada módulo.
+ * Textos en editorial/c10/reader-guide.json; los títulos y rutas de los módulos
+ * se buscan en editorial/curriculum.json por su clave.
+ */
 import Link from "next/link";
 import guide from "../../editorial/c10/reader-guide.json";
 import curriculum from "../../editorial/curriculum.json";
 import { LearningProgress } from "./learning-progress";
 
+/** Recorridos sugeridos (cada uno, una lista de módulos) con el cuaderno de avance. */
 export function ReaderGuide() {
   return (
     <section className="reader-guide" aria-labelledby="guia-lectura">
@@ -40,6 +46,8 @@ export function ReaderGuide() {
   );
 }
 
+/** Pregunta de repaso del módulo con una respuesta orientativa plegada.
+ *  No califica: sirve para que la persona se compare a sí misma. */
 export function ModuleReview({ courseKey }: { courseKey: string }) {
   const review = guide.reviews.find((item) => item.key === courseKey);
   if (!review) return null;

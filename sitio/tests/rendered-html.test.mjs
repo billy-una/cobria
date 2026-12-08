@@ -1,3 +1,9 @@
+/**
+ * Pruebas sobre el sitio ya construido (dist/): cargan el Worker real y le piden
+ * páginas como lo haría un navegador. Comprueban contenido, enlaces, cabeceras de
+ * seguridad, límites de tamaño, accesibilidad básica y que libro y web coincidan.
+ * Requieren `npm run build` antes (npm test lo hace).
+ */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { access, readFile, readdir, stat } from "node:fs/promises";
@@ -18,11 +24,13 @@ test('EP1 ningún recurso construido excede el límite de Workers',async()=>{
   await inspect(new URL('../dist/client/',import.meta.url));
 });
 
+// Importa el Worker construido; `label` evita que dos pruebas compartan la misma instancia.
 async function loadWorker(label) {
   const workerUrl=new URL("../dist/server/index.js",import.meta.url);
   workerUrl.searchParams.set(label,`${process.pid}-${Date.now()}-${Math.random()}`);
   return (await import(workerUrl.href)).default;
 }
+// ASSETS simulado: sirve archivos desde public/ con su tipo MIME, como haría la plataforma.
 const env={ASSETS:{fetch:async request=>{const pathname=new URL(request.url).pathname.replace(/^\//,"");const mime=pathname.endsWith('.html')?'text/html; charset=utf-8':pathname.endsWith('.json')?'application/json':pathname.endsWith('.pdf')?'application/pdf':'application/octet-stream';try{return new Response(await readFile(new URL(`../public/${pathname}`,import.meta.url)),{status:200,headers:{"content-type":mime}})}catch{return new Response("Not found",{status:404})}}}};
 const ctx={waitUntil(){},passThroughOnException(){}};
 

@@ -35,3 +35,20 @@ un tarball instalado que no corresponde al código o metadatos de sus fuentes.
 Retirar esta capa cuando la cadena oficial elimine el problema y supere las mismas
 pruebas. No eliminar reglas de ESLint, excluir paquetes de auditoría ni afirmar que
 cero avisos equivale a ausencia total de vulnerabilidades.
+
+## Qué hace cada parte de `index.cjs`
+
+| Parte | Qué hace |
+|---|---|
+| `allowed` | Lista cerrada de opciones aceptadas. Cualquier otra se rechaza (`GLOB_OPTIONS`) en vez de ignorarse. |
+| `patterns(value)` | Acepta de 1 a 64 patrones de hasta 2048 caracteres y sin byte nulo. Recorre cada carácter: salta lo escapado (`\`) y lo que va entre corchetes, cuenta grupos `{…}` y `(…)` (máximo 16 anidados) y multiplica sus alternativas (máximo 256 combinaciones). Así se evita que un patrón hostil dispare una expansión enorme. |
+| `input(value, options)` | Valida tipos de cada opción, impide mezclar rutas absolutas y relativas, fija `expandDirectories: false` (un directorio no se expande a todo su contenido, igual que `fast-glob`) y valida también los patrones de `ignore`. |
+| `compatible` / `sync` | Versión asíncrona y síncrona: validan, llaman a `tinyglobby` y normalizan. |
+| `normalize(values)` | Quita la barra final, elimina duplicados y ordena, para que el resultado sea estable. |
+| Alias finales | `sync`, `globSync`, `glob` y `async`: los nombres que usan los distintos consumidores. |
+
+Los errores son códigos estables (`GLOB_LIMIT`, `GLOB_OPTIONS`) seguidos de una
+explicación en español.
+
+`index.cjs` no lleva comentarios línea a línea a propósito: está empaquetado en el
+`.tgz` con huella fijada, y esta tabla lo explica sin cambiar sus bytes.

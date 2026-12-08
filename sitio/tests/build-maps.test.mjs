@@ -1,3 +1,5 @@
+// Pruebas de scripts/normalize-build-maps.mjs: el nombre dependiente de la ruta se
+// normaliza y ningún otro nombre cambia.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeMap } from '../scripts/normalize-build-maps.mjs';

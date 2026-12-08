@@ -1,3 +1,5 @@
+// Ruta /patrones: índice de patrones agrupados por familia.
+// catalogo.json da nombre, familia y tipo; pattern-catalog.json añade la frase «para qué sirve».
 import type { Metadata } from "next";
 import Link from "next/link";
 import catalog from "../../public/catalogo.json";

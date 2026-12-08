@@ -1,3 +1,5 @@
+// Ruta /comenzar/proyecto-integral: el proyecto conductor completo, de memoria a disco.
+// Datos: editorial/ep4/recorrido.json (pasos, archivos con su responsabilidad y código completo).
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {SiteFrame} from '../../site-frame';

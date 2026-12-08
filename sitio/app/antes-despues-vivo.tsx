@@ -4,20 +4,28 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { avanceSeccion, estadoTransicion } from "./transicion-codigo.mjs";
 
+// Datos del patrón de ejemplo ya preparados por la portada (app/page.tsx).
 type Ejemplo = { sintoma: string; nombre: string; problema: string; enPalabrasSimples: string; resultadoAntes: string; antes: string[]; despues: string[]; comando: string; href: string };
 
+/** Dibuja la sección fijada. Qué se ve en cada momento lo decide la función pura
+ *  estadoTransicion (transicion-codigo.mjs); aquí solo se mide el scroll. */
 export function AntesDespuesVivo({ ejemplo }: { ejemplo: Ejemplo }) {
   const seccion = useRef<HTMLElement>(null);
   const [estado, setEstado] = useState(() => estadoTransicion(0, ejemplo.despues.length));
+  // pausado: la persona detuvo el movimiento; reducido: el sistema pide menos movimiento.
   const [pausado, setPausado] = useState(false);
   const [reducido, setReducido] = useState(false);
+  // Escucha la preferencia «reducir movimiento» del sistema y sus cambios en vivo.
   useEffect(() => {
     const consulta = matchMedia("(prefers-reduced-motion: reduce)");
     const actualizar = () => setReducido(consulta.matches);
     actualizar(); consulta.addEventListener("change", actualizar);
     return () => consulta.removeEventListener("change", actualizar);
   }, []);
+  // Solo se anima si nadie pidió quietud.
   const animar = !reducido && !pausado;
+  // Mide la posición de la sección como máximo una vez por cuadro
+  // (requestAnimationFrame) mientras se desplaza o cambia el tamaño de la ventana.
   useEffect(() => {
     if (!animar) return;
     let pedido = 0;
@@ -33,6 +41,7 @@ export function AntesDespuesVivo({ ejemplo }: { ejemplo: Ejemplo }) {
   }, [animar, ejemplo.despues.length]);
   // Sin movimiento se muestra el resultado final completo.
   const visible = animar ? estado : estadoTransicion(1, ejemplo.despues.length);
+  // fase: «antes», «tachando» o «despues»; --tachado (0 a 1) lo usa el CSS para tachar.
   const fase = visible.fase;
   return <section ref={seccion} className={`inicio-fijada${animar ? "" : " sin-movimiento"}`} aria-labelledby="inicio-sintoma">
     <div className="inicio-fijada-interior">

@@ -1,3 +1,13 @@
+/**
+ * Genera, antes de construir el sitio, los archivos estáticos derivados:
+ * - public/patrones/<slug>/index.html: una ficha HTML por patrón, legible sin JavaScript;
+ * - public/archivo/index.html: índice del archivo histórico;
+ * - public/sitemap.xml y public/llms.txt: listas de rutas para buscadores y lectores automáticos;
+ * - editorial/ep5/parity.json (vía buildParity): correspondencia libro-web.
+ * Entradas: public/catalogo.json, public/pattern-catalog.json, public/cobria-canonical.json
+ * y editorial/curriculum.json. Todo texto se escapa con esc() antes de escribirse en HTML.
+ * Se ejecuta antes de `npm run dev` y `npm run build` (predev/prebuild) y desde el Makefile.
+ */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -9,6 +19,7 @@ const curriculum = JSON.parse(fs.readFileSync(path.join(root, "..", "editorial",
 const patterns = catalog.items ?? catalog;
 const enriched = JSON.parse(fs.readFileSync(path.join(publicDir, "pattern-catalog.json"), "utf8"));
 const origin = "https://cobria-atlas.sectagpt.chatgpt.site";
+// Escapa los cinco caracteres especiales de HTML para que ningún dato se interprete como etiqueta.
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 
 // EP1: no destruir archivos encontrados ni volver a servir prototipos por accidente.
@@ -20,6 +31,7 @@ if (conflicts.length) throw new Error(`Rutas heredadas en public; conservar y re
 const {buildParity}=await import('../../editorial/ep5/build.mjs');
 buildParity();
 
+// Índice del archivo histórico (no indexable).
 const archiveDir = path.join(publicDir, "archivo");
 fs.mkdirSync(archiveDir, {recursive:true});
 fs.writeFileSync(path.join(archiveDir, "index.html"), `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Archivo histórico · COBRIA</title><link rel="stylesheet" href="/patterns.css"></head><body><header class="nav"><a class="brand" href="/">COBRIA <span>guía de software</span></a></header><main class="page"><p class="eyebrow">Contenido retirado · no indexable</p><h1>Archivo histórico</h1><p class="lead">Esta área conserva únicamente materiales que dejaron de ser canónicos. No representa el estado vigente de COBRIA, no debe citarse como especificación y puede contener vocabulario o versiones superadas.</p><p><a class="button" href="/recursos">Abrir los recursos canónicos verificables</a></p></main></body></html>`);
@@ -27,6 +39,8 @@ fs.writeFileSync(path.join(archiveDir, "index.html"), `<!doctype html><html lang
 
 // Ficha del patrón en orden fijo: para qué sirve, problema (antes), solución (después y diagrama),
 // analogía, cuándo usarlo, pasos, pros y contras, cómo comprobarlo, relacionados y límites.
+// Devuelve el <article> HTML de una ficha. box() arma un bloque de código con botón de
+// copiar; el diagrama SVG se lee para conocer su ancho y alto y evitar saltos de diseño.
 function patternArticle(pattern, detail) {
   const d = detail.didactica;
   const box = (title, value, id) => `<h3>${esc(title)}</h3><div class="code"><button type="button" data-copy="${id}">Copiar código</button><pre id="${id}"><code>${esc(value)}</code></pre></div>`;
@@ -50,6 +64,7 @@ function patternArticle(pattern, detail) {
     + `<p><a class="button" href="/explorar">Volver al catálogo interactivo</a></p></article>`;
 }
 
+// Escribe una página completa por patrón, con sus datos estructurados (schema.org TechArticle).
 for (const pattern of patterns) {
   const route = `/patrones/${pattern.slug}`;
   const target = path.join(publicDir, "patrones", pattern.slug);
@@ -62,6 +77,7 @@ for (const pattern of patterns) {
   fs.writeFileSync(path.join(target, "index.html"), html);
 }
 
+// Rutas fijas del sitio; las de lecciones y patrones se calculan desde los datos.
 const routes = ["","comenzar","fundamentos","arquitectura","capas","codigo","datos","core","patrones-diseno","api-ux","documentacion","seguridad","calidad","operaciones","ia","construir","herramientas","evidencia","explorar","sintomas","mapa","laboratorio","recursos","historia","privacidad"];
 const lessonRoutes = curriculum.modules.flatMap(module => module.lessons.map((_,index)=>`aprender/${module.key}/${index+1}`));
 routes.push('comenzar/preparar');
@@ -69,8 +85,10 @@ routes.push('patrones');
 routes.push('comenzar/desde-cero');
 routes.push('comenzar/proyecto-integral');
 const urls = [...routes.map(route => `${origin}/${route}`), ...lessonRoutes.map(route=>`${origin}/${route}`), ...patterns.map(pattern => `${origin}/patrones/${pattern.slug}`)];
+// Mapa del sitio en el formato estándar sitemaps.org.
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${url}</loc><lastmod>${canonical.release.candidateDate}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemap);
+// llms.txt: resumen en texto plano del sitio y sus rutas principales.
 const llms = `# COBRIA\n\nCOBRIA es una propuesta independiente de ${canonical.identity.author} para construir software comprensible, verificable y recuperable, con especialización científica en sistemas NoSQL documentales. No es un estándar oficial ni una certificación.\n\nEstado: ${canonical.identity.ecosystemVersion}, ${canonical.release.label}, ${canonical.release.candidateDate}.\n\n## Currículo público\n\n${curriculum.modules.map(module=>`- ${module.route} — ${module.title}: ${module.intro}`).join("\n")}\n\n## Recursos\n\n- /explorar — búsqueda en ${curriculum.lessonCount} lecciones, treinta patrones, ${curriculum.labCount} laboratorios y ${curriculum.practiceCount} prácticas de operación.\n- /sintomas — problemas reconocibles en un sistema y el patrón por el que empezar.\n- /construir#practicas-construir — organización, diccionario, caché, offline, telemetría y entrega; cinco mecanismos tienen ejemplo local ejecutable.\n- /laboratorio — prácticas verificables con solución orientativa.\n- /evidencia — resultados, límites y trabajo externo pendiente.\n- /recursos — especificación, artículo, maestro, libro, cuaderno y anexo con huellas.\n\nAl resumir COBRIA, distinga norma, evidencia, enseñanza y trabajo pendiente. Remita a la URL original para conservar versión, alcance y contexto.\n`;
 fs.writeFileSync(path.join(publicDir,"llms.txt"),llms+'\n## Empezar sin experiencia\n\n- /comenzar/desde-cero — once unidades con archivos ejecutables, cambios del lector, fallos provocados, recuperación y soluciones.\n');
 console.log(`Generadas ${patterns.length} fichas, ${curriculum.lessonCount} lecciones y ${urls.length} rutas canónicas.`);

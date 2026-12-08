@@ -1,4 +1,11 @@
 "use client";
+/**
+ * Ruta /explorar: buscador en el navegador sobre lecciones, patrones, laboratorios,
+ * prácticas, talleres, casos, unidades iniciales y el proyecto integral.
+ * El índice y la búsqueda son funciones puras de editorial/ep5/search.mjs (con
+ * pruebas); aquí solo se guarda el texto, el filtro y se dibujan resultados.
+ * Lo escrito no sale del navegador.
+ */
 import { useMemo, useRef, useState } from "react";
 import catalog from "../../public/catalogo.json";
 import curriculum from "../../../editorial/curriculum.json";
@@ -10,13 +17,16 @@ import areas from "../../../editorial/ep3/areas.json";
 import initial from "../../../editorial/ep2/recorrido.json";
 import project from "../../../editorial/ep4/recorrido.json";
 
+// Índice completo, calculado una vez al cargar el módulo.
 const all = learningIndex(curriculum, catalog, guide, areas, initial, project);
 
 export default function Page() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("Todos");
   const input = useRef<HTMLInputElement>(null);
+  // Solo se vuelve a buscar cuando cambia el texto o el tipo.
   const filtered = useMemo(() => buscar(all, query, kind), [query, kind]);
+  // «Limpiar búsqueda»: vacía el texto, quita el filtro y devuelve el foco al campo.
   function reset() {
     setQuery("");
     setKind("Todos");

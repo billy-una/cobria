@@ -1,3 +1,4 @@
+// Diseño de /laboratorio: solo aporta metadatos (la página es componente de cliente).
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

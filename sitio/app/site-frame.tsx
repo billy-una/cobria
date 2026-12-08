@@ -1,3 +1,9 @@
+/**
+ * Marco común de las páginas: barra de navegación, contenido y pie.
+ * El <main id="contenido"> es el destino del enlace «Saltar al contenido principal»
+ * que pone app/layout.tsx. El icono de búsqueda es decorativo (aria-hidden) y el
+ * enlace lleva su propio nombre accesible.
+ */
 import { PiePagina } from "./pie-pagina";
 import Link from "next/link";
 

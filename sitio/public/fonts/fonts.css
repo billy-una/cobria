@@ -1,3 +1,4 @@
+/* Tipografías servidas desde el propio sitio (sin servicios externos). Licencia SIL OFL junto a cada archivo. */
 @font-face{font-family:Inter;src:url('/fonts/Inter-400.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url('/fonts/Inter-600.ttf') format('truetype');font-weight:600;font-display:swap}
 @font-face{font-family:Inter;src:url('/fonts/Inter-700.ttf') format('truetype');font-weight:700;font-display:swap}

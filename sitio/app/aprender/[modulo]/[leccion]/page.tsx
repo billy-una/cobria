@@ -1,3 +1,5 @@
+// Ruta /aprender/<módulo>/<n>: una lección individual del currículo con su
+// navegación anterior/siguiente. Se genera una página estática por lección.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,6 +15,8 @@ import { LearningProgress } from "../../../learning-progress";
 
 type Props = { params: Promise<{ modulo: string; leccion: string }> };
 
+/** Busca la lección `leccion` (empieza en 1) del módulo `modulo`. Devuelve también la
+ *  lección anterior y la siguiente en el orden lineal del curso, o null si no existe. */
 function locate(modulo: string, leccion: string) {
   const moduleIndex = curriculum.modules.findIndex(
     (item) => item.key === modulo,
@@ -23,6 +27,7 @@ function locate(modulo: string, leccion: string) {
   const courseModule = curriculum.modules[moduleIndex];
   const lesson = courseModule.lessons[lessonIndex];
   if (!lesson) return null;
+  // Todas las lecciones en una sola lista para saber cuál va antes y cuál después.
   const linear = curriculum.modules.flatMap((item, mi) =>
     item.lessons.map((entry, li) => ({
       module: item,
@@ -43,6 +48,7 @@ function locate(modulo: string, leccion: string) {
   };
 }
 
+/** Lista de todas las rutas de lección que se construyen por adelantado. */
 export function generateStaticParams() {
   return curriculum.modules.flatMap((module) =>
     module.lessons.map((_, index) => ({
@@ -52,6 +58,7 @@ export function generateStaticParams() {
   );
 }
 
+/** Título, descripción y URL canónica de la lección. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = locate((await params).modulo, (await params).leccion);
   if (!found) return { title: "Lección no encontrada · COBRIA" };
@@ -64,6 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Página de la lección; si no existe, responde «no encontrada» (404). */
 export default async function LessonPage({ params }: Props) {
   const value = await params;
   const found = locate(value.modulo, value.leccion);

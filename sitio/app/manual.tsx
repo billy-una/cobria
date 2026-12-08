@@ -1,3 +1,15 @@
+/**
+ * Plantilla de una parte del manual (rutas /fundamentos, /capas, /datos, …).
+ *
+ * Qué hace: busca un módulo del currículo por su clave («kind») y lo dibuja con
+ * el mismo orden para todas las partes: encabezado, índice lateral, proyecto
+ * conductor, talleres propios del área, lecciones, prácticas, repaso, fuentes
+ * y enlace a la parte siguiente.
+ * Entradas: la clave del módulo; los textos salen de editorial/curriculum.json,
+ * editorial/c10/reader-guide.json y editorial/standards-map.json.
+ * Salida: HTML estático; no guarda nada ni llama a servicios.
+ * Lo comprueba: tests/rendered-html.test.mjs sobre el HTML construido.
+ */
 import { PiePagina } from "./pie-pagina";
 import Link from "next/link";
 import {LessonExecution, type LessonExecutionData} from "./lesson-execution";
@@ -17,16 +29,31 @@ import standards from "../../editorial/standards-map.json";
 import {AreaWorkshop} from './area-workshop';
 import {TopicReferences} from './topic-references';
 
+// Forma de una lección tal como llega desde curriculum.json. «codeKind» dice si el
+// fragmento es código ejecutable, contrato o pseudocódigo; «execution» es opcional
+// y solo existe cuando la lección tiene un comando que se puede comprobar.
 type Lesson = { title: string; situation: string; simple: string; steps: string[]; example: string; mistake: string; evidence: string; code: string; codeKind: keyof typeof reading.codeLabels; execution?: LessonExecutionData | null };
+// Forma de un módulo (una parte del manual) con sus lecciones y su proyecto conductor.
 type Module = { number: string; key: string; route: string; title: string; part: string; intro: string; outcomes: string[]; project: string; deliverable: string; checkpoint: string; sources: string[]; estimatedMinutes: number; lessons: Lesson[] };
+// Lista ordenada de módulos; el orden define «anterior» y «siguiente».
 const modules = pedagogy.modules as Module[];
 
+/** Dibuja la parte del manual cuya clave es `kind`. Si la clave no existe, falla
+ *  durante la construcción en vez de publicar una página vacía. */
 export function ManualPage({ kind }: { kind: string }) {
   const page = modules.find((item) => item.key === kind);
   if (!page) throw new Error(`Módulo pedagógico desconocido: ${kind}`);
+  // Posición del módulo para enlazar la parte anterior y la siguiente.
   const position = modules.indexOf(page);
   const next = modules[position + 1];
   const previous = modules[position - 1];
+  // Estructura de la página, de arriba abajo:
+  // 1. barra de navegación (la misma que SiteFrame, repetida porque esta página usa su propio <main>);
+  // 2. índice lateral con todos los módulos y el actual marcado con aria-current;
+  // 3. bloques solo para la guía de inicio (kind === 'inicio');
+  // 4. proyecto conductor, caso desarrollado (AreaWorkshop) y el taller que corresponde al área;
+  // 5. cada lección con situación, pasos, ejemplo, error frecuente, código y su comprobación;
+  // 6. prácticas, repaso, fuentes, normas relacionadas y enlace a la parte siguiente.
   return <main className="manual-page" id="contenido">
     <header className="nav"><Link className="brand" href="/">COBRIA <span>guía de software</span></Link><nav aria-label="Navegación principal"><Link href="/">Inicio</Link><Link href="/comenzar">Guía</Link><Link href="/sintomas">Síntomas</Link><Link href="/patrones">Patrones</Link><Link href="/laboratorio">Laboratorio</Link><Link href="/recursos">Recursos</Link><Link className="nav-buscar" href="/explorar" aria-label="Buscar en todo COBRIA" title="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg></Link></nav></header>
     <div className="manual-shell">
