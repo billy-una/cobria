@@ -42,7 +42,7 @@ export function validateBlankDimensionalReviewForm(form) {
   if ((form?.samples ?? []).length !== 2 || dimensions.length !== 48) errors.push('se requieren dos muestras y 48 dimensiones');
   if (dimensions.some(item => item.decision !== null || item.confidence !== null || item.rationale !== '')) errors.push('el formulario contiene respuestas precargadas');
   const serialized = JSON.stringify(form);
-  if (/github\.com|crmhotel|bshandball|expectedCommit|remote/i.test(serialized)) errors.push('el formulario filtra identidad de proyecto');
+  if (/github\.com|crmhotel|bshandball|expectedCommit|expectedRemote/i.test(serialized)) errors.push('el formulario filtra identidad de proyecto');
   return { valid: errors.length === 0, errors, summary: { dimensions: dimensions.length } };
 }
 

@@ -466,7 +466,7 @@
       "id": "bshandball",
       "source": {
         "remote": "https://github.com/billy-una/BSHandball.git",
-        "commit": "09c15acd14ab806abe436a8176ef3247c61a2df6",
+        "commit": "10f497384f5a7ea2456aee32623194ea02924186",
         "mode": "git-ref"
       },
       "contracts": [
@@ -582,7 +582,7 @@
               "candidateEvidence": [
                 {
                   "path": "src/public/logicLayer/services/servicesOffline/OfflineSyncQueue.js",
-                  "sha256": "cdb0df84b0fef99820cd7737db70506857fbfe7727675fbff4900f1793bfe214",
+                  "sha256": "f560792c5e24a97d8a3dd619b046c735d1f291c2c2821931f13b9c83c733e9bc",
                   "observedTokens": [
                     "queue"
                   ]
@@ -596,7 +596,7 @@
               "candidateEvidence": [
                 {
                   "path": "src/public/logicLayer/services/servicesOffline/OfflineSyncQueue.js",
-                  "sha256": "cdb0df84b0fef99820cd7737db70506857fbfe7727675fbff4900f1793bfe214",
+                  "sha256": "f560792c5e24a97d8a3dd619b046c735d1f291c2c2821931f13b9c83c733e9bc",
                   "observedTokens": [
                     "queue"
                   ]
@@ -610,7 +610,7 @@
               "candidateEvidence": [
                 {
                   "path": "src/public/logicLayer/services/servicesOffline/OfflineSyncQueue.js",
-                  "sha256": "cdb0df84b0fef99820cd7737db70506857fbfe7727675fbff4900f1793bfe214",
+                  "sha256": "f560792c5e24a97d8a3dd619b046c735d1f291c2c2821931f13b9c83c733e9bc",
                   "observedTokens": [
                     "queue"
                   ]
@@ -630,7 +630,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/INFRASTRUCTURE/deployment-devops.md",
-                  "sha256": "422039528ed0ff65470148e290aa423e670953c68673c0b99ba0873341312aa0",
+                  "sha256": "f797a9b38591f07698d2ff031f47c477cb39aa2e93c73f1307a5af2ad101935d",
                   "observedTokens": [
                     "rollback"
                   ]
@@ -644,7 +644,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/INFRASTRUCTURE/deployment-devops.md",
-                  "sha256": "422039528ed0ff65470148e290aa423e670953c68673c0b99ba0873341312aa0",
+                  "sha256": "f797a9b38591f07698d2ff031f47c477cb39aa2e93c73f1307a5af2ad101935d",
                   "observedTokens": [
                     "rollback"
                   ]
@@ -658,7 +658,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/INFRASTRUCTURE/deployment-devops.md",
-                  "sha256": "422039528ed0ff65470148e290aa423e670953c68673c0b99ba0873341312aa0",
+                  "sha256": "f797a9b38591f07698d2ff031f47c477cb39aa2e93c73f1307a5af2ad101935d",
                   "observedTokens": [
                     "rollback"
                   ]
@@ -720,7 +720,7 @@
               "candidateEvidence": [
                 {
                   "path": "src/public/tools/frontend/check-bundle-budgets.mjs",
-                  "sha256": "e925759f88b9506723529eb08d5ea143a0aa48c34a1a4c4d68f62779b04d5973",
+                  "sha256": "4102ef4d49709e15018f96ddb7c601143cfbc6723f83476dce685d72ac57a6ca",
                   "observedTokens": [
                     "budget"
                   ]
@@ -734,7 +734,7 @@
               "candidateEvidence": [
                 {
                   "path": "src/public/tools/frontend/check-bundle-budgets.mjs",
-                  "sha256": "e925759f88b9506723529eb08d5ea143a0aa48c34a1a4c4d68f62779b04d5973",
+                  "sha256": "4102ef4d49709e15018f96ddb7c601143cfbc6723f83476dce685d72ac57a6ca",
                   "observedTokens": [
                     "budget"
                   ]
@@ -748,7 +748,7 @@
               "candidateEvidence": [
                 {
                   "path": "src/public/tools/frontend/check-bundle-budgets.mjs",
-                  "sha256": "e925759f88b9506723529eb08d5ea143a0aa48c34a1a4c4d68f62779b04d5973",
+                  "sha256": "4102ef4d49709e15018f96ddb7c601143cfbc6723f83476dce685d72ac57a6ca",
                   "observedTokens": [
                     "budget"
                   ]
@@ -768,7 +768,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/DEVELOPMENT/MODULES/CLIPS_LEGACY_BOUNDARY.md",
-                  "sha256": "89a4a387c31af6cf3fb753dd1b4129214f3f0f5bf04647434c22d30e1bea2b99",
+                  "sha256": "7d34ceeebce625ec0149f58a68ce603df24ac2e9a4327a662cd240005617da85",
                   "observedTokens": [
                     "no puede crecer",
                     "funcionalidad nueva"
@@ -783,7 +783,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/DEVELOPMENT/MODULES/CLIPS_LEGACY_BOUNDARY.md",
-                  "sha256": "89a4a387c31af6cf3fb753dd1b4129214f3f0f5bf04647434c22d30e1bea2b99",
+                  "sha256": "7d34ceeebce625ec0149f58a68ce603df24ac2e9a4327a662cd240005617da85",
                   "observedTokens": [
                     "no puede crecer",
                     "funcionalidad nueva"
@@ -798,7 +798,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/DEVELOPMENT/MODULES/CLIPS_LEGACY_BOUNDARY.md",
-                  "sha256": "89a4a387c31af6cf3fb753dd1b4129214f3f0f5bf04647434c22d30e1bea2b99",
+                  "sha256": "7d34ceeebce625ec0149f58a68ce603df24ac2e9a4327a662cd240005617da85",
                   "observedTokens": [
                     "no puede crecer",
                     "funcionalidad nueva"
@@ -819,7 +819,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/INFRASTRUCTURE/production-runbook.md",
-                  "sha256": "07d8e0835f38a56ffec6e74e45142702f0b15aa275c3dc6782e99922c2013c4e",
+                  "sha256": "126f06b2b7886ef8ec743f6e272b03aac0537d0d687b92b589201e437c04bbd1",
                   "observedTokens": []
                 }
               ],
@@ -831,7 +831,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/INFRASTRUCTURE/production-runbook.md",
-                  "sha256": "07d8e0835f38a56ffec6e74e45142702f0b15aa275c3dc6782e99922c2013c4e",
+                  "sha256": "126f06b2b7886ef8ec743f6e272b03aac0537d0d687b92b589201e437c04bbd1",
                   "observedTokens": []
                 }
               ],
@@ -843,7 +843,7 @@
               "candidateEvidence": [
                 {
                   "path": "documentacion/INFRASTRUCTURE/production-runbook.md",
-                  "sha256": "07d8e0835f38a56ffec6e74e45142702f0b15aa275c3dc6782e99922c2013c4e",
+                  "sha256": "126f06b2b7886ef8ec743f6e272b03aac0537d0d687b92b589201e437c04bbd1",
                   "observedTokens": []
                 }
               ],

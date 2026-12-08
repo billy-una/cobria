@@ -1,6 +1,6 @@
 {
   "schemaVersion":"1.0.0",
-  "project":{"repository":"https://github.com/billy-una/BSHandball.git","ref":"09c15acd14ab806abe436a8176ef3247c61a2df6","expectedRemote":"https://github.com/billy-una/BSHandball.git","expectedCommit":"09c15acd14ab806abe436a8176ef3247c61a2df6"},
+  "project":{"repository":"https://github.com/billy-una/BSHandball.git","ref":"10f497384f5a7ea2456aee32623194ea02924186","expectedRemote":"https://github.com/billy-una/BSHandball.git","expectedCommit":"10f497384f5a7ea2456aee32623194ea02924186"},
   "scope":"comparación de transferencia Engineering desde objetos Git",
   "contracts":[
     {"id":"ENG-001","name":"Estado operativo explícito","owner":"producto","evidence":[{"path":"src/public/logicLayer/services/servicesThing/general/UIStateManager.js","containsAll":["loading","empty","error"]}]},

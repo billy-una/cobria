@@ -4,7 +4,7 @@
 
 | Repositorio | Evidencia observada | Generalización permitida |
 |---|---|---|
-| [BSHandball](https://github.com/billy-una/BSHandball), `09c15acd14ab806abe436a8176ef3247c61a2df6` | `diccionario de datos.txt` usa `nX`, `snX`, `lX` para fuentes, relaciones, índices, vistas, auditoría, IA y nodos operativos | la numeración necesita diccionario, dueño y clasificación; no define semántica universal |
+| [BSHandball](https://github.com/billy-una/BSHandball), `10f497384f5a7ea2456aee32623194ea02924186` | `diccionario de datos.txt` usa `nX`, `snX`, `lX` para fuentes, relaciones, índices, vistas, auditoría, IA y nodos operativos | la numeración necesita diccionario, dueño y clasificación; no define semántica universal |
 | [CRMHotel](https://github.com/billy-una/CRMHOTEL), `b7b0f8e83871df1220865931f53424d8dd39772c` | Daters, servicios, catálogos y capas | separar traducción física, acceso y coordinación |
 
 La fase 4 no copia modelos de negocio. Usa un caso ficticio de observaciones ambientales

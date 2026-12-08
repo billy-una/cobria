@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "method": "cobria-dimensional-evidence-v1",
   "project": {
-    "commit": "09c15acd14ab806abe436a8176ef3247c61a2df6",
+    "commit": "10f497384f5a7ea2456aee32623194ea02924186",
     "sourceMode": "git-ref"
   },
   "contract": "ENG-007",
@@ -15,7 +15,7 @@
         {
           "path": "documentacion/DEVELOPMENT/MODULES/CLIPS_LEGACY_BOUNDARY.md",
           "exists": true,
-          "sha256": "89a4a387c31af6cf3fb753dd1b4129214f3f0f5bf04647434c22d30e1bea2b99",
+          "sha256": "7d34ceeebce625ec0149f58a68ce603df24ac2e9a4327a662cd240005617da85",
           "tokens": [
             {
               "token": "frontera legacy",
@@ -37,7 +37,7 @@
         {
           "path": "src/server/scripts/audit-architecture-hardening.mjs",
           "exists": true,
-          "sha256": "e1615be7bf15798e9658f54c4fdbe60a4d68df5e506ea491f55b18d12fa002d6",
+          "sha256": "e3565e6a7b156750cfa177d63e3b39aa578cadb3112d9302c25c184271cd9bd1",
           "tokens": [
             {
               "token": "legacy clips router is frozen",
@@ -59,7 +59,7 @@
         {
           "path": "documentacion/DEVELOPMENT/MODULES/CLIPS_LEGACY_BOUNDARY.md",
           "exists": true,
-          "sha256": "89a4a387c31af6cf3fb753dd1b4129214f3f0f5bf04647434c22d30e1bea2b99",
+          "sha256": "7d34ceeebce625ec0149f58a68ce603df24ac2e9a4327a662cd240005617da85",
           "tokens": [
             {
               "token": "se elimina únicamente después",

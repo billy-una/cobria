@@ -95,7 +95,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: billy-una/BSHandball
-          ref: 09c15acd14ab806abe436a8176ef3247c61a2df6
+          ref: 10f497384f5a7ea2456aee32623194ea02924186
           path: references/BSHandball
           token: ${{ secrets.COBRIA_REFERENCE_TOKEN }}
           fetch-depth: 0

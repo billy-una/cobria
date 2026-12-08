@@ -3,6 +3,29 @@
 Los cambios relevantes del Ecosistema COBRIA se registran aquí. El proyecto usa versionado
 semántico y distingue candidatas de versiones estables.
 
+## 1.0.0-rc12 — 2026-12-07
+
+### Cambiado
+
+- El anexo técnico designa por dominio («Operación hotelera», «Eventos deportivos») los dos
+  sistemas comparados en la fase 23, con los mismos datos.
+- Los documentos de trabajo describen las tareas sin nombrar herramientas de asistencia; la
+  declaración de uso de IA del artículo se conserva.
+- El historial de Git se reescribió sin líneas de coautoría y con los mismos árboles; las
+  equivalencias de SHA están en `editorial/cierre-candidata/HISTORIAL-REESCRITO.md`.
+- La evidencia del sistema de eventos deportivos se recongeló sobre `10f4973`, porque ese
+  repositorio reescribió su historia y el commit anterior quedó sin referencia. Las fases 4, 23,
+  24, 25, 27 y 28 se regeneraron con sus comandos y dan los mismos resultados (4/8 contratos,
+  3/3 dimensiones, 48 decisiones pendientes).
+- El control de cegamiento de la fase 28 busca la clave `expectedRemote` en lugar de cualquier
+  aparición de «remote», que rechazaba una opción de línea de comandos sin identificar proyecto.
+
+### Retirado
+
+- Los tres libros ilustrados de la etapa NoSQL de `archivo/artefactos/pdf/` (102 MB).
+- El ayudante de inicio de sesión del sitio que ninguna página usaba, las secciones de la
+  plantilla de alojamiento del README y un ajuste para un entorno ajeno en `vite.config.ts`.
+
 ## 1.0.0-rc11 — 2026-12-07
 
 ### Retirado

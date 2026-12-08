@@ -1,7 +1,7 @@
 # Procedencia y derechos del material COBRIA
 
 **Versión del inventario:** 1.0.0  
-**Corte:** COBRIA `1.0.0-rc11`  
+**Corte:** COBRIA `1.0.0-rc12`  
 **Autor responsable:** Billy Jak Cordero Porras  
 **Naturaleza:** propuesta independiente, no certificada
 
@@ -42,7 +42,7 @@ huellas, rutas y observaciones analíticas.
 - CRMHotel: <https://github.com/billy-una/CRMHOTEL>, commit
   `b7b0f8e83871df1220865931f53424d8dd39772c`.
 - BSHandball: <https://github.com/billy-una/BSHandball>, commit
-  `09c15acd14ab806abe436a8176ef3247c61a2df6`.
+  `10f497384f5a7ea2456aee32623194ea02924186`.
 
 Los archivos `fontawesome-free/LICENSE.txt` encontrados dentro de dos repositorios
 corresponden a una dependencia vendorizada y no conceden una licencia global sobre el
