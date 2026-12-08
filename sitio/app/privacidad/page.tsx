@@ -23,7 +23,7 @@ export default function Page(){return <SiteFrame><div className="page-shell"><he
 <p>También puedes borrar todo desde la configuración de tu navegador («Borrar datos del sitio»). Si el almacenamiento está bloqueado, las marcas duran solo mientras la pestaña esté abierta.</p></section>
 <section><h2>Búsquedas</h2><p>El <Link href="/explorar">buscador general</Link> y el del <Link href="/laboratorio">Laboratorio</Link> funcionan dentro de tu navegador: lo que escribes no sale de tu equipo.</p></section>
 <section><h2>Lo que carga el sitio</h2><p>Las tipografías, imágenes y descargas se sirven desde el propio sitio; no se piden recursos a servicios de terceros. Como cualquier página publicada, el servicio de alojamiento puede registrar datos técnicos de cada conexión, como la dirección IP, según sus propias condiciones.</p></section>
-<section><h2>Si escribes al autor</h2><p>Si envías un correo o llamas, tu mensaje lo gestiona el servicio que elijas. Solo se usa para responderte. Contacto: <a href="mailto:dev@bcordero.com">dev@bcordero.com</a>.</p></section>
+<section><h2>Si escribes al autor</h2><p>Si envías un correo, tu mensaje lo gestiona el servicio que elijas. Solo se usa para responderte. Contacto: <a href="mailto:dev@bcordero.com">dev@bcordero.com</a>.</p></section>
 <section><h2>Uso del material</h2><ul>
 <li><strong>Textos y diagramas:</strong> Creative Commons Atribución 4.0 (CC BY 4.0). Puedes copiarlos y adaptarlos citando a COBRIA.</li>
 <li><strong>Código de los ejemplos:</strong> Apache 2.0. Puedes usarlo en tus proyectos conservando el aviso de licencia.</li>
