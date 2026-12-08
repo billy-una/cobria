@@ -1,0 +1,48 @@
+{
+  "phase": 37,
+  "status": "proposal",
+  "requirements": [
+    {
+      "id": "ENG-009",
+      "owner": "capacidad",
+      "acceptance": "Modelo de carga con usuarios simultáneos por rol, operaciones por minuto, escuchas por sesión, escrituras por evento y picos, por nivel de crecimiento; cada cifra supuesta queda marcada como supuesta.",
+      "test": "replication/examples/escala-c10/test/modelo-carga.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-010",
+      "owner": "datos",
+      "acceptance": "El diseño declara qué límite del almacén se alcanza primero, cómo se reparte por inquilino o grupo y cómo se limita la tasa entre instancias sin usar la IP como identidad.",
+      "test": "replication/examples/escala-c10/test/particion.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-011",
+      "owner": "operación",
+      "acceptance": "La aplicación declara región, presupuesto de latencia por zona, reutilización de conexión, caché local y detección de la conexión real a la base.",
+      "test": "replication/examples/escala-c10/test/conexion.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-012",
+      "owner": "seguridad",
+      "acceptance": "CSP sin unsafe-inline, SRI u origen propio, CORS cerrado, atestación donde exista, MFA de administradores, subidas en cuarentena, secretos con rotación, puerta de dependencias y un caso negativo de aislamiento por endpoint; la prueba de intrusión queda como evidencia externa.",
+      "test": "replication/examples/escala-c10/test/seguridad-web.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-013",
+      "owner": "rendimiento",
+      "acceptance": "El presupuesto mide los bytes que el navegador descarga por ruta en una construcción reproducible.",
+      "test": "replication/examples/escala-c10/test/presupuesto-cliente.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-014",
+      "owner": "planificación",
+      "acceptance": "El roadmap parte de un diagnóstico medido, prioriza hallazgos de P0 a P2 con evidencia, separa decisiones del dueño del producto y organiza olas de lotes con puerta, definición de terminado, reversión, calendario y riesgos.",
+      "test": "replication/tests/phase37-roadmap.test.mjs",
+      "state": "propuesto"
+    }
+  ]
+}

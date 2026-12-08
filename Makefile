@@ -74,6 +74,7 @@ ayuda:
 	@echo "  make verificar-fase-34      Sincroniza el estado editorial de cierre"
 	@echo "  make verificar-fase-35      Construye candidato local con huellas"
 	@echo "  make verificar-fase-36      Evalúa publicación sin publicar ni firmar"
+	@echo "  make verificar-fase-37      Comprueba los contratos ENG-009 a ENG-014"
 	@echo "  make generar-manifiestos    Regenera las vistas de máquina"
 	@echo "  make generar-esquemas       Regenera JSON Schema específicos"
 	@echo "  make verificar-replica      Ejecuta el conjunto científico de pruebas"
@@ -85,7 +86,7 @@ ayuda:
 	@echo "  make verificar-cierre-18   Valida publicación y retiene la etiqueta estable si faltan personas"
 	@echo "  make preparar-estable      Rechaza la promoción mientras existan puertas humanas pendientes"
 
-verificar: verificar-curriculo verificar-fase-2 verificar-fase-3 verificar-fase-4 verificar-fase-5 verificar-fase-6 verificar-fase-7 verificar-fase-8 verificar-fase-9 verificar-fase-10 verificar-fase-11 verificar-fase-12 verificar-fase-13 verificar-fase-14 verificar-fase-15 verificar-fase-16 verificar-fase-17 verificar-fase-18 verificar-fase-19 verificar-fase-20 verificar-fase-21 verificar-fase-22 verificar-fase-23 verificar-fase-24 verificar-fase-25 verificar-fase-26 verificar-fase-27 verificar-fase-28 verificar-fase-29 verificar-fase-30 verificar-fase-31 verificar-fase-32 verificar-fase-33 verificar-fase-34 verificar-fase-35 verificar-fase-36 verificar-r7 verificar-r8 verificar-replica verificar-sitio
+verificar: verificar-curriculo verificar-fase-2 verificar-fase-3 verificar-fase-4 verificar-fase-5 verificar-fase-6 verificar-fase-7 verificar-fase-8 verificar-fase-9 verificar-fase-10 verificar-fase-11 verificar-fase-12 verificar-fase-13 verificar-fase-14 verificar-fase-15 verificar-fase-16 verificar-fase-17 verificar-fase-18 verificar-fase-19 verificar-fase-20 verificar-fase-21 verificar-fase-22 verificar-fase-23 verificar-fase-24 verificar-fase-25 verificar-fase-26 verificar-fase-27 verificar-fase-28 verificar-fase-29 verificar-fase-30 verificar-fase-31 verificar-fase-32 verificar-fase-33 verificar-fase-34 verificar-fase-35 verificar-fase-36 verificar-fase-37 verificar-r7 verificar-r8 verificar-replica verificar-sitio
 
 .PHONY: verificar-c0
 verificar: verificar-c0
@@ -523,6 +524,9 @@ verificar-fase-35: verificar-fase-33 verificar-fase-34
 
 verificar-fase-36:
 	python3 replication/scripts/validate-phase36.py
+
+verificar-fase-37:
+	python3 replication/scripts/validate-phase37.py
 
 verificar-replica:
 	cd replication && npm test
