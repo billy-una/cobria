@@ -1,4 +1,8 @@
 // Servidor de ensayo propiedad de este proceso. No despliega ni usa Actions.
+// Arranca el sitio construido con `vinext start` en un puerto libre de 127.0.0.1, espera
+// a que /mapa responda y ejecuta publication.py preparar + auditar contra él. Siempre
+// apaga el servidor al terminar y guarda su registro junto al resultado.
+// Argumentos: [carpeta del sitio] [carpeta de salida].
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
@@ -10,6 +14,7 @@ const python=process.env.COBRIA_PYTHON??path.join(root,'output/tools/ep10-python
 await fs.access(path.join(site,'dist/server/index.js'));
 const reserve=http.createServer();await new Promise(r=>reserve.listen(0,'127.0.0.1',r));const port=reserve.address().port;await new Promise(r=>reserve.close(r));
 const base=`http://127.0.0.1:${port}`;let child;const logs=[];
+/** Ejecuta publication.py con el Python del entorno EP10 y devuelve su salida. */
 function execute(args){return new Promise((resolve,reject)=>{const process=spawn(python,args,{cwd:root,stdio:['ignore','pipe','pipe']});let output='';process.stdout.on('data',d=>output+=d);process.stderr.on('data',d=>output+=d);process.on('error',reject);process.on('exit',code=>code===0?resolve(output):reject(Error(output)));});}
 try{
  child=spawn(process.execPath,['node_modules/vinext/dist/cli.js','start','--port',String(port),'--hostname','127.0.0.1'],{cwd:site,stdio:['ignore','pipe','pipe']});

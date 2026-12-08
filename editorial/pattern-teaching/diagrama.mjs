@@ -1,7 +1,10 @@
 // Genera el diagrama de estructura de una ficha a partir de su especificación en ficha.json.
 // Cajas en una cuadrícula (columna, fila), flechas numeradas y una leyenda con los pasos.
 
+// Medidas en píxeles del lienzo, las cajas y la separación entre filas.
 const ANCHO = 720, CAJA_W = 150, CAJA_H = 62, PASO_FILA = 100, MARGEN = 20;
+// Estilo por rol: entrada (blanca), control (verde claro), autoridad (verde oscuro),
+// derivado (borde punteado) y rechazo (rojizo).
 const ESTILO = {
   entrada: { fill: "#ffffff", stroke: "#1f4d3a", texto: "#1b2a22", detalle: "#1b2a22", extra: "" },
   control: { fill: "#eef4ef", stroke: "#1f4d3a", texto: "#1b2a22", detalle: "#1b2a22", extra: ' stroke-width="2"' },
@@ -14,6 +17,7 @@ const ESTILO = {
 const ancho = linea => [...linea].reduce((suma, c) => suma + (/[A-Z_0-9]/.test(c) ? 0.7 : 0.5), 0);
 const esc = valor => String(valor).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** Parte un texto en líneas de hasta `maximo` caracteres sin cortar palabras. */
 function envolver(texto, maximo) {
   const lineas = []; let actual = "";
   for (const palabra of String(texto).split(/\s+/)) {
@@ -29,12 +33,14 @@ export function renderDiagrama(spec, nombre, slug) {
   const columnas = Math.max(...spec.nodos.map(n => n.col)) + 1;
   const filas = Math.max(...spec.nodos.map(n => n.fila)) + 1;
   const separacion = columnas > 1 ? (ANCHO - 2 * MARGEN - CAJA_W) / (columnas - 1) : 0;
+  // Posición de cada caja: columnas repartidas a lo ancho; una sola columna, centrada.
   const pos = new Map(spec.nodos.map(n => [n.id, {
     x: columnas > 1 ? MARGEN + n.col * separacion : (ANCHO - CAJA_W) / 2,
     y: 24 + n.fila * PASO_FILA
   }]));
   const leyenda = spec.flechas.filter(f => f.paso).map(f => `${f.n} ${f.paso}`);
   const lineasLeyenda = leyenda.flatMap(l => envolver(l, 105));
+  // El alto crece con las filas y con las líneas de la leyenda.
   const alto = 24 + (filas - 1) * PASO_FILA + CAJA_H + 30 + lineasLeyenda.length * 17;
   const partes = [];
   partes.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ANCHO} ${alto}" role="img" aria-labelledby="t-${slug} d-${slug}" font-family="Inter, system-ui, sans-serif">`);
@@ -45,6 +51,7 @@ export function renderDiagrama(spec, nombre, slug) {
   for (const nodo of spec.nodos) {
     const { x, y } = pos.get(nodo.id); const e = ESTILO[nodo.rol];
     partes.push(`  <rect x="${x}" y="${y}" width="${CAJA_W}" height="${CAJA_H}" rx="10" fill="${e.fill}" stroke="${e.stroke}"${e.extra}/>`);
+    // Reduce la letra del título si no cabe en la caja (máximo 13).
     const tamanoTitulo = Math.min(13, Math.floor(140 / (ancho(nodo.titulo) * 1.08) * 10) / 10);
     partes.push(`  <text x="${x + CAJA_W / 2}" y="${y + 24}" text-anchor="middle" font-size="${tamanoTitulo}" font-weight="700" fill="${e.texto}">${esc(nodo.titulo)}</text>`);
     const lineas = envolver(nodo.detalle, 24).slice(0, 2);
@@ -54,6 +61,8 @@ export function renderDiagrama(spec, nombre, slug) {
       partes.push(`  <text x="${x + CAJA_W / 2}" y="${y + 41 + i * 14}" text-anchor="middle" font-size="${tamano}" fill="${e.detalle}">${esc(linea)}</text>`);
     });
   }
+  // Flechas: horizontales, verticales o en diagonal con curva; las de rechazo, punteadas
+  // y rojizas. El número del paso va en un círculo junto a la flecha.
   for (const flecha of spec.flechas) {
     const a = pos.get(flecha.de), b = pos.get(flecha.a);
     let x1, y1, x2, y2;

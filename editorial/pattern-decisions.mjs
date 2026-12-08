@@ -1,4 +1,7 @@
 // Decisiones pedagógicas. No añade requisitos a Core 1.0.
+// Una fila por patrón (en orden, del 1 al 30): [alternativa más sencilla, criterio para
+// elegirla, límite de lo que demuestra el ejemplo]. El libro y las fichas la muestran
+// junto a cada patrón para que nadie lo adopte sin comparar.
 export const decisiones = [
   ['Una entidad sencilla sin derivados', 'Validar una sola colección antes de añadir repositorios.', 'El objeto congelado no demuestra autoridad distribuida.'],
   ['Una fecha de registro sin reconstrucción histórica', 'Guardar un único tiempo cuando la pregunta no requiere dos.', 'El orden temporal del ejemplo no demuestra relojes sincronizados.'],

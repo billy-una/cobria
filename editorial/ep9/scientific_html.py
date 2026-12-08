@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'editorial/ep9/generated'
 WORK=ROOT/'output/review/ep9/scientific'
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+# Lee un argumento {…} de LaTeX con llaves anidadas (ignora las escapadas \{ y \}).
 def balanced(text, start):
     depth=1
     for at in range(start+1,len(text)):
@@ -25,6 +26,8 @@ def balanced(text, start):
             if depth==0: return text[start+1:at],at+1
     raise ValueError('Llave sin cerrar')
 
+# Sustituye cada \input{…} por el contenido del archivo, recursivamente. Rechaza archivos
+# fuera del repositorio y ciclos; `inputs` acumula todo lo leído para registrar su huella.
 def expand(file, inputs, chain=()):
     file=file.resolve()
     if not file.is_relative_to(ROOT) or file in chain: raise ValueError('Include ajeno o circular')
@@ -32,6 +35,9 @@ def expand(file, inputs, chain=()):
     text=file.read_text()
     return re.sub(r'\\input\{([^}]+)\}',lambda m:expand(ROOT/(m[1] if m[1].endswith('.tex') else m[1]+'.tex'),inputs,chain+(file,)),text)
 
+# Convierte cada figura TikZ en un SVG (latex + dvisvgm) y la acompaña de una descripción
+# textual generada desde sus nodos y conexiones, para quien no ve la imagen. Una
+# conexión que no se puede transcribir detiene el proceso.
 def diagrams(text, product):
     records=[]
     colors='\n'.join(re.findall(r'\\definecolor\{[^}]+\}\{[^}]+\}\{[^}]+\}',text))
@@ -68,6 +74,10 @@ def diagrams(text, product):
         return '\\includegraphics{figuras/'+stem+'.svg}\n'+transcript
     return re.sub(r'\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}',transform,text),records
 
+# Genera el HTML del artículo, del maestro y de la versión ciega con Pandoc 3.12.1 (versión
+# fija): expande, quita comentarios, elige la rama ciega o con autor, desenvuelve escalados,
+# transforma diagramas y entornos propios, ancla ecuaciones y convierte con MathML y citas.
+# Registra la huella de cada fuente en scientific-manifest.json.
 def generate():
     pandoc=os.environ.get('COBRIA_PANDOC_BIN') or shutil.which('pandoc')
     if not pandoc: raise SystemExit('Instale Pandoc 3.12.1 o indique COBRIA_PANDOC_BIN; no se simula la conversión.')

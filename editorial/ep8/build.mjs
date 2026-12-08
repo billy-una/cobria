@@ -1,15 +1,24 @@
+/**
+ * EP8 · Decisión de alcance de la investigación nueva.
+ * Valida que la decisión registrada sea una exclusión justificada y no se presente
+ * como experimento hecho: cero observaciones nuevas, PC3 abierto, sin réplica externa.
+ * Comprueba que los congelamientos PC2 y la evidencia R7 no cambiaron y genera
+ * editorial/ep8/estado.json y scope.tex. Con check=true solo compara.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const root=path.resolve(import.meta.dirname,'../..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const sha=p=>createHash('sha256').update(read(p)).digest('hex');
+/** Rechaza cualquier decisión que exceda el alcance de EP0 o aparente un resultado. */
 export function validateDecision(d,basis){
   if(basis.deliveryTarget!=='candidata-educativa-y-preprint'||d.deliveryTarget!==basis.deliveryTarget)throw Error('Decisión fuera del alcance EP0');
   if(d.disposition!=='excluida-justificadamente-para-preprint-acotado')throw Error('La ejecución nueva exige otro registro, no esta exclusión');
   if(d.newConfirmatoryObservations!==0||d.pc3Closed||d.stableGatesClosed||d.externalReplicationDone)throw Error('Exclusión no equivale a experimento ni a puerta estable cerrada');
   if(!d.reason||d.families.join(',')!=='P1,P2,R1,S1,A1'||d.reentry.length<8)throw Error('Decisión sin alcance o condiciones de reentrada');
 }
+/** Verifica congelamientos y evidencia y escribe (o compara) los derivados. */
 export function buildEp8({check=false}={}){
   const d=JSON.parse(read('editorial/ep8/decision.json'));const basis=JSON.parse(read(d.basis));validateDecision(d,basis);
   const freezes=['replication/protocol/pc2-freeze-v1.json','replication/protocol/pc2-analysis-freeze-01.json'];

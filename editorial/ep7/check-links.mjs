@@ -1,4 +1,8 @@
 // Consulta pública explícita; la verificación ordinaria usa la captura conservada.
+// Consulta cada enlace y DOI de referencias.bib (3 a la vez, 18 s y 6 MiB como máximo
+// por respuesta) y guarda estado, URL final y huella en editorial/ep7/link-check.json.
+// --only=a,b reconsulta solo esas claves y conserva el historial de intentos previos.
+// Los errores se registran como errores: nunca se marcan como verificados.
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -9,6 +13,8 @@ const checkedAt=new Date().toISOString();
 const only=process.argv.find(x=>x.startsWith('--only='))?.slice(7).split(',');
 const previous=only?JSON.parse(fs.readFileSync(path.join(root,'editorial/ep7/link-check.json'))):null;
 const queue=readBib().filter(x=>!only||only.includes(x.id));const results=[];
+/** GET con límite de tiempo y tamaño. Con metadata, interpreta la respuesta de
+ *  Crossref o DataCite y extrae título, autores y publicación. */
 async function request(url,metadata=false){
   try{
     const r=await fetch(url,{headers:{'user-agent':'COBRIA-bibliographic-audit/1.0 (public source verification)'},signal:AbortSignal.timeout(18000)});

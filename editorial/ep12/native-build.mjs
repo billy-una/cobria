@@ -5,6 +5,8 @@ import path from 'node:path';
 const root=import.meta.dirname;
 const plan=JSON.parse(await readFile(path.join(root,'PLAN-NATIVO.json'),'utf8'));
 const sha=data=>createHash('sha256').update(data).digest('hex');
+/** Lista recursiva ordenada con tamaño y huella de cada archivo. Rechaza enlaces
+ *  simbólicos y archivos especiales. */
 async function inventory(directory,prefix='') {
  const rows=[];
  for(const name of (await readdir(directory)).sort()) {
@@ -15,6 +17,8 @@ async function inventory(directory,prefix='') {
  }
  return rows.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
 }
+// El paquete debe ser idéntico al inventario congelado del plan; luego se copia a dist/
+// y se vuelve a inventariar para confirmar que la copia está completa.
 const source=path.join(root,'publication-bundle');
 const actual=await inventory(source);
 if(JSON.stringify(actual)!==JSON.stringify(plan.assetInventory))throw Error('El paquete difiere del inventario congelado');

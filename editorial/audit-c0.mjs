@@ -1,3 +1,12 @@
+/**
+ * Auditoría C0: congela el alcance del manual y registra sus brechas.
+ *
+ * Lee los archivos tal como estaban en el commit de referencia (c0-inputs.mjs) y,
+ * con el juicio editorial de editorial/c0/review.json y las sondas de probes.json,
+ * produce editorial/c0/coverage.json y editorial/c0/AUDITORIA-C0.md.
+ * Nada se infiere a favor: ningún área se declara completa y ninguna revisión
+ * humana se da por hecha. Con --check solo compara y falla si los derivados difieren.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -7,6 +16,9 @@ import {createBaselineReader} from './c0-inputs.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const hash = value => createHash('sha256').update(value).digest('hex');
 
+/** Arma el informe: por área, sus fuentes, lecciones y cobertura; por hallazgo, la
+ *  línea exacta donde aparece su evidencia; por laboratorio, si declara su carpeta.
+ *  `read` lee la línea base; cada archivo leído queda en el inventario con su huella. */
 export function buildAudit(review, read, probes) {
   const observed = new Map();
   const source = filename => {
@@ -18,14 +30,18 @@ export function buildAudit(review, read, probes) {
   const book = source('libro-cobria/index.html');
   const sitemap = source('sitio/public/sitemap.xml');
   const template = source('sitio/app/aprender/[modulo]/[leccion]/page.tsx');
+  // Las sondas deben ser de la misma línea base y no presentarse como experimento científico.
   if (probes.baselineCommit !== review.baselineCommit || probes.kind !== 'automatic-local-probes-not-scientific-experiment') {
     throw new Error('Las sondas no corresponden a la línea base C0');
   }
+  // Y deben haberse tomado sobre los mismos bytes que se auditan.
   for (const item of probes.sourceHashes) {
     if (source(item.path) === null || hash(source(item.path)) !== item.sha256) throw new Error(`Sonda con fuente divergente: ${item.path}`);
   }
   if (curriculum.modules.length !== 17 || review.areas.length !== 17 ||
       new Set(review.areas.map(area => area.key)).size !== 17) throw new Error('C0 exige las 17 áreas distintas');
+  // Por área: exige el juicio «parcial» y sin validación de lectores; calcula si cada
+  // lección tiene sus campos, su ancla en el libro y su ruta en la web.
   const areas = curriculum.modules.map(module => {
     const judgement = review.areas.find(item => item.key === module.key);
     if (!judgement || judgement.closure !== 'parcial' || judgement.readerValidation !== 'no_verificada_para_esta_area_en_C0') {
@@ -54,6 +70,7 @@ export function buildAudit(review, read, probes) {
         lectores: judgement.readerValidation
       }};
   });
+  // Cada hallazgo debe poder localizarse: archivo y texto exacto; se añade número de línea y huella.
   const findings = review.findings.map(finding => ({...finding,
     evidence: finding.evidence.map(item => {
       const text = source(item.path);
@@ -61,10 +78,12 @@ export function buildAudit(review, read, probes) {
       const at = item.needle ? text.indexOf(item.needle) : 0;
       return {...item, line: text.slice(0, at).split('\n').length, sha256: hash(text)};
     })}));
+  // Un laboratorio con «npm …» y sin carpeta declarada falla si se ejecuta desde otro lugar.
   const labs = curriculum.labs.map(lab => ({id: lab.id, module: lab.module, command: lab.command,
     declaresDirectory: Boolean(lab.cwd || /^cd\s/.test(lab.command)),
     bareNpmWithoutDirectory: /^npm\s/.test(lab.command) && !lab.cwd,
     pedagogicalTaskVerifiedByCommand: 'no_verificado_en_C0'}));
+  // Se leen también las fuentes científicas para que queden en el inventario con su huella.
   const scienceSources = ['main.tex', 'articulo-cobria.tex', 'editorial/products.json',
     'partes/parte-i-fundamentos.tex', 'partes/parte-ii-diseno-formalizacion.tex',
     'partes/parte-iii-rendimiento-optimizacion.tex', 'partes/parte-iv-analitica-ia.tex',
@@ -85,6 +104,8 @@ export function buildAudit(review, read, probes) {
     scientificBoundary: 'El maestro y el artículo explican la contribución investigativa; no se exige que reproduzcan los 17 tutoriales. La difusión pedagógica no demuestra eficacia educativa.'};
 }
 
+/** Convierte el informe en el Markdown AUDITORIA-C0.md: alcance, matriz de 17 áreas,
+ *  brechas con enlaces a su evidencia y criterio pendiente por área. */
 export function renderAudit(audit) {
   const lines = ['# Auditoría de cobertura y brechas de COBRIA C0', '',
     `Fecha: ${audit.date}. Línea base Git: \`${audit.baselineCommit}\`.`, '',
@@ -122,6 +143,8 @@ export function renderAudit(audit) {
   return lines.join('\n');
 }
 
+// Uso: node editorial/audit-c0.mjs [--check]. Sin la línea base en Git ni copias
+// congeladas verificables, se detiene.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const review = JSON.parse(fs.readFileSync(path.join(root, 'editorial/c0/review.json'), 'utf8'));
   const read = createBaselineReader(root);

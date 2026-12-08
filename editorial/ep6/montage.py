@@ -2,6 +2,8 @@
 from pathlib import Path
 from PIL import Image, ImageOps, ImageDraw
 
+# Junta las páginas PNG ya renderizadas en planchas (4×4 del artículo, 7×7 del
+# documento maestro) para inspeccionarlas de un vistazo.
 root = Path(__file__).resolve().parents[2] / 'output/review/ep6'
 for name, columns, rows, width in [('articulo', 4, 4, 220), ('maestro', 7, 7, 145)]:
     sources = sorted((root / name).glob('pagina-*.png'))

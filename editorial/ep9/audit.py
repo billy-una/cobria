@@ -11,10 +11,16 @@ import sys
 import xml.etree.ElementTree as ET
 from pypdf import PdfReader
 
+# Uso: python3 editorial/ep9/audit.py [etiqueta]. Escribe output/review/ep9/<etiqueta>/PDF.json.
+# Por cada PDF de editorial/ep9/products.json registra páginas, texto extraíble, idioma,
+# etiquetas de estructura, figuras sin texto alternativo y palabras que se salen del papel
+# (con pdftotext -bbox-layout si está instalado).
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'output/review/ep9'
 def sha(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
+# Recorre el árbol de estructura del PDF (/StructTreeRoot): cuenta los roles (/P, /H1,
+# /Figure…) y lista las figuras sin /Alt ni /ActualText. `seen` evita ciclos.
 def structure(catalog):
     roles, missing_alt, seen = collections.Counter(), [], set()
     def visit(obj):
@@ -40,6 +46,7 @@ def structure(catalog):
         visit(tree)
     return {'present': bool(tree), 'roles': dict(roles), 'figuresWithoutAlt': missing_alt}
 
+# Audita todos los productos y guarda el informe; devuelve el informe.
 def audit(label):
     directory = OUT / label
     directory.mkdir(parents=True, exist_ok=True)
@@ -67,6 +74,7 @@ def audit(label):
         for index, (page, text) in enumerate(zip(reader.pages, texts)):
             width, height = float(page.mediabox.width), float(page.mediabox.height)
             outside = []
+            # Una palabra a menos de 2 puntos del borde se considera fuera del papel.
             for word in words_by_page.get(index, []):
                 a = word.attrib
                 if float(a['xMin']) < 2 or float(a['yMin']) < 2 or float(a['xMax']) > width-2 or float(a['yMax']) > height-2:

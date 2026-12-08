@@ -1,3 +1,5 @@
+# Pruebas de recovery.select_recovery: historiales incompletos, estados pendientes o
+# identidades incoherentes se rechazan; gana la última publicación exitosa por fecha.
 import copy
 import json
 import unittest

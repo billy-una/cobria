@@ -20,12 +20,15 @@ ROUTES=['/','/comenzar','/comenzar/desde-cero','/comenzar/proyecto-integral','/f
 HEADERS={'content-security-policy','strict-transport-security','x-content-type-options','x-frame-options','referrer-policy','permissions-policy'}
 
 
+# Utilidades: huella, JSON canónico (para sellar), lectura/escritura y ruta segura.
 def sha(data):return hashlib.sha256(data).hexdigest()
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()
 def load(path):return json.loads(path.read_text())
 def save(path,value):path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
 def safe(name):return isinstance(name,str) and bool(name) and not name.startswith('/') and '\\' not in name and all(p not in {'','.','..'} for p in name.split('/'))
 
+# Extrae el texto de cada <h1> de una página; sirve para comprobar que el sitio
+# remoto sirve las mismas páginas que el local.
 class Headings(HTMLParser):
     def __init__(self):super().__init__(convert_charrefs=True);self.depth=0;self.current=[];self.headings=[]
     def handle_starttag(self,tag,attrs):
@@ -39,6 +42,8 @@ def headings(body):
     parser=Headings();parser.feed(body.decode('utf-8'));return parser.headings
 
 
+# Solo se admite un origen limpio (sin usuario, ruta, consulta ni fragmento): HTTPS
+# para auditorías públicas y HTTP de loopback para el ensayo local.
 def validate_origin(base,local=False):
     origin=urlsplit(base)
     if not origin.hostname or origin.username or origin.password or origin.path not in {'','/'} or origin.query or origin.fragment:raise ValueError('Se requiere un origen sin credenciales, ruta ni consulta.')
@@ -48,9 +53,11 @@ def validate_origin(base,local=False):
     elif origin.scheme!='https':raise ValueError('La auditoría pública requiere HTTPS.')
     return base.rstrip('/')
 
+# No seguir redirecciones: una redirección se audita como respuesta propia.
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):return None
 
+# Devuelve fetch(path, limit): GET anónimo sin compresión, con límite de bytes.
 def transport(base,local=False):
     base=validate_origin(base,local);opener=build_opener(NoRedirect())
     def fetch(path,limit):
@@ -65,6 +72,8 @@ def transport(base,local=False):
     return fetch
 
 
+# Fija el plan de publicación: Worker y descargas esperados, PDF idénticos a los del
+# paquete EP10 y huella de cada archivo de dist/. El plan queda sellado con planDigest.
 def seal_payload(site,ep10,receipt,original_manifest):
     dist=site/'dist';client=dist/'client';server=dist/'server'
     if not (server/'index.js').is_file():raise ValueError('Sitio sin Worker construido.')
@@ -95,6 +104,7 @@ def seal_payload(site,ep10,receipt,original_manifest):
     return {'schemaVersion':'1.0.0','kind':'preparacion-local-no-despliegue','preparedOn':datetime.now().strftime('%Y-%m-%d'),'candidateCommit':ep10['candidateCommit'],'candidateTree':ep10['candidateTree'],'documentPackageSha256':ep10['packageSha256'],'projectIdDeclaredInSource':identity['project_id'],'hostingOwnershipVerified':False,'release':downloads['release'],'status':'candidate-non-stable','sourceEditorialDate':downloads.get('publicationDate'),'actualPublicationDate':None,'assetInventory':assets,'payloadDigest':sha(canonical(assets)),'downloadManifest':downloads,'downloadManifestSha256':sha((client/'downloads/manifest.json').read_bytes()),'readers':readers,'redirects':routing['redirects'],'routes':ROUTES,'htmlHeadings':{},'published':False,'githubActionsUsed':False,'limits':['La fecha editorial no es una fecha nueva de publicación.','La copia web puede comprimir imágenes; sus bytes difieren del original editorial.','El contraste HTTP no es una evaluación de accesibilidad con personas ni una prueba distribuida.','El manifiesto no es un archivo de despliegue nativo de Sites.']}
 
 
+# Cabeceras de seguridad obligatorias (nosniff, marcos) y política de caché.
 def security_errors(response,cache=None):
     h=response['headers'];errors=[]
     if not HEADERS.issubset(h):errors.append('cabeceras de seguridad incompletas')
@@ -104,6 +114,8 @@ def security_errors(response,cache=None):
     return errors
 
 
+# Recorre rutas HTML, lecturas y descargas del plan y compara estado, tipo, cabeceras,
+# encabezados y huellas con lo esperado. Cada comprobación queda en `checks`.
 def audit(expected,fetch,base,local=False):
     if len(expected.get('routes',[]))!=len(ROUTES) or set(expected['routes'])!=set(ROUTES) or set(expected.get('readers',{}))!={f'/lecturas/{key}.html' for key in IDS}:raise ValueError('Contrato HTTP incompleto.')
     if {i.get('id') for i in expected['downloadManifest']['items']}!=IDS or len(expected['downloadManifest']['items'])!=6:raise ValueError('Contrato de descargas incompleto.')
@@ -142,6 +154,9 @@ def audit(expected,fetch,base,local=False):
     return {'kind':'contraste-HTTP-local' if local else 'contraste-HTTP-anonimo','candidateCommit':expected['candidateCommit'],'payloadDigest':expected['payloadDigest'],'baseUrl':base,'passed':passed,'checks':checks,'matchingPublicContentObserved':passed and not local,'publicationPerformedByThisTool':False,'publicationAuthorized':False,'humanValidationAsserted':False}
 
 
+# ¿Está lista para publicarse? Exige autorización humana para este commit y esta carga,
+# revisiones EP11 aceptadas (estable) o reconocidas como pendientes (candidata
+# educativa) y datos del proveedor coherentes. Nunca publica.
 def promotion_decision(expected,ep11,authorization,provider):
     errors=[]
     if not isinstance(authorization,dict) or authorization.get('authorized') is not True:return {'readyForPublication':False,'published':False,'blockers':['Falta autorización humana explícita para estos bytes.']}
@@ -170,6 +185,7 @@ def promotion_decision(expected,ep11,authorization,provider):
     return {'readyForPublication':not errors,'published':False,'authorizationAuthenticityVerifiedBySoftware':False,'blockers':errors}
 
 
+# Un comprobante es un archivo real del envío, no vacío, de 20 MiB o menos y con la huella declarada.
 def proof(folder,reference,expected):
     if not isinstance(reference,str) or not safe(reference) or not re.fullmatch('[0-9a-f]{64}',str(expected)):raise ValueError('Referencia de comprobante inválida.')
     path=folder/reference
@@ -177,12 +193,14 @@ def proof(folder,reference,expected):
     if sha(path.read_bytes())!=expected:raise ValueError('Huella de comprobante distinta.')
 
 
+# Lee el plan y comprueba que planDigest coincide con su contenido canónico.
 def verify_plan(path):
     result=load(path);declared=result.pop('planDigest',None)
     if declared!=sha(canonical(result)):raise ValueError('Manifiesto de preparación alterado.')
     result['planDigest']=declared;return result
 
 
+# La carga local (dist/) no cambió desde que se fijó el plan.
 def verify_local_assets(site,plan):
     dist=site/'dist';actual=[]
     for file in sorted(dist.rglob('*')):
@@ -191,6 +209,8 @@ def verify_local_assets(site,plan):
     if not actual or actual!=plan['assetInventory'] or sha(canonical(actual))!=plan['payloadDigest']:raise ValueError('La carga local cambió después de fijar sus huellas.')
 
 
+# Órdenes: `preparar` (sellar el plan), `auditar` (contrastar un origen HTTP) y
+# `evaluar` (decisión de promoción).
 def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     prepare=sub.add_parser('preparar');prepare.add_argument('--site-root',type=Path,required=True);prepare.add_argument('--local-base',required=True);prepare.add_argument('--output-dir',type=Path,required=True)

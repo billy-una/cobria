@@ -1,5 +1,7 @@
 import {buscar,crearIndice} from '../c10/search.mjs';
 export {buscar};
+// Índice del buscador del sitio: el de C10 más casos desarrollados, unidades iniciales
+// y secciones del proyecto integral.
 export function learningIndex(curriculum,catalog,guide,areas,initial,project){
   return [...crearIndice(curriculum,catalog,guide),
     ...areas.areas.map(area=>({kind:'Caso desarrollado',title:area.title,description:area.problem,detail:curriculum.modules.find(m=>m.key===area.key).title,keywords:[area.prerequisites,...area.reasoning,area.exercise,area.solution,...area.vocabulary.flat()].join(' '),href:`${curriculum.modules.find(m=>m.key===area.key).route}#caso-desarrollado`})),

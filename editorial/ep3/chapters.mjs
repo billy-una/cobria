@@ -1,4 +1,7 @@
 // Casos desarrollados del mismo proyecto; no redefinen requisitos de Core.
+// Un caso por área, en el orden del currículo: problema, requisitos, vocabulario,
+// razonamiento, traza, alternativa, costo, caso adverso, recuperación, ejercicio,
+// solución, rúbrica y fuentes. caseKey enlaza con la función ejecutable del caso.
 export const chapters=[
   {
     key:'inicio',title:'Preparar una entrega pequeña que puedas explicar',caseKey:null,

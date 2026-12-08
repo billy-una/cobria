@@ -16,6 +16,8 @@ from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parents[2]
 TARGET=ROOT/'sitio/public/lecturas'
 VOID={'meta','link','img','br','hr','input','source','col','area','base','embed','param','track','wbr'}
+# Árbol HTML mínimo (sin dependencias): etiqueta, atributos, hijos y texto.
+# walk() recorre en profundidad; inner_text() da el texto visible; html() lo vuelve a escribir.
 class Node:
     def __init__(self,tag='',attrs=None,text=''):
         self.tag=tag;self.attrs=dict(attrs or []);self.children=[];self.text=text
@@ -30,6 +32,8 @@ class Node:
         attrs=''.join(' '+k+('="'+escape(v,quote=True)+'"' if v is not None else '') for k,v in self.attrs.items())
         opening='<'+self.tag+attrs+'>'
         return opening if self.tag in VOID else opening+''.join(x.html() for x in self.children)+'</'+self.tag+'>'
+# Construye el árbol con el analizador de la biblioteca estándar. Las etiquetas vacías
+# (VOID) no abren nivel; un cierre sin apertura se ignora.
 class Tree(HTMLParser):
     def __init__(self,text):
         super().__init__(convert_charrefs=True);self.root=Node('root');self.stack=[self.root];self.feed(text)
@@ -45,6 +49,12 @@ def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
 def normalized(text):return re.sub(r'\s+','',text)
 def parse(text):return Tree(text).root
 
+# Adapta un HTML del libro o científico a lectura accesible sin cambiar su texto:
+# - un único h1 (los demás bajan un nivel) e id en cada encabezado;
+# - scope en tablas, alt en imágenes, nombre accesible en figuras y diagramas como lista;
+# - tablas dentro de una región desplazable con teclado;
+# - sin saltos de nivel de encabezado; <main> enfocable, enlace «saltar» e índice plegable.
+# Compara el texto visible normalizado antes y después: si difiere, se detiene.
 def reader(text,title):
     tree=parse(text);body=next(n for n in tree.walk() if n.tag=='body');expected=normalized(body.inner_text())
     shift=sum(n.tag=='h1' for n in body.walk())>1
@@ -102,6 +112,10 @@ def reader(text,title):
     html='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><link rel="stylesheet" href="reader.css"></head><body>'+intro+''.join(n.html() for n in body.children)+'</body></html>'
     return html,{'visibleTextPreserved':True,'sourceTextSha256':hashlib.sha256(expected.encode()).hexdigest(),'headings':len(headings)}
 
+# Genera sitio/public/lecturas/: seis HTML, reader.css, fuentes, figuras y manifest.json.
+# Antes comprueba que los derivados científicos de Pandoc correspondan a sus fuentes.
+# La copia ciega nunca se publica. Con check=True solo compara y falla si algo difiere.
+# Rechaza escribir sobre enlaces simbólicos.
 def build(check=False):
     scientific=json.loads((ROOT/'editorial/ep9/generated/scientific-manifest.json').read_text())
     for item in scientific['documents']:

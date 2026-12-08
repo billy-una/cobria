@@ -8,6 +8,9 @@ from pathlib import Path
 from publication import canonical, sha, safe, verify_plan, verify_local_assets
 
 
+# Copia la construcción congelada (dist/) a una carpeta nueva, autónoma, con su
+# configuración de alojamiento, el plan nativo con huellas recalculadas, build.mjs,
+# README y licencias. No despliega.
 def export(site, target, plan_path):
     plan = verify_plan(plan_path)
     verify_local_assets(site, plan)
@@ -47,6 +50,9 @@ def export(site, target, plan_path):
     return native
 
 
+# Contrasta el .tar que produjo la construcción nativa con el inventario del plan:
+# solo rutas dentro de dist/, sin duplicados ni archivos especiales, y cada archivo
+# con su tamaño y huella.
 def verify_archive(archive, plan):
     expected = {row['path']: row for row in plan['assetInventory']}
     seen = set()

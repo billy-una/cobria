@@ -1,8 +1,19 @@
+/**
+ * EP2 · Taller «Programar desde cero» (once unidades).
+ * Fuente del texto: recorrido.mjs. Fuente del código: los archivos reales de
+ * replication/examples/ecosistema-app/taller-inicial/, que se leen tal cual para que
+ * el código publicado sea el mismo que se ejecuta.
+ * Salidas: editorial/ep2/recorrido.json (lo usa el sitio), manuales/35-programar-desde-cero.md
+ * y, vía chapterHtml(), el capítulo del libro.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import {workshop} from './recorrido.mjs';
 const root=path.resolve(import.meta.dirname,'../..');
+// Escapa texto para HTML (lo reutilizan EP3 y otros generadores).
 export const escapeHtml=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+/** Une texto y código, escribe el JSON y el manual en Markdown y devuelve los datos.
+ *  La unidad 07 y la 08 muestran además su archivo de apoyo. */
 export function buildEp2(){
   const folder=path.join(root,workshop.directory,'taller-inicial');
   const data={...workshop,units:workshop.units.map(unit=>({...unit,
@@ -19,6 +30,8 @@ export function buildEp2(){
   fs.writeFileSync(path.join(root,'manuales/35-programar-desde-cero.md'),withFailureOutput);
   return data;
 }
+/** Capítulo del libro: una página por unidad con ejemplo, comando, resultado, cambio,
+ *  fallo provocado y solución. Todo texto pasa por escapeHtml. */
 export function chapterHtml(data){
   const e=escapeHtml;
   const page=(body,id='')=>`<section class="book-page ep2-page" ${id?`id="${id}"`:''}>${body}</section>`;

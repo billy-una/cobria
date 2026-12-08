@@ -6,6 +6,9 @@ import re
 from pathlib import Path
 
 
+# Con el historial completo de despliegues, elige la última publicación exitosa (por
+# fecha de finalización) como candidata de recuperación, vinculada a su archivo y al
+# commit consultado. No descarga, no restaura y no autoriza nada.
 def select_recovery(evidence, fetched_commit):
     site = evidence['site']
     rows = evidence['deployments']

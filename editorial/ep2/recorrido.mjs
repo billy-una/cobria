@@ -1,4 +1,6 @@
 // Fuente editorial del piloto. El código se lee de los archivos ejecutados.
+// Contenido del taller: título, introducción, preparación, once unidades (cada una con
+// archivo, párrafos, resultado esperado, ejercicio, fallo y solución) y tarea final.
 export const workshop = {
   version: '1.0.0', title: 'De una idea a tu primera prueba',
   route: '/comenzar/desde-cero',

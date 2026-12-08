@@ -1,8 +1,19 @@
+/**
+ * Lectura de la línea base de la auditoría C0.
+ *
+ * C0 compara el estado actual con un commit de referencia (baselineCommit). Si ese
+ * commit existe en Git, los archivos se leen de él; si no (por ejemplo, en un clon
+ * sin historial), se usan las copias congeladas de editorial/c0/frozen-inputs.json,
+ * cuya huella se comprueba antes de usarlas.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 
+/** Comprueba que las copias congeladas correspondan exactamente al inventario de
+ *  cobertura: mismo commit, mismos archivos, rutas relativas seguras y misma huella
+ *  SHA-256 (o ausencia declarada). Devuelve un mapa ruta → contenido. */
 export function verifyFrozenInputs(review,coverage,frozen){
   if(frozen.baselineCommit!==review.baselineCommit||coverage.baselineCommit!==review.baselineCommit)throw Error('C0_BASELINE_COMMIT_DIVERGED');
   const expected=new Map(coverage.sourceInventory.map(x=>[x.path,x]));
@@ -19,6 +30,8 @@ export function verifyFrozenInputs(review,coverage,frozen){
   return result;
 }
 
+/** Devuelve una función que lee un archivo tal como era en la línea base: primero de
+ *  Git y, si no se puede, de las copias congeladas. Guarda cada lectura en caché. */
 export function createBaselineReader(root){
   const review=JSON.parse(fs.readFileSync(path.join(root,'editorial/c0/review.json')));
   const frozenPath=path.join(root,'editorial/c0/frozen-inputs.json');

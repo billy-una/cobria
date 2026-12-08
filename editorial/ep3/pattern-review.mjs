@@ -1,3 +1,4 @@
+// Fuente primaria (antecedente publicado) de los patrones que no son invención de COBRIA.
 export const antecedents={
   repositorio:'https://martinfowler.com/eaaCatalog/repository.html',
   mapeador:'https://martinfowler.com/eaaCatalog/dataMapper.html',
@@ -7,6 +8,7 @@ export const antecedents={
   vista:'https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view'
 };
 // Clasificación editorial argumentada, no declaración de novedad ni norma.
+// Clasificación de cada ficha: [número, categoría, razón, clave del antecedente].
 export const reviews=[
   [1,'contrato','Combina identidad, ámbito y autoridad; congelar un objeto no implementa todas esas garantías.',null],
   [2,'adaptación','Organiza tiempos del hecho y de conocimiento para el contrato documental; no inventa el modelado temporal.',null],
@@ -39,6 +41,7 @@ export const reviews=[
   [29,'heurística','Explicita costo total y presupuesto; no demuestra que toda proyección sea rentable.',null],
   [30,'experimental','Propone reconstruir un relato de auditoría; no sustituye evidencia legal ni revisión independiente.',null]
 ];
+// Patrones de entrada que se explican antes de las fichas especializadas.
 export const entryPatterns=[
   {name:'Repositorio',category:'patrón reconocido',reason:'Concentra acceso mediante una interfaz de colección; el ámbito es una adaptación del proyecto.',reference:'repositorio',file:'replication/examples/ecosistema-app/src/infrastructure/repositorio-memoria.mjs'},
   {name:'Mapeador y Dater',category:'adaptación',reason:'Dater es el nombre local de una frontera de traducción. No es un patrón universal nuevo ni obliga a letras compactas.',reference:'mapeador',file:'replication/examples/ecosistema-app/src/infrastructure/data/observacion-dater.mjs'},

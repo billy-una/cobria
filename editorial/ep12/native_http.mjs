@@ -7,6 +7,9 @@ const root=path.resolve(import.meta.dirname,'../..');
 const extracted=path.resolve(process.argv[2]);
 const output=path.resolve(process.argv[3]);
 const plan=path.resolve(process.argv[4]);
+// Uso: native_http.mjs <entrega extraída> <salida nueva> <plan> [--assets-first].
+// Levanta Workers local sobre la entrega y ejecuta la auditoría HTTP de publication.py.
+// --assets-first prueba el modo en que la plataforma sirve primero los archivos estáticos.
 const wrangler=process.env.COBRIA_WRANGLER??path.join(root,'output/review/ep10/main-10a16014/clone-1/sitio/node_modules/wrangler/bin/wrangler.js');
 const python=path.join(root,'output/tools/ep10-python/bin/python3');
 await fs.access(path.join(extracted,'dist/server/index.js'));

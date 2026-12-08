@@ -12,10 +12,13 @@ RETIRED = set(__import__('json').loads((__import__('pathlib').Path(__file__).res
 
 
 root = Path(__file__).resolve().parents[2]
+# Normaliza el texto extraído: Unicode NFKC, sin guiones blandos ni cortes de línea.
 def normalize(text):
     text = unicodedata.normalize('NFKC', text).replace('\u00ad', '')
     return re.sub(r'\s+', ' ', re.sub(r'-\s*\n\s*', '', text)).strip()
 
+# Para los tres PDF: marcas obligatorias, sin identidad de casos ni rutas locales y,
+# en la copia ciega, sin autoría y con metadato «anonimizado».
 paths = ['COBRIA-articulo-cientifico-actualizado.pdf', 'COBRIA-documento-maestro-ecosistema.pdf', 'COBRIA-articulo-revision-ciega.pdf']
 report = {'kind': 'verificacion-editorial-ep6', 'externalReview': False, 'pdf': []}
 all_text = {}

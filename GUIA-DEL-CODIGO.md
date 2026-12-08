@@ -65,7 +65,7 @@ specification/  ──►  replication/  ──►  replication/results, editori
    núcleo se conecta a un motor sin depender de él.
 5. **Los patrones**: `replication/examples/patterns-r4/`, cada patrón con su
    código «antes» y «después» y sus pruebas.
-6. **Cómo se publica**: `editorial/build-curriculum.mjs` y [sitio/README.md](sitio/README.md).
+6. **Cómo se publica**: [editorial/README.md](editorial/README.md), `editorial/build-curriculum.mjs` y [sitio/README.md](sitio/README.md).
 
 ## Convenciones que se repiten en todo el código
 
@@ -106,5 +106,5 @@ prueba), un comentario por función y comentarios en las líneas que no son obvi
 |---|---|
 | `sitio/` | Documentado. |
 | `libro-cobria/` | Documentado. Ver [libro-cobria/README.md](libro-cobria/README.md). |
-| `editorial/` (scripts) | Pendiente. |
+| `editorial/` (scripts) | Documentado. Empiece por [editorial/README.md](editorial/README.md). |
 | `replication/` | Pendiente. |

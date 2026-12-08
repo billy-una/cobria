@@ -2,6 +2,8 @@
 import { readFileSync } from 'node:fs';
 // Término, criterio y requisito propios de cada lección, y responsabilidad de cada archivo.
 const specifics=JSON.parse(readFileSync(new URL('./lesson-specifics.json',import.meta.url),'utf8'));
+// Cinco actividades por módulo, una por lección: [ejercicio, solución razonada, cómo recuperarse].
+// Los módulos sin entrada aquí usan textos generados a partir de la propia lección.
 const activities={
   codigo:[
     ['Renombra contar(x) para expresar que cuenta aves por reserva y declara su unidad.','contarAvesPorReserva(observaciones, ambito) expresa entrada y alcance; devuelve individuos, no documentos.','Si dudas entre aves y documentos, prueba a mano con dos observaciones de la misma reserva con cantidades 3 y 2: un buen nombre anuncia 5 individuos, no 2 documentos. Cambia solo el nombre y los parámetros, no el cuerpo.'],
@@ -89,11 +91,15 @@ const activities={
   ]
 };
 
+/** Arma el bloque «Ahora inténtalo» de la lección `index` del módulo.
+ *  Exige término, criterio y requisito previo en lesson-specifics.json y la
+ *  responsabilidad de cada archivo fuente; si falta algo, detiene la construcción. */
 export function practiceFor(module,lesson,index){
   const pair=activities[module.key]?.[index];
   if(!pair && !lesson.execution)throw Error(`Práctica ausente ${module.key}/${index+1}`);
   const specific=specifics.lecciones[`${module.key}/${index+1}`];
   if(!specific?.termino?.[0]||!specific.criterio||!specific.antes)throw Error(`Faltan término, criterio o requisito en ${module.key}/${index+1}`);
+  // kind: con comando se pide ejecutar y explicar; sin comando, entregar un artefacto con rúbrica.
   return {
     kind:lesson.execution?'ejecucion-y-explicacion':'artefacto-con-rubrica',
     // Si hay práctica ejecutable, sus requisitos técnicos ya se muestran junto al comando: no se repiten.

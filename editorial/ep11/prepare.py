@@ -11,6 +11,9 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def sha(data):return hashlib.sha256(data).hexdigest()
 
+# Arma el ZIP que se entrega a quien revisa: guía, tareas, formulario, plantilla de
+# respuesta, el paquete documental de EP10 y las fuentes del commit candidato. Antes
+# exige que el cierre local de EP10 haya pasado y que la huella coincida con la ronda.
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output-dir',type=Path,default=ROOT/'output/review/ep11/EP11-10a1601-20261102');args=parser.parse_args()
     base=ROOT/'editorial/ep11';policy=json.loads((base/'protocolo.json').read_text());ep10=json.loads((ROOT/'editorial/ep10/politica-local.json').read_text())

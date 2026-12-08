@@ -1,4 +1,8 @@
 """Instancias de fuentes fijadas para conservar texto Unicode en los PDF."""
+# Los PDF conservan mejor el texto Unicode con fuentes estáticas que con variables.
+# Este script crea una instancia por peso (Inter 400/600/700/900 y RobotoMono 400/700)
+# a partir de las fuentes variables, la copia al libro y al sitio, y registra tamaño y
+# huella en editorial/fonts-static.json. recalcTimestamp=False hace el resultado repetible.
 import hashlib
 import json
 from io import BytesIO

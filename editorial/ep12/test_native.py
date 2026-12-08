@@ -1,3 +1,5 @@
+# Pruebas de native.py con datos ficticios: exportación autónoma y rechazo de archivos
+# .tar con rutas, tamaños o huellas que no coinciden con el plan.
 import io
 import json
 import subprocess

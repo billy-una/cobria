@@ -18,16 +18,21 @@ const porSlug = new Map(base.items.map(i => [i.slug, i]));
 const terminos = JSON.parse(await readFile(path.join(aqui, "terminos.json"), "utf8")).terminos;
 const contieneForma = (texto, forma) => new RegExp(`(?<![\\p{L}\\p{N}])${forma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").test(texto);
 for (const t of terminos) if (!t.termino || !t.formas?.length || !t.significado || t.significado.length < 20) errores.push(`terminos.json: ${t.termino ?? "?"} incompleto`);
+// Roles permitidos para las cajas del diagrama (cada uno tiene su estilo en diagrama.mjs).
 const ROLES = new Set(["entrada", "control", "autoridad", "derivado", "rechazo"]);
 const errores = [];
 const fallo = (slug, msg) => errores.push(`${slug}: ${msg}`);
 const existe = async p => stat(p).then(() => true, () => false);
 
+// Una carpeta por patrón: debe corresponder al catálogo y, fuera del modo parcial, estar completa.
 const slugs = (await readdir(aqui, { withFileTypes: true })).filter(d => d.isDirectory()).map(d => d.name).sort();
 for (const slug of slugs) if (!porSlug.has(slug)) fallo(slug, "la carpeta no corresponde a ningún patrón del catálogo");
 if (!parcial) for (const slug of porSlug.keys()) if (!slugs.includes(slug)) fallo(slug, "falta la ficha didáctica");
 
 const salidas = [];
+// Validación de cada ficha: textos mínimos, frase sin jerga, pasos, pros y contras,
+// relacionados iguales a los del catálogo, código antes/después de hasta 26 líneas y
+// sin imports, código de error esperado, pruebas «antes:» y «después:» y diagrama coherente.
 for (const slug of slugs.filter(s => porSlug.has(s))) {
   const dir = path.join(aqui, slug), patron = porSlug.get(slug);
   const ejemplo = ejemplos.find(e => e.id === patron.id);
@@ -87,6 +92,7 @@ for (const x of sintomas) {
 if (!parcial) for (const slug of porSlug.keys()) if (!alcanzados.has(slug)) fallo(slug, "ningún síntoma lleva a este patrón");
 
 if (errores.length) { console.error(`Fichas didácticas con errores:\n- ${errores.join("\n- ")}`); process.exit(1); }
+// Escribe (o con --comprobar, compara) cada SVG en el libro y en el sitio.
 for (const destino of ["editorial/generated/pattern-diagrams", "sitio/public/patrones/diagramas"]) {
   await mkdir(path.join(raiz, destino), { recursive: true });
   for (const { slug, svg } of salidas) {

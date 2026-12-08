@@ -6,6 +6,9 @@ from pathlib import Path
 from publication import verify_plan,verify_local_assets,sha,canonical
 
 
+# Crea una candidata corregida en una carpeta nueva: mueve PDF, lecturas y manifiesto a
+# rutas por huella (/_cobria-assets/<sha>.bin) servidas por el Worker de
+# asset-delivery.mjs, envuelve el servidor original y vuelve a sellar el plan.
 def prepare(source,target):
     plan=verify_plan(source/'PLAN-NATIVO.json')
     verify_local_assets(source,plan)

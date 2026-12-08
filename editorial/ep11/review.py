@@ -14,11 +14,13 @@ MAX_FILE=20*1024**2
 MAX_TOTAL=50*1024**2
 
 
+# Utilidades: huella, lectura JSON, texto no vacío y huella hexadecimal válida.
 def sha(data):return hashlib.sha256(data).hexdigest()
 def load(path):return json.loads(path.read_text())
 def text(value,minimum=1):return isinstance(value,str) and len(value.strip())>=minimum
 def hash_ok(value):return isinstance(value,str) and re.fullmatch('[0-9a-f]{64}',value) is not None
 
+# Fecha ISO 8601 obligatoria y con zona horaria.
 def timestamp(value):
     if not text(value):raise ValueError('Fecha ausente.')
     date=datetime.fromisoformat(value.replace('Z','+00:00'))
@@ -26,6 +28,8 @@ def timestamp(value):
     return date
 
 
+# Abre un archivo del envío solo si su nombre es relativo, sin enlaces simbólicos, dentro
+# de la carpeta, de 20 MiB o menos y sin aspecto de secreto (.env, .key, .pem…).
 def private_file(base,name):
     if not text(name) or '\\' in name or Path(name).is_absolute() or any(p in {'','.','..'} for p in name.split('/')):raise ValueError('Ruta de evidencia inválida.')
     file=base/name
@@ -36,6 +40,8 @@ def private_file(base,name):
     return file
 
 
+# Valida respuesta.json contra protocolo.json: versión del formulario, ronda y
+# candidata, código de participante, tarea y campos obligatorios de cada tarea.
 def response_errors(data,policy):
     if not isinstance(data,dict):return ['La respuesta debe ser un objeto JSON.']
     errors=[]
@@ -83,6 +89,8 @@ def response_errors(data,policy):
     return errors
 
 
+# Cada evidencia declarada existe una sola vez, tiene la huella declarada y el total
+# del envío no supera 50 MiB.
 def verify_evidence(base,rows):
     total=0;seen=set()
     for row in rows:
@@ -92,6 +100,8 @@ def verify_evidence(base,rows):
         if sha(file.read_bytes())!=row['sha256']:raise ValueError('Huella de evidencia distinta: '+row['path'])
 
 
+# Evalúa una carpeta de envío y devuelve su informe. Nunca acepta por sí misma: la
+# aceptación la marca una persona coordinadora (acceptedByCoordinator).
 def evaluate(folder,policy):
     source=private_file(folder,'respuesta.json');raw=source.read_bytes();data=json.loads(raw)
     if not isinstance(data,dict):raise ValueError('La respuesta debe ser un objeto JSON.')
@@ -139,6 +149,8 @@ def evaluate(folder,policy):
     return report
 
 
+# Matriz por tarea: recibidas y aceptadas. Rechaza entregas repetidas del mismo
+# participante y tarea. Con carpeta de coordinación aplica las decisiones del gate.
 def summarize(reports,policy,coordination=None):
     accepted=[r for r in reports if r.get('acceptedByCoordinator')]
     duplicates={(r.get('participantCode'),r.get('task')) for r in reports if r.get('participantCode') and r.get('task') in TASKS and sum(x.get('participantCode')==r.get('participantCode') and x.get('task')==r.get('task') for x in reports)>1}
@@ -149,6 +161,8 @@ def summarize(reports,policy,coordination=None):
     return result
 
 
+# Un registro de coordinación vale si corresponde a la ronda, lo firma una persona
+# (actorType human, código C-…), tiene fecha y un comprobante con huella.
 def human_record(folder,data,policy):
     if not isinstance(data,dict):raise ValueError('Registro de coordinación inválido.')
     if data.get('candidateDigest')!=policy['candidateDigest'] or data.get('roundId')!=policy['roundId']:raise ValueError('Coordinación de otra ronda o candidata.')
@@ -159,6 +173,9 @@ def human_record(folder,data,policy):
     verify_evidence(folder,[proof])
 
 
+# Aplica plan.json: aprobación humana, perfiles, custodia, tiempo y cuotas por tarea
+# (doble cribado exige dos personas). Solo cuentan respuestas iniciadas después del
+# plan y que cumplen los criterios de aceptación declarados.
 def apply_gate_decisions(result,policy,folder):
     plan=load(private_file(folder,'plan.json'));human_record(folder,plan,policy)
     if plan.get('approved') is not True:raise ValueError('Plan sin aprobación humana declarada.')
@@ -217,6 +234,8 @@ def apply_gate_decisions(result,policy,folder):
         result['pending']=['La aceptación se limita a las tareas del plan y al mismo paquete.','Las tareas no planificadas siguen pendientes.','La publicación y el tratamiento de datos personales requieren sus autorizaciones separadas.']
 
 
+# Dos órdenes: `recibir` (un envío) y `estado` (todo el buzón). Un buzón ausente es un
+# error: no se interpreta como cero respuestas.
 def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     receive=sub.add_parser('recibir');receive.add_argument('--submission',type=Path,required=True);receive.add_argument('--output',type=Path,required=True)

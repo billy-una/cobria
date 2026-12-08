@@ -4,6 +4,8 @@ import json
 import subprocess
 from PIL import Image, ImageOps, ImageDraw
 
+# Rasteriza las páginas que ep7/verify-pdf.py marcó como afectadas (más la portada) y
+# arma planchas de 4×4 por documento.
 root = Path(__file__).resolve().parents[2]
 out = root / 'output/review/ep7'
 report = json.loads((out / 'PDF.json').read_text())

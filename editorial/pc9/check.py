@@ -14,6 +14,8 @@ KEEP = ('editorial/historico/', 'editorial/ep10/evidencia/', 'editorial/ep12/evi
 TOKEN = re.compile(r"[0-9a-záéíóúñü][0-9a-záéíóúñü._/-]*", re.I)
 
 
+# Devuelve los prefijos de huella de cada palabra, parte de ruta o par de palabras
+# cuya SHA-256 figura en `wanted`; así se detectan sin escribirlos.
 def hits(text, wanted):
     words = [w.lower().strip('./-_') for w in TOKEN.findall(text)]
     found = set()
@@ -24,6 +26,8 @@ def hits(text, wanted):
     return found
 
 
+# Recorre los archivos rastreados y no ignorados (salvo KEEP) y cuenta coincidencias.
+# Con --strict sale con 1 si encuentra alguna.
 def main():
     wanted = set(json.loads((ROOT / 'editorial/pc9/huellas.json').read_text())['sha256'])
     names = subprocess.check_output(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT).decode().split('\0')

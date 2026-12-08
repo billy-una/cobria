@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from pypdf import PdfReader
 
+# Comprueba que el recorrido de EP4 aparece en los dos PDF: cada sección y sus marcas
+# clave. Escribe output/review/ep4/PDF.json con páginas y huellas.
 root = Path(__file__).resolve().parents[2]
 data = json.loads((root / 'editorial/ep4/recorrido.json').read_text())
 report = {'kind': 'paridad-editorial-ep4', 'published': False, 'pdf': []}

@@ -14,10 +14,14 @@ EDITORIAL={'editorial/curriculum.json','editorial/content-map.json','libro-cobri
 
 def digest(data):return hashlib.sha256(data).hexdigest()
 def load(path):return json.loads(path.read_text())
+# Una ruta de miembro ZIP es segura si es relativa y no contiene «..» ni «\\».
 def safe_path(name):
     return isinstance(name,str) and bool(name) and '\\' not in name and not PurePosixPath(name).is_absolute() and all(p not in {'','..','.'} for p in name.split('/'))
 
 
+# Comprueba el recibo de la construcción doble contra editorial/ep10/politica-local.json:
+# política local-reproducible, dos clones aprobados, comparación de PDF y las cuatro
+# auditorías. Devuelve la lista de fallos (vacía si cumple).
 def assess_receipt(receipt,policy,details):
     errors=[];sha=policy['candidateCommit'];pages=policy['pdfPages']
     if policy.get('verificationMode')!='local-reproducible' or policy.get('githubActionsAllowed') is not False or policy.get('remoteCiRequired') is not False:errors.append('Política local no autorizada.')
@@ -43,6 +47,8 @@ def assess_receipt(receipt,policy,details):
     return errors
 
 
+# Verifica el paquete documental: huella del ZIP, rutas seguras, commit y árbol del
+# manifiesto, huella de cada miembro, los seis PDF y las exclusiones declaradas.
 def verify_archive(archive,expected_sha,source_commit,source_tree):
     if digest(archive.read_bytes())!=expected_sha:raise ValueError('El ZIP no coincide con su huella aprobada para revisión técnica.')
     with zipfile.ZipFile(archive) as package:
@@ -60,6 +66,8 @@ def verify_archive(archive,expected_sha,source_commit,source_tree):
         return manifest
 
 
+# Cierre técnico completo: recibo + paquete. technicalGatePassed solo es verdadero si
+# ambos pasan; EP11 lo exige antes de preparar la ronda de revisión.
 def verify(root,policy,archive=None):
     evidence=root/policy['evidenceRoot'];inventory=load(evidence/'MANIFIESTO.json')
     if inventory['sourceCommit']!=policy['candidateCommit'] or inventory['sourceTree']!=policy['candidateTree']:raise ValueError('Inventario de otra candidata.')

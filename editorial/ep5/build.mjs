@@ -1,8 +1,15 @@
+/**
+ * EP5 · Paridad libro-web.
+ * Escribe editorial/ep5/parity.json: para cada módulo, su parte en el libro, su ruta
+ * en la web, su caso desarrollado y, por lección, la huella de su contenido. Si libro y
+ * web leen la misma huella, enseñan lo mismo. Falta de caso por módulo detiene el proceso.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const root=path.resolve(import.meta.dirname,'../..');
 const read=relative=>JSON.parse(fs.readFileSync(path.join(root,relative),'utf8'));
+// Huella de un valor JSON (de su texto serializado).
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 export function buildParity(){
   const curriculum=read('editorial/curriculum.json'),areas=read('editorial/ep3/areas.json');

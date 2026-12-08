@@ -5,6 +5,10 @@ import json
 
 ROOT=Path(__file__).resolve().parents[2]
 
+# La inspección de editorial/ep9/inspeccion.json solo vale para los PDF exactos que se
+# inspeccionaron: cubre todos los productos, todas sus páginas en orden y la huella
+# actual de cada PDF. Además impide declarar PDF/UA, lector de pantalla o corrección
+# palabra por palabra que no ocurrieron.
 def verify():
     record=json.loads((ROOT/'editorial/ep9/inspeccion.json').read_text())
     state=json.loads((ROOT/'editorial/ep9/estado.json').read_text())

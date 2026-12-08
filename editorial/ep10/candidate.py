@@ -23,10 +23,14 @@ STATE={'editorial/ep10/estado.json','editorial/ep10/recibo.json'}
 SECRET=re.compile(rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{50,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)')
 PERSONAL=re.compile(rb'/(?:Users|Volumes)/[A-Za-z0-9][A-Za-z0-9 _.-]{1,}/')
 
+# Utilidades: huella SHA-256 de un archivo, escritura JSON legible y salida de git.
 def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
 def json_write(file,value):file.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
 def git(args,cwd=ROOT):return subprocess.check_output(['git',*args],cwd=cwd,text=True).strip()
 
+# Inventario de la instantánea: archivos rastreados y no ignorados (sin output/ ni build/)
+# con bytes, huella y permisos. Falla ante enlaces, rutas ajenas o posibles secretos;
+# las rutas personales y respuestas históricas quedan como hallazgos para revisar.
 def inventory(root=ROOT):
     names=subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard'],cwd=root).decode().split('\0')
     rows=[];findings=[]
@@ -46,6 +50,9 @@ def inventory(root=ROOT):
     if not rows or sum(x['bytes'] for x in rows)>1024**3:raise ValueError('Inventario vacío o excesivo')
     return rows,findings
 
+# Huella semántica de un PDF: huella del texto de cada página, tamaño de página, título,
+# autor, idioma y etiquetado. Ignora fechas e identificadores internos que cambian
+# entre dos construcciones equivalentes.
 def pdf_fingerprint(file):
     reader=PdfReader(file)
     texts=[' '.join((page.extract_text() or '').split()) for page in reader.pages]
@@ -56,6 +63,8 @@ def pdf_fingerprint(file):
             'language':str(reader.trailer['/Root'].get('/Lang','')),
             'tagged':bool(reader.trailer['/Root'].get('/StructTreeRoot'))}
 
+# Ejecuta un comando, guarda su salida en <output>/<label>.log y falla si el código de
+# salida no está entre los permitidos.
 def run(command,cwd,output,label,allowed=(0,)):
     log=output/(label+'.log')
     print(label,flush=True)
@@ -65,11 +74,15 @@ def run(command,cwd,output,label,allowed=(0,)):
     if result.returncode not in allowed:raise RuntimeError(label+': salida '+str(result.returncode)+'; '+str(log))
     return result.returncode
 
+# Rasteriza cada página a 650 px con pdftoppm para compararlas píxel a píxel.
 def raster(file,directory):
     directory.mkdir(parents=True,exist_ok=False)
     subprocess.run(['pdftoppm','-scale-to','650','-png',str(file),str(directory/'pagina')],check=True,capture_output=True)
     return [sha(p) for p in sorted(directory.glob('pagina-*.png'))]
 
+# Compara el mismo PDF en las dos construcciones y contra el aprobado en EP9. Si la
+# huella semántica difiere, informa qué cambió; si coincide, rasteriza todas las
+# páginas de los tres y compara sus imágenes.
 def compare_pdf(first,second,approved,output,key):
     values=[pdf_fingerprint(p) for p in [first,second,approved]]
     result={'id':key,'semanticEquivalentBetweenBuilds':values[0]==values[1],
@@ -90,6 +103,8 @@ def compare_pdf(first,second,approved,output,key):
     json_write(output/(key+'-comparacion.json'),{'id':key,'semantic':values,'rasterPageSha256':images,'result':result})
     return result
 
+# Lista de materiales CycloneDX: paquetes de los cuatro package-lock.json y de
+# requirements-build.txt, con su versión exacta.
 def sbom(source):
     components=[]
     for project in ['replication','sitio','libro-cobria','replication/qa']:
@@ -105,6 +120,9 @@ def sbom(source):
             name,version=line.split('==',1);components.append({'type':'library','bom-ref':'python:'+name,'name':name,'version':version})
     return {'bomFormat':'CycloneDX','specVersion':'1.5','version':1,'components':components}
 
+# ZIP documental: PDF públicos (sin la copia ciega), lecturas HTML, licencias, SBOM y
+# LEAME, más MANIFEST.json con commit y huella de cada miembro. Lo relee para comprobar
+# que miembros y huellas coinciden.
 def document_package(clone,output,report,products):
     """Solo derivados públicos y avisos; excluye Git, respuestas y copia ciega."""
     members={}
@@ -140,6 +158,10 @@ def document_package(clone,output,report,products):
             if hashlib.sha256(target.read(entry['path'])).hexdigest()!=entry['sha256']:raise ValueError('Huella ZIP divergente')
     return {'path':str(archive.relative_to(ROOT)),'sha256':sha(archive),'bytes':archive.stat().st_size,'files':len(members),'published':False,'completeSourceReplica':False}
 
+# Flujo: dos clones limpios del --commit, en cada uno `npm ci` y
+# `make construir-publico construir-articulo-ciego`, más el navegador de EP9 y el
+# servidor de revisión PC8; después compara PDF y salidas editoriales y escribe el
+# informe. Nunca aprueba ni publica: solo deja evidencia para el cierre local.
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--prepare-only',action='store_true')
     parser.add_argument('--commit',help='Reconstruye clones limpios de este commit en lugar de una instantánea sin historia.');args=parser.parse_args()

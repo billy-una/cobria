@@ -8,10 +8,13 @@ from pypdf import PdfReader
 
 root = Path(__file__).resolve().parents[2]
 data = json.loads((root / 'editorial/ep7/references.json').read_text())
+# Compacta para comparar: sin acentos, minúsculas y solo letras y números.
 def compact(value):
     value = unicodedata.normalize('NFKD', value)
     return ''.join(c.lower() for c in value if c.isalnum())
 
+# Por PDF: sin páginas vacías ni referencias antiguas; el manual contiene todas las
+# referencias y las 17 «Lecturas externas»; los artículos, las marcas de la revisión.
 report = {'kind': 'contraste-editorial-ep7-ep8', 'externalReview': False, 'fullVisualReview': False, 'pdf': []}
 for name in ['COBRIA-articulo-cientifico-actualizado.pdf', 'COBRIA-documento-maestro-ecosistema.pdf', 'COBRIA-articulo-revision-ciega.pdf', 'COBRIA-ecosistema-manual-completo.pdf']:
     file = root / 'output/pdf' / name

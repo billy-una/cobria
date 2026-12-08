@@ -1,3 +1,11 @@
+/**
+ * EP9 · Revisión en navegador de las seis lecturas HTML (sitio/public/lecturas/).
+ * Con Chromium y un servidor local, por lectura comprueba: un solo h1 y un main, ids
+ * únicos, anclas válidas, imágenes con texto alternativo y sin saltos de encabezado;
+ * sin desborde a 320, 390 y 1440 px ni con texto al 200 %; enlace «saltar» y foco con
+ * teclado; ninguna petición a otro servidor. Guarda capturas y RESULTADO.json en
+ * output/review/ep9/browser/. No sustituye una prueba con lector de pantalla.
+ */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
@@ -8,6 +16,7 @@ const require=createRequire(path.join(root,'libro-cobria/package.json'));
 const {chromium}=require('playwright');
 const out=path.join(root,'output/review/ep9/browser');await fs.mkdir(out,{recursive:true});
 const base=path.join(root,'sitio/public');
+// Servidor local de solo lectura sobre sitio/public; rechaza rutas fuera de esa carpeta.
 const server=http.createServer(async(req,res)=>{
   try{const target=path.resolve(base,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!target.startsWith(base+path.sep))throw Error('Ruta ajena');
     const type=target.endsWith('.css')?'text/css':target.endsWith('.svg')?'image/svg+xml':target.endsWith('.png')?'image/png':target.endsWith('.ttf')?'font/ttf':target.endsWith('.json')?'application/json':'text/html; charset=utf-8';res.setHeader('content-type',type);res.end(await fs.readFile(target));
@@ -26,12 +35,14 @@ try{
       const headings=[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(x=>Number(x.tagName[1]));
       return {h1:document.querySelectorAll('h1').length,main:document.querySelectorAll('main').length,duplicates:ids.filter((x,i)=>ids.indexOf(x)!==i),brokenAnchors:[...document.querySelectorAll('a[href^="#"]')].map(x=>x.getAttribute('href').slice(1)).filter(id=>!ids.includes(id)),imagesWithoutAlt:[...document.images].filter(x=>!x.hasAttribute('alt')).length,headingsSkipped:headings.filter((x,i)=>i>0&&x>headings[i-1]+1).length,math:document.querySelectorAll('math').length,headersWithoutScope:document.querySelectorAll('th:not([scope])').length};
     });
+    // Tres anchos de pantalla: celular pequeño, celular común y escritorio.
     for(const width of [320,390,1440]){
       await page.setViewportSize({width,height:900});
       const layout=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,missingImages:[...document.images].filter(x=>!x.complete||!x.naturalWidth).map(x=>x.src),badBounds:[...document.querySelectorAll('p,pre,math,table')].filter(x=>{const r=x.getBoundingClientRect();return r.right>innerWidth+2&&!x.closest('.table-scroll')&&getComputedStyle(x).overflowX!=='auto';}).slice(0,8).map(x=>({tag:x.tagName,text:x.textContent.slice(0,80)}))}));
       if(layout.overflow||layout.missingImages.length||layout.badBounds.length)failures.push({name,width,...layout});
       if(width===390)await page.screenshot({path:path.join(out,name+'-390.png')});
     }
+    // Texto al 200 % (criterio WCAG de cambio de tamaño).
     await page.setViewportSize({width:640,height:900});await page.evaluate(()=>document.documentElement.style.fontSize='200%');
     const zoomOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
     await page.evaluate(()=>document.documentElement.style.fontSize='');

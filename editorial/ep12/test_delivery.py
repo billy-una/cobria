@@ -1,3 +1,6 @@
+# Pruebas de patch_delivery.prepare con datos ficticios: la candidata corregida se crea
+# en carpeta nueva, sin tocar la fuente ni desplegar. Ejecutar con
+# python3 -m unittest discover -s editorial/ep12 -p 'test_*.py'.
 import json
 import shutil
 import tempfile

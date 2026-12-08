@@ -42,6 +42,8 @@ def git(args, cwd=ROOT):
     return subprocess.check_output(['git', *args], cwd=cwd, text=True).strip()
 
 
+# Revisa un PDF ya construido: rutas personales, secretos, enlaces a archivos locales y
+# archivos incrustados. Devuelve los problemas encontrados para el informe.
 def pdf_privacy(data, key, pdf_id):
     from io import BytesIO
     reader = PdfReader(BytesIO(data))
@@ -63,6 +65,9 @@ def pdf_privacy(data, key, pdf_id):
             'sha256': hashlib.sha256(data).hexdigest()}
 
 
+# Copia a editorial/ep10/evidencia/<commit> la evidencia de una reconstrucción por
+# commit ya verificada (recibo, huellas, privacidad de cada PDF). No sobrescribe una
+# carpeta existente ni decide la aprobación.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', type=Path, required=True)

@@ -15,11 +15,17 @@ STEPS={'public-build':{'Construcción sin referencias privadas','Regresión HTTP
        'neutral (22)':{'Instalación fijada y pruebas neutrales'},
        'neutral (24)':{'Instalación fijada y pruebas neutrales'}}
 
+# HISTÓRICO: este módulo consultaba la API pública de GitHub. Por instrucción del autor
+# ya no se ejecuta; EP10 se cierra con local_closure.py. Se conserva para leer la
+# evidencia anterior.
+# fetch: lectura anónima de un recurso de la API.
 def fetch(path):
     request=urllib.request.Request(BASE+path,headers={'Accept':'application/vnd.github+json','User-Agent':'COBRIA-EP10-observacion'})
     with urllib.request.urlopen(request,timeout=30) as response:
         return json.load(response)
 
+# Aprobaba solo si el SHA era el main remoto y los workflows obligatorios, con sus
+# jobs y pasos, habían terminado con éxito para ese SHA exacto.
 def assess(sha,main_sha,runs):
     """Solo acepta ambos workflows y sus jobs efectivos del SHA exacto."""
     missing=[];selected=[]
@@ -34,6 +40,7 @@ def assess(sha,main_sha,runs):
     passed=main_sha==sha and not missing and all(run.get('status')=='completed' and run.get('conclusion')=='success' and run['requiredJobsPassed'] for run in selected)
     return {'sha':sha,'remoteMainSha':main_sha,'sameAsRemoteMain':main_sha==sha,'requiredWorkflows':list(REQUIRED),'missingWorkflows':missing,'runs':selected,'ciPassed':passed,'published':False}
 
+# Reúne las ejecuciones de un SHA y su evaluación en un registro.
 def observe(sha):
     main_sha=fetch('/branches/main')['commit']['sha']
     listing=fetch('/actions/runs?head_sha='+sha+'&per_page=100')

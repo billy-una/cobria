@@ -1,3 +1,11 @@
+/**
+ * EP6 · Conciliación científica.
+ * Antes de generar texto, comprueba que la evidencia R7 siga intacta: huella de cada
+ * archivo crudo, celdas completas, controles aprobados, 270 observaciones y la misma
+ * interpretación (8 celdas favorables). Si algo cambió, se detiene y obliga a revisar.
+ * Después genera los fragmentos LaTeX que usan el maestro y el artículo y la matriz
+ * de trazabilidad con la huella de cada fuente citada.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -5,6 +13,7 @@ const root=path.resolve(import.meta.dirname,'../..');
 const read=p=>fs.readFileSync(path.join(root,p));
 const json=p=>JSON.parse(read(p));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+/** Verifica la evidencia, escribe los derivados y devuelve la matriz de afirmaciones. */
 export function reconcile(){
   const summary=json('replication/results/core-r7-statistics/summary.json');
   const protocol=json('replication/protocol/r7-confirmatory.json');

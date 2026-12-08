@@ -1,8 +1,17 @@
+/**
+ * EP4 · Proyecto integral recuperable.
+ * Convierte la guía editorial/ep4/ENTREGA.md en secciones (texto y código) e inserta,
+ * como cuarta sección, un extracto real del programa
+ * replication/examples/integral-c8/recorrido-ep4.mjs. Si ese extracto ya no se
+ * encuentra, se detiene: el capítulo debe revisarse.
+ * Salida: editorial/ep4/recorrido.json; ep4Html() da las páginas del libro.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const root=path.resolve(import.meta.dirname,'../..');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+/** Arma y escribe el recorrido; registra la huella del programa citado. */
 export function buildEp4(){
   const source='replication/examples/integral-c8/recorrido-ep4.mjs';
   const code=fs.readFileSync(path.join(root,source),'utf8');
@@ -25,5 +34,6 @@ export function buildEp4(){
   fs.writeFileSync(path.join(import.meta.dirname,'recorrido.json'),JSON.stringify(data,null,2)+'\n');
   return data;
 }
+// Una página del libro por sección del recorrido.
 export function ep4Html(data){return data.sections.map((s,i)=>`<section class="book-page ep3-page" id="proyecto-integral-${i+1}"><p class="eyebrow">Proyecto conductor · ${i+1} de ${data.sections.length}</p><h1>${esc(s.title)}</h1>${s.blocks.map(b=>b.kind==='code'?`<pre><code>${esc(b.text)}</code></pre>`:b.kind==='table'?`<table>${b.text.split('\n').filter(line=>!/^\|[\s:|-]+\|$/.test(line)).map((line,n)=>`<tr>${line.split('|').slice(1,-1).map(cell=>`<${n?'td':'th'}>${esc(cell.trim().replaceAll('`',''))}</${n?'td':'th'}>`).join('')}</tr>`).join('')}</table>`:`<p>${esc(b.text.replaceAll('`','').replaceAll('\n',' '))}</p>`).join('')}<p class="ep3-source">Fuente: editorial/ep4/ENTREGA.md. Código ejecutable: ${esc(data.source)}.</p></section>`).join('');}
 if(process.argv[1]===new URL(import.meta.url).pathname)buildEp4();

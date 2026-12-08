@@ -11,6 +11,9 @@ from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'output/review/ep9/render'
 
+# Rasteriza todas las páginas de un PDF a 650 px (pdftoppm) y arma hojas de contacto
+# de 30 miniaturas (6 × 5). Cada página queda «pendiente» de inspección con su huella;
+# REGISTRO.json reúne el resultado y la inspección se registra aparte en inspeccion.json.
 def render(item):
     pdf=ROOT/item['pdf']; folder=OUT/item['id']; folder.mkdir(parents=True,exist_ok=True)
     pages=len(PdfReader(pdf).pages)
@@ -28,6 +31,7 @@ def render(item):
         target=folder/('contacto-'+str(offset//30+1).zfill(2)+'.jpg');sheet.save(target,quality=90);sheets.append(str(target.relative_to(ROOT)))
     return {'id':item['id'],'pdf':item['pdf'],'sha256':hashlib.sha256(pdf.read_bytes()).hexdigest(),'pages':records,'contactSheets':sheets}
 
+# Tres PDF en paralelo.
 if __name__=='__main__':
     OUT.mkdir(parents=True,exist_ok=True)
     products=json.loads((ROOT/'editorial/ep9/products.json').read_text())['products']

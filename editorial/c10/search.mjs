@@ -1,6 +1,9 @@
 /** Búsqueda local: no envía consultas, no evalúa permisos ni mide relevancia humana. */
+// Normaliza para comparar: sin tildes, en minúsculas y sin espacios en los extremos.
 export const normalizar=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 
+/** Índice plano de patrones, lecciones, laboratorios, prácticas y talleres. Cada
+ *  elemento lleva tipo, título, descripción, detalle y enlace. */
 export function crearIndice(curriculum,catalog,guide){
   return [
     ...catalog.items.map(item=>({kind:'Patrón',title:item.nombre,description:item.proposito,detail:item.familia,href:`/patrones/${item.slug}`})),
@@ -11,6 +14,7 @@ export function crearIndice(curriculum,catalog,guide){
   ];
 }
 
+/** Devuelve los elementos del tipo pedido que contienen todas las palabras buscadas. */
 export function buscar(items,query='',kind='Todos'){
   const words=normalizar(query).split(/\s+/).filter(Boolean);
   return items.filter(item=>(kind==='Todos'||item.kind===kind)&&words.every(word=>normalizar(`${item.title} ${item.description} ${item.detail} ${item.keywords??''}`).includes(word)));
