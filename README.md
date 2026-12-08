@@ -17,7 +17,7 @@ organiza en un método explícito, trazable y comprobable. Los principios están
 
 | Si quiere… | Empiece por |
 |---|---|
-| Leer y aprender | El [sitio público](https://cobria-atlas.sectagpt.chatgpt.site), el [libro](libro-cobria/) y la ruta de [manuales](manuales/README.md) |
+| Leer y aprender | El [libro](libro-cobria/) y la ruta de [manuales](manuales/README.md) |
 | Programar desde cero | [De una idea a tu primera prueba](manuales/35-programar-desde-cero.md) y después [Tu primer proyecto](manuales/26-primer-proyecto-paso-a-paso.md) |
 | Ver una aplicación completa | [`replication/examples/ecosistema-app`](replication/examples/ecosistema-app/README.md) |
 | Elegir un patrón | [Core y patrones en la práctica](manuales/29-core-y-patrones-en-la-practica.md) y la [referencia de patrones](replication/examples/patterns-r4/README.md) |
