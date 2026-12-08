@@ -2034,6 +2034,11 @@
       "sha256": "1fbbf636230cdb8c4e8c508b37b22264375e506ee0fb10267ad5fc4605d78d4a"
     },
     {
+      "path": "scripts/validar-roadmap.mjs",
+      "bytes": 1351,
+      "sha256": "6fbcb7d50b75e4c8932519040246b9e915929b9f12531af78802e1c540c07356"
+    },
+    {
       "path": "scripts/validate-closure-phase01.py",
       "bytes": 3821,
       "sha256": "0a70ba892153ae4ba5d43880ffba6a0201d22eb62f19893c7dc38545c58be349"
@@ -2504,6 +2509,11 @@
       "sha256": "5f99195df6c011208417a380a2afe7dcc9bd5d6415c060766cf1835ea82cf5e3"
     },
     {
+      "path": "src/roadmap.mjs",
+      "bytes": 6816,
+      "sha256": "6d7f19c965f37e3ffbe9bb02764758afaa29979b7f9f335ba09674299dacb550"
+    },
+    {
       "path": "src/semantic-review.mjs",
       "bytes": 4590,
       "sha256": "135b4dcd377a092fdd00ce636f51c3de9689fe6ccefd541494be6926061f7b06"
@@ -2827,6 +2837,11 @@
       "path": "tests/phase32-36-research-closure.test.mjs",
       "bytes": 1799,
       "sha256": "016577995a05d205d46c6ac957a8897d695ab6172e7f40dd174b06af8276b580"
+    },
+    {
+      "path": "tests/phase37-roadmap.test.mjs",
+      "bytes": 5195,
+      "sha256": "94fcf59514b031c57922f2beb5973efd2060929ee080f6fc3487b04c63033b12"
     },
     {
       "path": "tests/phase8-delivery.test.mjs",

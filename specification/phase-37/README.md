@@ -1,6 +1,6 @@
 # Fase 37 — COBRIA Engineering ampliado
 
-**Estado:** propuesta; ningún contrato está implementado todavía
+**Estado:** propuesta; ENG-014 implementado en local, los demás propuestos
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-ingenieria/PLAN.md](../../editorial/ampliacion-ingenieria/PLAN.md)
 
@@ -20,9 +20,9 @@ ENG-008 no cambian.
 | ENG-011 | Alcance mundial: región, latencia, conexión y caché local | propuesto |
 | ENG-012 | Seguridad web: cabeceras, orígenes, cuentas, subidas, secretos y aislamiento | propuesto |
 | ENG-013 | Rendimiento del cliente medido por ruta | propuesto |
-| ENG-014 | Roadmap de un proyecto: diagnóstico, prioridades, olas, puertas y riesgos | propuesto |
+| ENG-014 | Roadmap de un proyecto: diagnóstico, prioridades, olas, puertas y riesgos | implementado |
 
-`requirements.json` guarda cada contrato con su responsable, aceptación y prueba prevista.
+[REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato. `requirements.json` guarda cada contrato con su responsable, aceptación y prueba prevista.
 `status.json` declara el estado de la fase. Un contrato pasa a `implementado` solo cuando
 su prueba existe y `make verificar-fase-37` la encuentra.
 

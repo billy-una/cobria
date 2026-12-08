@@ -1,6 +1,6 @@
 # Plan de ampliación: escala, alcance mundial, seguridad web, rendimiento del cliente y roadmaps
 
-**Estado:** aceptado el 8 de diciembre de 2026. Ola 0 cerrada; sigue la ola 1.
+**Estado:** aceptado el 8 de diciembre de 2026. Olas 0 y 1 cerradas; sigue la ola 2.
 **Fecha:** 8 de diciembre de 2026.
 **Pidió el plan:** Billy, después de comparar COBRIA con dos de los sistemas estudiados.
 **Alcance:** COBRIA Engineering y material pedagógico. No modifica COBRIA Core 1.0.
@@ -30,7 +30,7 @@ con `manuales/`, `specification/` y los README de `replication/`.
 Conteo de archivos de `manuales/`, `specification/` y README de `replication/` que mencionan
 cada tema (búsqueda del 8 de diciembre de 2026):
 
-| Id | Prioridad | Hallazgo | Menciones |
+| Id | Prioridad | Hallazgo | Evidencia: archivos que lo mencionan |
 |---|---|---|---|
 | H1 | P0 | No hay modelo de carga ni metas de capacidad por nivel (usuarios simultáneos por rol, picos, crecimiento). | 0 |
 | H2 | P0 | No se enseña a repartir la base por inquilino o grupo, ni a reconocer los límites del motor (escrituras por segundo, tamaño, conexiones). | 0 |
@@ -92,7 +92,7 @@ identidad, problema, obligación, aceptación, prueba, responsable, costo y crit
 | Procedencia | `specification/phase-37/PROCEDENCIA.md` | Designa los sistemas observados por dominio; no copia código ni nombra los sistemas |
 | Manuales | `manuales/36-` a `manuales/40-` | Mismo formato que los manuales 26 a 35 |
 | Taller | `replication/examples/escala-c10/` | Sin paquetes externos ni servicios reales; datos sintéticos |
-| Herramienta | `cobria roadmap validar` en `replication/src/cli.mjs` | Comprueba la estructura de un roadmap (ENG-014) |
+| Herramienta | `replication/scripts/validar-roadmap.mjs`, sobre `replication/src/roadmap.mjs` | Comprueba la estructura de un roadmap (ENG-014). No entra en `cli.mjs` porque esa CLI está congelada en la línea base C0 |
 | Validador | `replication/scripts/validate-phase37.py` y `make verificar-fase-37` dentro de `make verificar` | |
 | Libro y sitio | Casos nuevos dentro de las áreas existentes (D2) | Se generan desde fuentes compartidas, nunca a mano |
 
@@ -128,19 +128,26 @@ usa.
 
 ## 5. Olas
 
-| Ola | Prioridad | Contenido | Puerta |
-|---|---|---|---|
-| 0 | P0 | Decisiones D1 a D5 (tomadas) y esqueleto de la fase 37 con `status.json` en `proposal` | `make verificar` en verde; ningún producto existente cambia |
-| 1 | P0 | Tema E: contrato ENG-014, manual 40 y `cobria roadmap validar`. Este plan se valida con la herramienta | Pruebas de la herramienta con un roadmap aceptado y uno rechazado |
-| 2 | P0 | Tema A: ENG-009 y ENG-010, manual 36, módulos de carga, partición, límite de tasa y arnés | Pruebas del taller; cada cifra marcada como sintética |
-| 3 | P1 | Tema C: ENG-012, manual 38, módulos de cabeceras, subidas y aislamiento | Casos negativos por endpoint en verde; la prueba de intrusión queda pendiente y declarada |
-| 4 | P1 | Tema B: ENG-011, manual 37 y módulo de conexión | Pruebas del módulo |
-| 5 | P2 | Tema D: ENG-013, manual 39 y presupuesto del cliente medido sobre el sitio | Medición reproducible registrada con su comando |
-| 6 | P1 | Libro y sitio según D2, currículo, procedencia y validador de la fase 37 | `make verificar`; regeneración sin diferencias manuales |
-| 7 | P1 | Cierre: estado honesto de la fase y republicación sin etiqueta nueva (D4) | Árbol público idéntico; Actions deshabilitado |
+| Ola | Prioridad | Contenido | Puerta | Reversión |
+|---|---|---|---|---|
+| 0 | P0 | Decisiones D1 a D5 (tomadas) y esqueleto de la fase 37 con `status.json` en `proposal`. Cerrada | `make verificar` en verde; ningún producto existente cambia | Revertir el commit; la fase no tiene consumidores |
+| 1 | P0 | Tema E (H10): contrato ENG-014, manual 40 y validador de roadmaps. Este plan se valida con la herramienta | Pruebas del validador con un roadmap aceptado y rechazos por cada parte | Revertir el commit y devolver ENG-014 a propuesto |
+| 2 | P0 | Tema A (H1, H2, H3, H4, H9): ENG-009 y ENG-010, manual 36, módulos de carga, partición, límite de tasa y arnés | Pruebas del taller; cada cifra marcada como sintética | Retirar el taller y el manual; los contratos vuelven a propuesto |
+| 3 | P1 | Tema C (H6, H7): ENG-012, manual 38, módulos de cabeceras, subidas y aislamiento | Casos negativos por endpoint en verde; la prueba de intrusión queda pendiente y declarada | Revertir el lote; el sitio no cambia de configuración en esta ola |
+| 4 | P1 | Tema B (H5): ENG-011, manual 37 y módulo de conexión | Pruebas del módulo | Revertir el lote |
+| 5 | P2 | Tema D (H8): ENG-013, manual 39 y presupuesto del cliente medido sobre el sitio | Medición reproducible registrada con su comando | Revertir el lote; la medición anterior se conserva |
+| 6 | P1 | Libro y sitio según D2, currículo, procedencia y validador de la fase 37 | `make verificar`; regeneración sin diferencias manuales | Regenerar libro y sitio desde el commit anterior |
+| 7 | P1 | Cierre: estado honesto de la fase y republicación sin etiqueta nueva (D4) | Árbol público idéntico; Actions deshabilitado | Republicar el árbol anterior en un commit nuevo, sin forzar |
 
 Cada lote termina con `make verificar`, un commit sin coautoría y la lista de lo que queda
 sin demostrar.
+
+### Calendario
+
+No hay fechas comprometidas. El orden es el de la tabla: la ola 1 no depende de otras; las
+olas 2 a 5 dependen solo de la ola 0 y pueden reordenarse si Billy lo pide; la ola 6
+necesita las olas 2 a 5 y la ola 7 cierra. Cada ola se aprueba antes de empezar la
+siguiente.
 
 ### Definición de terminado
 

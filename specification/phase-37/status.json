@@ -5,12 +5,17 @@
   "state": "proposal",
   "coreImpact": "none",
   "contracts": 6,
-  "implemented": 0,
+  "implemented": 1,
   "plan": "editorial/ampliacion-ingenieria/PLAN.md",
   "externalPending": [
     "prueba de carga en infraestructura autorizada",
     "medición de latencia real por región",
     "prueba de intrusión externa",
     "revisión humana"
+  ],
+  "localEvidence": [
+    "replication/src/roadmap.mjs",
+    "replication/scripts/validar-roadmap.mjs",
+    "replication/tests/phase37-roadmap.test.mjs"
   ]
 }

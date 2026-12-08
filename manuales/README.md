@@ -23,6 +23,9 @@ se encuentra en `specification/phase-6/`.
 
 ## Rutas
 
+[Crear el roadmap de un proyecto](40-crear-un-roadmap.md): diagnóstico medido,
+hallazgos priorizados, decisiones, olas con puerta y reversión, y su validador.
+
 [Cómo recorrer el libro y la web](35-como-recorrer-el-libro-y-la-web.md): rutas de
 entrada, búsqueda, lectura de fragmentos y repaso con límites explícitos.
 
