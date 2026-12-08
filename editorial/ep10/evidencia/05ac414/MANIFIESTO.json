@@ -1,0 +1,119 @@
+{
+  "kind": "evidencia-local-preservada-no-revision-independiente",
+  "sourceCommit": "05ac414f7d79e1cf3e16926582e85e614d76a362",
+  "sourceTree": "7fe743111d1b9dbeda489a06efce0a6faf8b9d41",
+  "originalOutput": "output/review/ep10/20261208T052750226755Z",
+  "auditDirectory": "auditorias-20261207",
+  "files": [
+    {
+      "path": "PRIVACIDAD-PDF.json",
+      "bytes": 2152,
+      "sha256": "1818a5c7571269eb657cf4a6f5cf47ad7618e61b82bc0c9be936ff586fa305da"
+    },
+    {
+      "path": "RECIBO.json",
+      "bytes": 9286,
+      "sha256": "287539d094e09aa4b26cf09768f44de459b1b2589877064ce8ba08e15c31e4ff"
+    },
+    {
+      "path": "SBOM.cdx.json",
+      "bytes": 301849,
+      "sha256": "b48040aa4d18e8a2910a9fbc14ef4ed6905b4ade2f619dae3a06d9fbf799d8d6"
+    },
+    {
+      "path": "audit-libro-cobria.log",
+      "bytes": 358,
+      "sha256": "a01267e7d3023badd5d4b64f1d798707912523aeba3545b611eaaa83ee261353"
+    },
+    {
+      "path": "audit-replication-qa.log",
+      "bytes": 362,
+      "sha256": "a1f3051b55dfeea8a5ea09fb55b703d559f6cff6024f85c94c2fa5d90bafd7ff"
+    },
+    {
+      "path": "audit-replication.log",
+      "bytes": 360,
+      "sha256": "d13afe6171aadc75c862dbcdde28bd74bfa7d2cb924087ed5d342a40dc42332b"
+    },
+    {
+      "path": "audit-sitio.log",
+      "bytes": 365,
+      "sha256": "6e9ed270d9b706cc8b43092dfea52da5b54cdf185e242125fa575614bbcc102a"
+    },
+    {
+      "path": "auditorias-20261207/libro-cobria.json",
+      "bytes": 358,
+      "sha256": "a01267e7d3023badd5d4b64f1d798707912523aeba3545b611eaaa83ee261353"
+    },
+    {
+      "path": "auditorias-20261207/replication-qa.json",
+      "bytes": 362,
+      "sha256": "a1f3051b55dfeea8a5ea09fb55b703d559f6cff6024f85c94c2fa5d90bafd7ff"
+    },
+    {
+      "path": "auditorias-20261207/replication.json",
+      "bytes": 360,
+      "sha256": "d13afe6171aadc75c862dbcdde28bd74bfa7d2cb924087ed5d342a40dc42332b"
+    },
+    {
+      "path": "auditorias-20261207/sitio.json",
+      "bytes": 365,
+      "sha256": "6e9ed270d9b706cc8b43092dfea52da5b54cdf185e242125fa575614bbcc102a"
+    },
+    {
+      "path": "clon-1-lecturas.log",
+      "bytes": 114,
+      "sha256": "9f60ffac85343ff4e1a0b3192d9d478d195a3922678011d0b98c4921e94c5649"
+    },
+    {
+      "path": "clon-1-servidor.json",
+      "bytes": 601,
+      "sha256": "4b4c9d5ccc6f7d145e6652149b06d3b7d701004a26a966ccb60695baf9058abc"
+    },
+    {
+      "path": "clon-2-lecturas.log",
+      "bytes": 114,
+      "sha256": "9f60ffac85343ff4e1a0b3192d9d478d195a3922678011d0b98c4921e94c5649"
+    },
+    {
+      "path": "clon-2-servidor.json",
+      "bytes": 601,
+      "sha256": "b2e10c6549ee2f321f6011bdbf2dade28ea8b8b873555c4d43325d01ca6fca2a"
+    },
+    {
+      "path": "raster/anexo-comparacion.json",
+      "bytes": 12607,
+      "sha256": "0a03f690fe2629101be637e9478007e387bad7209a8dc7185de0f58edeb5b02b"
+    },
+    {
+      "path": "raster/articulo-comparacion.json",
+      "bytes": 14896,
+      "sha256": "e1e522530a73e5e398cc903fde859af3c7addc6b802ab2b831dcd6aa6aea1bf7"
+    },
+    {
+      "path": "raster/ciega-comparacion.json",
+      "bytes": 14863,
+      "sha256": "0c8a0fa4db96d12034bf994a24126e0fa4dffde19fba97f455d5467cc5191e29"
+    },
+    {
+      "path": "raster/cuaderno-comparacion.json",
+      "bytes": 25966,
+      "sha256": "4f551aee797a12194abced0bf62238484be841d37653c323760927b7c1447e34"
+    },
+    {
+      "path": "raster/especificacion-comparacion.json",
+      "bytes": 17620,
+      "sha256": "24f06ccf6ba9db5b462f56aed82cf4d729cc16ef750ed229fa97053469d13977"
+    },
+    {
+      "path": "raster/libro-comparacion.json",
+      "bytes": 353876,
+      "sha256": "0e29c0b596a0ca5068fb6fe6fe92b7f4d013d8f49b0ca7b0ee3a52b0ea542ff8"
+    },
+    {
+      "path": "raster/maestro-comparacion.json",
+      "bytes": 145500,
+      "sha256": "1ac750171b405cb54c6f6103389d857b4a9deb6073c76b1d2b044f55908a98a9"
+    }
+  ]
+}

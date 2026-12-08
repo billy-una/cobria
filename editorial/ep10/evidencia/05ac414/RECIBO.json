@@ -1,0 +1,277 @@
+{
+  "phase": "EP10",
+  "kind": "reconstruccion-local-del-commit-no-release",
+  "date": "2026-12-08",
+  "commitMode": true,
+  "sourceHead": "05ac414f7d79e1cf3e16926582e85e614d76a362",
+  "sourceWorkingTreeClean": true,
+  "published": false,
+  "approvedMainCommit": false,
+  "remoteCiObserved": false,
+  "remoteCiRequired": false,
+  "githubActionsUsed": false,
+  "builds": [
+    {
+      "index": 1,
+      "commit": "05ac414f7d79e1cf3e16926582e85e614d76a362",
+      "cleanBeforeInstall": true,
+      "referenceRepositoriesAvailable": false,
+      "status": "aprobado"
+    },
+    {
+      "index": 2,
+      "commit": "05ac414f7d79e1cf3e16926582e85e614d76a362",
+      "cleanBeforeInstall": true,
+      "referenceRepositoriesAvailable": false,
+      "status": "aprobado"
+    }
+  ],
+  "status": "verificada-localmente-pendiente-revision-de-distribucion",
+  "output": "output/review/ep10/20261208T052750226755Z",
+  "toolchain": {
+    "python": "3.9.6",
+    "node": "v22.23.2",
+    "npm": "10.9.8",
+    "browserOverride": false,
+    "platform": "darwin"
+  },
+  "sourceCommit": "05ac414f7d79e1cf3e16926582e85e614d76a362",
+  "sourceTree": "7fe743111d1b9dbeda489a06efce0a6faf8b9d41",
+  "snapshotCommit": "05ac414f7d79e1cf3e16926582e85e614d76a362",
+  "sourceFiles": 1994,
+  "sourceInventorySha256": "2f18eb84fa3ec29ad31af05d1ada58ba732973366ad5f6c51573b9a31c79099b",
+  "privacyFindings": 12,
+  "pdfComparisons": [
+    {
+      "id": "articulo",
+      "semanticEquivalentBetweenBuilds": true,
+      "semanticEquivalentToEp9": true,
+      "pages": 19,
+      "binaryIdentity": false,
+      "sha256": [
+        "715a64d504db8e58dc860442fe6ec1b043a04a0efb3087868fd904c56e65d524",
+        "006cc78fa132430cacc51516f05bcf9737c2e5768dae22553506c8dc84e5e8b5"
+      ],
+      "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
+      "rasterEquivalentBetweenBuilds": true,
+      "rasterEquivalentToEp9": true,
+      "rasterScale": 650,
+      "rasterDifferentPages": []
+    },
+    {
+      "id": "maestro",
+      "semanticEquivalentBetweenBuilds": true,
+      "semanticEquivalentToEp9": true,
+      "pages": 205,
+      "binaryIdentity": false,
+      "sha256": [
+        "9f7f3111e7af8874d59a2e1ee893ed15f7d73edf7bbc9238b60aad7ee273d5e6",
+        "f7e9ab8812cb5abf3039d33b51a74948ebc0e50cfdc7b7f474eff3118cf63dbb"
+      ],
+      "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
+      "rasterEquivalentBetweenBuilds": true,
+      "rasterEquivalentToEp9": true,
+      "rasterScale": 650,
+      "rasterDifferentPages": []
+    },
+    {
+      "id": "ciega",
+      "semanticEquivalentBetweenBuilds": true,
+      "semanticEquivalentToEp9": true,
+      "pages": 19,
+      "binaryIdentity": false,
+      "sha256": [
+        "765b5b46081c53d7cc85bd0e40007d6b79a27fb89956ca04a1749536f2a48a92",
+        "adbed0a25f524d27500ed235446c399326b388f6ae59b30d994ff20a16464ad2"
+      ],
+      "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
+      "rasterEquivalentBetweenBuilds": true,
+      "rasterEquivalentToEp9": true,
+      "rasterScale": 650,
+      "rasterDifferentPages": []
+    },
+    {
+      "id": "especificacion",
+      "semanticEquivalentBetweenBuilds": true,
+      "semanticEquivalentToEp9": true,
+      "pages": 23,
+      "binaryIdentity": false,
+      "sha256": [
+        "46cfe588a9da43e813634fafe3f15ab0c2bd5abe0f031ddad1a75092d4243526",
+        "882b7219935e00cb0b0e8ee458b7e5499ef937f3a8422717e086946ae668ac01"
+      ],
+      "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
+      "rasterEquivalentBetweenBuilds": true,
+      "rasterEquivalentToEp9": true,
+      "rasterScale": 650,
+      "rasterDifferentPages": []
+    },
+    {
+      "id": "libro",
+      "semanticEquivalentBetweenBuilds": true,
+      "semanticEquivalentToEp9": true,
+      "pages": 502,
+      "binaryIdentity": false,
+      "sha256": [
+        "63232042d8ab2bbbec3459b089889e8ba62f02d7f19aa402056963fbe2293f6c",
+        "12a82af154d0701124d0e01ae561df84dabecc6cd8adf1e0a42def91f40f81be"
+      ],
+      "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
+      "rasterEquivalentBetweenBuilds": true,
+      "rasterEquivalentToEp9": true,
+      "rasterScale": 650,
+      "rasterDifferentPages": []
+    },
+    {
+      "id": "cuaderno",
+      "semanticEquivalentBetweenBuilds": true,
+      "semanticEquivalentToEp9": true,
+      "pages": 35,
+      "binaryIdentity": false,
+      "sha256": [
+        "50bdca385f2625872bf996c86e9eaad712eb35d47c721c135df6187a2f1ac485",
+        "019abb7619b8e2b50a30cb190cb07bf80f10150810b84ca6d04704e3af737515"
+      ],
+      "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
+      "rasterEquivalentBetweenBuilds": true,
+      "rasterEquivalentToEp9": true,
+      "rasterScale": 650,
+      "rasterDifferentPages": []
+    },
+    {
+      "id": "anexo",
+      "semanticEquivalentBetweenBuilds": true,
+      "semanticEquivalentToEp9": true,
+      "pages": 16,
+      "binaryIdentity": false,
+      "sha256": [
+        "9cd73aeab075606cda34a2f603ef29c7d15e0b8f789bf3746f6088785eab05a9",
+        "8b2e166ee1f73f618683fbeaf853e80cb07d2a1586883e4959ef0deab082466c"
+      ],
+      "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
+      "rasterEquivalentBetweenBuilds": true,
+      "rasterEquivalentToEp9": true,
+      "rasterScale": 650,
+      "rasterDifferentPages": []
+    }
+  ],
+  "editorialComparisons": [
+    {
+      "path": "editorial/curriculum.json",
+      "equivalent": true,
+      "sha256": "339f49b79348cefd551c903ea9fd307b64b8b66e5ec3f77e3fac63e35b0d7d6f"
+    },
+    {
+      "path": "editorial/content-map.json",
+      "equivalent": true,
+      "sha256": "586a9e9ad4712dbe767388b733e2acf2a9eb0f010da1a78b376eac8ed1280ff4"
+    },
+    {
+      "path": "libro-cobria/index.html",
+      "equivalent": true,
+      "sha256": "c2beee699b588bca34fafe66f067052c0426580bce7872b087a3f512b4620a43"
+    },
+    {
+      "path": "libro-cobria/cuaderno.html",
+      "equivalent": true,
+      "sha256": "8c658650c6b6d9258b81f3603bd8e95eb488c2f7a608d4159181b0666d29494c"
+    },
+    {
+      "path": "libro-cobria/anexo-tecnico.html",
+      "equivalent": true,
+      "sha256": "90f44be23768a25c25c921e6b5a5e17736e38e6642f3412f53a687da79e7abba"
+    },
+    {
+      "path": "sitio/public/catalogo.json",
+      "equivalent": true,
+      "sha256": "f3a449578348ced1d715578d2e9fe1fd56df5f527ee8715433ea570f8ee46e63"
+    },
+    {
+      "path": "sitio/public/pattern-catalog.json",
+      "equivalent": true,
+      "sha256": "63daf59fbe2847793258573417837850c13ea495b240a503e88ad3b16dbc1b6b"
+    }
+  ],
+  "audits": [
+    {
+      "project": "replication",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "error": null
+    },
+    {
+      "project": "sitio",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "error": null
+    },
+    {
+      "project": "libro-cobria",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "error": null
+    },
+    {
+      "project": "replication/qa",
+      "exitCode": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "error": null
+    }
+  ],
+  "documentPackage": {
+    "path": "output/review/ep10/20261208T052750226755Z/COBRIA-documentos-candidata-local.zip",
+    "sha256": "1a48c67e4c098be47464ceca4b82ad52163bca0c1ad9bfae559affb1f7f5435f",
+    "bytes": 7968341,
+    "files": 49,
+    "published": false,
+    "completeSourceReplica": false
+  },
+  "sourceRedistributionApproved": false,
+  "limitations": [
+    "Instantánea local aislada; no es un commit aprobado de main.",
+    "Un equipo macOS ARM; no es réplica externa.",
+    "Comparación visual a 650 px; no sustituye evaluación con tecnología de apoyo.",
+    "Revisar datos históricos, rutas personales, dependencias y derechos antes de redistribuir las fuentes.",
+    "GitHub Actions no se usa; no se publica ni se declara réplica externa."
+  ],
+  "packageMetadataCorrection": {
+    "reason": "Identificar commit y árbol reconstruidos en el manifiesto del ZIP. No cambian PDF ni lectores.",
+    "supersededPackageSha256": "1a48c67e4c098be47464ceca4b82ad52163bca0c1ad9bfae559affb1f7f5435f",
+    "package": {
+      "path": "output/review/ep10/20261208T052750226755Z/paquete-identificado/COBRIA-documentos-candidata-local.zip",
+      "sha256": "eef8f025572993ab16f6f0517fd48801c8f682d6703af5d96e933819834f74cc",
+      "bytes": 7968341,
+      "files": 49,
+      "published": false,
+      "completeSourceReplica": false
+    }
+  }
+}
