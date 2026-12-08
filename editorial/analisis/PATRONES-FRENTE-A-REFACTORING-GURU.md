@@ -1,7 +1,7 @@
 # Análisis: patrones y lecciones de COBRIA frente a refactoring.guru
 
 **Fecha:** 2 de diciembre de 2026. **Estado:** análisis y propuestas; no se cambió ningún
-contenido. **Base:** rc5 (`081c619`), sitio local, `editorial/generated/pattern-catalog.json`,
+contenido. **Base:** rc5 (`088d32e`), sitio local, `editorial/generated/pattern-catalog.json`,
 `editorial/curriculum.json` y `replication/examples/patterns-r4`.
 
 refactoring.guru se usa solo como referencia de **forma de enseñar** (estructura de páginas,

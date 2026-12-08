@@ -1,0 +1,25 @@
+{
+  "authorized": false,
+  "actorType": null,
+  "approverCode": null,
+  "approvalReference": null,
+  "approvalEvidencePath": null,
+  "approvalEvidenceSha256": null,
+  "approvedAt": null,
+  "scope": null,
+  "candidateCommit": "c6154cd6b5f76fc144305f78012f1f11baa38d16",
+  "payloadDigest": "c6ccabd30bc7827e3bc32d7f79b1ecccf4c98e66b12ae5b2e5b61505187fbbc9",
+  "documentPackageSha256": "2e3a71dc60e50f8ce1ab68f8437a4df35346d0b5fdcbf226be44f4ce8a4cd916",
+  "projectId": "appgprj_6a8c90f343608191bc81a55e0cc6cf34",
+  "targetAudience": "public",
+  "pendingReviewsAcknowledged": [
+    "accesibilidad",
+    "doble-cribado",
+    "replica-externa",
+    "revision-editorial",
+    "revision-tecnica",
+    "transferencia-c2"
+  ],
+  "independentProposalDisclosed": null,
+  "nonStableDisclosed": null
+}

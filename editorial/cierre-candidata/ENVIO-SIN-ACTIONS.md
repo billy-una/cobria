@@ -8,7 +8,7 @@ No se ha enviado nada ni se ha consultado o cambiado ningún ajuste de GitHub Ac
 - **Repositorio remoto:** `billy-una/cobria`, **público**. Rama por defecto `main`, en `10a1601`.
   Hay además `hardening-phase-0-1` y una solicitud de cambios abierta (`refs/pull/1`).
 - **Sin enviar:** 7 commits en la línea de trabajo. `main` local va 4 por delante
-  (`3a62a1a`…`3968ad0`), y `elw21-p2-fuentes` añade `1716028`, `52148ba` y `b9053d2`. Las ramas
+  (`3a62a1a`…`3968ad0`), y `elw21-p2-fuentes` añade `0900b33`, `074d22d` y `518602e`. Las ramas
   `respaldo/*` guardan otros 26 commits de historia anterior que nunca se envió. Las siete ramas
   `claude/*` son de otras sesiones y apuntan a `3968ad0`.
 - **Copias:** esos commits solo existen en esta computadora, que ya perdió archivos ignorados

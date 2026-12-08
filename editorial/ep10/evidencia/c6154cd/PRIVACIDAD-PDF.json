@@ -1,0 +1,69 @@
+{
+  "sourceCommit": "c6154cd6b5f76fc144305f78012f1f11baa38d16",
+  "scope": "seis-PDF-publicos-texto-metadatos-enlaces-y-adjuntos",
+  "automatedOnly": true,
+  "products": [
+    {
+      "id": "articulo",
+      "pages": 19,
+      "personalPathInText": false,
+      "secretPatternInText": false,
+      "personalPathInMetadata": false,
+      "localFileLinks": 0,
+      "embeddedFiles": false,
+      "sha256": "97eb21f4557052ec9ed945d82cf43f26c5c788d0473b969a6e893be261ebef9b"
+    },
+    {
+      "id": "maestro",
+      "pages": 205,
+      "personalPathInText": false,
+      "secretPatternInText": false,
+      "personalPathInMetadata": false,
+      "localFileLinks": 0,
+      "embeddedFiles": false,
+      "sha256": "49f09d3cd3571d512b8005804f1efefdec3940235f8e9ad6e0defd0e2c34381f"
+    },
+    {
+      "id": "especificacion",
+      "pages": 23,
+      "personalPathInText": false,
+      "secretPatternInText": false,
+      "personalPathInMetadata": false,
+      "localFileLinks": 0,
+      "embeddedFiles": false,
+      "sha256": "37fab86314610555405ce70d3435d66d2c3f2b383f7cdc4198ece2b92bb7a8cb"
+    },
+    {
+      "id": "libro",
+      "pages": 502,
+      "personalPathInText": false,
+      "secretPatternInText": false,
+      "personalPathInMetadata": false,
+      "localFileLinks": 0,
+      "embeddedFiles": false,
+      "sha256": "9eedd8d932e462b710927a655d4f438da535e0d6d20e805bab9362a71d37c8b7"
+    },
+    {
+      "id": "cuaderno",
+      "pages": 35,
+      "personalPathInText": false,
+      "secretPatternInText": false,
+      "personalPathInMetadata": false,
+      "localFileLinks": 0,
+      "embeddedFiles": false,
+      "sha256": "111219f93e3cfd70810c91b45d61b61f3bd8b016d24581f04250ee2fc5f71e88"
+    },
+    {
+      "id": "anexo",
+      "pages": 16,
+      "personalPathInText": false,
+      "secretPatternInText": false,
+      "personalPathInMetadata": false,
+      "localFileLinks": 0,
+      "embeddedFiles": false,
+      "sha256": "3e4d58b66b53a967b1373e55c4570a1d5ca3c0f00a19aa03beb2a8ff862fea24"
+    }
+  ],
+  "passed": true,
+  "limitations": "No acredita consentimiento de terceros, derechos ni ausencia de todos los datos sensibles posibles."
+}

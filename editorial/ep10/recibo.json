@@ -3,7 +3,7 @@
   "kind": "reconstruccion-local-del-commit-no-release",
   "date": "2026-12-07",
   "commitMode": true,
-  "sourceHead": "9c92e15eeaaf8da6d21aecaede2c10e1283cffa8",
+  "sourceHead": "c6154cd6b5f76fc144305f78012f1f11baa38d16",
   "sourceWorkingTreeClean": true,
   "published": false,
   "approvedMainCommit": false,
@@ -13,21 +13,21 @@
   "builds": [
     {
       "index": 1,
-      "commit": "9c92e15eeaaf8da6d21aecaede2c10e1283cffa8",
+      "commit": "c6154cd6b5f76fc144305f78012f1f11baa38d16",
       "cleanBeforeInstall": true,
       "referenceRepositoriesAvailable": false,
       "status": "aprobado"
     },
     {
       "index": 2,
-      "commit": "9c92e15eeaaf8da6d21aecaede2c10e1283cffa8",
+      "commit": "c6154cd6b5f76fc144305f78012f1f11baa38d16",
       "cleanBeforeInstall": true,
       "referenceRepositoriesAvailable": false,
       "status": "aprobado"
     }
   ],
   "status": "verificada-localmente-pendiente-revision-de-distribucion",
-  "output": "output/review/ep10/20261207T172851823125Z",
+  "output": "output/review/ep10/20261207T231345739145Z",
   "toolchain": {
     "python": "3.9.6",
     "node": "v22.23.2",
@@ -35,9 +35,9 @@
     "browserOverride": false,
     "platform": "darwin"
   },
-  "sourceCommit": "9c92e15eeaaf8da6d21aecaede2c10e1283cffa8",
+  "sourceCommit": "c6154cd6b5f76fc144305f78012f1f11baa38d16",
   "sourceTree": "f51453fd8750241673a0fee96281217b17c97a8a",
-  "snapshotCommit": "9c92e15eeaaf8da6d21aecaede2c10e1283cffa8",
+  "snapshotCommit": "c6154cd6b5f76fc144305f78012f1f11baa38d16",
   "sourceFiles": 1945,
   "sourceInventorySha256": "706005bd25dfda5a887203e6a49cd6535e66c25bcff6a7eb04fab41faa20a7f4",
   "privacyFindings": 12,
@@ -49,8 +49,8 @@
       "pages": 19,
       "binaryIdentity": false,
       "sha256": [
-        "a0273506733999c69208fdba35579be84551fa217552d3e09fd2d29a3c364218",
-        "7dba384aec24b2a34b40ec4527cb2e076ac9a516fdd36cfc3e2cbad3a06fdf35"
+        "97eb21f4557052ec9ed945d82cf43f26c5c788d0473b969a6e893be261ebef9b",
+        "47c46e3a655d1caf764fe466f5cac1fed02ddc094f73cd75d6daf9a44331f0bc"
       ],
       "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
       "rasterEquivalentBetweenBuilds": true,
@@ -65,8 +65,8 @@
       "pages": 205,
       "binaryIdentity": false,
       "sha256": [
-        "a0d596d5da83398ef29576ce0f0a77d84c2b932afa34edb029e8bb5313d33dbe",
-        "954021e668cdcd39829a84844684184145c9c137fb8e257831926a92a6aa6a78"
+        "49f09d3cd3571d512b8005804f1efefdec3940235f8e9ad6e0defd0e2c34381f",
+        "06f968948462cacdfa1b9e2032be1d0e75673e8f2bd4c2008f2fccef9b71aedd"
       ],
       "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
       "rasterEquivalentBetweenBuilds": true,
@@ -81,8 +81,8 @@
       "pages": 19,
       "binaryIdentity": false,
       "sha256": [
-        "2b67006c43d6900fc901822ba0bb751e9405de6e4224187cac370f7d13372fdc",
-        "537f75e89af030e29e086bad2e3d9332b15e87e41a6bd05d850089ceba9ebde6"
+        "a9326ab51fed6d04566ed298bff341922456f0fb4ec8ca25ebba8a6c68583f91",
+        "8d5c7e1019fced3941d1c26c1eca49ec543b9f45ffe651bc3e5336243bdd049b"
       ],
       "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
       "rasterEquivalentBetweenBuilds": true,
@@ -97,8 +97,8 @@
       "pages": 23,
       "binaryIdentity": false,
       "sha256": [
-        "a923cb9852965d784e8b97432291b5beee34653ed61d106f20ae4c8b1a6e3434",
-        "c1835c6549c2b6bfefb80c29cc069e62a0691e59d054d463b45f69914c5696be"
+        "37fab86314610555405ce70d3435d66d2c3f2b383f7cdc4198ece2b92bb7a8cb",
+        "11aeec514d75cc55ab593746c3974796b0e7bd32ede2030275fd2c71217c049a"
       ],
       "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
       "rasterEquivalentBetweenBuilds": true,
@@ -113,8 +113,8 @@
       "pages": 502,
       "binaryIdentity": false,
       "sha256": [
-        "dd7656eb79a3d269d22790921ff09890f834c633245145fa6d837030f636424b",
-        "44cdd8e86117ca1484626d80911de213934da7b48bb4970344b4c044596bf7cd"
+        "9eedd8d932e462b710927a655d4f438da535e0d6d20e805bab9362a71d37c8b7",
+        "d2e72274c23a208e89d40fc0fa280be159687995e4cd884651abd2501cee057d"
       ],
       "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
       "rasterEquivalentBetweenBuilds": true,
@@ -129,8 +129,8 @@
       "pages": 35,
       "binaryIdentity": false,
       "sha256": [
-        "f235a3bb45ece67acb050e34804fe6a4dbeba3c9bea2a2b0347c7da2e5d79878",
-        "58930cbcabdfe5ae9ef349dca1a5d819cc412cf0769090e21d3fdfc315d32d4a"
+        "111219f93e3cfd70810c91b45d61b61f3bd8b016d24581f04250ee2fc5f71e88",
+        "0c7b408b004af9823fb27151373b6276d5ea3c7b25db68fd2a490c90245e57b9"
       ],
       "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
       "rasterEquivalentBetweenBuilds": true,
@@ -145,8 +145,8 @@
       "pages": 16,
       "binaryIdentity": false,
       "sha256": [
-        "b230c7f04ab47fda51722f4ad2c3525e4adc4c7ebbfc6051c7e811d7be64386e",
-        "9eea6779196c21d0c7f7e412817f21eefbf749d54f2058aa084d7d3bf30e83ec"
+        "3e4d58b66b53a967b1373e55c4570a1d5ca3c0f00a19aa03beb2a8ff862fea24",
+        "1cb1f010285bcdcb290e0998d542c1f19b7a9dd368b093f33b675b14f11fbb15"
       ],
       "criterion": "texto normalizado por página, cajas, título, autor, idioma y presencia de etiquetas; no certifica PDF/UA",
       "rasterEquivalentBetweenBuilds": true,
@@ -247,9 +247,9 @@
     }
   ],
   "documentPackage": {
-    "path": "output/review/ep10/20261207T172851823125Z/COBRIA-documentos-candidata-local.zip",
-    "sha256": "50db8ae511100bedb84f141efd1b91aee83f50a99a703441b53d88fecac6f8af",
-    "bytes": 7968330,
+    "path": "output/review/ep10/20261207T231345739145Z/COBRIA-documentos-candidata-local.zip",
+    "sha256": "2b41a605820778e3c3cae8d9cacb30f669137cae3a78853205e8161260a9e47d",
+    "bytes": 7968311,
     "files": 49,
     "published": false,
     "completeSourceReplica": false

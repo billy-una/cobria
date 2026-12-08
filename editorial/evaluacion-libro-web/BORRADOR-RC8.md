@@ -6,7 +6,7 @@ resultados. Nada de este archivo sustituye el acta privada ni rellena `aprobacio
 ## Decisión registrada
 
 **D1 (Billy, 5 de diciembre de 2026, en la conversación de trabajo):** las sesiones prueban el
-material de `ecosistema-1.0.0-rc8` (`5be470e`), no el de la v21. Es una preferencia de trabajo;
+material de `ecosistema-1.0.0-rc8` (`12e66b2`), no el de la v21. Es una preferencia de trabajo;
 falta llevarla al acta. ELW21-P2 se conserva como histórico y el paquete nuevo (ELW21-P3) solo
 se genera con orden expresa.
 

@@ -7,7 +7,7 @@ participantes, resultados ni aprobaciones.
 
 ## Candidata
 
-`ecosistema-1.0.0-rc11` (`9c92e15`). Si la sesión usa el sitio público, anotar qué versión servía
+`ecosistema-1.0.0-rc11` (`c6154cd`). Si la sesión usa el sitio público, anotar qué versión servía
 ese día (el 7 de diciembre de 2026 el sitio público aún mostraba rc2 y no tenía
 `/comenzar/preparar`). Si la v22 no está publicada, usar el repositorio y el sitio local de rc11.
 

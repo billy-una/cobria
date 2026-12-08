@@ -147,7 +147,7 @@ semántico y distingue candidatas de versiones estables.
 ### Estado
 
 - candidata preparada localmente, no estable y no certificada; sustituye a rc3, cuya etiqueta
-  (`931ce76`) conserva la dependencia vulnerable y no supera la construcción pública;
+  (`aff889a`) conserva la dependencia vulnerable y no supera la construcción pública;
 - publicación del sitio reservada a autorización de Billy.
 
 ## 1.0.0-rc3 — 2026-11-30

@@ -45,7 +45,7 @@ paquete no cumple ese requisito.
 Registro: [REPRODUCCION-P1-P2.json](REPRODUCCION-P1-P2.json).
 
 - **P1:** clon limpio del commit `3968ad0`; ZIP y recibo idénticos byte a byte.
-- **P2:** sus fuentes se fijaron en el commit local `1716028`, rama `elw21-p2-fuentes`, sin push.
+- **P2:** sus fuentes se fijaron en el commit local `0900b33`, rama `elw21-p2-fuentes`, sin push.
   Los ZIP se reprodujeron byte a byte desde un clon limpio de ese commit; el recibo externo
   difiere porque añade dos claves. Necesita además el libro, que no está en Git.
   Detalle: [FUENTES-P2.md](FUENTES-P2.md).
