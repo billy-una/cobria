@@ -100,7 +100,7 @@ y externa requiere evaluación real y una revisión explícita del procedimiento
 
 La persona responsable de mantenimiento se confirma antes de publicar; no se presume
 que colaboradores hayan aceptado tareas. El contacto de seguridad sigue siendo
-`cbilly137@gmail.com`. Los objetivos comunitarios de respuesta no son garantías de servicio.
+`dev@bcordero.com`. Los objetivos comunitarios de respuesta no son garantías de servicio.
 
 ## Incidencias de este ciclo
 

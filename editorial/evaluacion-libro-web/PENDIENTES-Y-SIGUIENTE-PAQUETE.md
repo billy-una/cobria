@@ -93,7 +93,7 @@ Debe coincidir con `book.sha256` de `identidad.json`; el generador lo rechaza si
 ### 4. Generar dos veces desde un clon limpio
 
 ```bash
-git clone --no-hardlinks /Users/billitas/Documents/proyectos/COBRIA-paper /ruta/temporal/clon
+git clone --no-hardlinks /ruta/al/repositorio/COBRIA /ruta/temporal/clon
 ```
 
 ```bash

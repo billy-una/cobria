@@ -13,7 +13,7 @@ No se realiza un despliegue, reclutamiento o envío de mensajes como parte de es
 | Elemento | Identidad y función |
 | --- | --- |
 | Repositorio canónico | https://github.com/billy-una/cobria |
-| Directorio local | `/Users/billitas/Documents/proyectos/COBRIA-paper` |
+| Directorio local | copia de trabajo del autor (ruta local omitida) |
 | Base documental congelada | `10a16014bc4972a560f3ff54479fb74d992975ea` |
 | Fuente del alojamiento publicada | `1df3c372f6cf0e7ac233460735ad735e1bb6e940` |
 | Publicación actual documentada | Sites 21, candidata educativa y preprint |
