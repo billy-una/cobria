@@ -7,7 +7,7 @@
     "LICENSE-CONTENT.md": "a69def581ef99bea019586989dbda7e60d81aa4ba15b89ba143e223f0578055a",
     "LICENSES.md": "75985af12119a2f0bf3810b8379146d2a2b97993fbc6a4e4586ade4a3401ba18",
     "PROVENANCE.md": "8f6c166a8f55a3ae127f83427642cae38263d1d49febd0b14426e091eb1b2dad",
-    "editorial/provenance.json": "1a5b7439add54a1756f5adc361f82d7061a150a5ce08252ffed9a23b1983cf38",
+    "editorial/provenance.json": "018baa74e85577967a6e06e4e7bc1393006d8ae64afed7a4df9c3b51df9df9e2",
     "editorial/fonts.json": "1b74deb734a1af7f7cfc60dff3d1e0d97d0c2cc3e38cadd685f2d8baef7fec30",
     "editorial/fonts-static.json": "c98c79a67f44fd58bd607b775822195b7cc65e0246363b2aee4abbea01f63d76",
     "replication/SBOM.cdx.json": "eaaa6bfdc2f19018b49a7e7c594667e32a450f27f030dd067d91dc4866a2251f",
@@ -38,15 +38,6 @@
       "generationReceipt": null
     },
     {
-      "path": "archivo/artefactos/pdf/COBRIA-arquitectura-de-software-libro-ilustrado.pdf",
-      "bytes": 41847434,
-      "sha256": "caa5b5c936f4495c6ac683e4819ce48e1b249ec3b438a0395443bf900a55e870",
-      "source": null,
-      "method": "artefacto-historico",
-      "license": "segun-fuentes; no se relicencia el artefacto",
-      "generationReceipt": null
-    },
-    {
       "path": "archivo/artefactos/pdf/COBRIA-articulo-nosql-ampliado.pdf",
       "bytes": 167332,
       "sha256": "7a6b6e725ecc59317f7ca8e310b79f6502ae9c346c7e98d44ed7556d73bf72a7",
@@ -65,27 +56,9 @@
       "generationReceipt": null
     },
     {
-      "path": "archivo/artefactos/pdf/COBRIA-libro-completo-ilustrado-nosql.pdf",
-      "bytes": 22919246,
-      "sha256": "ee3d53e17c9925ee7a4f586eb84a0c711560d7dbdedadbb2d9abec45d52870e9",
-      "source": null,
-      "method": "artefacto-historico",
-      "license": "segun-fuentes; no se relicencia el artefacto",
-      "generationReceipt": null
-    },
-    {
       "path": "archivo/artefactos/pdf/COBRIA-maestro-nosql-ampliado.pdf",
       "bytes": 1013934,
       "sha256": "2fea4fdcc3ada869b0b9a9dd473c30668fd26823ae38c6bae260e25820df522e",
-      "source": null,
-      "method": "artefacto-historico",
-      "license": "segun-fuentes; no se relicencia el artefacto",
-      "generationReceipt": null
-    },
-    {
-      "path": "archivo/artefactos/pdf/COBRIA-prelibro-visual-nosql.pdf",
-      "bytes": 41847538,
-      "sha256": "2a279d1013045e5dce36bff16a3fd0642085483b63391657c78564ad6495c52b",
       "source": null,
       "method": "artefacto-historico",
       "license": "segun-fuentes; no se relicencia el artefacto",

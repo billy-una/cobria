@@ -3,7 +3,8 @@
 Esta carpeta conserva cortes reemplazados para trazabilidad. Ningún archivo contenido
 aquí es una descarga canónica, una publicación estable ni una fuente de edición.
 
-- `artefactos/pdf/`: libros, artículos y documentos maestros antiguos.
+- `artefactos/pdf/`: artículos y documentos maestros antiguos. Los libros ilustrados se
+  retiraron el 7 de diciembre de 2026, cuando COBRIA dejó de usar ilustraciones.
 - `artefactos/paquetes/`: paquetes de revisión y réplica reemplazados.
 - `artefactos/revision-core10/`: copia entregada en una revisión histórica.
 
