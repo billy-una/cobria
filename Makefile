@@ -526,6 +526,7 @@ verificar-fase-36:
 	python3 replication/scripts/validate-phase36.py
 
 verificar-fase-37:
+	node --test replication/examples/escala-c10/test/*.test.mjs
 	python3 replication/scripts/validate-phase37.py
 
 verificar-replica:

@@ -524,6 +524,71 @@
       "sha256": "af6484903637b2abd3955cfe8ba2f03e7acf9eac71f2ac58bc1f769f45324eba"
     },
     {
+      "path": "examples/escala-c10/README.md",
+      "bytes": 2144,
+      "sha256": "747909d9bb33d6616781bfbaefa5648b247b001e0e01d38cf9195fed2fa8fae6"
+    },
+    {
+      "path": "examples/escala-c10/demo.mjs",
+      "bytes": 2747,
+      "sha256": "cffd4eea8aef99012d34b8fd5ec797222200f3c416b02ed2d2eae2e3c5304311"
+    },
+    {
+      "path": "examples/escala-c10/escenario.json",
+      "bytes": 1972,
+      "sha256": "c44f03e6c60068a1f637d3c2dc11ea3ac024cd9d1db3cd0098024a830e79331a"
+    },
+    {
+      "path": "examples/escala-c10/limite-tasa.mjs",
+      "bytes": 2146,
+      "sha256": "e53d861f834b9af43a48e999d1bc625542c887952e5b97168d2f28f45af789f0"
+    },
+    {
+      "path": "examples/escala-c10/lotes.mjs",
+      "bytes": 1258,
+      "sha256": "2cae1549e559e01a20cda78b517aadfa1853238a5657d125bd070a83bf3396b1"
+    },
+    {
+      "path": "examples/escala-c10/modelo-carga.mjs",
+      "bytes": 3819,
+      "sha256": "36ec1a96711bf72e09ad21ce0bbc998039ba76a17f96d3d042424e8bc8b38f87"
+    },
+    {
+      "path": "examples/escala-c10/package.json",
+      "bytes": 187,
+      "sha256": "af0c3392ff8a787142a9c765ba09b47b87191e5bf3b12aac4cfc0457e841fdac"
+    },
+    {
+      "path": "examples/escala-c10/particion.mjs",
+      "bytes": 3885,
+      "sha256": "cf078f1f303e21055d3432051149229276af8eae2c7d80f88ddb100edac695fc"
+    },
+    {
+      "path": "examples/escala-c10/prueba-carga.mjs",
+      "bytes": 3035,
+      "sha256": "327cab30f1976b36ee580cee7fda85a6c0d0e2b98e642b2092b249ddd8b626c8"
+    },
+    {
+      "path": "examples/escala-c10/test/limite-tasa.test.mjs",
+      "bytes": 2899,
+      "sha256": "31b3212e33e0965be31fd7179cc96b0485b9a03f45784597d3dbf54d82fa0474"
+    },
+    {
+      "path": "examples/escala-c10/test/modelo-carga.test.mjs",
+      "bytes": 2258,
+      "sha256": "a2f16740821f77e6fd44d07f9400da0fa8611b4c6a93fa914d0a522752368ade"
+    },
+    {
+      "path": "examples/escala-c10/test/particion.test.mjs",
+      "bytes": 4049,
+      "sha256": "1aa5d8a98d77d205ccb39a9ada28106c8fd528040d117505b7787ab49b4e6f38"
+    },
+    {
+      "path": "examples/escala-c10/test/prueba-carga.test.mjs",
+      "bytes": 2378,
+      "sha256": "bfb586886b2c74111741c9bfe3a2394f10d79f76b5733eddfdadd2fe94dcd789"
+    },
+    {
       "path": "examples/integral-c8/README.md",
       "bytes": 2324,
       "sha256": "5f1a2cc9ca1e7efc506874843ed9f18e124b5694e6a38f30957acca906f59813"

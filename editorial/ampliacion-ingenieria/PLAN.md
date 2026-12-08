@@ -1,6 +1,6 @@
 # Plan de ampliación: escala, alcance mundial, seguridad web, rendimiento del cliente y roadmaps
 
-**Estado:** aceptado el 8 de diciembre de 2026. Olas 0 y 1 cerradas; sigue la ola 2.
+**Estado:** aceptado el 8 de diciembre de 2026. Olas 0, 1 y 2 cerradas; sigue la ola 3.
 **Fecha:** 8 de diciembre de 2026.
 **Pidió el plan:** Billy, después de comparar COBRIA con dos de los sistemas estudiados.
 **Alcance:** COBRIA Engineering y material pedagógico. No modifica COBRIA Core 1.0.
@@ -131,8 +131,8 @@ usa.
 | Ola | Prioridad | Contenido | Puerta | Reversión |
 |---|---|---|---|---|
 | 0 | P0 | Decisiones D1 a D5 (tomadas) y esqueleto de la fase 37 con `status.json` en `proposal`. Cerrada | `make verificar` en verde; ningún producto existente cambia | Revertir el commit; la fase no tiene consumidores |
-| 1 | P0 | Tema E (H10): contrato ENG-014, manual 40 y validador de roadmaps. Este plan se valida con la herramienta | Pruebas del validador con un roadmap aceptado y rechazos por cada parte | Revertir el commit y devolver ENG-014 a propuesto |
-| 2 | P0 | Tema A (H1, H2, H3, H4, H9): ENG-009 y ENG-010, manual 36, módulos de carga, partición, límite de tasa y arnés | Pruebas del taller; cada cifra marcada como sintética | Retirar el taller y el manual; los contratos vuelven a propuesto |
+| 1 | P0 | Tema E (H10): contrato ENG-014, manual 40 y validador de roadmaps. Este plan se valida con la herramienta. Cerrada | Pruebas del validador con un roadmap aceptado y rechazos por cada parte | Revertir el commit y devolver ENG-014 a propuesto |
+| 2 | P0 | Tema A (H1, H2, H3, H4, H9): ENG-009 y ENG-010, manual 36, módulos de carga, partición, lotes, límite de tasa y arnés. Cerrada | Pruebas del taller; cada cifra marcada como sintética | Retirar el taller y el manual; los contratos vuelven a propuesto |
 | 3 | P1 | Tema C (H6, H7): ENG-012, manual 38, módulos de cabeceras, subidas y aislamiento | Casos negativos por endpoint en verde; la prueba de intrusión queda pendiente y declarada | Revertir el lote; el sitio no cambia de configuración en esta ola |
 | 4 | P1 | Tema B (H5): ENG-011, manual 37 y módulo de conexión | Pruebas del módulo | Revertir el lote |
 | 5 | P2 | Tema D (H8): ENG-013, manual 39 y presupuesto del cliente medido sobre el sitio | Medición reproducible registrada con su comando | Revertir el lote; la medición anterior se conserva |

@@ -7,14 +7,14 @@
       "owner": "capacidad",
       "acceptance": "Modelo de carga con usuarios simultáneos por rol, operaciones por minuto, escuchas por sesión, escrituras por evento y picos, por nivel de crecimiento; cada cifra supuesta queda marcada como supuesta.",
       "test": "replication/examples/escala-c10/test/modelo-carga.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-010",
       "owner": "datos",
       "acceptance": "El diseño declara qué límite del almacén se alcanza primero, cómo se reparte por inquilino o grupo y cómo se limita la tasa entre instancias sin usar la IP como identidad.",
       "test": "replication/examples/escala-c10/test/particion.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-011",

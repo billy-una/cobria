@@ -23,6 +23,9 @@ se encuentra en `specification/phase-6/`.
 
 ## Rutas
 
+[Capacidad y escala](36-capacidad-y-escala.md): modelo de carga por nivel, primer
+límite del almacén, partición por ámbito, límite de tasa compartido y prueba de carga local.
+
 [Crear el roadmap de un proyecto](40-crear-un-roadmap.md): diagnóstico medido,
 hallazgos priorizados, decisiones, olas con puerta y reversión, y su validador.
 

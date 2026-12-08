@@ -1,0 +1,34 @@
+{
+  "dominio": "Red ficticia de reservas naturales: aplicación de guardaparques y portal público de visitantes",
+  "aviso": "Todas las cifras son supuestos didácticos. No describen una organización real ni un proveedor.",
+  "unidad": "reserva",
+  "niveles": [
+    {"id": "N1", "nombre": "piloto", "unidades": 20},
+    {"id": "N2", "nombre": "año 1", "unidades": 150},
+    {"id": "N3", "nombre": "diseño", "unidades": 1200}
+  ],
+  "roles": {
+    "guardaparque": {
+      "cuentasPorUnidad": {"valor": 25, "fuente": "supuesto", "nota": "personal por reserva"},
+      "simultaneosPico": {"valor": 0.3, "fuente": "supuesto", "nota": "fracción conectada a la vez en el cambio de turno"},
+      "operacionesPorMinuto": {"valor": 6, "fuente": "supuesto", "nota": "lecturas y escrituras por persona conectada"},
+      "fraccionEscritura": {"valor": 0.25, "fuente": "supuesto", "nota": "parte de las operaciones que escribe"},
+      "escuchasPorSesion": {"valor": 3, "fuente": "supuesto", "nota": "suscripciones en vivo abiertas por sesión"}
+    },
+    "visitante": {
+      "cuentasPorUnidad": {"valor": 300, "fuente": "supuesto", "nota": "visitas diarias al portal por reserva"},
+      "simultaneosPico": {"valor": 0.05, "fuente": "supuesto", "nota": "fracción de las visitas diarias conectada en la hora pico"},
+      "operacionesPorMinuto": {"valor": 2, "fuente": "supuesto", "nota": "consultas del portal"},
+      "fraccionEscritura": {"valor": 0.02, "fuente": "supuesto", "nota": "reservas de visita"},
+      "escuchasPorSesion": {"valor": 1, "fuente": "supuesto", "nota": "disponibilidad en vivo"}
+    }
+  },
+  "bytesPorUnidad": {"valor": 40000000, "fuente": "supuesto", "nota": "datos acumulados por reserva"},
+  "limitesPorInstancia": {
+    "aviso": "Límites ilustrativos de un almacén hipotético. Sustitúyalos por los que publique su proveedor.",
+    "conexiones": 100000,
+    "escriturasPorSegundo": 1000,
+    "bytes": 10000000000
+  },
+  "usoObjetivo": 0.7
+}

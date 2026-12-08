@@ -5,7 +5,7 @@
   "state": "proposal",
   "coreImpact": "none",
   "contracts": 6,
-  "implemented": 1,
+  "implemented": 3,
   "plan": "editorial/ampliacion-ingenieria/PLAN.md",
   "externalPending": [
     "prueba de carga en infraestructura autorizada",
@@ -16,6 +16,7 @@
   "localEvidence": [
     "replication/src/roadmap.mjs",
     "replication/scripts/validar-roadmap.mjs",
-    "replication/tests/phase37-roadmap.test.mjs"
+    "replication/tests/phase37-roadmap.test.mjs",
+    "replication/examples/escala-c10/"
   ]
 }
