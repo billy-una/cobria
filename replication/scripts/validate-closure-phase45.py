@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Cierre de las fases 4-5: 30 patrones con referencia probada, 9 familias y el manual
+# de datos validado; el catálogo generado debe estar al día.
+# Orden: make verificar-cierre-4-5.
 import json
 import subprocess
 import tempfile
@@ -7,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 errors = []
 
+# Ejecuta otro validador o prueba; si falla, anota su salida como error.
 def run(command, cwd=ROOT):
     result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
     if result.returncode:

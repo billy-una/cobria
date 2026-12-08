@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Uso: ingest-phase24-reviews.mjs <respuesta> … (dos por muestra activa). Valida cada
+// revisión semántica, rechaza atestaciones simuladas por IA, exige dos revisores con una
+// respuesta por muestra y copia los archivos a specification/phase-24/responses con huella.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

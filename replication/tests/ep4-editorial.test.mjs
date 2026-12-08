@@ -1,3 +1,4 @@
+// Prueba. EP4: guía y código real compartidos entre libro y sitio.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Fase 31: plantilla de ejecución operacional vacía (cinco escenarios, ninguno ejecutado).
 import fs from 'node:fs';
 import path from 'node:path';
 import { blankOperationalRun } from '../src/operational-validation.mjs';

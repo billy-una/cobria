@@ -1,5 +1,9 @@
+// Fase 31: validación operacional en cinco escenarios OP-01…OP-05. Una simulación o un
+// ambiente con datos personales de producción no cuentan como ejecución.
 const scenarioIds = new Set(['OP-01', 'OP-02', 'OP-03', 'OP-04', 'OP-05']);
 
+// Plan: cinco escenarios con responsable, hipótesis, inyección, resultado esperado,
+// criterio de aborto y al menos dos evidencias.
 export function validateOperationalPlan(plan) {
   const errors = [];
   if (plan?.schemaVersion !== '1.0.0' || plan?.status !== 'proposal') errors.push('identidad del plan inválida');
@@ -13,6 +17,7 @@ export function validateOperationalPlan(plan) {
   return { valid: errors.length === 0, errors };
 }
 
+// Plantilla de ejecución vacía: cero escenarios ejecutados.
 export function blankOperationalRun(plan) {
   const validation = validateOperationalPlan(plan);
   if (!validation.valid) throw new Error(validation.errors.join('; '));
@@ -26,6 +31,8 @@ export function blankOperationalRun(plan) {
   };
 }
 
+// Ejecución real: ambiente autorizado, no sintético, con metadatos, huella del artefacto
+// y evidencias con huella por escenario.
 export function validateOperationalRun(run) {
   const errors = [];
   if (run?.phase !== 31 || run?.proposalIndependent !== true || run?.officialCertification !== false) errors.push('identidad de propuesta inválida');
@@ -45,6 +52,7 @@ export function validateOperationalRun(run) {
   return { valid: errors.length === 0, errors };
 }
 
+// Resume aprobados y fallidos de una ejecución ya validada.
 export function summarizeOperationalRun(run) {
   const validation = validateOperationalRun(run);
   if (!validation.valid) throw new Error(validation.errors.join('; '));

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Fase 13: catálogo de generadores, cuatro artefactos por ejecución, idempotencia y que
+# nunca se sobrescribe.
+# Orden: make verificar-fase-13.
 """Valida catálogo, CLI e idempotencia de generadores fase 13."""
 import json
 from pathlib import Path

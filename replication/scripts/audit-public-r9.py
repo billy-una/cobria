@@ -15,6 +15,8 @@ from public_release_gate import audit, load_candidate, TAG
 ROOT = Path(__file__).resolve().parents[2]
 
 
+# Primero valida el paquete local (validate-remediation-r9.py); solo si pasa consulta el
+# origen HTTPS indicado, sin seguir redirecciones a otro origen, y lo compara con el paquete.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', default=str(ROOT / 'output/release' / TAG))

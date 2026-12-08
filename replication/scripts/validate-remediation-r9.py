@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. R9: el paquete RC2 se construyó dos veces desde clones limpios y sigue sin publicar.
+# Orden: make verificar-r9.
 """Valida el paquete local RC2 sin afirmar publicación externa."""
 
 from __future__ import annotations

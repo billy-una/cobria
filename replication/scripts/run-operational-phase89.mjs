@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Fases 8-9: ensayo operacional local controlado. Cada evidencia se escribe con su
+// huella en results/operational-phase89/<runId>/.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

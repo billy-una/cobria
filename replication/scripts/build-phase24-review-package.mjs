@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Fase 24: paquete de revisión semántica. Para cada muestra lee la evidencia de los
+// manifiestos de adopción en el commit fijado del repositorio estudiado y extrae un
+// fragmento alrededor de cada término. Necesita los repositorios estudiados junto al proyecto.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 25: evidencia dimensional de ENG-007 en los dos sistemas activos.
+# Orden: make verificar-fase-25.
 import json,subprocess,tempfile,sys
 from pathlib import Path
 from frozen_project import frozen_project

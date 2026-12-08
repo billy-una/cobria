@@ -10,6 +10,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "specification/phase-8/environments.json"
 
+# Gate local previo a una promoción: el ambiente debe existir en
+# specification/phase-8/environments.json, la rama y la cuenta deben corresponder,
+# los artefactos (actual y de reversión) deben tener formato de huella y deben marcarse
+# variables, reglas, pruebas y plan de humo. Imprime errores con código estable.
 def main() -> int:
     parser = argparse.ArgumentParser(description="Valida evidencia previa a desplegar COBRIA")
     parser.add_argument("--environment", required=True)

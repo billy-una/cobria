@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 14: las 7 reglas del auditor de código, cada una con fixtures que deben aceptar y rechazar.
+# Orden: make verificar-fase-14.
 import json
 from pathlib import Path
 import subprocess

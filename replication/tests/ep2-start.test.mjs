@@ -1,3 +1,5 @@
+// Prueba. EP2: once términos en orden, código idéntico en libro, web y ejecutable, y cambios que
+// localizan un solo fragmento.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

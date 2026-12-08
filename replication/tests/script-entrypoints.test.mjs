@@ -1,3 +1,5 @@
+// Prueba. Las órdenes de package.json apuntan a archivos existentes y los experimentos históricos
+// usan el modelo en memoria.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

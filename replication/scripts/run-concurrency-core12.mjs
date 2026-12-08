@@ -1,3 +1,5 @@
+// Core 1.2, concurrencia: 1000 escrituras simultáneas y una reconstrucción mientras
+// llegan 100 actualizaciones; comprueba que el resultado es equivalente. 30 corridas.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { LokiJsAdapter } from "../src/adapters/lokijs-adapter.mjs";

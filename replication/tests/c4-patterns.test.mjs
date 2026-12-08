@@ -1,3 +1,4 @@
+// Prueba. C4: treinta decisiones de patrón con entradas, alternativas, límites y casos enlazados.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

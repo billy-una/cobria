@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Cierre 18: la preparación pública está completa, pero COBRIA sigue como candidata
+# (no se promueve a estable sin los hitos externos).
+# Orden: make verificar-cierre-18.
 """Valida preparación pública sin promover COBRIA a versión estable."""
 
 from pathlib import Path
@@ -32,6 +35,7 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
+# GET anónimo de una ruta del sitio publicado: estado y una muestra de 512 bytes; un error se registra con estado 0.
 def public_get(path: str) -> dict:
     request = Request(BASE_URL + path, headers={"User-Agent": "COBRIA-publication-gate/1.0"})
     try:

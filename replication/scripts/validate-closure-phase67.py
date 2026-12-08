@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Cierre de las fases 6-7: API y eventos, errores RFC 9457, estados de UX y seguridad,
+# ejecutando los validadores de las fases 7 y 10.
+# Orden: make verificar-cierre-6-7.
 """Compuerta reproducible de cierre para API/UX y Security."""
 
 from __future__ import annotations
@@ -13,6 +16,7 @@ APP = ROOT / "replication/examples/ecosistema-app"
 errors: list[str] = []
 
 
+# Exige que el archivo exista y contenga cada término; si no, anota el error.
 def require_tokens(path: Path, tokens: tuple[str, ...]) -> None:
     if not path.is_file():
         errors.append(f"falta {path.relative_to(ROOT)}")
@@ -23,6 +27,7 @@ def require_tokens(path: Path, tokens: tuple[str, ...]) -> None:
             errors.append(f"{path.relative_to(ROOT)} no declara: {token}")
 
 
+# Ejecuta otro validador o prueba; si falla, anota su salida como error.
 def run(label: str, command: list[str], cwd: Path = ROOT) -> None:
     result = subprocess.run(command, cwd=cwd, text=True, capture_output=True, check=False)
     if result.returncode:

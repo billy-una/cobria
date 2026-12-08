@@ -1,3 +1,7 @@
+// Comparación con alternativas (Core 1.3): documento único, índice nativo, vista
+// materializada, CQRS, eventos, proyección sin contrato y COBRIA. Mide construcción,
+// consulta y recuperación con calentamiento y orden aleatorio por corrida. Escribe
+// results/core-1.3-alternatives/.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { evaluateCobriaBudget, serializableState, summarize } from '../src/performance.mjs';
@@ -9,10 +13,12 @@ const budgets = JSON.parse(await readFile(new URL('specification/phase-15/budget
 const { sizes, runs } = plan.workload;
 const warmupRuns = plan.workload.warmupRuns;
 
+// Generador congruencial lineal con semilla: mismo plan, mismo orden de estrategias.
 function random(seed) {
   let state = seed >>> 0;
   return () => ((state = (state * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
+// Mezcla de Fisher-Yates con la semilla anterior.
 function shuffled(values, seed) {
   const result = [...values]; const rng = random(seed);
   for (let index = result.length - 1; index > 0; index -= 1) {

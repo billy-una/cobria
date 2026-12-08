@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Estadística ampliada Core 1.1 sobre la réplica NoSQL 1.0: p50, p95, p99, MAD e IC 95 %
+# bootstrap de la mediana por motor, escala y métrica. No elimina valores atípicos.
+# Escribe results/core-1.1-statistics/{summary.csv,summary.json,REPORT.md}.
 import csv, json, math, random, statistics
 from collections import defaultdict
 from pathlib import Path
@@ -9,6 +12,7 @@ OUT = ROOT / "results" / "core-1.1-statistics"
 OUT.mkdir(parents=True, exist_ok=True)
 random.seed(20260824)
 
+# Percentil con interpolación lineal entre los dos valores vecinos.
 def percentile(values, q):
     values = sorted(values); pos = (len(values)-1)*q
     lo, hi = math.floor(pos), math.ceil(pos)

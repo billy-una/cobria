@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. R8: artículo, maestro, libro y sitio comparten la evidencia R7 y sus huellas.
+# Orden: make verificar-r8.
 """Compuerta R8: sincronización editorial con la evidencia confirmatoria R7."""
 from __future__ import annotations
 

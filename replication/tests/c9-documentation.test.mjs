@@ -1,3 +1,4 @@
+// Prueba. C9: cuatro funciones documentales y un recorrido compartido entre libro y sitio.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

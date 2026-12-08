@@ -1,3 +1,7 @@
+// Modelo síncrono en memoria del piloto inicial (histórico). Lo usan run-experiments.mjs
+// y run-ai-evaluation.mjs para regresión; no acredita la conformidad del núcleo actual
+// (src/core/cobria.mjs). Incluye entidad canónica, Dater con claves compactas, conector
+// en memoria con métricas, repositorio con control de revisión y almacén de proyección.
 import { performance } from "node:perf_hooks";
 import { createHash } from "node:crypto";
 
@@ -14,6 +18,8 @@ export class CanonicalEntity {
   withPatch(patch) { return new CanonicalEntity({ ...this, ...patch, revision: this.revision + 1 }); }
 }
 
+// Traduce entre la entidad y su forma física compacta (t, s, c, v…): el único lugar
+// que conoce esas claves.
 export class EntityMapper {
   toRaw(e) { return { t: e.scope, s: e.status, c: e.category, v: e.value, et: e.eventTime, r: e.revision, sv: e.schemaVersion }; }
   toDomain(id, raw) { return new CanonicalEntity({ id, scope: raw.t, status: raw.s, category: raw.c, value: raw.v, eventTime: raw.et, revision: raw.r, schemaVersion: raw.sv }); }
@@ -37,6 +43,7 @@ export class MemoryConnector {
   storageBytes() { let n=0; for (const [k,v] of this.data) n += Buffer.byteLength(k)+Buffer.byteLength(JSON.stringify(v)); return n; }
 }
 
+// save con expectedRevision rechaza la escritura si otro proceso cambió la revisión.
 export class EntityRepository {
   constructor(connector, mapper = new EntityMapper()) { this.connector=connector; this.mapper=mapper; }
   save(entity, expectedRevision = null) {
@@ -50,6 +57,7 @@ export class EntityRepository {
   list(scope) { return this.connector.list(scope).map(([id,raw])=>this.mapper.toDomain(id,raw)); }
 }
 
+// Proyección por ámbito y estado: lo que la consulta P1 lee sin recorrer la colección.
 export class ProjectionStore {
   constructor(metrics = new Metrics()) { this.metrics=metrics; this.byStatus=new Map(); this.version=1; }
   key(scope,status){ if(!scope) throw new Error("scope required"); return `${scope}\u0000${status}`; }

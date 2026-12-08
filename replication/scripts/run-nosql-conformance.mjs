@@ -1,3 +1,5 @@
+// Réplica NoSQL Core 1.0: conformidad en PouchDB y LokiJS, tres escalas y 30 corridas
+// (180 en total). Escribe results/nosql-core-1.0/raw.jsonl y summary.json.
 import fs from "node:fs";
 import path from "node:path";
 import { PouchDbAdapter } from "../src/adapters/pouchdb-adapter.mjs";

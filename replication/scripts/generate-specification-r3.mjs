@@ -1,3 +1,5 @@
+// Genera las tablas LaTeX y Markdown de specification/generated/ desde
+// specification/requirements-1.0.json. Con --check solo compara y falla si están desactualizadas.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +10,7 @@ const outputDir = path.join(root, "specification", "generated");
 const check = process.argv.includes("--check");
 const model = JSON.parse(await readFile(input, "utf8"));
 
+// Escapa los caracteres especiales de LaTeX.
 function tex(value) {
   return String(value)
     .replaceAll("\\", "\\textbackslash{}")

@@ -1,3 +1,4 @@
+# Prueba. EP1: la optimización web del PDF conserva dimensiones, enlaces y estructura, y no sobrescribe.
 """Fixtures sintéticos: conservación de estructura, nunca certificación PDF/UA."""
 import importlib.util
 from pathlib import Path

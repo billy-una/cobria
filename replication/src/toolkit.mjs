@@ -1,8 +1,12 @@
+// Núcleo del kit de herramientas: carga y valida manifiestos, busca e informa impacto,
+// inicializa un proyecto y comprueba destinos antes de escribir. EXIT fija los códigos
+// de salida de la CLI.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 export const EXIT = Object.freeze({ OK:0, INVALID:1, USAGE:2, NOT_FOUND:3, CONFLICT:4 });
 
+// Lee un archivo o todos los .json/.yaml de una carpeta (el YAML debe ser JSON válido).
 export async function cargarManifiestos(ruta) {
   const stat=await fs.stat(ruta).catch(()=>null);
   if (!stat) throw Object.assign(new Error(`No existe: ${ruta}`),{code:'CLI_PATH_NOT_FOUND',exit:EXIT.NOT_FOUND});
@@ -39,9 +43,11 @@ export function validarManifiestos(manifests, raiz) {
   return {valid:errors.length===0,errors,manifests:manifests.length,records,ids};
 }
 
+// buscar: registro por id. impacto: registros que lo citan en sus referencias.
 export function buscar(manifests,id) { for (const {file,data} of manifests) for (const item of data.records??[]) if (item.id===id) return {manifest:data.manifestId,file,item}; return null; }
 export function impacto(manifests,id) { const direct=[];for(const {data} of manifests)for(const item of data.records??[])if((item.references??[]).includes(id)||item.source===id)direct.push({id:item.id,manifest:data.manifestId,reason:'referencia directa'});return direct; }
 
+// Crea README.md (si falta) y .cobria/project.yaml; nunca sobrescribe.
 export async function inicializar(directorio) {
   const root=path.resolve(directorio); const target=path.join(root,'.cobria');
   await comprobarDestino(root,[path.join(root,'README.md'),path.join(target,'project.yaml')]);

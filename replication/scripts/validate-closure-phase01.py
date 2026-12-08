@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Cierre de las fases 0-1: inventario, fuentes, identidad canónica, módulos y versiones
+# coherentes entre canonical.json, products.json, release-scope.json, Core y el sitio.
+# Orden: make verificar-cierre-0-1.
 import json
 import re
 from pathlib import Path

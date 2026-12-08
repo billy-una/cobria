@@ -1,3 +1,6 @@
+// EP3: copia los cuatro ejemplos a una carpeta temporal, registra la huella de cada
+// fuente y ejecuta las órdenes de cada caso desarrollado; al final comprueba que la
+// ejecución no modificó las fuentes.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

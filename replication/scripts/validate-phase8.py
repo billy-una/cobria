@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 8: ambientes, desplegables, promoción con gate local y casos negativos.
+# Orden: make verificar-fase-8.
 """Valida ambientes, desplegables, promoción y negativos de la fase 8."""
 import json
 from pathlib import Path

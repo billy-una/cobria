@@ -1,3 +1,4 @@
+// Prueba. Mapa de estándares: sin certificación declarada y con fuente oficial y evidencia por referencia.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

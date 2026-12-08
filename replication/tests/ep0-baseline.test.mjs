@@ -1,3 +1,4 @@
+// Prueba. EP0: el inventario excluye secretos y salidas; la captura remota conserva errores tal como ocurren.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

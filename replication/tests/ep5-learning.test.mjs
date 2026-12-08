@@ -1,3 +1,4 @@
+// Prueba. EP5: marcas de lectura por título y posición, filtrado de identificadores ajenos y reversibilidad.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

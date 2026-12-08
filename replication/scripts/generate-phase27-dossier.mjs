@@ -1,3 +1,5 @@
+// Fase 27: expediente de evidencia de los dos proyectos estudiados a partir de sus
+// informes de la fase 23. Escribe specification/phase-27/evidence-dossier.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildEngineeringEvidenceDossier } from '../src/engineering-evidence-dossier.mjs';

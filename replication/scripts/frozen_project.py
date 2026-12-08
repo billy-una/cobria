@@ -12,6 +12,9 @@ import os
 
 
 @contextmanager
+# Contexto que entrega una carpeta con el repositorio estudiado en la revisión pedida:
+# la copia local si existe (o la de COBRIA_REFERENCE_ROOT); si no, un clon temporal
+# fijado con checkout --detach que se borra al salir. La construcción pública no lo usa.
 def frozen_project(local: Path, repository: str, revision: str):
     if os.environ.get("COBRIA_PUBLIC_BUILD") == "1":
         raise RuntimeError("La construcción pública no accede a repositorios de referencia; use la auditoría autorizada separada")

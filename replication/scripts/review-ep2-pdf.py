@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 from pypdf import PdfReader
 
+# Comprueba que el código, el ejercicio, la solución y los archivos de apoyo de cada
+# unidad del taller EP2 aparecen en los dos PDF (comparación sin espacios).
 root = Path(__file__).resolve().parents[2]
 data = json.loads((root / 'editorial/ep2/recorrido.json').read_text())
 normalize = lambda value: re.sub(r'\s+', '', value).replace('\u02bc', "'").replace('\u2019', "'")

@@ -1,3 +1,4 @@
+// Prueba. C7: el taller de analítica no afirma entrenamiento de modelos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

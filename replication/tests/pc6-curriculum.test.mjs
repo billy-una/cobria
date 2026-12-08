@@ -1,3 +1,4 @@
+// Prueba. PC6: cada una de las 85 lecciones conserva práctica, guía y rúbrica.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

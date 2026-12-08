@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 26: rúbrica de 8 contratos y 24 dimensiones sin decisiones precargadas.
+# Orden: make verificar-fase-26.
 import json,subprocess,tempfile,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]; BASE=ROOT/'specification/phase-26'; errors=[]

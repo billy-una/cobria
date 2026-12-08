@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Fase 29: lee specification/phase-29/responses/. Con menos de dos respuestas deja el
+// estado «esperando»; con dos calcula acuerdo y kappa; con más se detiene para que
+// decida la coordinación. Escribe intake-report.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { awaitingDimensionalAgreement, computeDimensionalAgreement } from '../src/dimensional-agreement.mjs';

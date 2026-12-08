@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Cierre de las fases 10-11: política analítica/IA, sus 30 repeticiones históricas y la
+# aplicación guiada de COBRIA Build.
+# Orden: make verificar-cierre-10-11.
 """Valida Analytics/AI y la aplicación guiada COBRIA Build."""
 import json
 import re
@@ -10,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "replication/examples/ecosistema-app"
 errors = []
 
+# Exige que el archivo exista y contenga cada término; si no, anota el error.
 def require(path, tokens):
     if not path.is_file():
         errors.append(f"falta {path.relative_to(ROOT)}"); return

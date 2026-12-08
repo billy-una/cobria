@@ -6,6 +6,8 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject
 
 
+# Huella de lo que el lector percibe: texto por página, enlaces y sus destinos, y
+# marcadores. Debe ser idéntica antes y después de optimizar.
 def fingerprint(reader):
     pages = {(page.indirect_reference.idnum, page.indirect_reference.generation): index for index, page in enumerate(reader.pages)}
 
@@ -34,6 +36,8 @@ def fingerprint(reader):
             'structures': {key: key in reader.trailer['/Root'] for key in ['/StructTreeRoot', '/Lang', '/Outlines', '/MarkInfo']}}
 
 
+# Recodifica en JPEG las ilustraciones RGB (una vez por imagen compartida) sin tocar
+# el texto ni la geometría, y comprueba que la huella no cambió.
 def optimize(source, target):
     if source.is_symlink() or target.is_symlink() or target.exists() or not source.is_file():
         raise ValueError('Entrada o destino PDF no admisible')

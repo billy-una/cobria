@@ -1,3 +1,4 @@
+// Prueba. C1: --simular no crea ni modifica nada, ni siquiera la carpeta de destino, y conserva los conflictos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

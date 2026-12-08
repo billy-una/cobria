@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# RC2 (histórica): construye la release dos veces desde clones limpios del mismo commit,
+# compara PDF por huella semántica y prepara un ZIP determinista con SBOM y documentos.
 """Construye RC2 dos veces desde clones limpios y prepara un paquete verificable."""
 
 from __future__ import annotations
@@ -43,6 +45,7 @@ DOCUMENTS = (
 )
 
 
+# Utilidades: ejecutar mostrando la salida, capturar texto y huella por bloques de 1 MiB.
 def run(args: list[str], cwd: Path, env: dict[str, str] | None = None) -> str:
     completed = subprocess.run(args, cwd=cwd, env=env, check=True, text=True, stdout=sys.stdout, stderr=sys.stderr)
     return completed.stdout or ""
@@ -60,6 +63,7 @@ def digest(path: Path) -> str:
     return value.hexdigest()
 
 
+# ZIP reproducible: orden fijo, fecha fija y permisos fijos en cada entrada.
 def deterministic_zip(source: Path, output: Path, prefix: str | None = None) -> None:
     fixed = (2026, 9, 23, 0, 0, 0)
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
@@ -109,6 +113,7 @@ def create_sbom(clone: Path, output: Path, commit: str) -> None:
     output.write_text(json.dumps(sbom, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+# Huella binaria y semántica (texto normalizado) de un PDF.
 def pdf_fingerprint(pdf: Path) -> dict[str, object]:
     from pypdf import PdfReader
 
@@ -153,6 +158,7 @@ def finalize_stage(stage: Path, commit: str, comparison: dict[str, object] | Non
     return manifest
 
 
+# Una construcción completa en un clon nuevo; devuelve sus huellas para comparar.
 def build_once(repository: Path, destination: Path, commit: str, epoch: str, reference_root: Path | None = None) -> dict[str, object]:
     destination.mkdir(parents=True, exist_ok=True)
     clone = destination / "clone"
@@ -198,6 +204,7 @@ def build_once(repository: Path, destination: Path, commit: str, epoch: str, ref
     }
 
 
+# Lista las diferencias entre las dos construcciones (commit, núcleo, PDF…).
 def compare(first: dict[str, object], second: dict[str, object]) -> dict[str, object]:
     problems: list[str] = []
     if first["commit"] != second["commit"]:

@@ -1,3 +1,5 @@
+// Uso: review-pc8-server.mjs <copia construida>. Arranca el servidor vinext completo y
+// prueba compresión, cabeceras y desconexiones tempranas y tardías del cliente.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';

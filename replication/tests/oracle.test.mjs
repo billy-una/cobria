@@ -1,3 +1,4 @@
+// Prueba. Generador adversarial con semillas distintas y oráculo que rechaza una transformación alterada.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { adversarialDataset } from "../src/adversarial-generator.mjs";

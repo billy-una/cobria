@@ -1,3 +1,4 @@
+// Prueba. Generador de diccionarios y CLI: simulación sin escritura, idempotencia, conflictos y rutas inseguras.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';

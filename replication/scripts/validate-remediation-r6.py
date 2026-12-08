@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. R6: sitio unificado, descargas verificadas por huella y protecciones declaradas.
+# Orden: make verificar-r6.
 """Compuerta reproducible del sitio público unificado de R6."""
 from __future__ import annotations
 

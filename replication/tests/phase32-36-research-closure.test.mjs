@@ -1,3 +1,4 @@
+// Prueba. Fases 32-36: sin evidencia externa, el cierre queda pendiente y no se atribuye a personas.
 import test from 'node:test';import assert from 'node:assert/strict';
 import {blankExternalReplication,validateExternalReplication,synthesizeScientificState,validateEditorialSnapshot,hashEntries,assessPublicationReadiness} from '../src/research-closure.mjs';
 const plan={tasks:Array.from({length:5},(_,i)=>({id:`ER-${i+1}`}))};

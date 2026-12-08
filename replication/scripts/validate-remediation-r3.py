@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. R3: la especificación generada está al día y el PDF de Core coincide con su fuente.
+# Orden: make verificar-especificacion.
 from __future__ import annotations
 
 import hashlib

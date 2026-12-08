@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Auditoría de la candidata 1.0.0-rc1: ejecuta los gates (cierre 14-15, pruebas de la
+# réplica y de la aplicación, lint y pruebas del sitio, npm audit) y registra cada
+# resultado sin ocultar fallos. Escribe output/review/ecosistema-1.0.0-rc1/.
 """Auditoría automática y honesta de la candidata COBRIA 1.0.0-rc1."""
 
 from pathlib import Path
@@ -18,6 +21,7 @@ warnings = []
 initial_status = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).strip()
 
 
+# Ejecuta un comando y lo registra; un código distinto de 0 es un hallazgo crítico.
 def execute(identifier: str, command: list[str], cwd: Path = ROOT) -> None:
     result = subprocess.run(command, cwd=cwd, capture_output=True, text=True)
     checks.append({"id": identifier, "status": "passed" if result.returncode == 0 else "failed", "command": " ".join(command)})

@@ -1,5 +1,8 @@
+// Fase 30: adjudicación de desacuerdos entre los dos revisores de la fase 29. Una
+// tercera persona independiente decide cada desacuerdo; las decisiones originales se conservan.
 const decisions = new Set(['supported', 'unsupported', 'insufficient']);
 
+// Estado honesto cuando todavía no hay par de revisores: cero desacuerdos adjudicables.
 export function awaitingDimensionalAdjudication(agreement) {
   const received = agreement?.responseFilesReceived ?? agreement?.reviewers?.length ?? 0;
   return {
@@ -10,6 +13,7 @@ export function awaitingDimensionalAdjudication(agreement) {
   };
 }
 
+// Formulario en blanco con un ítem por desacuerdo; excluye como adjudicador a los revisores.
 export function buildDimensionalAdjudicationForm(agreement, adjudicator = 'A-01') {
   if (agreement?.status !== 'proposal-review-pair-processed' || agreement?.pairedJudgments !== 48) throw new Error('se requiere un acuerdo completo de la Fase 29');
   if (!Array.isArray(agreement.disagreements)) throw new Error('faltan desacuerdos trazables');
@@ -28,6 +32,7 @@ export function buildDimensionalAdjudicationForm(agreement, adjudicator = 'A-01'
   };
 }
 
+// Exige persona independiente, sin conflicto, atestación y justificación por ítem.
 export function validateCompletedDimensionalAdjudication(form) {
   const errors = [];
   if (form?.phase !== 30 || form?.status !== 'blank-adjudication') errors.push('formulario de adjudicación inválido');
@@ -44,6 +49,7 @@ export function validateCompletedDimensionalAdjudication(form) {
   return { valid: errors.length === 0, errors };
 }
 
+// Comprueba que el formulario conserva exactamente los desacuerdos de origen.
 export function finalizeDimensionalAdjudication(agreement, form) {
   const validation = validateCompletedDimensionalAdjudication(form);
   if (!validation.valid) throw new Error(validation.errors.join('; '));

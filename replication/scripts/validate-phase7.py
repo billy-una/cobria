@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 7: contrato defensivo de seguridad y su evidencia ejecutable (incluido el SBOM).
+# Orden: make verificar-fase-7.
 """Valida el contrato defensivo y la evidencia ejecutable de la fase 7."""
 import json
 from pathlib import Path

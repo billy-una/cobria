@@ -9,6 +9,8 @@ from ecosystem_release_review import release_blockers, verify_archive
 ROOT = Path(__file__).resolve().parents[2]
 
 
+# Lista los bloqueos que impiden una versión estable: hitos P18 no ejecutados y, si se
+# pasa candidata y auditoría, los de release_blockers. Nunca publica.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--candidate', type=Path)

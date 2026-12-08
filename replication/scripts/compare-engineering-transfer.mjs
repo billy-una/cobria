@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Uso: compare-engineering-transfer.mjs --reports a.json,b.json [--output <json>].
+// Compara la cobertura estructural de varios informes de adopción; no ordena calidad.
 import fs from 'node:fs';
 import path from 'node:path';
 

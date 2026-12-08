@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Sincroniza los datos canónicos con los derivados del libro y del sitio. Antes comprueba
+// que las cifras declaradas (630 comparaciones, 270 observaciones R7, número de módulos)
+// coinciden con los resultados. Con --check solo compara. Orden: make sincronizar-editorial.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

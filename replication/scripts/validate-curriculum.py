@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Libro y sitio comparten la misma ruta pedagógica: 17 partes, 85 lecciones,
+# 30 laboratorios y 12 prácticas, leídas de editorial/curriculum.json.
+# Orden: make verificar-curriculo.
 """Comprueba que libro y sitio comparten una ruta pedagógica completa."""
 from __future__ import annotations
 

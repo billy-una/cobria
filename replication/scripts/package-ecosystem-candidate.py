@@ -21,6 +21,8 @@ def digest(path):
     return value.hexdigest()
 
 
+# Dos construcciones aprobadas, deterministas, del mismo commit, limpias y sin acceso a
+# los repositorios estudiados; si no, no hay candidata.
 def validate_builds(report):
     if (report.get('status') != 'aprobado-local' or report.get('deterministicArtifacts') is not True or
             len(report.get('builds', [])) != 2 or report.get('published') is not False):
@@ -34,6 +36,7 @@ def validate_builds(report):
             raise ValueError('Identidad o límites de construcción inválidos')
 
 
+# Huella del texto normalizado de cada página de un PDF.
 def pdf_fingerprint(path):
     reader = PdfReader(path)
     texts = [' '.join((page.extract_text() or '').split()) for page in reader.pages]
@@ -41,6 +44,8 @@ def pdf_fingerprint(path):
     return {'pages': len(texts), 'textSha256': value, 'taggedStructure': '/StructTreeRoot' in reader.trailer['/Root']}
 
 
+# Empaqueta la candidata interna desde la carpeta temporal de construcción indicada
+# en el informe (solo se admite una bajo el directorio temporal del sistema).
 def main(report_path, qa_path=None):
     report = json.loads(report_path.read_text())
     validate_builds(report)

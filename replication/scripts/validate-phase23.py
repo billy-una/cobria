@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Fase 23: comparación de transferencia en dos proyectos con informes deterministas y
+# sin afirmaciones operacionales.
+# Orden: make verificar-fase-23.
 """Valida la comparación de transferencia Engineering en dos proyectos (PC-9 retiró el tercero)."""
 import json, subprocess, tempfile, sys
 from pathlib import Path

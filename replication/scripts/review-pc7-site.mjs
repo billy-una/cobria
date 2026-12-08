@@ -1,3 +1,5 @@
+// Uso: review-pc7-site.mjs http://127.0.0.1:<puerto>. Recorre rutas del sitio a 320, 390 y
+// 1440 px: sin desbordamiento, con la tipografía cargada y sin peticiones a otros orígenes.
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {loadBrowserRuntime} from './browser-runtime.mjs';

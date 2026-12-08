@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 3: diccionario de datos, claves físicas, ejemplos y casos negativos.
+# Orden: make verificar-fase-3.
 """Valida diccionario, claves físicas, ejemplos y casos negativos de fase 3."""
 
 from datetime import datetime
@@ -41,6 +43,7 @@ for entity in dictionary.get("entities", []):
 def load(name: str) -> dict:
     return json.loads((BASE / "examples" / name).read_text(encoding="utf-8"))
 
+# Un documento lógico de ejemplo cumple el diccionario: campos obligatorios y tipos.
 def validate_logical(doc: dict) -> list[str]:
     findings: list[str] = []
     for logical, attr in attribute_by_logical.items():

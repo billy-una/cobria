@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 16: instrucciones jerárquicas para agentes (AGENTS.md) y política de cambios.
+# Orden: make verificar-fase-16.
 import json, subprocess, tempfile
 from pathlib import Path
 

@@ -1,3 +1,4 @@
+// Prueba. EP3: cada caso desarrollado se ejecuta con su ejemplo y rechaza una cantidad inválida.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {casos} from '../examples/ecosistema-app/taller-areas/casos.mjs';

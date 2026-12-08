@@ -9,6 +9,8 @@ MANIFEST_NAME = 'RELEASE-MANIFEST.json'
 POLICY = 'replication-tree-v2'
 
 
+# Recorre replication/ en orden alfabético (excluye node_modules, tmp, dist, __pycache__,
+# .git y .DS_Store) y registra ruta, bytes y SHA-256. Rechaza enlaces simbólicos.
 def inventory(root):
     if root.is_symlink() or not root.is_dir():
         raise ValueError('raíz inválida o enlace simbólico')
@@ -38,6 +40,7 @@ def inventory(root):
     return sorted(files, key=lambda item: item['path'])
 
 
+# Manifiesto completo: identidad de la release (editorial/canonical.json) + inventario.
 def build(root, canonical):
     return {'package': 'Paquete de reproducción COBRIA',
             'version': canonical['identity']['ecosystemVersion'],
@@ -47,6 +50,8 @@ def build(root, canonical):
             'files': inventory(root)}
 
 
+# Compara un manifiesto con el árbol actual; cualquier archivo añadido, ausente o con
+# otra huella es un error.
 def validate(root, data, canonical):
     errors = []
     if not isinstance(data, dict):

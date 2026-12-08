@@ -1,3 +1,4 @@
+# Prueba. Revisión de release: rutas seguras, ZIP íntegro y controles que no son solo banderas verdes.
 """Regresiones sintéticas; no representan revisiones humanas ni autorización."""
 from copy import deepcopy
 import json

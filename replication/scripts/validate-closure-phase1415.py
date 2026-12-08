@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Cierre automático 14-15: currículo editorial completo y sitio web coherente con él.
+# Orden: make construir-publico.
 """Puerta local para el cierre editorial (14) y web (15)."""
 
 from pathlib import Path

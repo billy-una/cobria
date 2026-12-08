@@ -19,6 +19,7 @@ def fingerprint(relative):
             'sha256': hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None}
 
 
+# Clasifica cada ruta: histórico, normativa, evidencia, derivado, editorial o implementación.
 def category(path):
     if path.startswith(('archivo/', 'historical/')):
         return 'historico'

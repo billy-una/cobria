@@ -1,3 +1,5 @@
+// Prueba. El oráculo detecta adaptadores tramposos: uno que oculta un cambio de ámbito (S1) y una
+// reconstrucción candidata corrupta (R1).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { LokiJsAdapter } from "../src/adapters/lokijs-adapter.mjs";

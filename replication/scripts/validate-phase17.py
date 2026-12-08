@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 17: identidad de los productos editoriales y cifras coherentes con los resultados.
+# Orden: make verificar-fase-17.
 import json, subprocess
 from pathlib import Path
 

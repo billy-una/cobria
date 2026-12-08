@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 28: dos formularios con 96 juicios vacíos y sin identidad de las muestras.
+# Orden: make verificar-fase-28.
 import hashlib, json, subprocess, tempfile, sys
 from pathlib import Path
 

@@ -1,3 +1,4 @@
+// Prueba. PC8: exportador y talleres sin rutas personales; la construcción pública no necesita secretos.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';

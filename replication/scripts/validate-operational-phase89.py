@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. El último ensayo operacional (results/operational-phase89/latest.json) conserva sus
+# huellas y declara sus límites.
+# Orden: make verificar-cierre-8-9.
 """Valida huellas y límites del último ensayo operacional controlado."""
 import hashlib
 import json

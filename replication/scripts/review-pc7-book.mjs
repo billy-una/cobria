@@ -1,3 +1,5 @@
+// PC7: abre el libro, el cuaderno y el anexo; registra errores de página, peticiones
+// externas y la geometría de cada página en output/review/pc7/book-geometry.json.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';

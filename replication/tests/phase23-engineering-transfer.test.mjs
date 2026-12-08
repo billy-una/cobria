@@ -1,3 +1,4 @@
+// Prueba. Fase 23: comparación de dos commits sin convertir cobertura en ranking.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

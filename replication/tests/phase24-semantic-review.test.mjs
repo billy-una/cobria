@@ -1,3 +1,4 @@
+// Prueba. Fase 24: atestación humana obligatoria, acuerdo con desacuerdos y rechazo de adjudicaciones de IA.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {validateSemanticReview,validateAdjudication,agreement} from '../src/semantic-review.mjs';

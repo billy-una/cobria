@@ -1,3 +1,5 @@
+# Regenera RELEASE-MANIFEST.json: inventario exacto del árbol de replication/ (ruta, bytes
+# y huella de cada archivo), según release_manifest.build. Orden: make generar-manifiesto-paquete.
 import json
 from pathlib import Path
 from release_manifest import build

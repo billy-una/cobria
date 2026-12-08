@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Fase 30: según el acuerdo de la fase 29 escribe el estado de adjudicación: esperando
+// el par, sin desacuerdos, formulario en blanco o adjudicación finalizada.
 import fs from 'node:fs';
 import path from 'node:path';
 import { awaitingDimensionalAdjudication, buildDimensionalAdjudicationForm, finalizeDimensionalAdjudication } from '../src/dimensional-adjudication.mjs';

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 30: sin desacuerdos disponibles no hay adjudicaciones.
+# Orden: make verificar-fase-30.
 import json, subprocess, sys
 from pathlib import Path
 

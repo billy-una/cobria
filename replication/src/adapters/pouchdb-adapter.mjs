@@ -1,3 +1,5 @@
+// Adaptador de PouchDB (base embebida), el otro motor de la réplica Core 1.0.
+// Misma interfaz que los demás: put, list, clear, reset, snapshot y close.
 import PouchDB from "pouchdb";
 import { exigirCoincidenciaAmbito } from "../core/cobria.mjs";
 
@@ -16,6 +18,7 @@ export class PouchDbAdapter {
     if (!scope) throw new Error("scope required");
     return `${kind}:${encodeURIComponent(scope)}:${id}`;
   }
+// Lee el documento actual para reutilizar su _rev; sin él PouchDB rechaza el reemplazo.
   async put(kind, scope, id, value) {
     exigirCoincidenciaAmbito(scope,value);
     const _id = this.key(kind, scope, id);

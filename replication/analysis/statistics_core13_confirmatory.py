@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Estadística confirmatoria Core 1.3: exige 30 corridas por motor y escala; si falta
+# alguna se detiene, salvo con --allow-incomplete (informe preliminar marcado como tal).
+# Pruebas pareadas por inversión de signos con corrección de Holm.
 import argparse, csv, json, math, random, statistics
 from pathlib import Path
 
@@ -17,6 +20,8 @@ def bootstrap_ci(values,seed,repetitions=5000):
     estimates=[statistics.median(rng.choices(values,k=n)) for _ in range(repetitions)]
     return pct(estimates,.025),pct(estimates,.975)
 
+# p por permutación de signos: proporción de medias con signos al azar tan extremas
+# como la observada; el +1 evita un p = 0 imposible.
 def sign_permutation_p(differences,seed,repetitions=20000):
     observed=abs(statistics.fmean(differences)); rng=random.Random(seed); extreme=0
     for _ in range(repetitions):
@@ -24,6 +29,7 @@ def sign_permutation_p(differences,seed,repetitions=20000):
         extreme+=candidate>=observed
     return (extreme+1)/(repetitions+1)
 
+# Holm: ordena por p, multiplica por los que quedan y mantiene la secuencia monótona.
 def holm(items):
     ordered=sorted(enumerate(items),key=lambda pair:pair[1]['p_raw']); running=0
     for rank,(original,item) in enumerate(ordered):

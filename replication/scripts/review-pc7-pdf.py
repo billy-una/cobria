@@ -5,6 +5,8 @@ import unicodedata
 from pathlib import Path
 from pypdf import PdfReader
 
+# Contrasta el texto extraído de los PDF con las lecciones del currículo (normalizando
+# espacios, NFC y apóstrofos) y detecta diacríticos sueltos al final de página.
 ROOT = Path(__file__).resolve().parents[2]
 output = ROOT / 'output/review/pc7'
 geometry = json.loads((output / 'book-geometry.json').read_text())

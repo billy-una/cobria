@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 29: sin respuestas humanas el acuerdo no se calcula.
+# Orden: make verificar-fase-29.
 import json, subprocess, sys
 from pathlib import Path
 

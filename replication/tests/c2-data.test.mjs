@@ -1,3 +1,5 @@
+// Prueba. C2: rechazos con código catalogado y mensaje en español, y cinco lecciones de datos con
+// comandos y pruebas concretas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

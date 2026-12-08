@@ -1,7 +1,9 @@
+// Fase 29: acuerdo entre dos revisores sobre 48 juicios (muestra × contrato × dimensión).
 import { validateCompletedDimensionalReviewForm } from './dimensional-review.mjs';
 
 const categories = ['supported', 'unsupported', 'insufficient'];
 
+// Convierte el formulario en un mapa «muestra/contrato/dimensión» → decisión.
 function flatten(form) {
   const rows = new Map();
   for (const sample of form.samples ?? []) for (const contract of sample.contracts ?? []) for (const dimension of contract.dimensions ?? []) {
@@ -12,6 +14,8 @@ function flatten(form) {
   return rows;
 }
 
+// Acuerdo observado y kappa de Cohen: κ = (Po − Pe) / (1 − Pe), con Pe calculado de
+// las distribuciones de cada revisor. Si Pe = 1, κ solo está definido cuando Po = 1.
 export function computeDimensionalAgreement(formA, formB) {
   for (const form of [formA, formB]) {
     const validation = validateCompletedDimensionalReviewForm(form);
@@ -44,6 +48,7 @@ export function computeDimensionalAgreement(formA, formB) {
   };
 }
 
+// Estado sin respuestas completas: no hay acuerdo calculado.
 export function awaitingDimensionalAgreement(filesReceived = 0) {
   return {
     schemaVersion: '1.0.0', phase: 29, status: 'prepared-awaiting-human-responses', officialCertification: false,

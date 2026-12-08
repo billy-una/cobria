@@ -10,6 +10,8 @@ import { auditProject } from './audit-c3-layers.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const app='replication/examples/ecosistema-app';
 const testFile=`${app}/test/capas-c3.test.mjs`;
+// C3: las diez prácticas de arquitectura y capas apuntan a sus diez casos de prueba y
+// cada uno se ejecuta en una copia limpia.
 export function verifyC3Layers(){
   const course=JSON.parse(fs.readFileSync(path.join(root,'editorial/curriculum.json')));
   const lessons=course.modules.filter(module=>['arquitectura','capas'].includes(module.key))

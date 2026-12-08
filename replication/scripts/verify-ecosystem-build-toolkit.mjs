@@ -1,3 +1,6 @@
+// Ecosistema 11-12: copia la aplicación de referencia a una carpeta temporal, instala y
+// prueba allí, y deja los registros en output/review/ecosistema-11-12/. No es una
+// transferencia a otra persona.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
@@ -10,6 +13,7 @@ const directory=await fs.mkdtemp(path.join(os.tmpdir(),'cobria-build-toolkit-'))
 const evidence=path.join(root,'output/review/ecosistema-11-12',path.basename(directory));
 await fs.mkdir(evidence,{recursive:true});
 const report={scope:'construcción e instalación locales; no transferencia humana',directory,node:process.version,platform:process.platform,architecture:process.arch,installScriptsEnabled:false,steps:[],published:false,status:'ejecutando'};
+// Ejecuta un paso (máx. 3 min), guarda su salida en <label>.log y falla si no termina en 0.
 function run(command,args,cwd,label){
   const result=spawnSync(command,args,{cwd,encoding:'utf8',timeout:180000,maxBuffer:16*1024**2});
   report.steps.push({label,exit:result.status});

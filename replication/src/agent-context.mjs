@@ -1,8 +1,12 @@
+// Contexto y control de cambios para agentes de IA (fase 16). Valida que un plan de
+// cambio respete la política de specification/phase-16/agent-policy.json.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const inside = (file, directory) => file === directory || file.startsWith(`${directory}/`);
 
+// Devuelve errores con código estable: campos del contrato vacíos, archivos fuera de
+// lo permitido o protegidos, invariantes y pruebas omitidas y autoridad distinta.
 export function validateChangePlan(policy, task, plan) {
   const errors = [];
   for (const field of policy.changeContract) {
@@ -19,6 +23,7 @@ export function validateChangePlan(policy, task, plan) {
   return { valid: errors.length === 0, errors };
 }
 
+// Reúne la tarea, la política y los AGENTS.md existentes en un solo objeto.
 export async function buildAgentContext(rootValue, taskValue) {
   const root = path.resolve(rootValue);
   const policyPath = path.join(root, 'specification/phase-16/agent-policy.json');

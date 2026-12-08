@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 27: expediente con 48 decisiones pendientes y ninguna certificación.
+# Orden: make verificar-fase-27.
 import json
 from pathlib import Path
 

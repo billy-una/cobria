@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// CLI «cobria» del kit de herramientas. Cada comando valida sus opciones, escribe en
+// la salida (texto o --json) y termina con un código de salida de EXIT. Nada aquí
+// despliega: «publicar» solo funciona con --simular.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -10,6 +13,7 @@ import {generateDictionary} from './dictionary-generator.mjs';
 
 const REPO=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const BUNDLED=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../resources');
+// Dentro del repositorio usa specification/; instalado aparte, los recursos empaquetados.
 const DEFAULT_ROOT=await fs.access(path.join(REPO,'specification/phase-11')).then(()=>REPO,()=>BUNDLED);
 const HELP=`COBRIA Toolkit — ayuda
 
@@ -37,6 +41,8 @@ Auditar código: --codigo RUTA
 Impacto de archivo: --archivo RUTA --raiz PROYECTO
 Verificar: --adaptador lokijs|pouchdb|archivo --salida directorio --tamano 1000`;
 
+// Analiza argv: comando, tipo posicional de «generar» y opciones. Rechaza opciones
+// desconocidas, repetidas o sin valor; --tamano debe ser un entero de 1 a 100000.
 function parse(argv){
   const first=argv[0],raw=first?.startsWith('-')?undefined:first;
   const command=raw==='iniciar'?'init':raw;
@@ -58,17 +64,21 @@ function parse(argv){
   }
   return o;
 }
+// Salida normal (emit), errores con código estable (fail), carga perezosa del adaptador
+// y perfil de conformidad: P1 y S1 son obligatorios; P2+R1 dan C1, A1 sube a C3.
 function emit(value,json){if(json)console.log(JSON.stringify(value,null,2));else if(typeof value==='string')console.log(value);else console.log(Object.entries(value).map(([k,v])=>`${k}: ${typeof v==='object'?JSON.stringify(v):v}`).join('\n'));}
 function fail(error,json){const body={ok:false,code:error.code??'CLI_INTERNAL_ERROR',message:error.message};if(json)console.error(JSON.stringify(body));else console.error(`${body.code}: ${body.message}`);process.exitCode=error.exit??EXIT.INVALID;}
 async function adapterOf(value){if(value==='lokijs'){const {LokiJsAdapter}=await import('./adapters/lokijs-adapter.mjs');return new LokiJsAdapter();}if(value==='pouchdb'){const {PouchDbAdapter}=await import('./adapters/pouchdb-adapter.mjs');return new PouchDbAdapter();}const url=value.startsWith('file:')?value:pathToFileURL(path.resolve(value)).href;const loaded=await import(url);if(typeof loaded.crearAdaptador==='function')return loaded.crearAdaptador();if(loaded.default&&typeof loaded.default==='function')return new loaded.default();throw new Error('El módulo debe exportar crearAdaptador() o una clase predeterminada.');}
 function profileOf(r){if(!r.P1.pass||!r.S1.pass)return'NO CONFORME';if(!r.P2.pass||!r.R1.pass)return'C1 FUNCIONAL';if(!r.A1.pass)return'C2 FUNCIONAL';return'C3 FUNCIONAL';}
 
+// Nunca sobrescribe un informe: la carpeta debe ser segura y los archivos no existir.
 async function comprobarSalida(directory,names){
   const root=path.resolve(directory),files=names.map(name=>path.join(root,name));
   await comprobarDestino(root,files);
   for(const file of files)if(await fs.lstat(file).catch(error=>{if(error.code==='ENOENT')return null;throw error;}))throw Object.assign(new Error('El informe ya existe; elija otra salida. No se sobrescribió.'),{code:'CLI_OUTPUT_CONFLICT',exit:EXIT.CONFLICT});
 }
 
+// Despacho de comandos. Los errores se informan con su código y su código de salida.
 let options;try{options=parse(process.argv.slice(2));}catch(e){fail(e,process.argv.includes('--json'));}
 if(options){
   try{

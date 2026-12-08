@@ -1,3 +1,6 @@
+# Análisis del piloto en memoria (histórico): agrupa results/raw/measurements.jsonl por
+# experimento, perfil, N y configuración; calcula medianas con IC 95 % bootstrap y escribe
+# summary.csv, figuras SVG y tablas LaTeX en results/processed, figures y tables.
 import csv, json, math, statistics, random
 from pathlib import Path
 
@@ -8,6 +11,7 @@ for p in (OUT,FIG,TAB): p.mkdir(parents=True,exist_ok=True)
 rows=[json.loads(line) for line in RAW.read_text().splitlines() if line.strip()]
 
 def numeric(values): return [float(v) for v in values if isinstance(v,(int,float)) and math.isfinite(v)]
+# IC 95 % de la mediana: 4000 remuestras con semilla fija (depende de n, así es reproducible).
 def bootstrap_ci(values, draws=4000):
     if not values: return (math.nan, math.nan)
     rnd=random.Random(20260820+len(values)); n=len(values)
@@ -31,6 +35,7 @@ cols=sorted({k for r in summary for k in r})
 with (OUT/'summary.csv').open('w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader(); w.writerows(summary)
 
+# Gráfico de líneas SVG mínimo, sin bibliotecas: escala lineal y una serie por etiqueta.
 def svg_line(filename,title,series,xlabel,ylabel):
     W,H=900,520; ml,mr,mt,mb=90,30,60,70
     points=[(x,y,label) for label,data in series for x,y in data]

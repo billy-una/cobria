@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 31: cinco escenarios operacionales preparados y ninguno ejecutado.
+# Orden: make verificar-fase-31.
 import json, subprocess, sys
 from pathlib import Path
 

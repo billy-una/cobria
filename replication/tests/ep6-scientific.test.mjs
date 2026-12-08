@@ -1,3 +1,4 @@
+// Prueba. EP6: las afirmaciones del artículo y el maestro salen de los datos crudos sin reinterpretar PC3.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

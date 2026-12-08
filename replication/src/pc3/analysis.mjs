@@ -1,14 +1,19 @@
+// PC3: análisis de una celda del experimento canónico frente a proyección. La prueba
+// principal es la de signos sobre 30 corridas pareadas; bootstrap e inversión de signos
+// son secundarios. RNG LCG con semilla fija para que el análisis sea reproducible.
 import { signTest } from '../pc2/sign-test.mjs';
 
 const mean = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
 const quantile = (xs,p) => {const a=[...xs].sort((x,y)=>x-y),i=(a.length-1)*p,j=Math.floor(i);return a[j]+(a[Math.ceil(i)]-a[j])*(i-j);};
 const rng = seed => () => ((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
+// Descriptivos: p50, p95, p99, MAD e IQR.
 export function describe(xs) {
   if(!xs.length || xs.some(x=>!Number.isFinite(x)))throw Error('SAMPLE_INVALID');
   const median=quantile(xs,.5);
   return {n:xs.length,p50:median,p95:quantile(xs,.95),p99:quantile(xs,.99),
     mad:quantile(xs.map(x=>Math.abs(x-median)),.5),iqr:quantile(xs,.75)-quantile(xs,.25)};
 }
+// Corrección de Holm para las nueve celdas: p ajustado = máx. acumulado de p·(9 − k).
 export function holm(values) {
   if(values.length!==9 || values.some(x=>!Number.isFinite(x)||x<0||x>1))throw Error('NINE_COMPLETE_CELLS_REQUIRED');
   const ranked=values.map((p,i)=>({p,i})).sort((a,b)=>a.p-b.p),out=[];let previous=0;

@@ -6,6 +6,8 @@ import json
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject
 
+# Uso: set_pdf_metadata.py <pdf> <título> <asunto>. Fija título, asunto, autoría e idioma
+# del PDF sin tocar sus páginas.
 path = Path(sys.argv[1])
 if path.is_symlink() or not path.is_file():
     raise SystemExit('PDF de entrada no regular')

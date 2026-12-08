@@ -1,3 +1,5 @@
+// Experimentos del piloto en memoria (histórico): con --mode pilot|full lee
+// protocol/frozen-config.json y escribe mediciones en results/raw/ y su manifiesto.
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -18,6 +20,7 @@ const runId=`${mode}-${new Date().toISOString().replace(/[:.]/g,"-")}`;
 const rows=[];
 const emit=r=>{ const row={runId,mode,...r}; rows.push(row); fs.appendFileSync(rawPath,JSON.stringify(row)+"\n"); };
 
+// Prepara repositorio, proyección y datos generados para una celda del experimento.
 function setup({N,profile,seed}){
   const canonicalMetrics=new Metrics(), projectionMetrics=new Metrics();
   const connector=new MemoryConnector(canonicalMetrics), repo=new EntityRepository(connector);

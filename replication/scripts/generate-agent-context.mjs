@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Uso: generate-agent-context.mjs [--tarea <json>] [--salida <json>]. Genera el contexto
+// para un agente (src/agent-context.mjs): tarea, política y AGENTS.md vigentes.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

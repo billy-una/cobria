@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. R7: 270 corridas distribuidas y 630 alternativas íntegras; la estadística se regenera igual.
+# Orden: make verificar-r7.
 """Compuerta de integridad y reproducibilidad de la evidencia interna R7."""
 from __future__ import annotations
 

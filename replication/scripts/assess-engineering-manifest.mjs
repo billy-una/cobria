@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Uso: assess-engineering-manifest.mjs --project <checkout Git> --manifest <json> [--output <json>].
+// Evalúa el manifiesto de adopción de ingeniería (src/engineering-adoption.mjs) sobre
+// un checkout local y escribe el informe.
 import fs from 'node:fs';
 import path from 'node:path';
 import {assessAdoption} from '../src/engineering-adoption.mjs';

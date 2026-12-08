@@ -1,3 +1,6 @@
+// PC8: dos clones de una instantánea local (no CI remota). Copia los archivos rastreados
+// a un clon limpio, construye dos veces y compara. Rechaza secretos, enlaces y rutas ajenas.
+// Registra cada paso en output/review/pc8/<carpeta temporal>/.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
@@ -11,6 +14,7 @@ const capture=(args,cwd=root)=>execFileSync('git',args,{cwd,encoding:'utf8'}).tr
 const digest=data=>createHash('sha256').update(data).digest('hex');
 const report={kind:'dos-clones-de-instantanea-local-no-CI-remota',sourceHead:capture(['rev-parse','HEAD']),sourceWorkingTreeClean:capture(['status','--porcelain'])==='',directory,builds:[],published:false,remoteCiVerified:false,status:'preparando'};
 async function save(){const text=JSON.stringify(report,null,2)+'\n';await fs.writeFile(path.join(output,'clean-builds.json'),text);await fs.writeFile(path.join(baseOutput,'clean-builds.json'),text);}
+// Ejecuta un paso, guarda su salida en <label>.log y falla si termina con error.
 async function run(binary,args,cwd,label){
   const log=path.join(output,label+'.log');const handle=await fs.open(log,'w');
   console.log(`${label}: ${binary} ${args.join(' ')}`);

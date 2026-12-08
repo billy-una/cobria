@@ -1,3 +1,4 @@
+// Prueba. C10: el buscador iguala tildes, espacios y mayúsculas; talleres, rutas y repasos cubren el currículo.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

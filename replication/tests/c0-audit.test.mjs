@@ -1,3 +1,5 @@
+// Prueba. Auditoría C0: reconstrucción sin historia Git desde las entradas congeladas, rutas con
+// corchetes y las 17 áreas registradas sin confundir presencia con completitud.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

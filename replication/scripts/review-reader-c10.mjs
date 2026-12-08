@@ -1,3 +1,5 @@
+// C10: revisión del libro como lector: anclas internas que apuntan a ids existentes,
+// páginas impresas y detalles desplegados. Solo lee; no modifica el libro.
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';

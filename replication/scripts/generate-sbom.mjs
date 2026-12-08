@@ -1,3 +1,5 @@
+// Genera SBOM.cdx.json (CycloneDX 1.5) desde package-lock.json de replication/. El número
+// de serie es fijo para que el archivo solo cambie si cambian las dependencias.
 import fs from "node:fs/promises";
 import path from "node:path";
 

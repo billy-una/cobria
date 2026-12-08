@@ -7,6 +7,9 @@ import subprocess
 import tempfile
 import zipfile
 
+# Paquete de réplica funcional acotada (ecosistema 13-14): los contratos congelados PC2 y
+# el analizador PC3. Antes de copiarlos comprueba que cada archivo congelado conserva su
+# huella; después lo prueba en una carpeta nueva de output/review/ecosistema-13-14/.
 ROOT = Path(__file__).resolve().parents[2]
 folder = ROOT / 'output/review/ecosistema-13-14' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
 folder.mkdir(parents=True, exist_ok=False)

@@ -1,3 +1,5 @@
+# Convierte results/nosql-core-1.0/summary.json en REPORT.md (tabla por motor y escala)
+# y results-macros.tex (macros LaTeX que cita el artículo). No calcula: solo da formato.
 import csv, json
 from pathlib import Path
 

@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+# Lee un archivo solo si su huella es la conservada; si no, la evidencia fue alterada.
 def verified_bytes(path, expected):
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != expected:
@@ -16,6 +17,8 @@ def verified_bytes(path, expected):
     return data
 
 
+# Cuenta las observaciones R7 de cada motor (comprobando su huella y el conteo
+# declarado) y asocia cada familia P1, P2, R1, S1 y A1 con su implementación y su límite.
 def build(root=ROOT):
     summary = json.loads((root / 'replication/results/core-r7-statistics/summary.json').read_text())
     counts = {}

@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Inventario científico: estado y número de observaciones de cada evidencia interna
+// (conformidad, alternativas, analítica, operación, estadística) y externa, leído de sus
+// resúmenes. Escribe results/scientific-inventory/current.json y REPORT.md.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

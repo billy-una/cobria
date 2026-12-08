@@ -1,3 +1,4 @@
+// Prueba. Fase 16: contexto de agente y rechazo de planes que tocan normas congeladas o resultados.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';

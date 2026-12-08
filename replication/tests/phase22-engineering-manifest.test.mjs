@@ -1,3 +1,4 @@
+// Prueba. Fase 22: el manifiesto rechaza rutas fuera del repositorio y evalúa el commit fijado.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

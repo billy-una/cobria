@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. R2: cada recurso del libro tiene licencia, procedencia, tamaño y SHA-256 registrados.
+# Orden: make verificar-procedencia.
 from __future__ import annotations
 
 import hashlib
@@ -23,6 +25,7 @@ def digest(path: Path) -> str:
     return value.hexdigest()
 
 
+# Huella del archivo tal como está en Git (si no tiene cambios), sin leer el disco.
 def repository_digest(relative: str) -> str:
     """Usa el blob del índice para no depender de archivos iCloud sin materializar."""
     changed = subprocess.run(

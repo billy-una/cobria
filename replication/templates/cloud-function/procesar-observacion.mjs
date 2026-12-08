@@ -1,3 +1,7 @@
+// Plantilla de función en la nube para procesar observaciones. Las dependencias se
+// inyectan (registrar, idempotencia, publicarFallo, auditar): la plantilla no conoce
+// ningún proveedor. Un evento repetido devuelve el resultado guardado (idempotencia) y,
+// al agotar los reintentos, el fallo se publica para revisarlo.
 const AMBITO = /^[a-z0-9][a-z0-9-]{2,63}$/;
 
 export function crearProcesador({ registrar, idempotencia, publicarFallo, auditar }) {

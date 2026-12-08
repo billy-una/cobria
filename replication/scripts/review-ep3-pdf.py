@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 from pypdf import PdfReader
 
+# Igual para EP3: problema, código, ejercicio, solución, caso adverso y recuperación de
+# cada área, y la razón de cada ficha de patrón revisada.
 root = Path(__file__).resolve().parents[2]
 data = json.loads((root / 'editorial/ep3/areas.json').read_text())
 normalize = lambda value: re.sub(r'\s+', '', value).replace('\u02bc', "'").replace('\u2019', "'")

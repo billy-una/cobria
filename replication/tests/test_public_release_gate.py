@@ -1,3 +1,4 @@
+# Prueba. Gate público: bytes exactos sin afirmaciones humanas; fuente ausente o alterada es fallo.
 """Regresión sin red: datos sintéticos, nunca evidencia de un despliegue real."""
 from copy import deepcopy
 import importlib.util

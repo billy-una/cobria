@@ -1,3 +1,5 @@
+// Inventario de la línea base de release: clasifica cada archivo del estado Git según
+// editorial/release-scope.json y registra su huella. Escribe la ruta que declara el alcance.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -18,10 +20,12 @@ function sha256(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
 }
 
+// Una línea de `git status --short`: dos letras de estado y la ruta.
 function normalizeStatus(line) {
   return { code: line.slice(0, 2), path: line.slice(3).replace(/^"|"$/g, "") };
 }
 
+// Grupo del alcance al que pertenece la ruta (por prefijo) o «repository».
 function classify(filePath) {
   if (filePath === scope.inventoryOutput) return "inventory";
   for (const group of scope.classifications) {

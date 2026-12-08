@@ -1,3 +1,4 @@
+// Prueba. EP7: bibliografía sin red, identidades corregidas y sin claves ni DOI duplicados.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

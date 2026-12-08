@@ -1,3 +1,5 @@
+// EP0: captura la línea base sin publicar: inventario Git con huellas, estadísticas del
+// currículo y una consulta anónima al sitio publicado. Escribe output/review/ep0/<fecha>/.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -6,10 +8,12 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(import.meta.dirname,'../..');
 export const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+// Rutas que entran en el inventario: relativas, sin carpetas generadas ni posibles secretos.
 export const admitted=name=>name&&!path.isAbsolute(name)&&!name.includes('\\')&&!name.split('/').some(x=>
   ['..','.git','node_modules','dist','__pycache__','.wrangler'].includes(x)||x.startsWith('.env')||['.npmrc','.netrc'].includes(x))&&
   !/\.(pem|key|p12|pfx)$/i.test(name)&&!name.startsWith('output/')&&!name.startsWith('build/');
 
+// Conteos descriptivos del currículo (no miden calidad).
 export function curriculumStats(curriculum){
   const lessons=curriculum.modules.flatMap(module=>module.lessons);
   const words=lessons.map(lesson=>[lesson.situation,lesson.simple,lesson.example,...lesson.steps].join(' ').trim().split(/\s+/).length).sort((a,b)=>a-b);
@@ -18,6 +22,8 @@ export function curriculumStats(curriculum){
     interpretation:'Conteos descriptivos, no evaluación de calidad. No se exige ejecución artificial a ejercicios de diseño.'};
 }
 
+// GET sin seguir redirecciones, con límite de bytes; guarda estado, huella, cabeceras
+// de seguridad y título. Un error se registra, no se oculta.
 export async function inspectRemote(url,{maxBytes=2*1024**2,retain=true,fetcher=fetch}={}){
   const observedAt=new Date().toISOString();
   try{
@@ -34,6 +40,7 @@ export async function inspectRemote(url,{maxBytes=2*1024**2,retain=true,fetcher=
   }catch(error){return {observedAt,url,status:null,error:error.message,body:null};}
 }
 
+// Ruta, tamaño y huella de un archivo regular dentro del repositorio.
 async function regular(relative){
   const target=path.resolve(root,relative);
   if(target!==root&&!target.startsWith(root+path.sep))throw Error('Ruta ajena');

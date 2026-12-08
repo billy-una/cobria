@@ -1,5 +1,8 @@
+// Observabilidad mínima: eventos de log con campos permitidos y un registro de
+// métricas que rechaza etiquetas de alta cardinalidad (ids, mensajes, actor).
 const LEVELS = new Set(['debug', 'info', 'warn', 'error']);
 
+// Solo se copian los campos de la lista blanca; el evento queda congelado.
 export function crearEventoLog(input, ahora = () => new Date().toISOString()) {
   if (!LEVELS.has(input.level) || !input.event || !input.service || !input.traceId || !input.result) {
     throw new Error('OBSERVABILITY_EVENT_INVALID');

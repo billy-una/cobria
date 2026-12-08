@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 19: contratos de COBRIA Engineering con procedencia congelada e integración editorial.
+# Orden: make verificar-fase-19.
 """Valida integración y contratos de COBRIA Engineering, fase 19."""
 import json
 from pathlib import Path

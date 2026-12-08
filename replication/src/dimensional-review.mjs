@@ -1,7 +1,10 @@
+// Fase 28: formularios de revisión dimensional para dos revisores independientes.
+// Cada formulario cubre 2 muestras × 8 contratos × 3 dimensiones = 48 decisiones.
 import crypto from 'node:crypto';
 
 const decisions = new Set(['supported', 'unsupported', 'insufficient']);
 
+// Un formulario en blanco por revisor; decisión, confianza y atestación quedan vacías.
 export function buildDimensionalReviewForms({ rubric, samples, reviewers = ['R-A', 'R-B'] }) {
   if (!Array.isArray(rubric?.contracts) || rubric.contracts.length !== 8) throw new Error('rúbrica incompleta');
   // PC-9 retiró la muestra M-01 (sistema de terceros); quedan M-02 y M-03.
@@ -34,6 +37,8 @@ export function buildDimensionalReviewForms({ rubric, samples, reviewers = ['R-A
   }));
 }
 
+// Un formulario en blanco debe seguir vacío y no revelar la identidad de los
+// sistemas revisados (remotos, commits ni nombres).
 export function validateBlankDimensionalReviewForm(form) {
   const errors = [];
   if (form?.phase !== 28 || form?.status !== 'blank-independent-review') errors.push('formulario o estado inválido');
@@ -46,6 +51,8 @@ export function validateBlankDimensionalReviewForm(form) {
   return { valid: errors.length === 0, errors, summary: { dimensions: dimensions.length } };
 }
 
+// Completo: persona independiente, conflicto declarado, y por cada dimensión decisión,
+// confianza de 1 a 5 y justificación de al menos 20 caracteres.
 export function validateCompletedDimensionalReviewForm(form) {
   const errors = [];
   const dimensions = (form?.samples ?? []).flatMap(sample => (sample.contracts ?? []).flatMap(contract => contract.dimensions ?? []));
@@ -60,6 +67,7 @@ export function validateCompletedDimensionalReviewForm(form) {
   return { valid: errors.length === 0, errors };
 }
 
+// Nombre neutro para un fragmento de evidencia, con su huella.
 export function evidenceAlias(sample, contract, index, excerpt) {
   const digest = crypto.createHash('sha256').update(excerpt).digest('hex');
   return { source: `${sample}-${contract}-${index + 1}`, excerpt, sha256: digest };

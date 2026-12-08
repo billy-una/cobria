@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Fase 28: formularios de revisión dimensional (src/dimensional-review.mjs). Extrae la
+// evidencia de las dos muestras activas y redacta remotos y nombres de los sistemas
+// estudiados antes de escribir output/review/phase28/.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

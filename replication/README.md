@@ -66,3 +66,41 @@ experimentales; no se presentan como implementaciones industriales equivalentes.
 
 Solo se utilizan datos sintéticos, semirrealistas anonimizados o emuladores. No se deben
 publicar credenciales, identificadores personales ni información de organizaciones.
+
+## Cómo leer el código
+
+Cada script de `scripts/`, `src/`, `analysis/`, `tests/`, `historical/` y `templates/`
+empieza con un comentario que dice qué hace, qué lee, qué escribe y cómo se ejecuta.
+Las funciones que no son evidentes llevan un comentario antes de su definición.
+
+| Carpeta | Contenido |
+|---|---|
+| `src/core/` | Núcleo de COBRIA (`cobria.mjs`): huella, exigencia de ámbito, documento y manifiesto, repositorio, proyección, autorizador y publicador versionado. |
+| `src/adapters/` | Adaptadores de LokiJS, PouchDB, MongoDB, CouchDB y OpenSearch con la misma interfaz. |
+| `src/` | Kit de herramientas (`cli.mjs`, `toolkit.mjs`, `generator.mjs`, `auditor.mjs`), conformidad, oráculo y módulos de las fases 16–36 de evaluación. |
+| `src/pc2/`, `src/pc3/` | Contratos y análisis confirmatorio congelados antes de medir. |
+| `scripts/run-*.mjs` | Corridas de experimentos; escriben en `results/`. |
+| `scripts/validate-*.py` | Validadores por fase; cada uno indica su orden `make`. |
+| `scripts/` (resto) | Generadores, auditorías de navegador, empaquetado y revisión de candidatas. |
+| `analysis/` | Estadística de los resultados (percentiles, bootstrap, pruebas pareadas). |
+| `tests/` | Pruebas de `npm test` (`*.test.mjs`) y de `unittest` (`test_*.py`). |
+| `examples/` | Aplicación de referencia y ejemplos del libro; cada uno tiene su README (salvo `engineering-lab`). |
+| `historical/` | Modelo en memoria y controles SQL del piloto; solo para regresión. |
+| `protocol/`, `results/` | Protocolos congelados y resultados generados: no se editan a mano. |
+
+### Archivos que no se comentan
+
+Su huella SHA-256 está registrada fuera del manifiesto de release, así que añadir un
+comentario rompería un congelamiento o una línea base:
+
+- congelados por PC2 (`protocol/pc2-freeze-v1.json`, `pc2-analysis-freeze-01.json`):
+  `src/pc2/*`, `scripts/freeze-pc2.mjs`, `scripts/check-pc2-analysis.mjs` y sus pruebas;
+- registrados en la línea base C0 (`editorial/c0/coverage.json`): `src/core/cobria.mjs`,
+  `src/auditor.mjs`, `src/conformance.mjs`, `scripts/run-r7-confirmatory.mjs` y varias pruebas;
+- trazados por EP6 (`editorial/ep6/traceability.json`): `analysis/statistics_r7.py`.
+
+`examples/` tampoco se comenta línea a línea: parte de su código se imprime tal cual en
+el libro y en los PDF, ya revisados página por página.
+
+Después de cambiar cualquier archivo de esta carpeta, regenere el inventario con
+`make generar-manifiesto-paquete` y compruébelo con `make verificar-pc0`.

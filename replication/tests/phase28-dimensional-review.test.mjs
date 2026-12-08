@@ -1,3 +1,4 @@
+// Prueba. Fase 28: formularios ciegos, vacíos e independientes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

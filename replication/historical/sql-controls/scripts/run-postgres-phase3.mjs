@@ -1,3 +1,6 @@
+// Control PostgreSQL histórico (fase 3): mismo diseño B0/B1/C1 que el de SQLite,
+// con carga por COPY y datos semirrealistas. Requiere un servidor local; se conserva
+// como registro y sus imports relativos ya no se resuelven.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

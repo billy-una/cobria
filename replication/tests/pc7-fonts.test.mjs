@@ -1,3 +1,4 @@
+// Prueba. PC7: las fuentes y sus licencias coinciden en libro y web.
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';

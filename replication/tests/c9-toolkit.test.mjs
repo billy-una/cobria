@@ -1,3 +1,5 @@
+// Prueba. C9: la CLI falla de forma estable ante argumentos incompletos, duplicados o inválidos, y
+// los quince tipos del generador simulan sin escribir.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,readFile,readdir,writeFile,mkdir,symlink} from 'node:fs/promises';

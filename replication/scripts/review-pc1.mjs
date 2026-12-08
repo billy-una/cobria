@@ -1,3 +1,5 @@
+// PC1: sirve libro-cobria/ en 127.0.0.1 (sin salir de la carpeta), lo abre en un
+// navegador sin interfaz con medios de impresión y guarda la revisión en output/review/pc1/.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import http from 'node:http';

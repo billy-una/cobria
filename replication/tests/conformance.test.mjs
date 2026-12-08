@@ -1,3 +1,4 @@
+// Prueba. Conformidad Core en PouchDB y LokiJS con 30 documentos: P1, P2, R1, S1 y A1 deben pasar.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { PouchDbAdapter } from "../src/adapters/pouchdb-adapter.mjs";

@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'../..');
+// EP3 en el navegador: cada área muestra su caso desarrollado, las 30 revisiones se
+// abren con el teclado, copiar funciona y la página no se desborda en móvil.
 export async function auditEp3Browser(page,base,check,output){
   const data=JSON.parse(await fs.readFile(path.join(root,'editorial/ep3/areas.json')));
   const curriculum=JSON.parse(await fs.readFile(path.join(root,'editorial/curriculum.json')));

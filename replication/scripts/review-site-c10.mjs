@@ -1,3 +1,5 @@
+// Uso: review-site-c10.mjs [http://127.0.0.1:<puerto>]. C10: el buscador del sitio con
+// y sin tildes, filtros por tipo y enlaces de resultados. Solo servidores locales.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { loadBrowserRuntime } from './browser-runtime.mjs';

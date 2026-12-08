@@ -1,3 +1,4 @@
+// Prueba. EP4: el recorrido integral completo con cantidades válidas y el rechazo de las inválidas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ejecutarRecorrido } from '../examples/integral-c8/recorrido-ep4.mjs';

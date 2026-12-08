@@ -3,6 +3,9 @@ from pathlib import Path
 import sys
 from pypdf import PdfReader, PdfWriter
 
+# Uso: optimize-structured-pdf.py <origen.pdf> <destino.pdf>. Comprime los flujos de
+# contenido y une objetos idénticos; falla si cambia el número de páginas o se pierde el
+# árbol de estructura, el idioma, los marcadores o MarkInfo. Nunca sobrescribe.
 source, target = map(Path, sys.argv[1:3])
 if source.is_symlink() or target.is_symlink() or target.exists() or not source.is_file():
     raise SystemExit('Entrada o destino PDF no admisible')

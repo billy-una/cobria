@@ -1,3 +1,6 @@
+// Uso: audit-site-ecosystem.mjs <copia construida del sitio>. QA web local: inventario
+// con huellas de app/ y public/, servidor vinext en 127.0.0.1, recorrido con navegador
+// y axe (accesibilidad) según editorial/ecosistema-15-16/qa-policy.json. No publica.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
@@ -18,6 +21,7 @@ const output=path.join(root,'output/review/ecosistema-15-16',`qa-${Date.now()}`)
 await fs.mkdir(output,{recursive:true});
 const report={kind:'QA-web-local-no-publicacion',policy,site,checks:[],axe:[],errors:[],published:false,remote:false,status:'ejecutando'};
 report.sourceInventory=[];
+// Huella de cada archivo fuente (sin descargas ni .DS_Store); rechaza enlaces simbólicos.
 async function inventory(directory){
   for(const entry of await fs.readdir(directory,{withFileTypes:true})){
     const file=path.join(directory,entry.name),relative=path.relative(site,file);

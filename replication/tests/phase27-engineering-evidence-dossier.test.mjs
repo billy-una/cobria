@@ -1,3 +1,4 @@
+// Prueba. Fase 27: 48 decisiones pendientes con procedencia y sin resolución automática.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

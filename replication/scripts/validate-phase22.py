@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 22: evaluación de Engineering dirigida por manifiesto, independiente del proyecto evaluado.
+# Orden: make verificar-fase-22.
 """Valida la evaluación Engineering dirigida por manifiesto."""
 import json
 from pathlib import Path

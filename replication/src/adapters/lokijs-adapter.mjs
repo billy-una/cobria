@@ -1,3 +1,6 @@
+// Adaptador de LokiJS (base en memoria). Es uno de los dos motores de la réplica
+// congelada Core 1.0. Indexa por tipo y ámbito; la clave une tipo, ámbito e id con \u0000.
+// structuredClone evita que quien llama modifique lo guardado.
 import Loki from "lokijs";
 import { exigirCoincidenciaAmbito } from "../core/cobria.mjs";
 

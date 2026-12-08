@@ -1,6 +1,9 @@
 import path from 'node:path';
 
 // Se ejecuta dentro del servidor Workers local del auditor EP1; nunca publica.
+// Recorre el taller EP2 como lo haría una persona: entrada desde la guía, once unidades,
+// copiar un ejemplo, abrir la solución con el teclado y comprobar que no hay
+// desbordamiento horizontal a 390 y 320 px. Deja capturas en `output`.
 export async function auditEp2Browser(page,base,check,output){
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(base+'/comenzar',{waitUntil:'networkidle'});

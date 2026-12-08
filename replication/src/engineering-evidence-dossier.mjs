@@ -3,6 +3,8 @@ import { validateEngineeringRubric } from './engineering-rubric.mjs';
 
 const allowedStructural = new Set(['implemented-local', 'gap']);
 
+// Fase 27: arma el expediente de evidencia de los dos proyectos. Cada dimensión queda
+// «pending-semantic-review»: la máquina reúne evidencia, pero no decide.
 export function buildEngineeringEvidenceDossier(rubric, projects) {
   const rubricValidation = validateEngineeringRubric(rubric);
   if (!rubricValidation.valid) throw new Error(rubricValidation.errors.join('; '));
@@ -61,6 +63,7 @@ export function buildEngineeringEvidenceDossier(rubric, projects) {
   };
 }
 
+// Rechaza un expediente que resuelva decisiones automáticamente o afirme certificación.
 export function validateEngineeringEvidenceDossier(dossier) {
   const errors = [];
   if (dossier?.schemaVersion !== '1.0.0' || dossier?.phase !== 27) errors.push('identidad de formato inválida');

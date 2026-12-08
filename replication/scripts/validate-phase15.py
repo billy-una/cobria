@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Fase 15: comparación con alternativas completa (todas las observaciones, percentiles y
+# presupuestos de specification/phase-15).
+# Orden: make verificar-fase-15.
 import json
 from pathlib import Path
 

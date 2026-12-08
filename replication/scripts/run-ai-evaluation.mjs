@@ -1,3 +1,6 @@
+// Experimento histórico de IA sobre el modelo en memoria: recuperación con ámbito
+// (precisión, exhaustividad, F1 a 10), detección de deriva y agente que exige
+// confirmación para acciones de alto riesgo. Escribe results/phase2/raw/ai-evaluation.jsonl.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

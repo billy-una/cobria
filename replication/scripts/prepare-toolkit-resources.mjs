@@ -1,3 +1,6 @@
+// Copia los manifiestos de specification/phase-11 y los esquemas de phase-12 a
+// replication/resources/ (lo que usa la CLI instalada fuera del repositorio) con un
+// manifest.json de huellas. Cada archivo debe ser JSON válido.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Fase 11: los manifiestos de specification/phase-11 tienen identidad, procedencia, IDs
+# únicos y referencias que existen.
+# Orden: make verificar-fase-11.
 """Valida identidad, procedencia y referencias de los manifiestos de fase 11."""
 import json
 from pathlib import Path

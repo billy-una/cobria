@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import sys
 
+# Escribe un registro de gate o de entrega con revisión y artefacto validados. Si no
+# hubo despliegue lo dice como limitación; nunca copia secretos.
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--environment', required=True, choices=['preview','staging','production','recovery'])

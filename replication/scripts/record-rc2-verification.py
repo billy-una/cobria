@@ -9,6 +9,8 @@ import subprocess
 import sys
 import zipfile
 
+# Uso: record-rc2-verification.py --output <paquete R9> --date AAAA-MM-DD. Vuelve a
+# validar un paquete RC2 ya construido (sin reconstruirlo) y registra la verificación.
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', required=True, help='carpeta del paquete R9 existente')

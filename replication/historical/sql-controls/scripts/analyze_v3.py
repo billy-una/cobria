@@ -1,3 +1,5 @@
+# Control PostgreSQL histórico (fase 3): igual que analyze_v2.py, pero excluye los
+# archivos de ejecuciones descartadas y escribe figuras y tablas propias.
 import csv,json,math,random,statistics
 from pathlib import Path
 

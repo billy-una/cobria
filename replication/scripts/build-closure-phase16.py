@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Candidata 1.0.0-rc1 (histórica): reúne los seis PDF y los documentos de release en una
+# carpeta con huellas y la comprime. No toca la evidencia científica.
 """Construye una candidata reproducible sin modificar evidencia científica."""
 
 from pathlib import Path
@@ -43,6 +45,7 @@ def digest(path: Path) -> str:
     return value.hexdigest()
 
 
+# ZIP con los archivos en orden fijo para que dos construcciones den el mismo contenido.
 def zip_directory(directory: Path, output: Path) -> None:
     fixed = (2026, 9, 21, 0, 0, 0)
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:

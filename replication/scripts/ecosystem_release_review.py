@@ -25,6 +25,8 @@ def safe_name(name):
     return bool(name) and not path.is_absolute() and '..' not in path.parts and '\\' not in name
 
 
+# El ZIP coincide con su recibo (tamaño y huella), no está publicado y sus miembros
+# tienen nombres seguros, sin duplicados ni archivos especiales.
 def verify_archive(archive, receipt):
     if archive.is_symlink() or not archive.is_file():
         raise ValueError('El archivo no es un ZIP regular')
@@ -69,6 +71,7 @@ def verify_archive(archive, receipt):
     return manifest, controls
 
 
+# Contrasta las construcciones, el QA web y la decisión con el commit del recibo.
 def evaluate_controls(receipt, controls):
     errors = []
     builds, qa, decision = [controls[name] for name in ['CONSTRUCCIONES.json', 'QA-WEB.json', 'DECISION.json']]
@@ -101,6 +104,7 @@ def evaluate_controls(receipt, controls):
     return errors
 
 
+# El checkout tiene exactamente los archivos del inventario y con las mismas huellas.
 def verify_checkout(checkout, inventory):
     indexed = {item['path']: item for item in inventory}
     tracked = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=checkout).decode().rstrip('\0').split('\0'))
@@ -113,6 +117,7 @@ def verify_checkout(checkout, inventory):
             raise ValueError('Fuente del bundle divergente: ' + name)
 
 
+# Lista lo que impide una release estable; la decisión por defecto es no publicar.
 def release_blockers(audit, receipt, dirty, policy):
     blockers = []
     if (audit.get('candidateSha256') != receipt.get('sha256') or
@@ -134,6 +139,7 @@ def release_blockers(audit, receipt, dirty, policy):
     return blockers
 
 
+# Revisión completa de una carpeta de candidata; escribe el informe en una carpeta nueva.
 def review(stage, output, policy):
     receipt = json.loads((stage / 'RECIBO.json').read_text())
     archive = stage / 'COBRIA-candidata-interna-ecosistema-16.zip'

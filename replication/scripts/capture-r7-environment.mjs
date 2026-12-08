@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Uso: COBRIA_ENGINE=mongodb|couchdb|opensearch COBRIA_CONTAINER=<nombre> node capture-r7-environment.mjs.
+// Registra la versión real del motor y la imagen del contenedor Docker en
+// results/core-r7-confirmatory/<motor>/environment.json, sin tocar los resultados.
 /** Captura versiones reales del motor y del contenedor sin alterar resultados. */
 import fs from "node:fs";
 import path from "node:path";

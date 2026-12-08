@@ -1,3 +1,5 @@
+// Prueba. C3: el auditor de capas sobre el grafo real (sin ciclos) y sobre fuentes virtuales que
+// deben rechazarse: imports multilínea, reexportaciones, recursos y falsos positivos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

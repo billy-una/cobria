@@ -1,3 +1,4 @@
+// Prueba. QA del sitio: umbrales declarados antes del resultado y rutas de entrada canónicas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

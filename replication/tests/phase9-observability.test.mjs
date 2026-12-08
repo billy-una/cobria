@@ -1,3 +1,4 @@
+// Prueba. Fase 9: logs con lista blanca y métricas sin etiquetas de alta cardinalidad.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { crearEventoLog, RegistroMetricas } from '../src/observability.mjs';

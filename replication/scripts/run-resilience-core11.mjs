@@ -1,3 +1,6 @@
+// Core 1.1, resiliencia: ocho comprobaciones D1–D8 (borrado de la activa, reconstrucción
+// parcial, revisión antigua, reanudación desde punto de control, migración, importación…)
+// en 30 corridas sobre LokiJS.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { LokiJsAdapter } from "../src/adapters/lokijs-adapter.mjs";

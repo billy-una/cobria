@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 9: requisitos trazados a pruebas, observabilidad y evidencia de entrega explícita.
+# Orden: make verificar-fase-9.
 """Valida calidad, observabilidad y evidencia explícita de fase 9."""
 import json
 from pathlib import Path

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Cierre de las fases 12-13: ejecuta los validadores de Toolkit y generadores y
+# comprueba el inventario científico y los manuales de evidencia y transferencia.
+# Orden: make verificar-cierre-12-13.
 """Compuerta integrada de Toolkit, evidencia científica y transferencia."""
 import hashlib
 import json
@@ -9,10 +12,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 errors = []
 
+# Ejecuta otro validador o prueba; si falla, anota su salida como error.
 def run(label, command, cwd=ROOT):
     result = subprocess.run(command, cwd=cwd, text=True, capture_output=True)
     if result.returncode: errors.append(f"{label} falló:\n{result.stdout}{result.stderr}")
 
+# Exige que el archivo exista y contenga cada término; si no, anota el error.
 def require(path, tokens):
     if not path.is_file(): errors.append(f"falta {path.relative_to(ROOT)}"); return
     text = path.read_text(encoding="utf-8")

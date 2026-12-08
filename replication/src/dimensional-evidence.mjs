@@ -1,7 +1,11 @@
+// Fase 25: evidencia por dimensión en un repositorio Git. Para cada dimensión del
+// perfil lee los archivos indicados en el commit fijado (git show, sin tocar el árbol
+// de trabajo) y comprueba que contienen todas las palabras exigidas.
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const safe=value=>typeof value==='string'&&value.length>0&&!value.startsWith('/')&&!value.split('/').includes('..')&&!value.includes('\\');
 const git=(repo,args,encoding='utf8')=>execFileSync('git',['-C',repo,...args],{encoding,maxBuffer:10*1024*1024});
+// Una dimensión se satisface si todos sus archivos existen y contienen todos sus términos.
 export function assessDimensions({repository,profile}) {
   if (profile?.schemaVersion!=='1.0.0'||!profile?.project?.ref||!Array.isArray(profile?.dimensions)||profile.dimensions.length<1) throw new Error('Perfil dimensional inválido');
   const commit=git(repository,['rev-parse',`${profile.project.ref}^{commit}`]).trim();

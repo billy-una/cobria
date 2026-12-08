@@ -1,3 +1,4 @@
+// Prueba. C5: el taller conserva su contrato compartido, comandos y límites de enseñanza.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

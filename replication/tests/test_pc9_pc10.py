@@ -1,3 +1,4 @@
+# Prueba. PC9-PC10: una plantilla no cuenta como participación y el paquete detecta alteraciones.
 import importlib.util
 import json
 from pathlib import Path

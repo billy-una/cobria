@@ -20,11 +20,13 @@ def percentile(values, probability):
         return ordered[lower]
     return ordered[lower] + (ordered[upper] - ordered[lower]) * (position - lower)
 
+# IC 95 % bootstrap de cualquier estadístico (por defecto la mediana).
 def bootstrap_ci(values, statistic=median, repetitions=5000, seed=12026):
     generator = random.Random(seed)
     samples = [statistic([generator.choice(values) for _ in values]) for _ in range(repetitions)]
     return percentile(samples, .025), percentile(samples, .975)
 
+# Delta de Cliff: P(a > b) − P(a < b) sobre todos los pares; tamaño de efecto no paramétrico.
 def cliffs_delta(left, right):
     greater = sum(a > b for a in left for b in right)
     lower = sum(a < b for a in left for b in right)
@@ -37,6 +39,7 @@ def mad(values):
 def iqr(values):
     return percentile(values, .75) - percentile(values, .25)
 
+# Lee las corridas de MongoDB, CouchDB y OpenSearch y resume cada motor × escala.
 rows = []
 for engine in ENGINES:
     raw = SOURCE / engine / "raw.jsonl"

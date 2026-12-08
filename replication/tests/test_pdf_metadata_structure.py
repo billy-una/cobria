@@ -1,3 +1,4 @@
+# Prueba. Metadatos de PDF: identidad canónica y estructura y navegación conservadas.
 from pathlib import Path
 import subprocess
 import tempfile

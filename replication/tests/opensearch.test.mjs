@@ -1,3 +1,4 @@
+// Prueba. OpenSearch (con fetch simulado) pagina listados de más de 10 000 documentos.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { OpenSearchAdapter } from "../src/adapters/opensearch-adapter.mjs";

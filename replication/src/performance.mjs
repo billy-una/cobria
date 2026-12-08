@@ -1,3 +1,5 @@
+// Utilidades de rendimiento: percentil con interpolación lineal, resumen robusto y
+// comparación con el presupuesto de COBRIA.
 export function percentile(values, probability) {
   if (!values.length) throw new Error('Se requiere al menos una observación.');
   const sorted = [...values].sort((a, b) => a - b);
@@ -25,6 +27,8 @@ export function serializableState(value) {
   return value;
 }
 
+// Pasa si p99 de consulta, p50 de recuperación, amplificación de escritura y la razón de
+// almacenamiento frente a la línea base no superan sus máximos.
 export function evaluateCobriaBudget(row, baseline, budget) {
   const storageRatio = row.storageBytes.p50 / baseline.storageBytes.p50;
   const checks = [

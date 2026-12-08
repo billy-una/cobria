@@ -1,3 +1,4 @@
+// Prueba. EP3: diecisiete áreas, criterios, programas reales y la revisión de las treinta fichas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

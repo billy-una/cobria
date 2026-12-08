@@ -1,3 +1,4 @@
+# Prueba. Contratos pedagógicos del sitio: módulo enlazado correctamente y lecciones no vacías.
 import json
 import tempfile
 import unittest

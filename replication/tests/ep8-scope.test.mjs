@@ -1,3 +1,4 @@
+// Prueba. EP8: la exclusión justificada no se presenta como experimento hecho.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

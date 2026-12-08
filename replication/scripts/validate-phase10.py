@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Fase 10: contratos de API, integración, estados de UX y accesibilidad en la
+# aplicación de referencia y el sitio.
+# Orden: make verificar-fase-10.
 """Valida contratos de API, integración, UX y accesibilidad de fase 10."""
 import json
 from pathlib import Path

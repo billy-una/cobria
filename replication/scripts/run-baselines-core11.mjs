@@ -1,3 +1,6 @@
+// Core 1.1, líneas base: compara cinco modos de lectura y escritura (documento directo,
+// índice filtrado, proyección no gobernada, CQRS mínimo, bitácora reconstruible) en
+// LokiJS con 100, 1000 y 5000 documentos y 30 corridas por celda.
 import { performance } from "node:perf_hooks";
 import fs from "node:fs/promises";
 import path from "node:path";

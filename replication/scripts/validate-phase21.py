@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 21: el piloto quedó retirado por PC-9 sin identificadores del tercer sistema.
+# Orden: make verificar-fase-21.
 """Valida que el piloto de la fase 21 está retirado conforme a PC-9."""
 import json
 import sys

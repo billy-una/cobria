@@ -1,3 +1,6 @@
+// Matriz de decisión: a partir de lecturas por escritura, frescura, ámbitos, auditoría y
+// cambios de esquema recomienda patrones, nivel (C2 o C3) y riesgo. Una proyección
+// solo se propone si hay ≥ 10 lecturas por escritura y se tolera algo de retraso.
 export function recommend(input) {
   const x={readsPerWrite:1,freshnessMinutes:0,documents:1000,rebuildMinutes:1,divergenceImpact:1,scopes:1,audit:false,schemaChangesPerYear:1,...input};
   const needProjection=x.readsPerWrite>=10&&x.freshnessMinutes>0;

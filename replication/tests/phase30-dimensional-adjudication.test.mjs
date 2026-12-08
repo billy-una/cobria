@@ -1,3 +1,4 @@
+// Prueba. Fase 30: adjudicación por una tercera persona sin alterar las decisiones originales.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { awaitingDimensionalAdjudication, buildDimensionalAdjudicationForm, finalizeDimensionalAdjudication, validateCompletedDimensionalAdjudication } from '../src/dimensional-adjudication.mjs';

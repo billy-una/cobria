@@ -1,3 +1,6 @@
+// Core 1.2 distribuida. Variables: COBRIA_ENGINE (mongodb|couchdb|opensearch), COBRIA_RUNS,
+// COBRIA_SIZES y COBRIA_OUTPUT_DIR. Ejecuta la conformidad contra un servidor real y
+// añade cada corrida a raw.jsonl; al reanudar salta las que ya existen.
 import fs from "node:fs";
 import path from "node:path";
 import { MongoClient } from "mongodb";
@@ -14,6 +17,7 @@ if (!['mongodb','couchdb','opensearch'].includes(engine)) throw new Error('COBRI
 if (!Number.isInteger(runs) || runs < 1 || sizes.some(x => !Number.isInteger(x) || x < 1)) throw new Error('Configuración de corridas inválida');
 
 let mongoClient;
+// Adaptador del motor elegido, con base o índice propio por tamaño y corrida.
 async function adapterFor(run, size) {
   if (engine === 'mongodb') {
     mongoClient ??= new MongoClient(process.env.MONGODB_URL || 'mongodb://127.0.0.1:27017/?directConnection=true');

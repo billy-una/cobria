@@ -1,3 +1,5 @@
+// PC6: mide en el libro impreso la geometría y el cuerpo de letra (pt) de cada página
+// de práctica de lección. Escribe output/review/pc6/.
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';

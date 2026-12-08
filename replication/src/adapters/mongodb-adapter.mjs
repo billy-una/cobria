@@ -13,6 +13,7 @@ export class MongoDbAdapter {
     await this.collection.deleteMany({ cobriaManaged: true });
     this.metrics = { reads: 0, writes: 0, bytesRead: 0, bytesWritten: 0 };
   }
+// replaceOne con upsert: crea o reemplaza. cobriaManaged marca lo que el ensayo puede borrar.
   async put(kind, scope, id, value) {
     const safeScope = exigirCoincidenciaAmbito(scope,value);
     const _id = this.key(kind, safeScope, id);
@@ -37,6 +38,7 @@ export class MongoDbAdapter {
     return values;
   }
   async clear(kind, scope) { await this.collection.deleteMany({cobriaManaged:true, kind, scope:exigirAmbito(scope)}); }
+// Tamaño lógico con $bsonSize; el físico queda en null con su motivo.
   async storage() {
     const rows=await this.collection.aggregate([{$match:{cobriaManaged:true}},{$group:{_id:null,logicalBytes:{$sum:{$bsonSize:"$$ROOT"}},documentCount:{$sum:1}}}]).toArray();
     const item=rows[0]??{logicalBytes:0,documentCount:0};

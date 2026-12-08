@@ -1,3 +1,5 @@
+# Prueba. EP10: el paquete documental lleva licencias completas y los detectores de secretos y
+# rutas personales no dan falsos positivos.
 """La preparación de una candidata no debe convertirla en evidencia externa."""
 import importlib.util
 from pathlib import Path

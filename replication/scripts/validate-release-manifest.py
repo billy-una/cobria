@@ -1,3 +1,5 @@
+# Compara RELEASE-MANIFEST.json con el árbol actual de replication/ y falla ante cualquier
+# diferencia. Orden: make verificar-pc0 (también verificar-integridad-paquete).
 """Verificación de solo lectura; no regenera el manifiesto."""
 import json
 from pathlib import Path

@@ -13,6 +13,8 @@ const reportDirectory = path.join(root, "output/review/site-check", path.basenam
 await fs.mkdir(reportDirectory, { recursive: true });
 console.log(`Informe de diagnóstico: ${reportDirectory}`);
 
+// Copia una ruta del repositorio a la carpeta temporal, sin generados, secretos ni
+// PDF optimizados; nunca sobrescribe.
 async function copy(relative) {
   const source = path.join(root, relative);
   const target = path.join(destination, relative);

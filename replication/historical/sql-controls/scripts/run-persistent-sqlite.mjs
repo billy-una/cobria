@@ -1,3 +1,7 @@
+// Control SQLite histórico (fase 2): por perfil, tamaño y repetición carga datos,
+// compara la consulta sin índice (B0), con índice (B1) y la proyección (C1) en orden
+// rotado, y mide reconstrucción total e incremental. Escribe JSONL y un manifiesto.
+// Sus imports apuntan a ../src/, que ya no existe junto a este script: se conserva como registro.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

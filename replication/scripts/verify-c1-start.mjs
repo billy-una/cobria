@@ -1,3 +1,6 @@
+// C1: las lecciones iniciales declaran una ejecución que solo puede ser una prueba
+// concreta de la aplicación de referencia (node --test con un nombre conocido) o su
+// arranque. Se ejecutan en una copia limpia y deben aprobar al menos una prueba.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -8,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const app = 'replication/examples/ecosistema-app';
 const unitFile = `${app}/test/app.test.mjs`;
+// Lee el resumen TAP: al menos `minimum` pruebas aprobadas y ninguna fallida.
 export function requireExecutedTests(output, minimum = 1) {
   const passed = Number(output.match(/^# pass (\d+)\s*$/m)?.[1] ?? 0);
   const failed = Number(output.match(/^# fail (\d+)\s*$/m)?.[1] ?? -1);
@@ -15,6 +19,7 @@ export function requireExecutedTests(output, minimum = 1) {
   return passed;
 }
 
+// Lista blanca: rechaza cualquier comando que no sea exactamente el permitido.
 export function validateExecution(value, knownNames) {
   if (value.cwd !== '.') throw new Error('C1 debe partir de la raíz');
   if (value.binary === 'npm' && JSON.stringify(value.argv) === JSON.stringify(['--prefix',app,'start'])) return 'demo';

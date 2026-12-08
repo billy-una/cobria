@@ -1,3 +1,5 @@
+// Fase 18: un hito externo solo puede declararse ejecutado si trae evidencia y lo
+// atestigua una persona o un servicio externo; la máquina local no basta.
 export function validateExternalStatus(document) {
   const errors = [];
   const ids = new Set();
@@ -13,6 +15,7 @@ export function validateExternalStatus(document) {
   return { valid: errors.length === 0, errors };
 }
 
+// Registro de revisión: campos obligatorios, conflicto declarado y recomendación válida.
 export function validateReviewRecord(record) {
   const errors = [];
   for (const field of ['reviewerCode', 'date', 'version', 'conflictStatement', 'findings', 'recommendation']) if (record[field] === undefined || record[field] === '' || (Array.isArray(record[field]) && !record[field].length)) errors.push({ code: 'P18_REVIEW_FIELD_REQUIRED', field });

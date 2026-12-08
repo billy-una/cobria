@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 20: ejecuta el laboratorio de Engineering (9 pruebas, 8 contratos) sin dependencias externas.
+# Orden: make verificar-fase-20.
 """Ejecuta y valida el laboratorio COBRIA Engineering."""
 import json
 from pathlib import Path

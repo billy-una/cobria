@@ -1,3 +1,7 @@
+// Datos semirrealistas: añade a los datos generados campos ausentes, esquemas antiguos,
+// eventos tardíos, valores de catálogo desconocidos y duplicados lógicos, y cuenta cada anomalía.
+// Nota: importa ./cobria.mjs y rng de ./generator.mjs, que hoy no existen; el módulo
+// solo lo cita el control SQL histórico y no se ejecuta en las pruebas actuales.
 import { generate, rng } from "./generator.mjs";
 import { sha256 } from "./cobria.mjs";
 

@@ -1,3 +1,7 @@
+// Catálogo enriquecido de los 30 patrones: une el catálogo del sitio, los ejemplos
+// prácticos del libro, la taxonomía y las fichas didácticas (antes/después, pasos,
+// términos, diagrama). Escribe editorial/generated/pattern-catalog.json y la copia
+// sitio/public/pattern-catalog.json.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

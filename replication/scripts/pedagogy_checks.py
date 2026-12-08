@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 
 
+# Cada módulo esperado existe con su ruta, su página lo selecciona, figura en el
+# sitemap y tiene título, proyecto, entregable, punto de control y resultados.
 def require_modules(root: Path, expected: dict[str, str], errors: list[str]) -> None:
     curriculum = json.loads((root / "editorial/curriculum.json").read_text(encoding="utf-8"))
     modules = {module["key"]: module for module in curriculum["modules"]}

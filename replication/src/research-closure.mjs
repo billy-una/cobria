@@ -1,3 +1,5 @@
+// Fases 32–36: cierre de la investigación. Plantillas y validadores que no rellenan
+// evidencia externa: sin réplica, respuestas ni ejecuciones reales, el estado queda pendiente.
 import crypto from 'node:crypto';
 
 export function blankExternalReplication(plan) {
@@ -18,6 +20,7 @@ export function validateExternalReplication(run) {
   return {valid:errors.length===0,errors};
 }
 
+// Fase 33: qué se puede afirmar según la evidencia disponible y qué está prohibido afirmar.
 export function synthesizeScientificState(statuses) {
   const humanResponses=statuses.phase29?.responseFilesReceived??0;
   const operational=statuses.phase31?.executed??0;
@@ -29,6 +32,7 @@ export function synthesizeScientificState(statuses) {
     effectSizes:null,confidenceIntervals:null,interpretation:'Síntesis provisional de una propuesta independiente; no rellena evidencia externa ausente.'};
 }
 
+// Fase 34: la instantánea editorial no puede contar evidencia externa que no existe.
 export function validateEditorialSnapshot(snapshot) {
   const errors=[];
   if(snapshot?.phase!==34||snapshot?.proposalIndependent!==true||snapshot?.officialCertification!==false) errors.push('identidad editorial inválida');
@@ -40,6 +44,7 @@ export function validateEditorialSnapshot(snapshot) {
 
 export function hashEntries(entries){return entries.map(entry=>({...entry,sha256:crypto.createHash('sha256').update(entry.content).digest('hex'),bytes:Buffer.byteLength(entry.content)}));}
 
+// Fase 36: lista para publicar solo si no queda ningún bloqueo; publicar sigue siendo humano.
 export function assessPublicationReadiness(input){
   const blockers=input.blockers.filter(item=>item.status!=='complete');
   return {schemaVersion:'1.0.0',phase:36,status:blockers.length?'prepared-not-published':'ready-for-authorized-publication',proposalIndependent:true,officialCertification:false,published:false,doi:null,releaseSignature:null,blockers,

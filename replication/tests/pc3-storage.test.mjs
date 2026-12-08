@@ -1,3 +1,4 @@
+// Prueba. PC3: el tamaño BSON no se presenta como espacio físico en disco.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {MongoDbAdapter} from '../src/adapters/mongodb-adapter.mjs';

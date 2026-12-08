@@ -1,3 +1,4 @@
+// Prueba. Atajos de lección: cada práctica apunta a su propia prueba y rechaza números mal escritos.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';

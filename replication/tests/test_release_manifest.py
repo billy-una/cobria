@@ -1,3 +1,4 @@
+# Prueba. Manifiesto de release: válido y de solo lectura; detecta entradas omitidas, cambiadas y añadidas.
 import importlib.util
 import json
 from pathlib import Path

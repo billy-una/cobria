@@ -1,3 +1,5 @@
+// Generador de la CLI: crea código, prueba, documento y manifiesto genéricos para un
+// tipo de pieza (entidad, caso de uso, puerto, Dater…). No escribe reglas del dominio.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { EXIT, comprobarDestino } from './toolkit.mjs';
@@ -5,9 +7,11 @@ import { EXIT, comprobarDestino } from './toolkit.mjs';
 export const GENERATOR_TYPES=Object.freeze(['proyecto','modulo','entidad','valor','caso-uso','puerto','adaptador','dater','nodo','catalogo','function','evento','adr','prueba','runbook']);
 const TYPE_LABELS=Object.freeze({'proyecto':'Proyecto','modulo':'Módulo','entidad':'Entidad','valor':'Objeto de valor','caso-uso':'Caso de uso','puerto':'Puerto','adaptador':'Adaptador','dater':'Dater','nodo':'Nodo','catalogo':'Catálogo','function':'Function','evento':'Evento','adr':'ADR','prueba':'Prueba','runbook':'Runbook'});
 
+// Nombre → identificador: sin tildes, minúsculas y guiones (slug); PascalCase para símbolos.
 function slugify(value){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 function pascal(value){return value.split('-').map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join('');}
 
+// Calcula los cuatro archivos (ruta y contenido) sin escribirlos.
 function artifacts(type,name,root){
   if(!GENERATOR_TYPES.includes(type))throw Object.assign(new Error(`Tipo no soportado: ${type}`),{code:'CLI_GENERATOR_TYPE_INVALID',exit:EXIT.USAGE});
   if(typeof name!=='string'||!/^[\p{L}\p{N} _-]{2,80}$/u.test(name))throw Object.assign(new Error('El nombre solo admite letras, números, espacios, guion y guion bajo (2–80 caracteres).'),{code:'CLI_GENERATOR_NAME_INVALID',exit:EXIT.USAGE});

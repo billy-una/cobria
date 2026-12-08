@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. R4: los 30 patrones tienen prueba positiva y adversa y su código está verificado.
+# Orden: make verificar-r4.
 from __future__ import annotations
 
 import hashlib

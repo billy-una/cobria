@@ -6,6 +6,8 @@ import subprocess
 from PIL import Image, ImageDraw
 from pypdf import PdfReader
 
+# Rasteriza todas las páginas de cada PDF a 160 px (miniaturas) y una muestra legible;
+# deja constancia de que no es una revisión humana.
 ROOT = Path(__file__).resolve().parents[2]
 output = ROOT / 'output/review/ecosistema-13-14' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
 output.mkdir(parents=True, exist_ok=False)

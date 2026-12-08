@@ -1,3 +1,6 @@
+// Core 1.2, banco de fallos: diez escenarios (borrado total, corrupción, duplicados,
+// revisiones fuera de orden, interrupciones al 25/50/75 %, cambio de esquema, catálogo
+// inválido y fuga de ámbito). Cada uno debe detectarse y recuperarse.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { LokiJsAdapter } from "../src/adapters/lokijs-adapter.mjs";
@@ -18,6 +21,7 @@ const norm = values => values
 const equivalent = (left, right) => huella(norm(left)) === huella(norm(right));
 const uniqueById = docs => [...new Map(docs.map(doc => [doc.id, doc])).values()];
 
+// Reconstruye la colección candidata desde cero y compara con lo esperado (sin duplicados).
 async function rebuild(adapter, docs) {
   const expected = uniqueById(docs);
   await adapter.clear("candidate", scope);

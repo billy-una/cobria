@@ -17,6 +17,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# Campos obligatorios de una respuesta de participante (completitud, no autenticidad).
 def response_errors(data):
     """Valida completitud declarativa, nunca autenticidad humana."""
     errors = []
@@ -35,6 +36,7 @@ def response_errors(data):
     return errors
 
 
+# El paquete no supera 512 MiB, no tiene entradas duplicadas y cumple su MANIFEST.json.
 def verify_archive(target):
     with zipfile.ZipFile(target) as archive:
         names = archive.namelist()
@@ -58,6 +60,8 @@ def verify_archive(target):
         return manifest
 
 
+# Arma el paquete de revisión (subconjunto declarado, no el ejecutable completo)
+# registrando el HEAD y si el árbol tenía cambios sin confirmar.
 def prepare():
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Cierre de las fases 8-9: calidad, rendimiento (630 observaciones de alternativas) y
+# nube/operación, ejecutando los validadores de las fases 8 y 15.
+# Orden: make verificar-cierre-8-9.
 """Compuerta del roadmap nuevo para Quality/Performance y Cloud/Operations."""
 
 from __future__ import annotations
@@ -12,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 errors: list[str] = []
 
 
+# Exige que el archivo exista y contenga cada término; si no, anota el error.
 def require(path: Path, tokens: tuple[str, ...]) -> None:
     if not path.is_file():
         errors.append(f"falta {path.relative_to(ROOT)}")
@@ -22,6 +26,7 @@ def require(path: Path, tokens: tuple[str, ...]) -> None:
             errors.append(f"{path.relative_to(ROOT)} no declara: {token}")
 
 
+# Ejecuta otro validador o prueba; si falla, anota su salida como error.
 def run(label: str, command: list[str], cwd: Path = ROOT) -> None:
     result = subprocess.run(command, cwd=cwd, text=True, capture_output=True, check=False)
     if result.returncode:

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 2: cada requisito del ecosistema es único y tiene aceptación, prueba y trazabilidad.
+# Orden: make verificar-fase-2.
 """Valida la integridad documental mínima de los requisitos COBRIA fase 2."""
 
 from pathlib import Path

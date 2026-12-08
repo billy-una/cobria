@@ -1,3 +1,4 @@
+// Prueba. C8: el proyecto integral comparte la integración real sin prometer producción.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

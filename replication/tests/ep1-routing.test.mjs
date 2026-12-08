@@ -1,3 +1,4 @@
+// Prueba. EP1: el alias «tesis» apunta al documento maestro y el generador rechaza una portada heredada sin borrarla.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

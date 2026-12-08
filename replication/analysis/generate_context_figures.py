@@ -1,3 +1,6 @@
+# Genera dos figuras TikZ para el artículo: la evolución longitudinal de importaciones
+# directas desde presentación y las medianas de precisión, exhaustividad y F1 de los
+# contratos sintéticos de recuperación (no es evaluación humana de un modelo).
 import csv, json, statistics
 from pathlib import Path
 

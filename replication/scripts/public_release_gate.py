@@ -21,6 +21,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# Lee el manifiesto de la candidata RC2 local y verifica la huella de cada archivo.
 def load_candidate(stage: Path):
     manifest = json.loads((stage / 'MANIFEST-SHA256.json').read_text(encoding='utf-8'))
     if manifest.get('release') != TAG or manifest.get('published') is not False:
@@ -68,6 +69,8 @@ def load_candidate(stage: Path):
     return {'manifest': expected, 'downloads': downloads, 'commit': manifest['commit']}
 
 
+# Compara rutas públicas y descargas del sitio con los bytes de la candidata. `fetch`
+# se inyecta: en las pruebas no hay red.
 def audit(candidate, fetch):
     """fetch(ruta, límite) devuelve bytes y cabeceras; las pruebas no usan red."""
     errors = []

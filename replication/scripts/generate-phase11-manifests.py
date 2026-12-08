@@ -10,11 +10,14 @@ ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'specification/phase-11'
 
 def load(path): return json.loads((ROOT/path).read_text(encoding='utf-8'))
+# Sobre común de cada registro y de cada manifiesto (schemaVersion 1.0.0).
 def record(identifier, source, owner, references, data):
     return {'id':identifier,'source':source,'version':'1.0.0','owner':owner,'references':references,'data':data}
 def manifest(mid, generated, records):
     return {'schemaVersion':'1.0.0','manifestId':mid,'generatedFrom':generated,'records':records}
 
+# Lee arquitectura, diccionario, nodos, desplegables, seguridad, calidad, ambientes y
+# requisitos de specification/ y arma los manifiestos de specification/phase-11/.
 def build():
     architecture=load('specification/phase-5/architecture.yaml')
     dictionary=load('specification/phase-3/data-dictionary.yaml')

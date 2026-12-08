@@ -1,3 +1,4 @@
+// Prueba. Fase 15: percentiles y dispersión sin eliminar observaciones; presupuestos que pueden fallar.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { evaluateCobriaBudget, percentile, serializableState, summarize } from '../src/performance.mjs';

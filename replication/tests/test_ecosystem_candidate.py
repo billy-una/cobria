@@ -1,3 +1,4 @@
+# Prueba. Candidata del ecosistema: rechaza construcciones no verificadas o publicadas.
 import importlib.util
 from pathlib import Path
 import unittest

@@ -1,3 +1,4 @@
+// Prueba. Fase 18: los hitos externos siguen pendientes sin evidencia humana.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';

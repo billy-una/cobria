@@ -1,3 +1,4 @@
+// Prueba. Fase 29: acuerdo nulo sin respuestas; pares, desacuerdos y conflictos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

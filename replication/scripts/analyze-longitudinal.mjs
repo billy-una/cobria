@@ -1,3 +1,7 @@
+// Evolución longitudinal de un sistema estudiado (anonimizado como «sistema A»): en seis
+// commits hito cuenta los archivos de presentación que importan directamente de
+// /dataLayer/. Lee el historial con git grep sin modificar el repositorio y escribe
+// architecture-evolution.csv y .json en results/phase2/longitudinal.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";

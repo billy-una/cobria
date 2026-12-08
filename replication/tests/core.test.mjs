@@ -1,3 +1,5 @@
+// Prueba. Modelo histórico en memoria: el Dater conserva el significado, el repositorio exige
+// ámbito y la revisión optimista rechaza escrituras obsoletas.
 import test from "node:test";
 import assert from "node:assert/strict";
 // Regresión del modelo histórico; no declara conformidad del núcleo vigente.

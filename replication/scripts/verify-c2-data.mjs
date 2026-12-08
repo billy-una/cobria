@@ -9,6 +9,8 @@ import { requireExecutedTests } from './verify-c1-start.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const app='replication/examples/ecosistema-app';
 const testFile=`${app}/test/datos-c2.test.mjs`;
+// C2: las cinco lecciones de datos apuntan a sus pruebas (nueve casos) y cada una se
+// ejecuta en una copia temporal de la aplicación sin enlaces ni secretos.
 export function verifyC2Data(){
   const course=JSON.parse(fs.readFileSync(path.join(root,'editorial/curriculum.json')));
   const lessons=course.modules.find(module=>module.key==='datos').lessons;

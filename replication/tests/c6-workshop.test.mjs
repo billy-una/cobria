@@ -1,3 +1,4 @@
+// Prueba. C6: el taller de operación comparte comandos y protocolo sin alterar resultados científicos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

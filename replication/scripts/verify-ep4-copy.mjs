@@ -1,3 +1,5 @@
+// EP4: reproduce el proyecto integral en una copia con dependencias propias
+// (npm ci + pruebas de cada ejemplo) y registra cada paso. No es una réplica externa.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';

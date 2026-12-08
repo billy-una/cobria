@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Fase 26: plantilla de evaluación vacía a partir de la rúbrica (--subject, --output opcionales).
 import fs from 'node:fs'; import path from 'node:path'; import {blankAssessment} from '../src/engineering-rubric.mjs';
 const root=path.resolve(import.meta.dirname,'../..'); const args=process.argv.slice(2); const value=flag=>args[args.indexOf(flag)+1];
 const rubric=JSON.parse(fs.readFileSync(path.join(root,'specification/phase-26/engineering-dimensional-rubric.json'),'utf8'));

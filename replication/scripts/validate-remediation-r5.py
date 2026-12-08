@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. R5: el libro HTML y su PDF tienen 17 partes, 85 lecciones, 9 familias y 30 patrones enlazados.
+# Orden: make verificar-r5.
 from __future__ import annotations
 
 import hashlib

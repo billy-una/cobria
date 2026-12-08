@@ -1,3 +1,4 @@
+// Prueba. Fase 8: la función reutiliza resultados idempotentes y envía a cola de fallos solo al agotar intentos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { crearProcesador } from '../templates/cloud-function/procesar-observacion.mjs';

@@ -1,3 +1,5 @@
+// Verificación previa de PC3: congelamientos PC2 intactos, al menos 10 GiB libres y cada
+// motor local (MongoDB, CouchDB, OpenSearch) respondiendo con la versión fijada en el protocolo.
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';

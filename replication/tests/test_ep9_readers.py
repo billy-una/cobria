@@ -1,3 +1,4 @@
+# Prueba. EP9: las lecturas HTML conservan matemáticas, anclas y tablas accesibles.
 """Regresiones del empaquetador editorial, sin navegador ni red."""
 import importlib.util
 from pathlib import Path

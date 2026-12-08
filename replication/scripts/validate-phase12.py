@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 12: esquemas JSON vigentes, comandos y ayuda de la CLI y códigos de error estables.
+# Orden: make verificar-fase-12.
 """Valida esquemas, CLI, ayuda, códigos y casos de fase 12."""
 import json
 from pathlib import Path

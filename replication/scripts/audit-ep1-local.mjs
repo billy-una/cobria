@@ -1,3 +1,7 @@
+// Uso: audit-ep1-local.mjs <copia construida del sitio> [--ep2|--ep3|--ep4|--ep5].
+// Levanta el Worker del sitio con wrangler dev --local en un puerto libre de 127.0.0.1,
+// lo recorre con un navegador sin interfaz y escribe el informe en output/review/<etapa>/.
+// Comprueba que la copia usa la misma política de rutas que sitio/. Nunca publica.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
@@ -24,11 +28,13 @@ const report={kind:'HTTP-local-Worker-ASSETS-no-despliegue',site,checks:[],error
 for(const relative of ['worker/index.ts','worker/routing-policy.json','vite.config.ts']){
   if(hash(await fs.readFile(path.join(site,relative)))!==hash(await fs.readFile(path.join(root,'sitio',relative))))throw Error('Entrada de otra versión: '+relative);
 }
+// Pide al sistema un puerto libre abriendo y cerrando un servidor efímero.
 const reserve=http.createServer();await new Promise(resolve=>reserve.listen(0,'127.0.0.1',resolve));
 const port=reserve.address().port;await new Promise(resolve=>reserve.close(resolve));
 const base=`http://127.0.0.1:${port}`,logs=[];let child,browser;
 const check=(name,ok,detail)=>{report.checks.push({name,ok,detail});if(!ok)report.errors.push(name);};
 try{
+// Entorno mínimo para wrangler: sin variables del usuario y sin telemetría.
   const env=Object.fromEntries(['PATH','HOME','TMPDIR','USER','LANG'].filter(key=>process.env[key]).map(key=>[key,process.env[key]]));
   Object.assign(env,{WRANGLER_SEND_METRICS:'false',WRANGLER_LOG_PATH:path.join(output,'wrangler.log'),CI:'true'});
   child=spawn(process.execPath,['node_modules/wrangler/bin/wrangler.js','dev','--local','--ip','127.0.0.1','--port',String(port),'--config','dist/server/wrangler.json','--persist-to',path.join(output,'estado-local')],{cwd:site,env,stdio:['ignore','pipe','pipe']});

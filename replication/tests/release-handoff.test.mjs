@@ -1,3 +1,4 @@
+// Prueba. Entrega de release: el registro RC2 no se confunde con validación humana ni pública.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

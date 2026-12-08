@@ -1,3 +1,4 @@
+# Prueba. Evidencia del ecosistema: los datos históricos no pasan por nuevos y la alteración se detecta.
 import importlib.util
 from pathlib import Path
 import tempfile

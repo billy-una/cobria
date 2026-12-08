@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Fase 24 (histórica): paquete para la adjudicación del contrato ENG-007. Por muestra
+// reúne la evidencia y las dos revisiones previas sin identidad, más instrucciones,
+// rúbrica, formulario y un manifiesto de huellas.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

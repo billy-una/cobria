@@ -6,10 +6,13 @@ import {createHash} from 'node:crypto';
 import {buildEp2} from '../../editorial/ep2/build.mjs';
 const root=path.resolve(import.meta.dirname,'../..');
 const digest=value=>createHash('sha256').update(value).digest('hex');
+// Aplica un cambio del taller solo si el fragmento aparece exactamente una vez.
 export function editOnce(text,from,to){
   if(!from||text.split(from).length!==2)throw new Error('El cambio debe localizar exactamente un fragmento');
   return text.replace(from,to);
 }
+// Reproduce el taller EP2 en una copia: aplica los cambios de cada unidad en orden y
+// comprueba que las pruebas pasan o fallan donde el texto dice que lo harán.
 export function verifyEp2(){
   const workshop=buildEp2();
   const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'cobria-ep2-inicio-'));

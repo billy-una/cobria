@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 5: manifiesto de capas e imports permitidos en la aplicación de referencia.
+# Orden: make verificar-fase-5.
 """Valida manifiesto de capas e imports del ejemplo neutral COBRIA."""
 
 import json
@@ -30,6 +32,7 @@ layer_by_folder = {
     "infrastructure": "LAY-INFRASTRUCTURE",
 }
 
+# Capa de un archivo según su primera carpeta; fuera de ellas, composición.
 def layer_of(path: Path) -> str:
     relative = path.relative_to(APP)
     return layer_by_folder.get(relative.parts[0], "LAY-COMPOSITION")

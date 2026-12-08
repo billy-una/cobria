@@ -1,3 +1,4 @@
+// Prueba. C12: los revisores de navegador no dependen de rutas personales ni de secretos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';

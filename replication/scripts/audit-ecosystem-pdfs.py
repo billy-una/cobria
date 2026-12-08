@@ -6,6 +6,9 @@ import sys
 from pathlib import Path
 from pypdf import PdfReader
 
+# Por cada PDF de editorial/products.json: páginas, huella, metadatos, idioma, árbol de
+# estructura, marcadores, páginas sin texto y geometría. Con --downloads comprueba además
+# que la copia publicada en sitio/public/downloads es idéntica.
 ROOT = Path(__file__).resolve().parents[2]
 products = json.loads((ROOT / 'editorial/products.json').read_text())
 report = {'kind': 'auditoria-local-seis-pdf', 'documents': [], 'humanReview': False,

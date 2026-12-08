@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Fase 18: paquete de transferencia verificable, licencias y seis hitos externos
+# declarados como pendientes mientras no haya evidencia.
+# Orden: make verificar-fase-18.
 import hashlib, json, subprocess, tempfile
 from pathlib import Path
 

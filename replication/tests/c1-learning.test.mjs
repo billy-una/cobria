@@ -1,3 +1,5 @@
+// Prueba. C1: las primeras lecciones y los 30 laboratorios declaran contexto, comando, resultado y
+// prueba reales; la entidad enseñada valida sus datos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

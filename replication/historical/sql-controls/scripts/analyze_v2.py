@@ -1,3 +1,5 @@
+# Control SQL histórico (fase 2, fuera del corpus NoSQL): medianas con IC bootstrap y
+# comparaciones pareadas B0/C1 y B1/C1 con prueba de signos exacta y corrección de Holm.
 import csv,json,math,random,statistics
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; RAW=ROOT/'results/phase2/raw'; OUT=ROOT/'results/phase2/processed'; OUT.mkdir(parents=True,exist_ok=True)

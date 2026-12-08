@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Fase 24: la revisión semántica se cerró como simulación de propuesta, sin hacerla
+# pasar por participación humana.
+# Orden: make verificar-fase-24.
 """Valida que la revisión semántica esté preparada sin simular participación humana."""
 import hashlib, json, subprocess, tempfile, sys
 from pathlib import Path

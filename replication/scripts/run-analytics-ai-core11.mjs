@@ -1,3 +1,6 @@
+// Core 1.1, analítica e IA: 30 corridas sobre un corpus mínimo. Comprueba manifiesto
+// del conjunto, partición temporal sin fuga, recuperación sin otro ámbito y abstención
+// sin evidencia. Escribe results/core-1.1-analytics-ai/.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { huella, manifiestoCobria } from "../src/core/cobria.mjs";

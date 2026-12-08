@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Validador. Cierre de las fases 2-3: ruta inicial, roles de aprendizaje, auditor de capas y la
+# aplicación de referencia.
+# Orden: make verificar-cierre-2-3.
 import json
 import subprocess
 from pathlib import Path

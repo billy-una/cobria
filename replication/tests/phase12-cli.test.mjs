@@ -1,3 +1,4 @@
+// Prueba. Fase 12: ayuda en español, salidas JSON y códigos estables de la CLI.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';

@@ -1,3 +1,6 @@
+// C3: auditoría de capas de la aplicación de referencia (examples/ecosistema-app). Lee
+// cada archivo con el analizador de TypeScript (sin ejecutarlo) y comprueba que cada
+// import respete las dependencias permitidas en la política de arquitectura.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +21,8 @@ export function analyzeArchitecture(sources, policy, resources=new Set()) {
     const layer=layerOf(filename);
     const report=(code,node,detail)=>errors.push({code,file:filename,line:source.getLineAndCharacterOfPosition(node.getStart(source)).line+1,detail});
     for(const diagnostic of source.parseDiagnostics)errors.push({code:'C3_PARSE',file:filename,detail:ts.flattenDiagnosticMessageText(diagnostic.messageText,' ')});
+// Paquetes externos: prohibidos en dominio y aplicación. Recursos (JSON): solo
+// infraestructura y composición. Imports relativos: deben existir y estar permitidos.
     function dependency(specifier,node){
       if(!specifier.startsWith('.')){
         if(['LAY-DOMAIN','LAY-APPLICATION'].includes(layer))report('C3_EXTERNAL_IMPORT',node,specifier);

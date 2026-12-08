@@ -1,3 +1,5 @@
+// Genera un diccionario de datos inicial (data/diccionario-<nombre>.json) con los
+// campos mínimos de COBRIA: id, ámbito, revisión y versión de esquema.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {EXIT,comprobarDestino} from './toolkit.mjs';
@@ -14,6 +16,7 @@ export async function generateDictionary({name,directory,simulate=false}){
   ],catalogs:[],queries:[],retention:null,provenance:'Definir fuentes y finalidad antes de usar datos reales',pending:['Mapear claves solo en Dater','Definir reglas y ejemplos del dominio','Declarar consultas, índices y presupuesto','Aprobar privacidad, retención y migración']};
   const file=path.join(root,relative),content=JSON.stringify(payload,null,2)+'\n';
   await comprobarDestino(root,[file]);
+// Idempotente: igual → «unchanged»; distinto → conflicto, nunca sobrescribe.
   const current=await fs.readFile(file,'utf8').catch(error=>{if(error.code==='ENOENT')return null;throw error;});
   if(current!==null&&current!==content)throw Object.assign(new Error('El diccionario contiene cambios; no se sobrescribió.'),{code:'CLI_GENERATOR_CONFLICT',exit:EXIT.CONFLICT});
   if(simulate)return {status:'simulated',mutations:0,planned:[relative],created:[]};

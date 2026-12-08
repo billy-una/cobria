@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// Uso: build-phase18-package.mjs [--salida <carpeta>]. Paquete de transferencia de la
+// fase 18: exporta HEAD con git archive (no el árbol de trabajo), añade un README y un
+// MANIFEST-SHA256.json con la huella de cada archivo. Rechaza destinos peligrosos.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';

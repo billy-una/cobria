@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 4: topología de nodos, relaciones y casos negativos.
+# Orden: make verificar-fase-4.
 """Valida topología, relaciones y casos negativos de COBRIA fase 4."""
 
 import json
@@ -20,6 +22,7 @@ allowed_kinds = {"canonical", "embedded", "reference", "outbox", "projection", "
 errors: list[str] = []
 ids: set[str] = set()
 
+# Un nodo tiene todos los campos obligatorios y relaciones a nodos existentes.
 def validate_node(node: dict) -> list[str]:
     findings: list[str] = []
     missing = required - node.keys()

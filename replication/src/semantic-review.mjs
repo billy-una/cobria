@@ -1,3 +1,5 @@
+// Fase 24: revisión semántica de los manifiestos de ingeniería por dos personas y una
+// adjudicación. Solo las muestras activas M-02 y M-03 (PC-9 retiró M-01).
 const ids=new Set(Array.from({length:8},(_,i)=>`ENG-${String(i+1).padStart(3,'0')}`));
 const decisions=new Set(['supported','unsupported','insufficient']);
 // PC-9 retiró la muestra M-01 (sistema de terceros). Las demás conservan su código.
@@ -22,6 +24,7 @@ export function validateSemanticReview(record) {
   return {valid:errors.length===0,errors};
 }
 
+// Acuerdo observado y kappa de Cohen entre dos revisores de la misma muestra.
 export function agreement(first,second) {
   for (const record of [first,second]) if (!validateSemanticReview(record).valid) throw new Error('Respuesta inválida');
   if (first.sample!==second.sample||first.reviewerCode===second.reviewerCode) throw new Error('Se requieren misma muestra y revisores distintos');
@@ -34,6 +37,7 @@ export function agreement(first,second) {
   return {sample:first.sample,decisions:ids.size,agreement:Number(observed.toFixed(3)),cohenKappa:Number(kappa.toFixed(3)),disagreements:[...ids].filter(id=>a.get(id)!==b.get(id))};
 }
 
+// La adjudicación debe ser humana e independiente; se rechazan borradores de IA.
 export function validateAdjudication(record) {
   const errors=[];
   if (record?.schemaVersion!=='1.0.0') errors.push('schemaVersion inválida');

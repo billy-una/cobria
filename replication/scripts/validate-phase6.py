@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Validador. Fase 6: documentación, errores estables, comentarios e i18n de la aplicación de referencia.
+# Orden: make verificar-fase-6.
 """Valida documentación, errores estables, comentarios e i18n de fase 6."""
 
 from datetime import date

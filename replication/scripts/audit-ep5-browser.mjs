@@ -5,6 +5,9 @@ import budgets from '../../editorial/ep5/budgets.json' with {type:'json'};
 import {storageKey} from '../../editorial/ep5/progress.mjs';
 import parity from '../../editorial/ep5/parity.json' with {type:'json'};
 
+// EP5 en el navegador: casos y lecciones enlazados, marcas de lectura que solo se
+// guardan al pulsar, persisten al recargar y se borran sin tocar claves ajenas, y el
+// buscador encuentra el proyecto integral.
 export async function auditEp5Browser(page,base,check,output){
   for(const module of parity.modules){
     const response=await fetch(base+module.route),html=await response.text();

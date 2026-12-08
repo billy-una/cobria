@@ -1,3 +1,4 @@
+// Prueba. PC3: el análisis admite empates, conserva resultados desfavorables y sus unidades.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {analyzeCell,describe,holm} from '../src/pc3/analysis.mjs';
