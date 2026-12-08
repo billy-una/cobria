@@ -31,3 +31,19 @@ javac -d /tmp/cobria-r4-java multilang/java/ProcesamientoIdempotente.java
 java -cp /tmp/cobria-r4-java ProcesamientoIdempotente
 go test ./multilang/go/...
 ```
+
+## Mapa de archivos
+
+| Archivo | Responsabilidad |
+|---|---|
+| `src/patrones.ts` | Los treinta patrones, `ErrorPatron`, el registro `implementaciones` y `ejecutarPatron` |
+| `cases.json` | Por patrón: entrada válida, resultado esperado, entrada inválida y código de error |
+| `test/patrones.test.ts` | Recorre `cases.json` y exige exactamente treinta implementaciones |
+| `test/pc1.test.ts` | Endurecimiento PC1: claves heredadas o reservadas, ámbitos y cantidades inválidas |
+| `tsconfig.json` | Compila a `dist/`; `npm test` compila antes de probar |
+| `multilang/python/` | Patrón 03 (repositorio con ámbito) y su prueba `unittest` |
+| `multilang/java/ProcesamientoIdempotente.java` | Patrón 10 con su comprobación en `main` |
+| `multilang/go/` | Publicación por versión que propone sin persistir, con su prueba |
+
+En `ProcesamientoIdempotente.java`, las marcas `@book-start` y `@book-end` delimitan el
+fragmento que se publica.

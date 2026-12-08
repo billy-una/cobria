@@ -84,7 +84,7 @@ Las funciones que no son evidentes llevan un comentario antes de su definición.
 | `scripts/` (resto) | Generadores, auditorías de navegador, empaquetado y revisión de candidatas. |
 | `analysis/` | Estadística de los resultados (percentiles, bootstrap, pruebas pareadas). |
 | `tests/` | Pruebas de `npm test` (`*.test.mjs`) y de `unittest` (`test_*.py`). |
-| `examples/` | Aplicación de referencia y ejemplos del libro; cada uno tiene su README (salvo `engineering-lab`). |
+| `examples/` | Aplicación de referencia y ejemplos del libro; cada uno tiene su README con un mapa de archivos. |
 | `historical/` | Modelo en memoria y controles SQL del piloto; solo para regresión. |
 | `protocol/`, `results/` | Protocolos congelados y resultados generados: no se editan a mano. |
 

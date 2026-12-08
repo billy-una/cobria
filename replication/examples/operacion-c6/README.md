@@ -19,3 +19,13 @@ integral de servicio ni benchmark de motores NoSQL. El protocolo y su semilla se
 registran en cada medición. Los archivos JSON de resultados se generan, no se editan.
 
 Guía: `manuales/31-calidad-rendimiento-y-operacion.md`.
+
+## Mapa de archivos
+
+| Archivo | Responsabilidad |
+|---|---|
+| `operacion.mjs` | Huella SHA-256, respaldo y restauración por ámbito, reproducción del defecto de caché, lectura que reautoriza, handler de resumen y `EntregaLocal` (promover y revertir) |
+| `demo.mjs` | Ejecuta ese recorrido con datos ficticios y anota el commit y si el árbol tenía cambios |
+| `medir.mjs` | Microensayo barrido frente a índice en memoria según `protocolo.json`; `percentil` y `medir` |
+| `protocolo.json` | Semilla, tamaños, calentamiento y orden declarados antes de medir |
+| `test/operacion.test.mjs` | Las quince pruebas del ensayo |

@@ -107,4 +107,4 @@ prueba), un comentario por función y comentarios en las líneas que no son obvi
 | `sitio/` | Documentado. |
 | `libro-cobria/` | Documentado. Ver [libro-cobria/README.md](libro-cobria/README.md). |
 | `editorial/` (scripts) | Documentado. Empiece por [editorial/README.md](editorial/README.md). |
-| `replication/` | Documentado salvo los archivos congelados y `examples/`. Ver [replication/README.md](replication/README.md#cómo-leer-el-código). |
+| `replication/` | Documentado salvo los archivos congelados. En `examples/`, cada README tiene un mapa de archivos y el código no se comenta línea a línea porque el libro lo imprime. Ver [replication/README.md](replication/README.md#cómo-leer-el-código). |

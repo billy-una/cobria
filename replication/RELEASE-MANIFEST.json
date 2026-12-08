@@ -45,8 +45,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6147,
-      "sha256": "46c18f7939bae8e9de1d8ced8db2a290df18c19dee62eae29080da11f54f23cb"
+      "bytes": 6145,
+      "sha256": "174922f5ee129d6cb9a67fb2399086b799c4f08c82e562527b77d3a46e5ac89a"
     },
     {
       "path": "SBOM.cdx.json",
@@ -180,8 +180,8 @@
     },
     {
       "path": "examples/documentacion-c9/README.md",
-      "bytes": 550,
-      "sha256": "8a5cabb8a6f127547a54cb7f18c94f94cd3bd50c95aff56d47a08d0fbfe14024"
+      "bytes": 985,
+      "sha256": "b33bc1e4feb73e293def6df13c6bf2b49100dc8f1f305d68dce31d9582e4d5c8"
     },
     {
       "path": "examples/documentacion-c9/recorrido.mjs",
@@ -205,8 +205,8 @@
     },
     {
       "path": "examples/ecosistema-app/README.md",
-      "bytes": 2146,
-      "sha256": "5da9d935a3e0464971a1fff6b0ac5ece68021d75d4ec26f8a0e96974860d3d02"
+      "bytes": 4551,
+      "sha256": "0ccf84a7f0b182a046ba1ae10ae925505a0bb82e0d3b0cb36b6073363ce197e8"
     },
     {
       "path": "examples/ecosistema-app/data/arquitectura.json",
@@ -479,6 +479,11 @@
       "sha256": "48976376736fcf8a4395a7bcf4ae40695ee23cd1e554faa0e605ef884f496265"
     },
     {
+      "path": "examples/engineering-lab/README.md",
+      "bytes": 2571,
+      "sha256": "f19ce5f173cad7ab53f013bae6b9a566def43d84622c82a18bf0ee6cf5d14cb2"
+    },
+    {
       "path": "examples/engineering-lab/package.json",
       "bytes": 138,
       "sha256": "568b1a93804f542d9823a4e6714e978d82c6db05eec626719b243de38a65c449"
@@ -520,8 +525,8 @@
     },
     {
       "path": "examples/integral-c8/README.md",
-      "bytes": 745,
-      "sha256": "ba8d387d4ee9826d5016838974761c448df45a51445b04bdcb03e058b6cdfec2"
+      "bytes": 2324,
+      "sha256": "5f1a2cc9ca1e7efc506874843ed9f18e124b5694e6a38f30957acca906f59813"
     },
     {
       "path": "examples/integral-c8/application/registrar-durable.mjs",
@@ -600,8 +605,8 @@
     },
     {
       "path": "examples/operacion-c6/README.md",
-      "bytes": 1000,
-      "sha256": "4faaf11e04dfa57d261d9627dcad6a4fe8e5803d5fc6a89f72d772deae2f4e4f"
+      "bytes": 1629,
+      "sha256": "e0b5116f84cd7119bc20dc94b430edbad691ae489784af2cafb77ae00995e345"
     },
     {
       "path": "examples/operacion-c6/demo.mjs",
@@ -680,8 +685,8 @@
     },
     {
       "path": "examples/patterns-r4/README.md",
-      "bytes": 1887,
-      "sha256": "38ac4addfc64e27f2f1173ea9d6d767d23cd647f2eaeadd53dcdd02236df3919"
+      "bytes": 2832,
+      "sha256": "5eb1869e5a40897ee19be3d1bb1e0ee19b806dc8a9b7f8af91e34c1c71346846"
     },
     {
       "path": "examples/patterns-r4/cases.json",
