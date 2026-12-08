@@ -56,9 +56,9 @@ const classificationCounts = changes.reduce((counts, item) => {
 const protectedCorePath = path.join(root, scope.protectedCore);
 const canonicalFiles = [
   "MANIFESTO.md",
-  "IDENTIDAD-ECOSISTEMA-COBRIA.md",
-  "ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md",
-  "ROADMAP-REMEDIACION-PUBLICA-1.0.md",
+  "archivo/registros/IDENTIDAD-ECOSISTEMA-COBRIA.md",
+  "archivo/registros/ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md",
+  "archivo/registros/ROADMAP-REMEDIACION-PUBLICA-1.0.md",
   "LICENSES.md",
   "CITATION.cff",
   "editorial/canonical.json",

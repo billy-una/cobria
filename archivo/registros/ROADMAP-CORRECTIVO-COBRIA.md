@@ -1,7 +1,7 @@
 # Roadmap correctivo para completar COBRIA
 
 > **Antecedente conservado.** El plan vigente es [Entrega pública EP0–EP12](ROADMAP-ENTREGA-PUBLICA-COBRIA.md)
-> y lo pendiente está en el [plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md). «Primera tarea
+> y lo pendiente está en el [plan de cierre](../../editorial/cierre-candidata/PLAN-CIERRE.md). «Primera tarea
 > ejecutable: PC0» y los requisitos de CI remota describen su fecha de corte, no el estado actual.
 
 Este plan convierte la revisión del 18 de octubre de 2026 en entregas verificables.
@@ -14,16 +14,16 @@ Repositorio: https://github.com/billy-una/cobria
 La línea base revisada es `0c89c1e`. Las fases PC0–PC11 son tareas correctivas
 subordinadas al [cierre C0–C15](ROADMAP-CIERRE-C0-C15.md), no un reinicio del proyecto.
 PC0 tiene implementación y comprobación local descritas en
-[su auditoría](editorial/pc0/AUDITORIA-PC0.md). PC1 registra sus correcciones y límites
-en [la revisión de ejemplos](editorial/pc1/AUDITORIA-PC1.md). PC2 incorpora un
-[protocolo nuevo y contratos locales](editorial/pc2/AUDITORIA-PC2.md), sin corridas PC3;
-PC3–PC6 tienen avances locales documentados: [PC3](editorial/pc3/AUDITORIA-PC3.md)
-no tiene corridas nuevas; [PC4](editorial/pc4/AUDITORIA-PC4.md) depende de ellas;
-[PC5](editorial/pc5/AUDITORIA-PC5.md) amplía pruebas locales y conserva pendientes
-Firebase; [PC6](editorial/pc6/AUDITORIA-PC6.md) incorpora tareas en las 85 lecciones,
-sin validación con lectores. [PC7](editorial/pc7/AUDITORIA-PC7.md) incorpora edición
+[su auditoría](../../editorial/pc0/AUDITORIA-PC0.md). PC1 registra sus correcciones y límites
+en [la revisión de ejemplos](../../editorial/pc1/AUDITORIA-PC1.md). PC2 incorpora un
+[protocolo nuevo y contratos locales](../../editorial/pc2/AUDITORIA-PC2.md), sin corridas PC3;
+PC3–PC6 tienen avances locales documentados: [PC3](../../editorial/pc3/AUDITORIA-PC3.md)
+no tiene corridas nuevas; [PC4](../../editorial/pc4/AUDITORIA-PC4.md) depende de ellas;
+[PC5](../../editorial/pc5/AUDITORIA-PC5.md) amplía pruebas locales y conserva pendientes
+Firebase; [PC6](../../editorial/pc6/AUDITORIA-PC6.md) incorpora tareas en las 85 lecciones,
+sin validación con lectores. [PC7](../../editorial/pc7/AUDITORIA-PC7.md) incorpora edición
 y comprobación local, sin cerrar las dependencias científicas ni la evaluación humana.
-[PC8](editorial/pc8/AUDITORIA-PC8.md) añade portabilidad y comprobaciones locales;
+[PC8](../../editorial/pc8/AUDITORIA-PC8.md) añade portabilidad y comprobaciones locales;
 su cierre espera CI remota del candidato final. PC9 y PC10 tienen preparación local
 documentada en `editorial/pc9/GUIA-REVISION.md` y `editorial/pc10/ENTREGA-Y-PUBLICACION.md`;
 su cierre humano y público, y PC11, siguen pendientes. Una actividad de C ya

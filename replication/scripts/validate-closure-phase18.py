@@ -24,8 +24,8 @@ EXPECTED_DOWNLOADS = {
 }
 REQUIRED = [
     "MAINTENANCE.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md",
-    "CITATION.cff", "ROADMAP-1.X.md", "ARCHIVO-HISTORICO.md",
-    "PUBLICATION-READINESS-1.0.0.md", "CIERRE-FASE-18.md", "LICENSES.md",
+    "CITATION.cff", "archivo/registros/ROADMAP-1.X.md", "archivo/ARCHIVO-HISTORICO.md",
+    "archivo/registros/PUBLICATION-READINESS-1.0.0.md", "archivo/registros/CIERRE-FASE-18.md", "LICENSES.md",
     ".github/ISSUE_TEMPLATE/bug.yml", ".github/ISSUE_TEMPLATE/pattern.yml",
     ".github/ISSUE_TEMPLATE/evidence.yml", ".github/ISSUE_TEMPLATE/config.yml",
 ]

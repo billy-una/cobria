@@ -8,19 +8,22 @@ historia Git.
 
 ```text
 cobria/
-├── specification/     # requisitos normativos y trazabilidad
-├── replication/       # implementación, protocolos, pruebas y resultados
+├── specification/      # requisitos normativos y trazabilidad
+├── replication/        # implementación, ejemplos, protocolos, pruebas y resultados
+├── manuales/           # guías por tema y rutas de aprendizaje
+├── libro-cobria/       # libro pedagógico y su generador
+├── sitio/              # página interactiva COBRIA
+├── editorial/          # fuentes compartidas, terminología y entregas editoriales
 ├── partes/             # capítulos del documento maestro
 ├── main.tex            # entrada del documento maestro
 ├── articulo-cobria.tex # artículo científico
-├── libro-cobria/       # libro pedagógico y generadores editoriales
-├── manuales/           # ecosistema, roadmap y prompts
-├── sitio/              # página interactiva COBRIA
-├── editorial/          # terminología y reglas editoriales
-├── figuras/            # figuras compartidas
-├── tablas/             # tablas compartidas
-└── output/              # artefactos generados o paquetes de entrega
+├── review/             # solicitudes y matrices de revisión
+├── human-study/        # protocolo con personas (pendiente)
+├── preregistration/    # prerregistro
+└── archivo/            # material reemplazado; registros/ guarda auditorías y cierres
 ```
+
+Los artefactos generados se escriben en `output/` y `build/` y no se versionan.
 
 ## Reglas de responsabilidad
 
@@ -28,7 +31,7 @@ cobria/
 - `replication/` conserva evidencia ejecutable y separa resultados históricos de los
   confirmatorios.
 - `main.tex` y `articulo-cobria.tex` consumen evidencia, pero no son su fuente.
-- `libro-cobria/` enseña mediante casos, ilustraciones y código neutral.
+- `libro-cobria/` enseña mediante casos y código neutral.
 - `manuales/` describe el ecosistema general más allá de Core.
 - `sitio/` publica una adaptación interactiva; no debe mantener cifras o requisitos
   contradictorios con las fuentes canónicas.

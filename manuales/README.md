@@ -1,10 +1,10 @@
 # Manuales del ecosistema COBRIA
 
 Lo pendiente se ordena en el [plan de cierre](../editorial/cierre-candidata/PLAN-CIERRE.md).
-El cierre pedagógico anterior es [C0 a C15](../ROADMAP-CIERRE-C0-C15.md).
+El cierre pedagógico anterior es [C0 a C15](../archivo/registros/ROADMAP-CIERRE-C0-C15.md).
 La [matriz C0](../editorial/c0/AUDITORIA-C0.md) distingue presencia de contenido,
 ejecución, pruebas y comprensión por lectores. El
-[roadmap anterior](../ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md) se conserva como antecedente.
+[roadmap anterior](../archivo/registros/ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md) se conserva como antecedente.
 
 Si nunca ha programado, comience por [De una idea a tu primera prueba](35-programar-desde-cero.md)
 y continúe con [Tu primer proyecto](26-primer-proyecto-paso-a-paso.md). Si ya programa, use

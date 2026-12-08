@@ -16,6 +16,6 @@
     {"id":"B11","name":"IA limitada por evidencia","evidence":["src/application/ai/recuperar-evidencia.mjs","src/application/ai/evaluar-deriva.mjs"],"test":"la IA se abstiene sin evidencia y nunca adquiere escritura"},
     {"id":"B12","name":"Calidad y rendimiento","evidence":["../../../specification/phase-9/quality.json","../../../specification/phase-15/benchmark-plan.json"],"test":"make verificar-cierre-8-9"},
     {"id":"B13","name":"Operación y recuperación","evidence":["../../results/operational-phase89/latest.json"],"test":"make validar-ensayo-operacional-8-9"},
-    {"id":"B14","name":"Límites y retiro","evidence":["../../../CIERRE-FASES-8-9.md"],"test":"document-review"}
+    {"id":"B14","name":"Límites y retiro","evidence":["../../../archivo/registros/CIERRE-FASES-8-9.md"],"test":"document-review"}
   ]
 }

@@ -67,7 +67,7 @@ def prepare():
     dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT))
     # Subconjunto explícito de revisión: no promete ser el paquete ejecutable completo.
     paths = [ROOT / p for p in ("MANIFESTO.md", "LICENSE", "LICENSES.md", "PROVENANCE.md",
-             "README.md", "ROADMAP-CORRECTIVO-COBRIA.md")]
+             "README.md", "archivo/registros/ROADMAP-CORRECTIVO-COBRIA.md")]
     for folder in ("editorial/pc9", "specification/core-1.0", "manuales"):
         directory = ROOT / folder
         if directory.exists():

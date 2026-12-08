@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 required = [
-    "ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md",
-    "ARCHIVO-Y-FUENTES-CANONICAS.md",
-    "IDENTIDAD-ECOSISTEMA-COBRIA.md",
+    "archivo/registros/ROADMAP-CIERRE-ECOSISTEMA-COBRIA.md",
+    "archivo/ARCHIVO-Y-FUENTES-CANONICAS.md",
+    "archivo/registros/IDENTIDAD-ECOSISTEMA-COBRIA.md",
     "editorial/release-scope.json",
     "editorial/canonical.json",
     "editorial/products.json",
@@ -65,7 +65,7 @@ assert baseline["protectedCore"]["sha256"] == baseline["canonicalHashes"][scope[
 product_ids = {product["id"] for product in products["products"]}
 assert set(scope["publicProducts"]).issubset(product_ids), set(scope["publicProducts"]) - product_ids
 
-identity = (ROOT / "IDENTIDAD-ECOSISTEMA-COBRIA.md").read_text()
+identity = (ROOT / "archivo/registros/IDENTIDAD-ECOSISTEMA-COBRIA.md").read_text()
 for term in ["propuesta independiente", "Pattern Design", "COBRIA Core", "Ecosistema 1.0"]:
     assert term in identity, f"Identidad incompleta: {term}"
 

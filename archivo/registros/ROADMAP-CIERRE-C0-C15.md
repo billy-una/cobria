@@ -1,7 +1,7 @@
 # Roadmap de cierre del ecosistema COBRIA
 
 > **Antecedente conservado.** El plan vigente es [Entrega pública EP0–EP12](ROADMAP-ENTREGA-PUBLICA-COBRIA.md)
-> y lo pendiente está en el [plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md). Los estados
+> y lo pendiente está en el [plan de cierre](../../editorial/cierre-candidata/PLAN-CIERRE.md). Los estados
 > siguientes, incluido «C11 y C13–C15 siguen pendientes», describen su fecha de corte.
 
 El alcance de esta secuencia es completar una edición pública comprensible y práctica
@@ -17,7 +17,7 @@ las fases C ni declarar resueltos sus criterios pendientes.
 
 C0 se ejecutó el 17 de octubre de 2026 sobre el commit
 `deca1b14ff44805d5d36814654cf35be27d2fa89`. Su diagnóstico está en
-[la matriz de cobertura](editorial/c0/AUDITORIA-C0.md), con datos estructurados en
+[la matriz de cobertura](../../editorial/c0/AUDITORIA-C0.md), con datos estructurados en
 `editorial/c0/coverage.json` y seis sondas en `editorial/c0/probes.json`.
 
 Las 17 áreas poseen fuentes, 85 lecciones, 30 laboratorios y 12 prácticas. C0 registra
@@ -79,12 +79,12 @@ El ZIP RC2 del commit `cf59f07` permanece intacto y no incluye los cambios poste
 
 ## Orden de corrección
 
-C1 incorpora la ruta [Tu primer proyecto](manuales/26-primer-proyecto-paso-a-paso.md),
+C1 incorpora la ruta [Tu primer proyecto](../../manuales/26-primer-proyecto-paso-a-paso.md),
 simulación de generación sin efectos y contratos de ejecución para las diez primeras
 lecciones. La copia nueva no instala paquetes externos de la aplicación y no es una
 réplica independiente. La evaluación con principiantes continúa en C13.
 
-C2 incorpora [Datos desde cero](manuales/27-datos-desde-cero.md): contrato local
+C2 incorpora [Datos desde cero](../../manuales/27-datos-desde-cero.md): contrato local
 alineado con el Dater, tabla de ocho claves (siete en v1 y una adición en v2),
 catálogos por edición, nodos con responsabilidades y consulta acotada con índice
 candidato. La transformación pura v1 a v2 conserva la entrada y exige una edición
@@ -92,7 +92,7 @@ explícita. Cinco instrucciones y nueve pruebas se verifican en una copia nueva.
 No se confunde con el esquema 3 de referencia ni acredita índices desplegados,
 migración de un motor remoto o comprensión con lectores.
 
-C3 incorpora [un registro por capas](manuales/28-arquitectura-y-capas-paso-a-paso.md):
+C3 incorpora [un registro por capas](../../manuales/28-arquitectura-y-capas-paso-a-paso.md):
 el mismo caso avanza de regla a caso de uso, puerto, controlador y composición.
 El mapa de archivos declara responsabilidades y pruebas relacionadas. Dos variantes
 locales prueban sustitución, no dos motores; el análisis estático usa la política

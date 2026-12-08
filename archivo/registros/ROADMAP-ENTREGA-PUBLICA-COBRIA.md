@@ -1,7 +1,7 @@
 # Roadmap de entrega pública de COBRIA
 
 **Fecha:** 19 de octubre de 2026  
-**Estado al 4 de noviembre de 2026:** EP0–EP10 ejecutadas para la candidata educativa y preprint; EP11 preparada sin evidencia humana; EP12 cerrada solo para esa publicación (versión 21). Lo pendiente se ordena en el [plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md)\
+**Estado al 4 de noviembre de 2026:** EP0–EP10 ejecutadas para la candidata educativa y preprint; EP11 preparada sin evidencia humana; EP12 cerrada solo para esa publicación (versión 21). Lo pendiente se ordena en el [plan de cierre](../../editorial/cierre-candidata/PLAN-CIERRE.md)\
 **Responsable editorial:** Billy Jak Cordero Porras  
 **Repositorio:** <https://github.com/billy-una/cobria>  
 **Alcance:** libro, artículo, documento maestro, web y entrega reproducible  
@@ -89,7 +89,7 @@ verticales: explicación, ejemplo, prueba y reflejo web juntos, no cuatro colecc
 
 ## EP0 Congelar el alcance y registrar la línea base
 
-**Implementación y decisión de alcance:** [entrega EP0](editorial/ep0/ENTREGA.md).
+**Implementación y decisión de alcance:** [entrega EP0](../../editorial/ep0/ENTREGA.md).
 El usuario eligió candidata educativa y preprint; no autorizó publicación estable ni
 despliegue. Las capturas fechadas en `output/review/ep0/` determinan la evidencia del
 corte. La finalización de la captura no cierra las incidencias de las fases siguientes.
@@ -108,7 +108,7 @@ justificación y prueba de aceptación. No hay porcentajes de avance deducidos d
 
 ## EP1 Preparar la reparación de la publicación divergente
 
-**Entrega local:** [diagnóstico, evidencia y plan de reversión](editorial/ep1/ENTREGA.md).
+**Entrega local:** [diagnóstico, evidencia y plan de reversión](../../editorial/ep1/ENTREGA.md).
 Estado: preparada y probada localmente; pendiente de publicación autorizada y contraste público.
 
 **Trabajo:** localizar qué sirve cada ruta pública: aplicación, archivo estático,
@@ -127,7 +127,7 @@ Hasta entonces EP1 se registra como preparada, no resuelta públicamente.
 
 ## EP2 Construir una entrada que una persona principiante pueda seguir
 
-**Entrega:** [piloto ejecutable y protocolo con lectores](editorial/ep2/ENTREGA.md).
+**Entrega:** [piloto ejecutable y protocolo con lectores](../../editorial/ep2/ENTREGA.md).
 La reproducción automática y la validación pedagógica se registran por separado.
 
 **Trabajo:** desarrollar un recorrido piloto en el proyecto neutral existente:
@@ -148,7 +148,7 @@ y se registran atascos y correcciones; si no participa, permanece pendiente.
 
 ## EP3 Desarrollar el libro por áreas
 
-**Implementación local:** [casos por área y evidencia](editorial/ep3/ENTREGA.md).
+**Implementación local:** [casos por área y evidencia](../../editorial/ep3/ENTREGA.md).
 La revisión editorial y las pruebas locales se distinguen de lectura independiente,
 profundidad validada con principiantes y publicación.
 
@@ -307,7 +307,7 @@ afirmaciones revisadas en EP6. La ejecución del autor no sustituye réplica ext
 ## EP9 Terminar edición y accesibilidad
 
 **Avance local del 25-10-2026:** implementación editorial y lecturas HTML verificadas;
-véase [entrega EP9](editorial/ep9/ENTREGA.md). Siete PDF regenerados, índice de consulta,
+véase [entrega EP9](../../editorial/ep9/ENTREGA.md). Siete PDF regenerados, índice de consulta,
 diagramas corregidos, inspección macro por página y seis formatos HTML con navegación
 de teclado. El cierre integral sigue pendiente de tecnología de apoyo y lectura humana;
 no se declara PDF/UA, publicación ni versión estable.
@@ -330,7 +330,7 @@ no certifican accesibilidad ni comprensión. Teclado y tecnología de apoyo se p
 ## EP10 Construir una candidata realmente identificada
 
 **Política vigente del 29-10-2026:** el autor conserva el repositorio Git y solicita
-no usar GitHub Actions. [La política local](editorial/ep10/politica-local.json)
+no usar GitHub Actions. [La política local](../../editorial/ep10/politica-local.json)
 sustituye el requisito de CI remota por evidencia local reproducible; no convierte
 una ejecución antigua fallida en una ejecución superada. Los recibos anteriores se
 conservan como historia, sin modificar cifras ni estados originales.
@@ -361,7 +361,7 @@ se envían cambios remotos que puedan activar los workflows existentes.
 
 ## EP11 Recibir y evaluar evidencia humana y externa
 
-**Preparación del 02-11-2026:** [entrega EP11](editorial/ep11/ENTREGA.md), paquete
+**Preparación del 02-11-2026:** [entrega EP11](../../editorial/ep11/ENTREGA.md), paquete
 manual y flujo local de recepción, decisiones y aceptación de puertas. El estado se
 genera desde un buzón explícito. Cero participantes y cero revisiones recibidas en
 esta ronda; los fixtures de las pruebas no cuentan como evidencia humana. La
@@ -386,7 +386,7 @@ aprobación afectada y vuelve a EP9–EP10; el responsable determina el alcance 
 
 **Cerrada para candidata educativa y preprint (02-11-2026):** versión 21
 publicada y contrastada 51/51; recuperación ejercida a la 18. Los intentos 19 y
-20 fueron rechazados y revertidos. [Cierre vigente](editorial/ep12/CIERRE-PUBLICO.md).
+20 fueron rechazados y revertidos. [Cierre vigente](../../editorial/ep12/CIERRE-PUBLICO.md).
 No es una versión estable ni completa las revisiones humanas de EP11.
 
 **Continuación 02-11-2026:** dependencia de PDF externos resuelta en un espejo
@@ -394,7 +394,7 @@ autónomo; archivo nativo comprobado (415 archivos) y ensayo Workers local 51/51
 Versión 19 guardada sin despliegue. Preparación nativa completa; cierre público
 pendiente de autorización, recuperación y contraste posterior. Véase la entrega EP12.
 
-**Preparación del 02-11-2026:** [entrega EP12](editorial/ep12/ENTREGA.md), inventario
+**Preparación del 02-11-2026:** [entrega EP12](../../editorial/ep12/ENTREGA.md), inventario
 de carga, vínculo de seis PDF web con sus fuentes, ensayo local de 51 controles y
 comprobador HTTP anónimo para después del despliegue. La preparación no es
 publicación: EP11 sigue sin evidencia humana y no existe autorización nueva de
@@ -459,5 +459,5 @@ condición técnica necesaria, no la aprobación del libro ni la autorización p
 
 **Paso siguiente:** las fases técnicas de esta secuencia ya se ejecutaron. Las tareas
 restantes, sus responsables y su evidencia de cierre están en el
-[plan de cierre](editorial/cierre-candidata/PLAN-CIERRE.md). Este roadmap conserva los
+[plan de cierre](../../editorial/cierre-candidata/PLAN-CIERRE.md). Este roadmap conserva los
 criterios de aceptación; aquel plan no los relaja ni los da por cumplidos.

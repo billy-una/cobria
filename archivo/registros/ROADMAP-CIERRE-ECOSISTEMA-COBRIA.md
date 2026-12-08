@@ -284,7 +284,7 @@ rastrearse hasta entradas, versión, transformación y política.
 
 ### Fase 11. COBRIA Build y aplicación de referencia
 
-**Avance local:** [recorrido integrado y ejercicios](editorial/ecosistema-11-12/ENTREGA.md).
+**Avance local:** [recorrido integrado y ejercicios](../../editorial/ecosistema-11-12/ENTREGA.md).
 `make verificar-ecosistema-11-12` prueba el proyecto; la prueba de instalación copia
 la aplicación a un directorio nuevo y conserva los intentos. La transferencia con
 personas sin asistencia y el staging remoto no se declaran realizados.
@@ -335,7 +335,7 @@ propuesta, implementación, ejecución y validación externa.
 ### Fase 13. Evidencia científica y transferencia
 
 **Avance local:** [matriz generada, selección bibliográfica exploratoria y réplica
-funcional](editorial/ecosistema-13-14/ENTREGA.md). R7 conserva su identidad histórica;
+funcional](../../editorial/ecosistema-13-14/ENTREGA.md). R7 conserva su identidad histórica;
 las corridas PC3 y las puertas humanas permanecen pendientes.
 
 **Objetivo:** alinear la contribución científica con lo realmente observado.
@@ -381,7 +381,7 @@ metadatos correctos y ausencia de versiones “finales” competidoras en la des
 
 ### Fase 15. Reconstrucción del sitio público
 
-**Avance local:** [entradas por necesidad y QA de navegador](editorial/ecosistema-15-16/ENTREGA.md).
+**Avance local:** [entradas por necesidad y QA de navegador](../../editorial/ecosistema-15-16/ENTREGA.md).
 Se conserva la aplicación única y se comprueban dos anchuras; la verificación local
 no acredita acceso anónimo del alojamiento público ni certificación de accesibilidad.
 
@@ -425,7 +425,7 @@ sin confirmar que afecten la publicación.
 ### Fase 17. Revisión de la candidata
 
 **Avance local del 19 de octubre de 2026:** [revisión ligada al ZIP y registro de
-incidencias](editorial/ecosistema-17-18/ENTREGA.md). No hereda la auditoría histórica
+incidencias](../../editorial/ecosistema-17-18/ENTREGA.md). No hereda la auditoría histórica
 RC1 ni acredita revisión independiente. Las correcciones de este ciclo son posteriores
 a la instantánea de fase 16 y deben incluirse en otra candidata antes de publicar.
 

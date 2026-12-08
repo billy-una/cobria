@@ -359,7 +359,7 @@ export const chapters=[
     exercise:'Escribe una afirmación acotada de este taller y su fila de trazabilidad: fuente, prueba, salida, configuración, amenaza y documento que la publica.',
     solution:'Una afirmación defendible es que el caso secuencial de memoria conserva una observación al repetir la misma intención bajo la configuración declarada. La fila enlaza código, prueba y recibo, y advierte que no demuestra concurrencia ni motor remoto. Una revisión humana o eficacia pedagógica permanece pendiente hasta observarla realmente.',
     rubric:['La afirmación no supera la evidencia.','Se distinguen integridad, autoría y verdad.','Los cambios posteriores invalidan la aprobación afectada.'],
-    sources:['MATRIZ-TRAZABILIDAD-RELEASE.md','editorial/ep2/LECTURA-PILOTO.md'],
+    sources:['archivo/registros/MATRIZ-TRAZABILIDAD-RELEASE.md','editorial/ep2/LECTURA-PILOTO.md'],
     next:'Vuelve al requisito inicial y conserva solo las decisiones cuyo beneficio puedes explicar y comprobar.'
   }
 ];

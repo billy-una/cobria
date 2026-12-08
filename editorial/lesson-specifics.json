@@ -1,7 +1,7 @@
 {
   "descripcion": "Campos propios de cada lección: un término del tema, un criterio de rúbrica observable y lo que conviene saber antes. Sustituyen los textos genéricos repetidos en las 85 lecciones. Fuente editorial; no es evaluación con participantes.",
   "archivos": {
-    "MATRIZ-TRAZABILIDAD-RELEASE.md": "Enlaza cada afirmación de la candidata con su requisito, prueba, resultado y estado pendiente.",
+    "archivo/registros/MATRIZ-TRAZABILIDAD-RELEASE.md": "Enlaza cada afirmación de la candidata con su requisito, prueba, resultado y estado pendiente.",
     "editorial/DICCIONARIO-TERMINOLOGICO.md": "Fija el término preferido y los sinónimos que no deben usarse en libro, web y artículo.",
     "libro-cobria/practical-examples.json": "Reúne, por patrón, la escena, el contrato y los casos conforme y adverso que se prueban.",
     "manuales/01-fundamentos.md": "Explica dato, entidad, contrato, invariante y evidencia con el ejemplo de la reserva.",

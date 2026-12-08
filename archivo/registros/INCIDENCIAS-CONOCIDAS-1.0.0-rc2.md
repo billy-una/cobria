@@ -9,7 +9,7 @@
 5. La equivalencia binaria de un PDF puede variar por metadatos o motor de impresión;
    R9 compara también texto normalizado y conteo de páginas.
 6. Superada el 2 de noviembre de 2026: el sitio se publicó como versión 21, candidata
-   educativa y preprint ([cierre EP12](editorial/ep12/CIERRE-PUBLICO.md)).
+   educativa y preprint ([cierre EP12](../../editorial/ep12/CIERRE-PUBLICO.md)).
 7. Los experimentos documentales no prueban por sí solos escalabilidad distribuida,
    seguridad total, cumplimiento legal ni superioridad universal.
 8. La cadena glob del sitio usa una sustitución local privada y limitada, no una

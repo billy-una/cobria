@@ -53,7 +53,7 @@ Los controles exploratorios con SQLite y PostgreSQL se preservan únicamente en
 - Publicación versionada, verificación de huella y rollback: probado localmente con LokiJS.
 - Autorización por ámbito: probado con permisos separados de lectura y escritura.
 - Oráculo y datos adversariales: disponibles en `src/oracle.mjs` y `src/adversarial-generator.mjs`.
-- CI: `.github/workflows/ci.yml` ejecuta pruebas y verificación de integridad.
+- CI: `.github/workflows/ci.yml` describe pruebas y verificación de integridad, pero no se ejecuta: GitHub Actions está deshabilitado y la verificación es local (`make verificar`).
 - SBOM: `npm run sbom` genera `SBOM.cdx.json` desde `package-lock.json`.
 - Integración con clúster, ACL del motor, red y servicios administrados: pendiente de infraestructura externa.
 - OpenSearch recupera listados grandes mediante paginación `search_after`; la prueba local cubre más de 10.000 documentos.

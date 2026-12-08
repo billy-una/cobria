@@ -96,7 +96,7 @@ y externa requiere evaluación real y una revisión explícita del procedimiento
    Ante un fallo, retener la promoción o volver a la última versión verificada, no reconstruir
    archivos distintos bajo la misma etiqueta.
 8. Mantener `MAINTENANCE.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md` y
-   `ROADMAP-1.X.md`. Priorizar defectos e informes reproducibles, no volumen de páginas.
+   `archivo/registros/ROADMAP-1.X.md`. Priorizar defectos e informes reproducibles, no volumen de páginas.
 
 La persona responsable de mantenimiento se confirma antes de publicar; no se presume
 que colaboradores hayan aceptado tareas. El contacto de seguridad sigue siendo

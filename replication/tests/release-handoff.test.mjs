@@ -53,7 +53,7 @@ test('el control de credenciales falla antes de descargar referencias', () => {
 
 test('la preparación de publicación conserva la identidad exacta de la candidata', () => {
   const receipt = JSON.parse(read('review/RC2-LOCAL-2026-10-17.json'));
-  const readiness = read('PUBLICATION-READINESS-1.0.0.md');
+  const readiness = read('archivo/registros/PUBLICATION-READINESS-1.0.0.md');
   assert.ok(readiness.includes(receipt.candidateCommit));
   assert.ok(readiness.includes(receipt.archive.sha256));
   assert.ok(readiness.includes('ecosistema-1.0.0-rc2'));

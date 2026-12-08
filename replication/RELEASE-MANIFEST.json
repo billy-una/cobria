@@ -45,8 +45,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6145,
-      "sha256": "174922f5ee129d6cb9a67fb2399086b799c4f08c82e562527b77d3a46e5ac89a"
+      "bytes": 6249,
+      "sha256": "7bc314caede0e912c287d97ffb02ca04c450b99667e5f2e57a816ee9c3f9ba70"
     },
     {
       "path": "SBOM.cdx.json",
@@ -200,8 +200,8 @@
     },
     {
       "path": "examples/ecosistema-app/HITOS.json",
-      "bytes": 2694,
-      "sha256": "89696665eada7a8740943a21986426079ea1a1be9c6ab9497195bd4e0840d0e3"
+      "bytes": 2712,
+      "sha256": "f54d35c8e98cfb76d5be70d5a75d701d63c62103bcc0835be7f5e93f90a4df73"
     },
     {
       "path": "examples/ecosistema-app/README.md",
@@ -1805,8 +1805,8 @@
     },
     {
       "path": "scripts/generate-release-baseline.mjs",
-      "bytes": 3603,
-      "sha256": "1e2b22caed66826baabe0e4f856bb01c5e69115765cb830c72daaf14192bbe92"
+      "bytes": 3657,
+      "sha256": "04f2a437266089dbc4cbc312be9b4444591c73c7ec70ca094051c13603d1343e"
     },
     {
       "path": "scripts/generate-sbom.mjs",
@@ -1870,8 +1870,8 @@
     },
     {
       "path": "scripts/prepare-pc9-pc10.py",
-      "bytes": 6912,
-      "sha256": "3e5b388bb491c6361f24ffdaceacf78c551bf67958eda43152af0b0d6040e909"
+      "bytes": 6930,
+      "sha256": "1a30e8f1a03a00c2c504b069e5afff3937aa543923cba0100f070a6da5435b1e"
     },
     {
       "path": "scripts/prepare-stable-release.py",
@@ -2035,8 +2035,8 @@
     },
     {
       "path": "scripts/validate-closure-phase01.py",
-      "bytes": 3759,
-      "sha256": "ea9c172a19ab247102bfa860b7fb6384eb2fd16287416238ec067e07cf1f1c91"
+      "bytes": 3821,
+      "sha256": "0a70ba892153ae4ba5d43880ffba6a0201d22eb62f19893c7dc38545c58be349"
     },
     {
       "path": "scripts/validate-closure-phase1011.py",
@@ -2055,8 +2055,8 @@
     },
     {
       "path": "scripts/validate-closure-phase18.py",
-      "bytes": 5187,
-      "sha256": "2d1c4f194c44116dcc4dd20b223e1c4e6173fe99e1a278ceaf8c7867f84c2493"
+      "bytes": 5249,
+      "sha256": "99bc1a41322eed44ab559a678185ac49c61389f5a2869d3dccc1eeab74326959"
     },
     {
       "path": "scripts/validate-closure-phase23.py",
@@ -2835,8 +2835,8 @@
     },
     {
       "path": "tests/release-handoff.test.mjs",
-      "bytes": 3478,
-      "sha256": "80d5c6aee48881274d259a6ab9b5ccb443e4c6a67734249d382c05a05869b65f"
+      "bytes": 3496,
+      "sha256": "84eeea27fa55a6a4e782813c8e2e96d8f82e5b7af54b81cc19ddcd620eda4d90"
     },
     {
       "path": "tests/script-entrypoints.test.mjs",

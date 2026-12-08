@@ -6,7 +6,7 @@ no estable y sin validación oficial.\
 **Hallazgos y evidencia:** [auditoría del 4 de noviembre](AUDITORIA-20261104.md).
 
 Este es el documento único de tareas pendientes. No sustituye los criterios de aceptación
-de [EP0–EP12](../../ROADMAP-ENTREGA-PUBLICA-COBRIA.md) ni autoriza nada: una tarea marcada
+de [EP0–EP12](../../archivo/registros/ROADMAP-ENTREGA-PUBLICA-COBRIA.md) ni autoriza nada: una tarea marcada
 aquí no está aprobada ni ejecutada hasta que exista su evidencia de cierre.
 
 ## Estado que puede afirmarse hoy

@@ -91,5 +91,5 @@ Vuelve al requisito inicial y conserva solo las decisiones cuyo beneficio puedes
 
 Fuentes del proyecto:
 
-- [MATRIZ-TRAZABILIDAD-RELEASE.md](../../MATRIZ-TRAZABILIDAD-RELEASE.md)
+- [MATRIZ-TRAZABILIDAD-RELEASE.md](../../archivo/registros/MATRIZ-TRAZABILIDAD-RELEASE.md)
 - [LECTURA-PILOTO.md](../../editorial/ep2/LECTURA-PILOTO.md)

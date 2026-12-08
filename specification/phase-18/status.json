@@ -4,7 +4,7 @@
   "state": "prepared-not-externally-validated",
   "cutoffDate": "2026-09-20",
   "milestones": [
-    {"id": "P18-LOCAL", "name": "conformidad y construcción local", "status": "executed", "evidence": ["Makefile", "AUDITORIA-FASE-17.md"]},
+    {"id": "P18-LOCAL", "name": "conformidad y construcción local", "status": "executed", "evidence": ["Makefile", "archivo/registros/AUDITORIA-FASE-17.md"]},
     {"id": "P18-REVIEW", "name": "revisión humana independiente", "status": "pending-human", "evidence": []},
     {"id": "P18-SCREENING", "name": "doble cribado bibliográfico", "status": "pending-human", "evidence": []},
     {"id": "P18-TRANSFER", "name": "estudio de transferencia con participantes", "status": "pending-ethics-and-participants", "evidence": []},

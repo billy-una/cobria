@@ -55,7 +55,7 @@ módulos y el buscador. Cinco mecanismos tienen código y pruebas en
 
 Los requisitos siguientes son de completitud estructural. No acreditan profundidad,
 ejecución de cada ejercicio ni comprensión del lector. La evaluación de cierre vigente
-se rige por `ROADMAP-CIERRE-C0-C15.md` y la línea base `editorial/c0/coverage.json`.
+se rige por `archivo/registros/ROADMAP-CIERRE-C0-C15.md` y la línea base `editorial/c0/coverage.json`.
 Los campos de evidencia de las lecciones expresan qué comprobar, no que esa
 comprobación ya se haya ejecutado.
 
