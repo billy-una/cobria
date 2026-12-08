@@ -1,3 +1,23 @@
+/**
+ * Generador del libro COBRIA y de sus cuadernos.
+ *
+ * Qué produce (en esta carpeta, todos generados; no se editan a mano):
+ * - index.html: el libro completo (patrones, capas, datos y software verificable);
+ * - cuaderno.html: los treinta laboratorios;
+ * - anexo-tecnico.html: evidencia, revisión y cierre;
+ * - primeros-pasos.html, proyecto-integral.html, casos-por-areas.html: separatas.
+ * Los PDF se obtienen después con export-pdf.mjs.
+ *
+ * De dónde lee: identidad y evidencia en generated/ (copias de la fuente canónica),
+ * currículo y talleres en editorial/, ejemplos prácticos en practical-examples.json,
+ * fichas «antes y después» en editorial/pattern-teaching/ y datos de la aplicación
+ * de referencia en replication/examples/ecosistema-app/data/.
+ *
+ * Cómo está hecho: cada página es una plantilla de texto (template literal) que
+ * produce HTML. Todo dato que viene de un JSON pasa por htmlText() o codeEscape()
+ * antes de escribirse, para que no se interprete como etiqueta.
+ * Comentarios: solo van fuera de las plantillas; dentro de ellas cambiarían el libro.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildCurriculum } from '../editorial/build-curriculum.mjs';
@@ -7,6 +27,9 @@ import {buildEp3,areaHtml,patternReviewHtml} from '../editorial/ep3/build.mjs';
 import {buildEp4,ep4Html} from '../editorial/ep4/build.mjs';
 import {buildEp7,bibliographyHtml,moduleCitationsHtml} from '../editorial/ep7/build.mjs';
 
+// ---- Entradas ---------------------------------------------------------------
+// Cada build*() arma en memoria el contenido de una etapa editorial (EP2 primeros
+// pasos, EP3 casos por área, EP4 proyecto integral, EP7 bibliografía).
 const root = path.resolve(import.meta.dirname, '..');
 const canonical = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'generated/cobria-canonical.json'), 'utf8'));
 const evidenceR7 = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'generated/evidence-r7.json'), 'utf8'));
@@ -25,15 +48,23 @@ const documentationWorkshop = JSON.parse(fs.readFileSync(path.join(root,'editori
 const reading = JSON.parse(fs.readFileSync(path.join(root,'editorial/c10/reader-guide.json'),'utf8'));
 const standards = JSON.parse(fs.readFileSync(path.join(root, 'editorial/standards-map.json'), 'utf8'));
 const { author, place, year, ecosystemVersion, coreVersion } = canonical.identity;
+// Nombres visibles de los motores y formato decimal costarricense para la tabla R7.
 const engineNames = { mongodb: 'MongoDB', couchdb: 'CouchDB', opensearch: 'OpenSearch' };
 const decimal = (value, digits = 3) => Number(value).toLocaleString('es-CR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+// Filas de la tabla de comparación R7 (evidencia empírica), una por motor y tamaño.
 const r7Rows = evidenceR7.comparisons.map(row => `<tr><td>${engineNames[row.motor]} · ${row.n.toLocaleString('es-CR')}</td><td>${decimal(row['razón_pareada_mediana'])}</td><td>${decimal(row['diferencia_pareada_media_ms'])}</td><td>${decimal(row['tamaño_efecto_dz'])}</td><td>${decimal(row.p_holm, 4)}</td></tr>`).join('');
+// ---- Fichas de patrones -----------------------------------------------------
+// Las veinte fichas originales salen del prelibro en LaTeX solo si todavía no existe
+// index.html. Una vez generado, el propio index.html anterior es la fuente: se leen sus
+// <article class="pattern"> (bloque «if (patterns.length === 0)» más abajo).
 let tex = '';
 if (!fs.existsSync(path.join(import.meta.dirname, 'index.html'))) {
   try { tex = fs.readFileSync(path.join(root, 'prelibro-catalogo-cobria.tex'), 'utf8'); }
   catch { tex = ''; }
 }
 
+/** Lee un argumento {…} de LaTeX respetando llaves anidadas. Devuelve [contenido,
+ *  posición siguiente]. Si falta la llave de cierre, detiene la construcción. */
 function balanced(text, start) {
   let depth = 0;
   for (let i = start; i < text.length; i++) {
@@ -45,6 +76,7 @@ function balanced(text, start) {
 
 const patterns = [];
 let cursor = 0;
+// Cada \Ficha{…}×9 del LaTeX es un patrón: nombre, tipo, evidencia y seis bloques de texto.
 while ((cursor = tex.indexOf('\\Ficha{', cursor)) >= 0) {
   let at = cursor + '\\Ficha'.length;
   const fields = [];
@@ -55,6 +87,8 @@ while ((cursor = tex.indexOf('\\Ficha{', cursor)) >= 0) {
   }
   patterns.push(fields); cursor = at;
 }
+// Sin LaTeX: recupera las fichas del index.html anterior quitando etiquetas y entidades.
+// Solo acepta un artículo si tiene título, dos insignias y seis bloques.
 if (patterns.length === 0) {
   const previous = fs.readFileSync(path.join(import.meta.dirname, 'index.html'), 'utf8');
   const strip = value => value.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
@@ -67,6 +101,7 @@ if (patterns.length === 0) {
   }
 }
 
+// Las diez fichas añadidas después (21 a 30), con el mismo formato de nueve campos.
 const nuevasFichas = [
   ['Identidad documental estable','Adaptación COBRIA','Identidad y migración','Mantener una identidad independiente de ubicación, forma y proveedor.','Claves derivadas de rutas, nombres visibles o posiciones cambian durante una migración y rompen referencias.','Como el número de una muestra de campo: la etiqueta continúa aunque cambie de caja o estante.','Asigna una identidad opaca dentro del ámbito; trata claves externas como atributos versionados y valida colisiones en la frontera.','Úselo cuando un documento sobreviva importaciones, fusiones o cambios de colección. Evita codificar significado mutable en la identidad.','Mide colisiones, referencias huérfanas y tiempo de resolución. Se relaciona con Objeto canónico, Revisión obsoleta rechazada y Catálogo versionado.'],
   ['Validación en frontera','Patrón establecido','Contrato verificable','Impedir que formas inválidas entren al núcleo documental.','Aceptar primero y corregir después dispersa supuestos y convierte cada lector en un validador distinto.','Como una estación biológica: cada muestra se registra y revisa antes de entrar al archivo.','La frontera comprueba forma, ámbito, revisión, vocabulario y reglas invariantes; devuelve errores estructurados sin escritura parcial.','Aplíquelo en API, importadores, consumidores y herramientas. Conserva el dato crudo separado cuando sea evidencia legítima.','Mide rechazos por causa, campos desconocidos y escrituras parciales. Se conecta con Contrato versionado y Herramienta de agente gobernada.'],
@@ -79,8 +114,11 @@ const nuevasFichas = [
   ['Presupuesto de derivados','Adaptación COBRIA','Costo gobernado','Limitar cuántas copias optimizadas puede sostener responsablemente un sistema.','Cada proyección mejora una lectura local, pero añade escritura, almacenamiento, monitoreo y carga cognitiva.','Como senderos en una reserva: cada nuevo recorrido necesita propósito, mantenimiento y cierre seguro.','Toda propuesta declara beneficio, costo total, propietario, fecha de revisión y criterio de retiro antes de ser publicada.','Úselo al diseñar o revisar proyecciones. Agrupa necesidades compatibles antes de crear otra copia.','Mide uso, costo por consulta, atraso e incidentes. Se conecta con Frontera lectura-escritura y Retiro de proyección.'],
   ['Auditoría narrativa reconstruible','Experimental','Explicación reproducible','Convertir eventos técnicos en una historia verificable de decisión y cambio.','Los registros aislados muestran acciones, pero no siempre explican quién autorizó, qué versión se usó y qué consecuencia ocurrió.','Como un cuaderno de campo: cada observación enlaza lugar, momento, responsable y evidencia.','Compón una vista temporal desde eventos inmutables; mantén enlaces al documento, revisión, ámbito, política y resultado, sin volverla autoridad.','Úselo en incidentes, decisiones asistidas y revisión regulatoria. Protege datos sensibles y aplica retención diferenciada.','Mide eventos sin enlace, secuencias imposibles y tiempo de explicación. Se conecta con Dato fechado, Cola de salida y Herramienta gobernada.']
 ];
+// Se añaden solo si se partió de las veinte originales; un index.html nuevo ya las trae.
 if (patterns.length === 20) patterns.push(...nuevasFichas);
 
+/** Convierte el marcado LaTeX de las fichas en texto: comillas, símbolos
+ *  matemáticos, negritas, fórmulas en cursiva y guiones largos. */
 function clean(value) {
   return value
     .replace(/``([^']+)''/g, '“$1”')
@@ -93,6 +131,7 @@ function clean(value) {
 }
 
 
+// Un ejercicio por patrón, en el mismo orden que las fichas.
 const exercises = [
   'Dibuja las rutas de escritura actuales. Marca cuál puede cambiar una regla de dominio y cierra las demás.',
   'Elige un hecho tardío y reconstruye qué se sabía antes y después de su registro.',
@@ -126,6 +165,7 @@ const exercises = [
   ,'Reconstruye la narración de un incidente desde eventos y señala cada afirmación sin evidencia enlazada.'
 ];
 
+// Contrato mínimo de cada patrón, como firma de función.
 const contracts = [
   'guardar(cambio) → validar → escribirCanónico → emitirRevisión',
   'registrar(hecho, válidoEn, conocidoEn, procedencia)',
@@ -159,7 +199,9 @@ const contracts = [
   ,'narrar(eventosOrdenados); exigirEnlace(documento, revisión, política)'
 ];
 
+// Títulos de los seis bloques de texto de cada ficha.
 const names = ['Propósito','Problema','Analogía','Solución y contrato','Aplicación responsable','Métricas, costos y relaciones'];
+// Familia de cada uno de los treinta patrones (posición = número de patrón - 1).
 const familyByPattern = [
   'Modelado documental','Modelado documental','Seguridad por ámbito','Catálogos y vocabularios',
   'Proyecciones de lectura','Proyecciones de lectura','Reconstrucción','Reconstrucción','Eventos y consistencia','Eventos y consistencia',
@@ -169,8 +211,12 @@ const familyByPattern = [
   'Reconstrucción','Analítica reproducible','IA con procedencia','Gobernanza del ciclo de vida','Modelado documental'
 ];
 const participants = ['Fuente canónica','Contrato','Repositorio','Catálogo','Proyector','Verificador','Consumidor'];
+// Tres patrones relacionados elegidos a distancia fija (1, 6 y 13 posiciones) para
+// que cada ficha remita a familias distintas.
 const related = (index) => [patterns[(index + 1) % patterns.length][0], patterns[(index + 6) % patterns.length][0], patterns[(index + 13) % patterns.length][0]];
+// Convierte un nombre en identificador de enlace: minúsculas, sin tildes y con guiones.
 const slug = value => clean(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+// Pregunta guía y resultado de aprendizaje de cada familia (página de apertura).
 const familyMeta = {
   'Modelado documental': { question: '¿Qué conserva identidad, reglas y significado cuando el sistema cambia?', outcome: 'Diseñar documentos estables, validados y versionados.', flow: ['Entrada','Identidad','Validación','Versión','Documento'] },
   'Seguridad por ámbito': { question: '¿Cómo se impide una lectura cruzada antes de recuperar datos?', outcome: 'Convertir el ámbito en una precondición verificable.', flow: ['Solicitud','Ámbito','Capacidad','Repositorio','Resultado'] },
@@ -182,12 +228,14 @@ const familyMeta = {
   'IA con procedencia': { question: '¿Cómo responder con evidencia autorizada y abstenerse cuando falta?', outcome: 'Delimitar recuperación, herramientas, citas y abstención.', flow: ['Pregunta','Ámbito','Evidencia','Respuesta','Auditoría'] },
   'Gobernanza del ciclo de vida': { question: '¿Cuándo conviene crear, sostener o retirar un derivado?', outcome: 'Decidir por costo total, beneficio observado y reversibilidad.', flow: ['Necesidad','Presupuesto','Medición','Revisión','Retiro'] }
 };
+// Ejemplos prácticos generados por generate-practical-examples.mjs (escena, pruebas y código).
 const practicalExamples = JSON.parse(fs.readFileSync(path.join(import.meta.dirname,'practical-examples.json'),'utf8'));
 // Fichas didácticas: antes/después probados y diagrama de estructura (editorial/pattern-teaching).
 const teachingRoot = path.join(import.meta.dirname, '..', 'editorial', 'pattern-teaching');
 const catalogSource = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'sitio', 'public', 'catalogo.json'), 'utf8'));
 const catalogTypes = new Map(catalogSource.items.map(item => [item.id, item.tipo]));
 const patternSlugs = new Map(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'sitio', 'public', 'catalogo.json'), 'utf8')).items.map(item => [item.id, item.slug]));
+// Para cada patrón: ficha, código antes y después, y diagrama SVG ya generado.
 const teaching = practicalExamples.map(example => {
   const slugValue = patternSlugs.get(example.id);
   const dir = path.join(teachingRoot, slugValue);
@@ -199,11 +247,17 @@ const teaching = practicalExamples.map(example => {
     diagrama: fs.readFileSync(path.join(import.meta.dirname, '..', 'editorial', 'generated', 'pattern-diagrams', `${slugValue}.svg`), 'utf8').trim()
   };
 });
+// Escapa código para mostrarlo dentro de <pre>.
 const codeEscape = value => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// Código verificado del patrón; si falta, la construcción se detiene en vez de publicar un hueco.
 const implementations = (p, index) => {
   if (practicalExamples[index]?.code) return practicalExamples[index].code;
   throw new Error(`El patrón ${index + 1} no tiene código ejecutable generado`);
 };
+// ---- Páginas de cada patrón -------------------------------------------------
+// Por patrón: apertura de familia (solo el primero de cada una), ficha, página de
+// decisión y práctica, página «antes y después» y una página de código por lenguaje.
+// «ba-largo» reduce la letra cuando el antes y después no cabe en una página.
 const cards = patterns.map((p, index) => {
   const body = p.slice(3).map(clean);
   const blocks = body.map((value, i) => `<section class="block ${i === 2 ? 'analogy' : ''} ${i === 3 ? 'solution' : ''}"><h2>${names[i]}</h2><p>${value}</p></section>`).join('');
@@ -233,20 +287,28 @@ const cards = patterns.map((p, index) => {
   </article>${learningPage}${beforeAfterPage}${codePage}`;
 }).join('\n');
 
+// Escapa texto para HTML.
 const htmlText = value => String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// ---- Manual por partes ------------------------------------------------------
+// Fila del mapa del manual: parte, bloque y entrega de cada módulo.
 const pedagogyMapRows = pedagogy.modules.map(module => `<tr><td>${module.number} · ${htmlText(module.title)}</td><td>${htmlText(module.part)}</td><td>${htmlText(module.deliverable)}</td></tr>`).join('');
+/** Página «Ejecutar y comprobar» de una lección; vacía si la lección no tiene comando. */
 function renderLessonCommand(lesson, module, index) {
   const value = lesson.execution;
   if (!value) return '';
   return `<section class="book-page beginner-practice" id="practica-${module.number}-${index+1}"><div class="eyebrow">Práctica de la lección ${module.number}.${index+1}</div><h1>Ejecutar y comprobar</h1><p class="lead">${htmlText(lesson.title)}</p><p>El fragmento de la lección es de lectura guiada. El comando siguiente ejecuta una comprobación real de la aplicación.</p><p><strong>Directorio:</strong> raíz de COBRIA, donde existe replication/.</p><h2>Antes de ejecutar</h2><ul>${value.prerequisites.map(x=>`<li>${htmlText(x)}</li>`).join('')}</ul><h2>Comando</h2>${value.shortCommand?`<pre>${codeEscape(value.shortCommand)}</pre><p>El atajo ejecuta exactamente esta comprobación:</p>`:''}<pre>${codeEscape(value.command)}</pre><h2>Resultado esperado</h2><pre>${codeEscape(value.expected)}</pre><h2>Si no coincide</h2><ul>${value.troubleshooting.map(x=>`<li>${htmlText(x)}</li>`).join('')}</ul><p><strong>Pruebas relacionadas:</strong> ${value.tests.map(htmlText).join(' · ')}</p><p>Guía completa: ${htmlText(lesson.guide ?? 'manuales/26-primer-proyecto-paso-a-paso.md')}. Ejecución local no equivale a validación con lectores.</p></section>`;
 }
+/** Práctica ejecutable seguida del ejercicio de la lección. */
 function renderLessonExecution(lesson,module,index){
   return renderLessonCommand(lesson,module,index)+renderLessonPractice(lesson,module,index);
 }
+/** Página «Ahora inténtalo»: tarea, vocabulario, archivos, solución y rúbrica. */
 function renderLessonPractice(lesson,module,index){
   const p=lesson.practice;
   return `<section class="book-page lesson-practice-page" id="ejercicio-${module.number}-${index+1}"><div class="eyebrow">Ejercicio ${module.number}.${index+1}</div><h1>Ahora inténtalo</h1><p class="lead compact-lead">${htmlText(lesson.title)}</p><p>${p.kind==='artefacto-con-rubrica'?'Entrega una nota o esquema de diseño. Esta tarea no se certifica ejecutando un comando.':'Ejecuta la comprobación de la página anterior y explica la decisión.'}</p><h2>Tu tarea</h2><p>${htmlText(p.exercise)}</p><h2>Antes de empezar</h2><ul>${p.prerequisites.map(x=>`<li>${htmlText(x)}</li>`).join('')}</ul><h2>Palabras para orientarse</h2><p>${p.vocabulary.map(x=>`<strong>${htmlText(x.term)}:</strong> ${htmlText(x.meaning)}`).join('<br>')}</p><h2>Si te pierdes</h2><p>${htmlText(p.recovery)}</p><h2>Solución explicada</h2><p>${htmlText(p.solution)}</p><h2>Revisa tu entrega</h2><ul>${p.rubric.map(x=>`<li>${htmlText(x)}</li>`).join('')}</ul><p>Consulta ${htmlText(lesson.guide)} y las fuentes de la lección. Autoevaluación, no validación con participantes.</p></section>`;
 }
+// Cada módulo: apertura, una página por lección y páginas propias del área
+// (diccionario de datos, mapa de capas y talleres C5 a C9 según la clave).
 const pedagogyPages = pedagogy.modules.map(module => {
   const opening = `<section class="book-page module-opening" id="modulo-${module.number}"><div class="eyebrow">Parte ${module.number} de ${pedagogy.modules.length} · ${htmlText(module.part)}</div><h1>${htmlText(module.title)}</h1><p class="lead">${htmlText(module.intro)}</p><div class="module-promise"><h2>Al terminar podrás</h2><ul>${module.outcomes.map(item=>`<li>${htmlText(item)}</li>`).join('')}</ul></div><div class="field-card"><strong>Proyecto conductor.</strong> ${htmlText(module.project)}</div><div class="module-meta"><span><strong>${module.lessons.length}</strong> lecciones</span><span><strong>${module.estimatedMinutes}</strong> minutos estimados</span><span><strong>${htmlText(module.checkpoint)}</strong> hito ejecutable</span></div><div class="note"><strong>Entrega comprobable.</strong> ${htmlText(module.deliverable)}</div><p class="module-sources"><strong>Fuentes de profundidad:</strong> ${module.sources.map(htmlText).join(' · ')}</p></section>`;
   const lessons = module.lessons.map((lesson,index) => `<section class="book-page beginner-lesson" id="leccion-${module.number}-${index+1}"><div class="eyebrow">Lección ${module.number}.${index+1} · ${htmlText(module.title)}</div><h1>${htmlText(lesson.title)}</h1><div class="lesson-situation"><strong>Situación.</strong> ${htmlText(lesson.situation)}</div><p class="lead compact-lead"><strong>En palabras sencillas:</strong> ${htmlText(lesson.simple)}</p><div class="lesson-columns"><section><h2>Hazlo paso a paso</h2><ol>${lesson.steps.map(step=>`<li>${htmlText(step)}</li>`).join('')}</ol></section><section><h2>Ejemplo realista</h2><p>${htmlText(lesson.example)}</p><h2>Error frecuente</h2><p>${htmlText(lesson.mistake)}</p></section></div><h2>Contrato o código mínimo</h2><pre>${codeEscape(lesson.code)}</pre><div class="lesson-proof"><strong>¿Cómo sé que funciona?</strong><span>${htmlText(lesson.evidence)}</span></div><p class="lesson-path"><strong>Continúa en el ejemplo:</strong> ${htmlText(module.checkpoint)} · ${htmlText(module.sources[0])}</p></section>${renderLessonExecution(lesson,module,index)}`).join('');
@@ -267,8 +329,10 @@ const pedagogyPages = pedagogy.modules.map(module => {
   return reviewedOpening + areaHtml(worked) + (module.key==='patrones'?patternReviewHtml(developedAreas):'') + dictionaryPage + architecturePage + apiPage + operationPage + analyticsPage + integralPage + documentationPage + labeledLessons;
 }).join('\n');
 
+// Prácticas transversales de organización y operación.
 const operationPracticePages = `<section class="book-page module-opening" id="practicas-operacion"><div class="eyebrow">Aplicación transversal · ${pedagogy.practiceCount} prácticas</div><h1>Del proyecto organizado a la operación verificable</h1><p class="lead">Una reserva natural digital necesita datos comprensibles, consultas acotadas, acciones seguras y una entrega que otra persona pueda comprobar.</p><ol>${pedagogy.practices.map(practice=>`<li><a href="#practica-${practice.id.toLowerCase()}">${practice.id} · ${htmlText(practice.title)}</a></li>`).join('')}</ol><div class="note"><strong>Ejemplo ejecutable.</strong> ${htmlText(pedagogy.practiceExample)}. Incluye caché, cola de borradores, acción única, telemetría y comprobación de registros de entrega. Los demás fragmentos son contratos y esquemas orientativos.</div></section>${pedagogy.practices.map(practice=>`<section class="book-page practice-page" id="practica-${practice.id.toLowerCase()}"><div class="eyebrow">Práctica ${practice.id} · organización y operación</div><h1>${htmlText(practice.title)}</h1><div class="lesson-situation"><strong>Situación.</strong> ${htmlText(practice.situation)}</div><p class="compact-lead"><strong>Idea principal.</strong> ${htmlText(practice.rule)}</p><h2>Hazlo paso a paso</h2><ol>${practice.steps.map(step=>`<li>${htmlText(step)}</li>`).join('')}</ol><h2>Ejemplo o contrato mínimo</h2><pre>${codeEscape(practice.code)}</pre><div class="lesson-proof"><strong>Compruébelo</strong><span>${htmlText(practice.verification)}</span></div><div class="note"><strong>Límite.</strong> ${htmlText(practice.limit)}</div><p class="practice-reference">Guía de profundidad: ${htmlText(pedagogy.practiceSource)}<br>Web: /construir#practica-${practice.id.toLowerCase()}</p></section>`).join('')}`;
 
+// ---- Preliminares, capítulos del ecosistema y fases --------------------------
 const frontMatter = `<section class="book-page title-page"><div class="eyebrow">Edición ecosistema ${ecosystemVersion}</div><h1>COBRIA</h1><p class="lead">Manual práctico para construir software comprensible, seguro y recuperable</p><div class="title-rule"></div><p>${author}<br>${place} · ${year}</p><div class="note">Libro, guía y laboratorio para comenzar desde cero y avanzar por arquitectura, capas, código, bases de datos NoSQL, patrones, documentación, seguridad, nube, analítica e inteligencia artificial.</div></section>
 <section class="book-page bibliographic-page" id="datos-edicion"><div class="eyebrow">Información de la obra digital</div><h1>Datos de esta edición</h1><dl class="bibliographic-grid"><dt>Título</dt><dd>COBRIA: patrones, capas, datos y software verificable</dd><dt>Subtítulo</dt><dd>Catálogo pedagógico de patrones NoSQL reconstruibles</dd><dt>Autor</dt><dd>${author}</dd><dt>Versión</dt><dd>Edición ecosistema ${ecosystemVersion}</dd><dt>Estado</dt><dd>${canonical.release.label}; propuesta independiente no estable</dd><dt>Lugar y fecha</dt><dd>${place}, ${year}</dd><dt>Idioma</dt><dd>Español</dd><dt>Formatos</dt><dd>PDF y HTML de lectura con alcance de accesibilidad declarado</dd><dt>Repositorio</dt><dd><a href="${canonical.identity.repository}">${canonical.identity.repository}</a></dd></dl><div class="rights-box"><strong>Licencia y alcance.</strong> Texto y diagramas bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</a>. Publicación independiente y gratuita; no es un estándar ni una certificación oficial. COBRIA integra y formaliza principios existentes con contratos y mecanismos propios; no afirma que cada elemento sea una invención aislada. Los ejemplos requieren validación antes de emplearse en producción.</div></section>
 <section class="book-page bibliographic-page"><div class="eyebrow">Sinopsis</div><h1>Una arquitectura que conserva el camino de regreso</h1><div class="synopsis-box"><p>COBRIA es una propuesta pedagógica para diseñar sistemas NoSQL documentales cuya información pueda explicarse, comprobarse y reconstruirse. Organiza treinta patrones alrededor de fuentes canónicas, límites de acceso, catálogos versionados, proyecciones de lectura, eventos idempotentes, analítica reproducible e inteligencia artificial con procedencia.</p><p>El libro combina analogías inspiradas en la naturaleza de Costa Rica, contratos verificables, decisiones arquitectónicas, laboratorios, una referencia completa en TypeScript y ejemplos seleccionados verificados en Python, Java y Go. Está dirigido a estudiantes, docentes, personas desarrolladoras, arquitectos de software y equipos que necesitan optimizar lecturas sin perder autoridad, trazabilidad ni capacidad de auditoría.</p></div><h2>Palabras clave</h2><p>Arquitectura de software; NoSQL; bases de datos documentales; patrones de diseño; trazabilidad; reconstrucción; minería de datos; inteligencia artificial; gobernanza de datos.</p><h2>Clasificación temática sugerida</h2><p>Computación y tecnología · Ingeniería de software · Bases de datos · Arquitectura de sistemas.</p></section>
@@ -327,6 +391,7 @@ const ecosystemManual = `<section class="book-page title-page"><div class="eyebr
 <section class="book-page"><div class="eyebrow">IA y analítica</div><h1>Una predicción sin procedencia es difícil de defender</h1><p class="lead">Documentos, índices, vectores y conjuntos analíticos cumplen papeles distintos. COBRIA exige conservar el hilo que permite volver del resultado a la fuente autorizada.</p><ol class="steps"><li>Separar por entidad, tiempo y ámbito antes de entrenar.</li><li>Versionar características, parámetros y cortes.</li><li>Recuperar únicamente evidencia autorizada.</li><li>Abstenerse cuando la cobertura sea insuficiente.</li><li>Guardar un manifiesto que permita reproducir el resultado.</li></ol></section>
 <section class="book-page"><div class="eyebrow">Criterio de terminado</div><h1>La revisión que puede hacer otra persona</h1><div class="rubric">${['La responsabilidad de cada capa está escrita','El vocabulario del dominio es consistente','Los patrones responden a tensiones reales','La persistencia protege ámbito y revisión','Las pruebas cubren éxito y rechazo','La recuperación fue ensayada','La IA conserva procedencia','Otra persona puede ejecutar el ejemplo'].map(x=>`<div><span>${x}</span><b>Sí · No</b></div>`).join('')}</div><div class="note">Si una respuesta es “no”, el siguiente paso ya está identificado.</div></section>`;
 
+// Una página por fase de investigación (23 a 36): qué se hizo y qué no se afirma.
 const phase23Page = `<section class="book-page"><div class="eyebrow">Fase 23 · Transferencia estructural</div><h1>Comparar sin clasificar</h1><p class="lead">Una misma rúbrica inspeccionó commits congelados de dos sistemas con dominios y estructuras diferentes.</p><table><tr><th>Sistema estudiado</th><th>Evidencia estructural</th><th>Operacional</th></tr><tr><td>Operación hotelera</td><td>5/8</td><td>0</td></tr><tr><td>Eventos deportivos</td><td>4/8</td><td>0</td></tr></table><div class="decision-grid"><section><h2>Qué aprendemos</h2><p>Estado, autoridad y control del legado dejaron evidencia reconocible en los dos repositorios.</p></section><section class="avoid"><h2>Qué no concluimos</h2><p>Una brecha no prueba incumplimiento y la cobertura no mide calidad, madurez ni rendimiento.</p></section></div><div class="note"><strong>Siguiente prueba.</strong> Equipos independientes deben redactar los manifiestos y revisar semánticamente cada coincidencia.</div></section>`;
 
 const phase24Page = `<section class="book-page"><div class="eyebrow">Fase 24 · Revisión semántica</div><h1>La independencia no se simula</h1><p class="lead">La coincidencia de rutas y palabras se transforma en una pregunta para personas ajenas al diseño.</p><div class="concept-grid"><article><h2>2 muestras</h2><p>Identidades M-02 y M-03 separadas de la clave del coordinador; M-01 se retiró por PC-9.</p></article><article><h2>2 revisores</h2><p>Trabajo independiente, conflictos declarados y código seudónimo.</p></article><article><h2>8 decisiones</h2><p>Respaldado, no respaldado o evidencia insuficiente, con justificación.</p></article><article><h2>Acuerdo</h2><p>Porcentaje observado y kappa de Cohen, sin borrar discrepancias.</p></article><article><h2>Adjudicación</h2><p>Una tercera persona revisa desacuerdos después del cierre.</p></article><article><h2>Estado</h2><p>0/4 respuestas humanas; infraestructura preparada, estudio pendiente.</p></article></div><div class="note"><strong>Integridad científica.</strong> Los perfiles sintéticos prueban el software, pero jamás cuentan como revisores ni evidencia externa.</div></section>`;
@@ -351,6 +416,7 @@ const phase34Page = `<section class="book-page"><div class="eyebrow">Fase 34 · 
 const phase35Page = `<section class="book-page"><div class="eyebrow">Fase 35 · Candidato local</div><h1>Huellas antes que etiquetas</h1><p class="lead">Un candidato reproducible identifica exactamente qué fuentes lo componen.</p><div class="decision-grid"><section><h2>Incluye</h2><ul><li>rutas;</li><li>tamaños;</li><li>SHA-256;</li><li>estado de propuesta;</li><li>comandos de verificación.</li></ul></section><section class="avoid"><h2>No incluye</h2><ul><li>firma inventada;</li><li>release oficial;</li><li>publicación remota;</li><li>DOI ficticio;</li><li>certificación.</li></ul></section></div><div class="note"><strong>Estado.</strong> Candidato local construido, no firmado y no publicado.</div></section>`;
 const phase36Page = `<section class="book-page"><div class="eyebrow">Fase 36 · Publicación responsable</div><h1>Preparar no es publicar</h1><p class="lead">La última puerta enumera la autoridad que todavía falta.</p><div class="rubric">${['Revisión humana independiente','Corrida operacional autorizada','Réplica externa','Firma de release','Depósito público o DOI'].map(x=>`<div><span>${x}</span><b>Pendiente</b></div>`).join('')}</div><div class="note"><strong>Propuesta independiente.</strong> Estado: preparada, no publicada. Solo una persona o servicio autorizado puede completar estos actos.</div></section>`;
 
+// Casos de aplicación por dominio (sin nombrar sistemas reales).
 const cases = [
   ['Reservas y servicios','Una organización administra alojamientos, disponibilidad, servicios y cobros documentales.','Objeto canónico, Catálogo versionado, Proyección de lectura, Cola de salida transaccional, Ventana de frescura declarada'],
   ['Seguimiento deportivo','Un programa registra sesiones, planteles, métricas fechadas y análisis longitudinal.','Dato fechado, Repositorio con ámbito, Conjunto reproducible, Característica versionada, Partición sin fuga'],
@@ -359,7 +425,10 @@ const cases = [
 
 const workshop = `<section class="book-page"><div class="eyebrow">Taller práctico</div><h1>Construye una arquitectura COBRIA</h1><p class="lead">Ocho estaciones convierten un problema real en un diseño verificable. Trabaja con una muestra pequeña y conserva cada decisión.</p></section>${['Inventario de decisiones y consumidores','Diseño de documentos e identidad','Contratos, ámbito y validación','Catálogos y evolución semántica','Proyecciones e índices','Reconstrucción, eventos y reparación','Minería de datos e inteligencia artificial','Evaluación, costos y retiro'].map((x,i)=>`<section class="book-page"><div class="eyebrow">Estación ${i+1} de 8</div><h1>${x}</h1><h2>Producto de la estación</h2><p>${['Mapa de escrituras, lecturas, responsables y consecuencias.','Tres documentos con identidad, revisión, tiempos y procedencia.','Contrato de éxito, rechazo y acceso prohibido.','Una entrada versionada con vigencia, sustitución y cuarentena.','Ficha de consulta con filtros, orden, salida, frescura y presupuesto.','Manifiesto y prueba de equivalencia incremental frente a total.','Partición sin fuga, definición versionada y política de abstención.','Tabla comparativa, umbrales, rúbrica y procedimiento de retiro.'][i]}</p><h2>Trabajo</h2><ol class="steps"><li>Describe el estado inicial con un ejemplo concreto.</li><li>Escribe el contrato antes de implementar.</li><li>Diseña un caso feliz y dos negativos.</li><li>Define la evidencia que conservarás.</li><li>Revisa con una persona que no participó en el diseño.</li></ol><div class="note"><strong>Criterio de avance.</strong> No continúes si la autoridad, el ámbito o la evidencia siguen implícitos.</div></section>`).join('')}`;
 
+// ---- Consulta: glosario, índices y bibliografía -----------------------------
 const glossaryTerms = JSON.parse(fs.readFileSync(path.join(root,'editorial/glossary.json'),'utf8'));
+/** Ajustes de accesibilidad sobre el cuerpo ya armado: nombre accesible en cada
+ *  <figure>, scope="col" en los encabezados de tabla y enlace al índice de consulta. */
 function publicationBody(body){
   // Nombre alternativo también en el contenedor Figure, no solo en su imagen.
   return body.replace(/<figure([^>]*)>([\s\S]*?)<\/figure>/g,(_,attrs,inside)=>{
@@ -369,16 +438,21 @@ function publicationBody(body){
     .replace('<a href="#glosario">','<a href="#indice-consulta">Índice de consulta</a><a href="#glosario">');
 }
 const consultationIndex=`<section class="book-page" id="indice-consulta"><div class="eyebrow">Índice de consulta</div><h1>Encuentra una palabra o una decisión</h1><p>Los enlaces llevan al glosario o al área donde puede practicar. En el PDF use los marcadores de navegación; el número de parte coincide con la web.</p><ul class="consultation-index">${glossaryTerms.map(([term])=>`<li><a href="#termino-${slug(term)}">${htmlText(term)}</a></li>`).join('')}</ul><h2>Resolver una necesidad</h2><p>Para datos, consulta la parte 06; para patrones, 08; para permisos, 11; para operación, 13; para IA, 14. El índice de decisiones al final de los casos ayuda a elegir un primer mecanismo.</p></section>`;
+// Glosario en seis páginas de tres términos.
 const glossary = Array.from({length:6},(_,page)=>`<section class="book-page"${page === 0 ? ' id="glosario"' : ''}><div class="eyebrow">Glosario · ${page+1}/6</div><h1>Lenguaje COBRIA</h1>${glossaryTerms.slice(page*3,page*3+3).map(t=>`<article class="term" id="termino-${slug(t[0])}"><h2>${t[0]}</h2><p>${t[1]}</p><small>Pregunta: ¿dónde puede observarse y cómo se prueba?</small></article>`).join('')}</section>`).join('');
 
 const bibliography = bibliographyHtml(literature);
 
+// ---- Documento y escritura -------------------------------------------------
+// Tema visual: theme.css se incrusta en cada HTML. Si faltara, se recupera el <style>
+// del index.html anterior. Cambiar theme.css cambia todos los PDF.
 const themePath = path.join(import.meta.dirname, 'theme.css');
 const previousHtml = path.join(import.meta.dirname, 'index.html');
 const theme = fs.existsSync(themePath)
   ? fs.readFileSync(themePath, 'utf8')
   : (fs.readFileSync(previousHtml, 'utf8').match(/<style>([\s\S]*?)<\/style>/) ?? [null, ''])[1];
 if (!theme.trim()) throw new Error('No existe un tema CSS externo ni incorporado para reconstruir el libro.');
+// Plantilla común de los seis documentos: portada, metadatos y cuerpo accesible.
 const document = ({title, subtitle, body}) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="author" content="${author}"><meta name="description" content="${subtitle}"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>${theme}</style></head><body>
 <section class="cover"><div class="cover-title"><div class="kicker">Edición ecosistema ${ecosystemVersion}</div><h1>COBRIA</h1><h2>${subtitle}</h2></div><div class="cover-author">${author}<br>${place} · ${year}</div><div class="edition-chip">Propuesta independiente · ${ecosystemVersion}</div></section>
 <main id="contenido-principal">${publicationBody(body)}</main>
@@ -386,12 +460,15 @@ const document = ({title, subtitle, body}) => `<!doctype html><html lang="es"><h
 
 // Índice de síntomas: del problema reconocible al patrón por el que empezar (editorial/pattern-teaching/sintomas.json).
 const symptoms = JSON.parse(fs.readFileSync(path.join(teachingRoot, 'sintomas.json'), 'utf8')).sintomas;
+// Nombre del patrón a partir de su slug, para el índice de síntomas.
 const patternName = slugValue => clean(patterns[[...patternSlugs.entries()].find(([, value]) => value === slugValue)[0] - 1][0]);
 const symptomIndex = `<section class="book-page symptom-index-page"><div class="eyebrow">Índice de síntomas</div><h1>¿Qué le pasa a tu sistema?</h1><p>Busca el síntoma que reconoces y empieza por el primer patrón. En la web, cada síntoma explica cómo se ve y por qué sirve cada patrón.</p><table><tr><th>Síntoma</th><th>Empieza por</th><th>También</th></tr>${symptoms.map(x => `<tr><td>${codeEscape(x.sintoma)}</td><td>${patternName(x.patrones[0].slug)}</td><td>${x.patrones.slice(1).map(p => patternName(p.slug)).join(' · ')}</td></tr>`).join('')}</table></section>`;
+// Índice de decisiones, rúbrica final y cierre.
 const decisionIndex = `<section class="book-page"><div class="eyebrow">Índice de decisiones</div><h1>¿Por dónde comienzo?</h1><table><tr><th>Necesidad</th><th>Primer patrón</th></tr><tr><td>No sé cuál copia contiene la verdad</td><td>Objeto canónico</td></tr><tr><td>Se cruzan organizaciones o permisos</td><td>Repositorio con ámbito</td></tr><tr><td>Los códigos cambian de significado</td><td>Catálogo versionado</td></tr><tr><td>Una consulta exige otra forma</td><td>Índice antes que proyección</td></tr><tr><td>No puedo rehacer una copia</td><td>Reconstrucción total</td></tr><tr><td>Las cifras no se reproducen</td><td>Conjunto de datos reproducible</td></tr><tr><td>La IA responde sin sustento</td><td>Abstención con evidencia</td></tr></table><h2>Qué significa el tipo de cada patrón</h2><table><tr><th>Tipo</th><th>Significado</th></tr>${catalogSource.tipos.map(t => `<tr><td>${codeEscape(t.nombre)}</td><td>${codeEscape(t.descripcion)}</td></tr>`).join('')}</table></section>`;
 const finalRubric = `<section class="book-page"><div class="eyebrow">Rúbrica final</div><h1>Evaluación de una arquitectura COBRIA</h1><p>Califica de cero a dos: ausente, parcial o comprobado.</p><div class="rubric">${['Autoridad única','Ámbito obligatorio','Identidad estable','Revisión monotónica','Contrato versionado','Procedencia','Reconstrucción','Frescura observable','Caso negativo','Retiro seguro'].map(x=>`<div><span>${x}</span><b>0 · 1 · 2</b></div>`).join('')}</div><div class="note">Un cero en autoridad o aislamiento no se compensa con promedios altos.</div></section>`;
 const closing = `<section class="closing"><div class="eyebrow">Cierre</div><h1>Diseñar también es dejar un camino de regreso</h1><p class="lead">COBRIA propone una disciplina sencilla de expresar y exigente de demostrar: una fuente autorizada, límites explícitos y derivados útiles que puedan explicarse, comprobarse, reconstruirse y retirarse.</p><p>El libro contiene diecisiete partes, ${pedagogy.lessonCount} lecciones, treinta laboratorios, treinta patrones, tres casos guiados y un glosario operativo. El cuaderno permite practicar el mismo recorrido sin mezclarlo con las fases internas de investigación.</p><div class="note"><strong>Última pregunta.</strong> Si mañana desapareciera una proyección, ¿su equipo sabría reconstruirla sin inventar información?</div></section>`;
 
+// Preliminares definitivos: portada, datos de la edición, sinopsis, autor, ruta y contenido.
 const frontMatterFinal = `<section class="book-page title-page"><div class="eyebrow">Edición ecosistema ${ecosystemVersion}</div><h1>COBRIA</h1><p class="lead">Manual práctico para construir software comprensible, seguro y recuperable</p><div class="title-rule"></div><p>${author}<br>${place} · ${year}</p><div class="note">Libro, guía y laboratorio para comenzar desde cero y avanzar por arquitectura, capas, código, bases de datos NoSQL, patrones, documentación, seguridad, nube, analítica e inteligencia artificial.</div></section>
 <section class="book-page bibliographic-page" id="datos-edicion"><div class="eyebrow">Información de la obra digital</div><h1>Datos de esta edición</h1><dl class="bibliographic-grid"><dt>Título</dt><dd>COBRIA: patrones, capas, datos y software verificable</dd><dt>Autor</dt><dd>${author}</dd><dt>Versión</dt><dd>${ecosystemVersion}</dd><dt>Estado</dt><dd>${canonical.release.label}; propuesta independiente no estable</dd><dt>Idioma</dt><dd>Español</dd><dt>Licencia</dt><dd>Creative Commons Atribución 4.0 Internacional (CC BY 4.0) para textos y diagramas; código según LICENSE</dd><dt>Formatos</dt><dd>PDF y HTML de lectura con alcance de accesibilidad declarado, derivados de la misma fuente estructurada</dd><dt>Repositorio</dt><dd><a href="${canonical.identity.repository}">${canonical.identity.repository}</a></dd></dl><div class="rights-box"><strong>Alcance.</strong> COBRIA organiza y formaliza prácticas conocidas. No constituye estándar oficial, certificación ni garantía universal. Los ejemplos deben validarse en el contexto donde se utilicen.</div></section>
 <section class="book-page bibliographic-page"><div class="eyebrow">Sinopsis</div><h1>Aprender construyendo un sistema que pueda recuperarse</h1><div class="synopsis-box"><p>Este manual acompaña a una persona desde una necesidad pequeña hasta una aplicación documental NoSQL con dominio, capas, datos, API, seguridad, pruebas, ambientes, analítica e inteligencia artificial con procedencia.</p><p>Un proyecto conductor de observaciones ambientales enlaza ${pedagogy.lessonCount} lecciones, treinta laboratorios y catorce hitos ejecutables. Las treinta fichas de patrones permiten profundizar cuando aparece una tensión recurrente.</p></div><h2>Cómo usarlo</h2><p>Lee una parte, ejecuta su hito, completa el laboratorio asociado y conserva la evidencia. La especificación normativa prevalece cuando una explicación pedagógica resulte ambigua.</p></section>
@@ -400,13 +477,17 @@ const frontMatterFinal = `<section class="book-page title-page"><div class="eyeb
 <section class="book-page" id="mapa-modulos"><div class="eyebrow">Mapa del manual</div><h1>Diecisiete partes, una única secuencia</h1><table><tr><th>Parte</th><th>Lecciones</th><th>Hito</th><th>Entrega</th></tr>${pedagogy.modules.map(module=>`<tr><td>${module.number} · ${htmlText(module.title)}</td><td>${module.lessons.length}</td><td>${htmlText(module.checkpoint)}</td><td>${htmlText(module.deliverable)}</td></tr>`).join('')}</table></section>
 <section class="book-page toc-page" id="contenido"><div class="eyebrow">Contenido navegable</div><h1>Acceso rápido</h1><nav aria-label="Contenido del libro"><a href="#como-usar">Cómo usar este libro</a><a href="#mapa-modulos">Mapa de las 17 partes</a>${pedagogy.modules.map(module=>`<a href="#modulo-${module.number}">${module.number} · ${htmlText(module.title)}</a>`).join('')}${Object.keys(familyMeta).map(name=>`<a href="#familia-${slug(name)}">Patrones · ${name}</a>`).join('')}<a href="#practicas-operacion">Organización y operación · OP01-OP12</a><a href="#casos-guiados">Casos guiados</a><a href="#glosario">Glosario</a><a href="#bibliografia">Bibliografía</a></nav></section>`;
 
+// Una página por laboratorio, para el cuaderno de trabajo.
 const labPages = pedagogy.labs.map((lab,index)=>`<section class="book-page lab-page" id="${lab.id.toLowerCase()}"><div class="eyebrow">Laboratorio ${index+1} de ${pedagogy.labCount} · ${lab.id}</div><h1>${htmlText(lab.title)}</h1><p class="lab-lead">${htmlText(lab.objective)}</p><div class="lab-grid"><section><h2>Procedimiento</h2><ol>${lab.steps.map(step=>`<li>${htmlText(step)}</li>`).join('')}</ol></section><section><h2>Resultado esperado</h2><p>${htmlText(lab.expected)}</p><h2>Comprobación</h2><p><strong>Directorio:</strong> raíz de COBRIA.</p><p>${htmlText(lab.prerequisites.join(" "))}</p><pre>${codeEscape(lab.command)}</pre><p>${htmlText(lab.verificationScope)}</p></section></div><details><summary>Solución orientativa</summary><p>${htmlText(lab.solution)}</p></details><div class="note"><strong>Registro.</strong> Anota commit, ambiente, entrada, salida y cualquier diferencia. Una ejecución local no constituye certificación externa.</div></section>`).join('');
 
 const operationsWorkbook = `<section class="book-page practice-page"><div class="eyebrow">Taller complementario · OP01-OP12</div><h1>Prueba una operación antes de entregarla</h1><p>Ejecuta los mecanismos pequeños de una reserva natural digital y explica qué frontera protege cada rechazo. Este taller complementa los treinta laboratorios del recorrido.</p><pre>npm test --prefix replication/examples/operacion-documental\nnpm start --prefix replication/examples/operacion-documental</pre><ol><li>Compara las lecturas simultáneas con la cantidad real de cargas ejecutadas.</li><li>Cambia ámbito o versión de política y comprueba que no reutiliza datos de otro contexto.</li><li>Construye un lote con borrador e inventario: debe rechazarse antes de guardar cualquier parte.</li><li>Repite una acción local y luego un error: una tarea en vuelo, posibilidad de reintento después.</li><li>Añade correo y UID a una muestra de telemetría: no deben aparecer en la salida.</li><li>Mezcla el SHA de staging en los registros sintéticos: la concordancia de entrega debe fallar.</li></ol><div class="note"><strong>Entregable.</strong> Para cada caso registre entrada, expectativa, salida, frontera y límite. Las pruebas son funcionales locales; no representan autorización de producción ni validación humana.</div><p>Guía de profundidad: ${htmlText(pedagogy.practiceSource)}.</p></section>`;
 
+// Guía de lectura y mapa del manual partido en dos páginas (9 + 8 módulos).
 const readerGuidePage=`<section class="book-page reader-guide-page" id="guia-lectura"><div class="eyebrow">Guía de lectura</div><h1>${htmlText(reading.title)}</h1><p>${htmlText(reading.intro)}</p><div class="reader-tracks">${reading.tracks.map(track=>`<section><h2>${htmlText(track.title)}</h2><ol>${track.keys.map(key=>{const course=pedagogy.modules.find(item=>item.key===key);return `<li><a href="#modulo-${course.number}">${htmlText(course.title)}</a></li>`;}).join('')}</ol><p>${htmlText(track.result)}</p></section>`).join('')}</div><h2>Leer no es ejecutar</h2><p>${htmlText(reading.codeNote)}</p><p>La web refleja estas partes. Usa /explorar para buscar sin tildes y /laboratorio para practicar. Los ejercicios de repaso tienen respuesta orientativa; no son una evaluación independiente.</p></section>`;
 const paginatedMap=[pedagogy.modules.slice(0,9),pedagogy.modules.slice(9)].map((courses,index)=>`<section class="book-page" id="mapa-modulos${index?'-2':''}"><div class="eyebrow">Mapa del manual · ${index+1} de 2</div><h1>Diecisiete partes, una única secuencia</h1><table><caption>${index?'Documentar, asegurar, operar y evaluar':'Comenzar, organizar y modelar'}</caption><thead><tr><th>Parte</th><th>Lecciones</th><th>Hito</th><th>Entrega</th></tr></thead><tbody>${courses.map(course=>`<tr><td>${course.number} · ${htmlText(course.title)}</td><td>${course.lessons.length}</td><td>${htmlText(course.checkpoint)}</td><td>${htmlText(course.deliverable)}</td></tr>`).join('')}</tbody></table>${index?'':'<p><a href="#mapa-modulos-2">Continuar el mapa</a></p>'}</section>`).join('');
 const readerFrontMatter=frontMatterFinal.replace(/<section class="book-page" id="mapa-modulos">[\s\S]*?<\/section>/,paginatedMap).replace('<a href="#mapa-modulos">','<a href="#guia-lectura">Guía de lectura</a><a href="#mapa-modulos">');
+// Orden del libro: preliminares, primeros pasos, proyecto integral, manual, prácticas,
+// normas, patrones, casos, glosario, índices, bibliografía y cierre.
 const html = document({title: 'COBRIA: patrones, capas, datos y software verificable', subtitle: 'Patrones, capas, datos y software verificable', body: `${readerFrontMatter}${readerGuidePage}
 ${chapterHtml(firstSteps)}
 ${ep4Html(integralProject)}
@@ -423,6 +504,7 @@ const workbookHtml = document({title: 'COBRIA: cuaderno de trabajo', subtitle: '
 
 const technicalAnnexHtml = document({title: 'COBRIA: anexo técnico de trazabilidad', subtitle: 'Anexo técnico · evidencia, revisión y cierre', body: `<section class="book-page title-page"><div class="eyebrow">Anexo técnico</div><h1>Trazabilidad del programa de investigación</h1><p class="lead">Registro separado de transferencia, revisión, operación y preparación responsable. No forma parte del recorrido pedagógico principal.</p><div class="note"><strong>Estado.</strong> Propuesta independiente. Las actividades humanas o externas conservan el estado pendiente cuando no existe evidencia válida.</div></section>${phase23Page}${phase24Page}${phase25Page}${phase26Page}${phase27Page}${phase28Page}${phase29Page}${phase30Page}${phase31Page}${phase32Page}${phase33Page}${phase34Page}${phase35Page}${phase36Page}`});
 
+// Escritura de los seis HTML. Solo se escribe dentro de libro-cobria/.
 fs.writeFileSync(path.join(import.meta.dirname, 'index.html'), html);
 fs.writeFileSync(path.join(import.meta.dirname, 'primeros-pasos.html'), document({title:firstSteps.title,subtitle:'Taller ejecutable para principiantes',body:chapterHtml(firstSteps)}));
 fs.writeFileSync(path.join(import.meta.dirname,'proyecto-integral.html'),document({title:integralProject.title,subtitle:'Proyecto conductor recuperable',body:ep4Html(integralProject)}));

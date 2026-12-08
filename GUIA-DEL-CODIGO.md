@@ -105,6 +105,6 @@ prueba), un comentario por función y comentarios en las líneas que no son obvi
 | Área | Estado |
 |---|---|
 | `sitio/` | Documentado. |
-| `libro-cobria/` | Pendiente. |
+| `libro-cobria/` | Documentado. Ver [libro-cobria/README.md](libro-cobria/README.md). |
 | `editorial/` (scripts) | Pendiente. |
 | `replication/` | Pendiente. |

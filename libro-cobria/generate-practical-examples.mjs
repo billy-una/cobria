@@ -1,3 +1,17 @@
+/**
+ * Genera practical-examples.json: un ejemplo práctico por cada uno de los 30 patrones.
+ *
+ * Une cuatro fuentes:
+ * - la escena concreta de este archivo (`scenarios`);
+ * - el catálogo del sitio (sitio/public/catalogo.json): problema, solución, contrato;
+ * - los casos de prueba (replication/examples/patterns-r4/cases.json): entradas
+ *   válidas e inválidas con su resultado esperado;
+ * - el código probado, extraído entre marcas @example-start/@example-end de
+ *   replication/examples/patterns-r4/src/patrones.ts y, en tres patrones, también
+ *   en Python, Go o Java.
+ * Escribe el mismo JSON en esta carpeta y en sitio/public/. Así el libro y el sitio
+ * muestran exactamente el mismo código, y ese código es el que pasa las pruebas.
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -11,6 +25,8 @@ const resultadosLocales = {
   22: 'Valida coordenadas y normaliza texto; la existencia de la especie en catálogo se comprueba aparte.'
 };
 
+// Escena de cada patrón, en orden: [nombre, escena, problema concreto, clase,
+// operación, entrada de ejemplo, resultado]. La posición + 1 es el número del patrón.
 const scenarios = [
 ['Objeto canónico','Expediente de un árbol patrimonial','Varias brigadas guardan altura, especie y estado en archivos distintos.','ArbolPatrimonial','registrar','arbolId: "roble-42", especie: "Quercus costaricensis"','Un único expediente conserva identidad y reglas; los mapas son derivados.'],
 ['Dato fechado','Medición de un río después de una tormenta','Una lectura sin tiempo válido confunde cuándo ocurrió con cuándo se transmitió.','MedicionRio','registrar','rioId: "terraba", nivelCm: 184, observadoEn: "2026-08-24T06:15:00Z"','La observación conserva tiempo observado, recibido y procedencia del sensor.'],
@@ -44,6 +60,7 @@ const scenarios = [
 ['Auditoría narrativa reconstruible','Explicar por qué se cerró una reserva','Registros aislados no cuentan qué lluvia, regla y aprobación produjeron la decisión.','HistoriaCierreReserva','reconstruir','reservaId: "la-amistad", desde: "2026-08-23T18:00:00Z"','Una línea temporal enlaza eventos, revisiones, política, responsable y resultado.']
 ];
 
+// Fuentes compartidas, indexadas por número de patrón.
 const root = path.resolve(import.meta.dirname, '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'sitio/public/catalogo.json'), 'utf8'));
 const cases = JSON.parse(fs.readFileSync(path.join(root, 'replication/examples/patterns-r4/cases.json'), 'utf8'));
@@ -52,23 +69,29 @@ const typeScriptSource = fs.readFileSync(path.join(root, typeScriptPath), 'utf8'
 const catalogById = new Map(catalog.items.map(item => [item.id, item]));
 const caseById = new Map(cases.map(item => [item.id, item]));
 
+// Patrones que además muestran una versión en otro lenguaje, con su prueba.
+// bookMarkers recorta solo la parte del archivo Java pensada para el libro.
 const selectedLanguages = new Map([
   [3, {language: 'Python', source: 'replication/examples/patterns-r4/multilang/python/repositorio_ambito.py', test: 'replication/examples/patterns-r4/multilang/python/test_repositorio_ambito.py'}],
   [9, {language: 'Go', source: 'replication/examples/patterns-r4/multilang/go/publicacion.go', test: 'replication/examples/patterns-r4/multilang/go/publicacion_test.go'}],
   [10, {language: 'Java', source: 'replication/examples/patterns-r4/multilang/java/ProcesamientoIdempotente.java', test: 'replication/examples/patterns-r4/multilang/java/ProcesamientoIdempotente.java', bookMarkers: ['// @book-start', '// @book-end']}]
 ]);
 
+/** Devuelve el fragmento TypeScript del patrón `id`; si las marcas no existen, falla. */
 function typeScriptExample(id) {
   const match = typeScriptSource.match(new RegExp(`// @example-start ${id}\\n([\\s\\S]*?)\\n// @example-end ${id}`));
   if (!match) throw new Error(`No existe el fragmento TypeScript del patrón ${id}`);
   return match[1].trim();
 }
 
+/** Busca en el texto de aplicación la primera frase «Evítelo…/No lo use…». Si no hay,
+ *  devuelve una advertencia general con el nombre del patrón. */
 function contraindication(text, patternName) {
   const match = text.match(/(?:Evítelo|Evítela|No lo use|No la use)[^.?!]*(?:[.?!]|$)/i);
   return match?.[0] ?? `No adopte ${patternName} si el problema no fue observado o una alternativa más simple satisface el contrato.`;
 }
 
+// Arma el ejemplo de cada patrón. Falta de metadatos o de pruebas detiene la generación.
 const outputs = scenarios.map((scenario,index)=>{
   const [nombre,escena,problemaConcreto,clase,,,resultado]=scenario;
   const id=index+1;
@@ -107,6 +130,7 @@ const outputs = scenarios.map((scenario,index)=>{
   };
 });
 
+// Mismo contenido en el libro y en el sitio.
 const json=JSON.stringify(outputs,null,2)+'\n';
 fs.writeFileSync(path.join(import.meta.dirname,'practical-examples.json'),json);
 fs.writeFileSync(path.join(root,'sitio/public/practical-examples.json'),json);
