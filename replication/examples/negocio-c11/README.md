@@ -4,9 +4,11 @@ Taller de los contratos de la [fase 38](../../../specification/phase-38/REQUISIT
 ejemplo es la tienda y las visitas guiadas de la reserva natural del proyecto integrador:
 cobran en colones y en dólares, reparten el pago de una visita entre guías, aceptan
 tarjetas por medio de un proveedor y al final del día comparan sus cobros con el corte del
-proveedor.
+proveedor. Además, cada tienda pasa su inventario de un contador que se sobrescribe a un
+libro de movimientos, una reserva a la vez y sin cerrar.
 
-Guía paso a paso: [Dinero y pagos](../../../manuales/41-dinero-y-pagos.md).
+Guías paso a paso: [Dinero y pagos](../../../manuales/41-dinero-y-pagos.md) y
+[Migrar datos en producción](../../../manuales/42-migrar-datos-en-produccion.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 
@@ -25,6 +27,7 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 |---|---|---|
 | `dinero.mjs` | `crearMonto`, `desdeTexto`, `sumar`, `multiplicar`, `convertir`, `repartir`, `formatear`, `redondear` y `crearLibro`: montos enteros en la unidad mínima, un único redondeo (mitad al par), formato aparte y libro que solo se anexa | Tabla de monedas reducida; no calcula impuestos |
 | `pagos.mjs` | `crearPagos`: intención, autorización, captura, cancelación y reembolso; avisos repetidos, tempranos y viejos; incidentes y conciliación por referencia y tipo | Proveedor simulado; supone avisos ya verificados (firma y antirrepetición, manual 16) |
+| `migracion.mjs` | `planificar`, `crearMigrador` (simulacro, lotes, conciliación, activación y compensación), `crearTienda` y `revisarDatosMaestros` | Tienda en memoria; no mide un motor real |
 | `demo.mjs` | Recorrido completo con una visita guiada | Cifras didácticas |
 | `test/` | Un caso aceptado y uno adverso por regla | Sin red |
 
@@ -45,4 +48,11 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `PAYMENT_EVENT_STALE` | El aviso es viejo y no hace retroceder el pago |
 | `PAYMENT_REFUND_EXCEEDS_CAPTURE` | El reembolso superaría lo capturado |
 | `PAYMENT_CANCEL_AFTER_CAPTURE` | Se pidió cancelar un pago ya capturado |
-| `RECON_*` | Diferencia con el corte del proveedor: falta en un lado, otro monto u otra moneda |
+| `MIGRATION_SOURCE_INVALID` | Un dato de origen impide planificar; se corrige en el origen |
+| `MIGRATION_CONFIRMATION_REQUIRED` | Falta la confirmación exacta del plan |
+| `MIGRATION_BATCH_OUT_OF_ORDER` | Se pidió un lote que no es el siguiente |
+| `MIGRATION_PLAN_CHANGED` | El mismo run intentó seguir con otro plan |
+| `MIGRATION_NOT_RECONCILED` | Se intentó activar una migración incompleta o con diferencias |
+| `MASTER_DATA_INCOMPLETE` | Faltan datos maestros o tienen valores de relleno |
+| `MIGRATION_COMPENSATED` | El run ya se revirtió; hay que planificar otro |
+| `RECON_*` | Diferencia al conciliar: con el corte del proveedor o con el plan de migración |

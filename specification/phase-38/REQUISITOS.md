@@ -10,14 +10,14 @@ asesoría financiera ni contable.
 |---|---|---|---|
 | ENG-015 | dinero | implementado | Ver abajo. |
 | ENG-016 | finanzas | implementado | Ver abajo. |
-| ENG-017 | datos | propuesto | Migración con plan, simulacro, lotes reanudables, conciliación, activación por inquilino y compensación. |
+| ENG-017 | datos | implementado | Ver abajo. |
 | ENG-018 | integraciones | propuesto | Proveedores con ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y estado explícito. |
 | ENG-019 | operación | propuesto | Leases que vencen, reservas temporales con vencimiento, lecturas acotadas y zona horaria declarada. |
 | ENG-020 | liberación | propuesto | Puertas con evidencia, aceptación con usuarios, decisión de salida y acompañamiento. |
 | ENG-021 | comunicación | propuesto | Notificaciones con preferencias y bandeja de entrega auditada sin duplicados. |
 | ENG-022 | costos | propuesto | Modelo ejecutable de costo por plan frente a un tope declarado. |
 
-ENG-015 y ENG-016 se desarrollan abajo; los demás, cuando se implementen.
+ENG-015 a ENG-017 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-015 — Dinero
 
@@ -113,3 +113,55 @@ sandbox; esa evidencia es externa
 pagos en cuotas ni monedas distintas entre intención y captura.
 
 **Retiro.** Se retira con el proveedor, después de conciliar sus últimos cortes.
+
+## ENG-017 — Migrar datos en producción
+
+**Problema.** Cambiar cómo se guardan los datos de un sistema que está en uso no se puede
+hacer cerrando todo un fin de semana y corriendo un script. Si el script falla a la mitad,
+nadie sabe qué quedó escrito. Si se vuelve a correr, duplica. Si sale mal en una sola
+empresa, se revierte a todas. Y si se «revierte» borrando, se pierde la evidencia de lo que
+pasó. A eso se suma que muchas empresas empiezan a operar con datos maestros de relleno
+(«pendiente», «0000») que nadie vuelve a corregir.
+
+**Obligación.** Una migración de datos en producción **DEBE**:
+
+1. partir de un plan determinista, con la huella del origen y la huella del plan: los
+   mismos datos y argumentos producen el mismo plan;
+2. detener el plan si el origen tiene datos inválidos; el dato se corrige en el origen, no
+   dentro de la migración;
+3. ensayarse en simulacro, que informa qué escribiría sin escribir nada;
+4. escribir por lotes acotados, con una confirmación exacta que nombra el inquilino, el run
+   y la huella del plan, y en orden;
+5. guardar el avance al terminar cada lote, de modo que uno interrumpido se repita sin
+   duplicar, y rechazar que el mismo run continúe con otro plan;
+6. no modificar ni borrar el origen mientras dure la migración;
+7. conciliar lo escrito con el plan antes de activar;
+8. activar por inquilino, uno a la vez, mientras los demás siguen leyendo el formato viejo;
+9. exigir los datos maestros reales del inquilino antes de activarlo, y tratar un valor de
+   relleno como dato inventado;
+10. revertir por compensación: desactivar el inquilino y anexar movimientos contrarios,
+    sin borrar ni editar lo escrito, de forma que repetir la reversión sea seguro.
+
+**Aceptación observable.** Dos planes con el mismo origen tienen la misma huella. Un origen
+con existencias negativas bloquea el plan y el simulacro con `MIGRATION_PLAN_BLOCKED`. Un
+lote interrumpido (`MIGRATION_INTERRUPTED`) se repite y escribe solo lo que faltaba. Activar
+antes de terminar falla con `MIGRATION_NOT_RECONCILED`, y con datos maestros de relleno, con
+`MASTER_DATA_INCOMPLETE`. Después de compensar, la suma de movimientos del inquilino es cero
+y el origen sigue igual.
+
+**Prueba.** `replication/examples/negocio-c11/test/migracion.test.mjs`.
+
+**Responsable.** Quien diseña la migración la ejecuta; el dueño del producto aprueba cada
+activación y los responsables del negocio aportan los datos maestros.
+
+**Costo.** Escribir el plan y su conciliación, mantener dos formatos de lectura durante la
+transición, ensayar con una copia y avanzar inquilino por inquilino. Es más lento que un
+script único, y esa lentitud es lo que permite detenerse.
+
+**Límite.** El taller migra una tienda en memoria: no mide un motor real, no hace el
+respaldo previo ni prueba el ensayo sobre una copia de producción. La evolución del esquema
+(lectura multiversión) sigue el [manual 4](../../manuales/04-bases-de-datos.md). Migrar
+datos reales es evidencia externa, pendiente y declarada en la fase.
+
+**Retiro.** El formato viejo se retira cuando todos los inquilinos están activados,
+conciliados y estables durante el período acordado, y ningún consumidor lo lee.

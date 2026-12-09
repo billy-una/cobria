@@ -45,6 +45,10 @@ hallazgos priorizados, decisiones, olas con puerta y reversión, y su validador.
 redondeo, reparto sin perder céntimos, tipo de cambio con procedencia, libro que solo se
 anexa, estados de un pago con proveedor y conciliación.
 
+[Migrar datos en producción](42-migrar-datos-en-produccion.md): plan determinista con
+huella, simulacro, lotes reanudables, conciliación, activación por inquilino, datos
+maestros reales y reversión por compensación.
+
 [Cómo recorrer el libro y la web](35-como-recorrer-el-libro-y-la-web.md): rutas de
 entrada, búsqueda, lectura de fragmentos y repaso con límites explícitos.
 

@@ -21,7 +21,7 @@
       "owner": "datos",
       "acceptance": "La migración parte de un plan determinista con huella, se ensaya en simulacro, avanza en lotes reanudables con punto de control y conciliación, se activa por inquilino y se revierte por compensación; los datos maestros reales se exigen antes de operar.",
       "test": "replication/examples/negocio-c11/test/migracion.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-018",
