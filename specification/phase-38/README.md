@@ -1,6 +1,6 @@
 # Fase 38 — Operación de negocio
 
-**Estado:** propuesta; ningún contrato está implementado todavía
+**Estado:** propuesta; ENG-015 y ENG-016 implementados en local
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-operacion/PLAN.md](../../editorial/ampliacion-operacion/PLAN.md)
 
@@ -18,8 +18,8 @@ fiscal de Costa Rica.
 
 | Id | Tema | Estado |
 |---|---|---|
-| ENG-015 | Dinero: unidad mínima, redondeo único y libro que solo se anexa | propuesto |
-| ENG-016 | Pagos: máquina de estados, reembolsos acotados y conciliación | propuesto |
+| ENG-015 | Dinero: unidad mínima, redondeo único y libro que solo se anexa | implementado |
+| ENG-016 | Pagos: máquina de estados, reembolsos acotados y conciliación | implementado |
 | ENG-017 | Migración de datos en producción y datos maestros | propuesto |
 | ENG-018 | Proveedores externos: ambiente, secreto por referencia y cortacircuito | propuesto |
 | ENG-019 | Trabajo en segundo plano: leases, reservas que vencen y tiempo del negocio | propuesto |
@@ -27,6 +27,8 @@ fiscal de Costa Rica.
 | ENG-021 | Notificaciones con preferencias y entrega auditada | propuesto |
 | ENG-022 | Costo de infraestructura por cliente y plan | propuesto |
 
+[REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato implementado y el taller
+[`negocio-c11`](../../replication/examples/negocio-c11/README.md) lo demuestra.
 `requirements.json` guarda cada contrato con su responsable, aceptación y prueba prevista.
 `status.json` declara el estado de la fase. Un contrato pasa a `implementado` solo cuando
 su prueba existe y `make verificar-fase-38` la encuentra.

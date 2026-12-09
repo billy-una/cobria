@@ -1,6 +1,6 @@
 # Plan de ampliación: dinero, migraciones, proveedores, trabajo en segundo plano y salida a producción
 
-**Estado:** aceptado el 8 de diciembre de 2026, con las decisiones D1 a D7 propuestas. Ola 0 cerrada: fase 38 abierta como propuesta.
+**Estado:** aceptado el 8 de diciembre de 2026, con las decisiones D1 a D7 propuestas. Olas 0 y 1 cerradas: fase 38 abierta como propuesta, con ENG-015 y ENG-016 implementados en local.
 **Fecha:** 8 de diciembre de 2026.
 **Pidió el plan:** Billy, después de preguntar qué trabajan los tres sistemas estudiados que
 COBRIA todavía no enseña.
@@ -165,7 +165,7 @@ antes de la ola que la usa.
 | Ola | Prioridad | Contenido | Puerta | Reversión |
 |---|---|---|---|---|
 | 0 | P0 | Decisiones D1 a D7 (tomadas) y esqueleto de la fase 38 con `status.json` en `proposal`. Cerrada | `make verificar` en verde; ningún producto existente cambia | Revertir el commit; la fase no tiene consumidores |
-| 1 | P0 | Tema A (H1, H2): ENG-015 y ENG-016, manual 41, módulos `dinero` y `pagos` | Pruebas del taller, con un reembolso excesivo y un evento fuera de orden rechazados | Revertir el lote; los contratos vuelven a propuesto |
+| 1 | P0 | Tema A (H1, H2): ENG-015 y ENG-016, manual 41, módulos `dinero` y `pagos`. Cerrada | Pruebas del taller, con un reembolso excesivo y un evento fuera de orden rechazados | Revertir el lote; los contratos vuelven a propuesto |
 | 2 | P0 | Tema B (H3, H4): ENG-017, manual 42, módulo `migracion` | Una interrupción a mitad de lote se reanuda sin duplicar; la compensación deja el estado anterior conciliado | Revertir el lote |
 | 3 | P1 | Tema D (H6, H7): ENG-019, manual 44, módulo `trabajos` | El trabajo entregado dos veces escribe una sola vez; el cambio de día respeta la zona horaria | Revertir el lote |
 | 4 | P1 | Tema C (H5): ENG-018, manual 43, módulo `proveedor` | Un secreto directo se rechaza; el cortacircuito abre y se recupera | Revertir el lote |

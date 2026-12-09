@@ -531,6 +531,7 @@ verificar-fase-37:
 	python3 replication/scripts/validate-phase37.py
 
 verificar-fase-38:
+	node --test replication/examples/negocio-c11/test/*.test.mjs
 	python3 replication/scripts/validate-phase38.py
 
 verificar-replica:

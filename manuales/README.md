@@ -41,6 +41,10 @@ sitio de COBRIA.
 [Crear el roadmap de un proyecto](40-crear-un-roadmap.md): diagnóstico medido,
 hallazgos priorizados, decisiones, olas con puerta y reversión, y su validador.
 
+[Dinero y pagos](41-dinero-y-pagos.md): montos enteros en la unidad mínima, un solo
+redondeo, reparto sin perder céntimos, tipo de cambio con procedencia, libro que solo se
+anexa, estados de un pago con proveedor y conciliación.
+
 [Cómo recorrer el libro y la web](35-como-recorrer-el-libro-y-la-web.md): rutas de
 entrada, búsqueda, lectura de fragmentos y repaso con límites explícitos.
 

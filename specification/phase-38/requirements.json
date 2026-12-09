@@ -7,14 +7,14 @@
       "owner": "dinero",
       "acceptance": "Los montos se guardan como enteros en la unidad mínima con su moneda, el redondeo ocurre en una sola función declarada, el formato visible no cambia el valor y los movimientos se anexan a un libro que no se edita.",
       "test": "replication/examples/negocio-c11/test/dinero.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-016",
       "owner": "finanzas",
       "acceptance": "El pago sigue una máquina de estados declarada con transiciones idempotentes; un reembolso no excede lo capturado, un evento fuera de orden no retrocede el estado y la conciliación contra el corte del proveedor abre un caso por cada diferencia.",
       "test": "replication/examples/negocio-c11/test/pagos.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-017",
