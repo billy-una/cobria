@@ -28,7 +28,7 @@
       "owner": "seguridad",
       "acceptance": "CSP sin unsafe-inline, SRI u origen propio, CORS cerrado, atestación donde exista, MFA de administradores, subidas en cuarentena, secretos con rotación, puerta de dependencias y un caso negativo de aislamiento por endpoint; la prueba de intrusión queda como evidencia externa.",
       "test": "replication/examples/escala-c10/test/seguridad-web.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-013",

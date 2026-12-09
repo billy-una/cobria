@@ -9,7 +9,7 @@ adopta solo los que correspondan a sus riesgos.
 | ENG-009 | capacidad | implementado | Modelo de carga con usuarios simultáneos por rol, operaciones, escuchas, escrituras y picos por nivel; lo supuesto se marca como supuesto. |
 | ENG-010 | datos | implementado | Declarar qué límite del almacén llega primero, cómo se reparte por inquilino o grupo y cómo se limita la tasa entre instancias sin usar la IP como identidad. |
 | ENG-011 | operación | propuesto | Región, presupuesto de latencia por zona, reutilización de conexión, caché local y detección de la conexión real a la base. |
-| ENG-012 | seguridad | propuesto | Cabeceras y orígenes cerrados, cuentas con MFA, subidas en cuarentena, secretos con rotación, puerta de dependencias y un caso negativo de aislamiento por endpoint. |
+| ENG-012 | seguridad | implementado | Ver abajo. |
 | ENG-013 | rendimiento | propuesto | Presupuesto medido en bytes reales por ruta y construcción reproducible. |
 | ENG-014 | planificación | implementado | Ver abajo. |
 
@@ -78,6 +78,53 @@ del proveedor. El taller no mide un motor real ni arranques en frío.
 
 **Retiro.** Una partición se retira cuando la carga vuelve a caber en una instancia con el
 uso objetivo; se migra primero y se retira después.
+
+## ENG-012 — Seguridad web aplicada
+
+**Problema.** Una política de contenido con `'unsafe-inline'` deja ejecutar lo que un
+atacante logre inyectar. Un CORS que refleja cualquier origen, un archivo subido que se
+sirve sin revisar, un secreto que nunca se rota o una dependencia vulnerable que no
+bloquea la publicación abren la puerta aunque el resto esté bien. Y el error más común
+entre inquilinos no se ve en las pruebas positivas: un endpoint que busca por id y olvida
+comprobar el ámbito.
+
+**Obligación.** Cada ambiente **DEBE**:
+
+1. enviar una CSP sin `'unsafe-inline'` ni `'unsafe-eval'` en scripts y estilos, con
+   `object-src 'none'`, `base-uri` y `frame-ancestors`, además de HSTS, `nosniff` y
+   `Referrer-Policy`; la alternativa a lo inline es un nonce por respuesta;
+2. cargar recursos de otro origen solo con integridad (SRI), o servirlos desde el propio;
+3. responder CORS solo a una lista explícita de orígenes por ambiente, sin comodín y sin
+   orígenes locales en producción;
+4. exigir MFA a los administradores y activar la atestación de la app donde exista;
+5. dejar cada subida en cuarentena, decidir su tipo por el contenido y servirla solo
+   después del análisis, como descarga y dentro de su ámbito;
+6. declarar sus secretos por nombre, nunca por valor, con fecha de rotación y plazo máximo;
+7. bloquear la publicación cuando la auditoría de dependencias encuentra severidad igual o
+   mayor que el umbral;
+8. tener un caso negativo de aislamiento por endpoint: lo creado por un inquilino no se
+   lee, lista, cambia ni borra desde otro.
+
+**Aceptación observable.** En el taller, la política con nonce no tiene hallazgos y la que
+usa `'unsafe-inline'` sí; un PDF con acciones automáticas queda rechazado; olvidar el
+ámbito en cualquiera de los cuatro endpoints se detecta como fuga y un endpoint sin caso
+negativo cuenta como falla; la política ficticia marca un secreto vencido y deja la
+prueba de intrusión como pendiente externa.
+
+**Prueba.** `replication/examples/escala-c10/test/seguridad-web.test.mjs`.
+
+**Responsable.** Quien responde por la seguridad del producto.
+
+**Costo.** Reescribir lo inline para usar nonce, mantener la lista de orígenes, un
+analizador de archivos, la rotación de secretos y un caso negativo por cada endpoint nuevo.
+
+**Límite.** El taller revisa texto y declaraciones; no comprueba lo que sirve un servidor
+desplegado ni reemplaza la prueba de intrusión externa, que queda como evidencia pendiente.
+Aplicado al sitio de COBRIA, la revisión encuentra `'unsafe-inline'` en `script-src` y
+`style-src`; esta fase lo registra y no cambia la configuración del sitio.
+
+**Retiro.** Una regla se retira solo si la plataforma la impone por otro medio verificable;
+el caso negativo de un endpoint se retira con el endpoint.
 
 ## ENG-014 — Roadmap de un proyecto
 

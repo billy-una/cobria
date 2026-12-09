@@ -1,12 +1,18 @@
 // Recorrido del taller: proyecta la carga de la red ficticia de reservas, dice qué
 // límite llega primero, cuántas instancias hacen falta y cómo se reparten, aplica un
-// límite de tasa compartido y ejecuta una prueba de carga contra un servicio en memoria.
+// límite de tasa compartido, ejecuta una prueba de carga contra un servicio en memoria y
+// revisa la seguridad web: cabeceras, CORS, subidas, aislamiento y política por ambiente.
 // No usa red ni escribe archivos. Uso: npm start --prefix replication/examples/escala-c10
 import { readFile } from 'node:fs/promises';
 import { proyectarCarga } from './modelo-carga.mjs';
 import { evaluarLimites, instanciasNecesarias, crearEnrutador } from './particion.mjs';
 import { crearAlmacenMemoria, crearLimitador } from './limite-tasa.mjs';
 import { ejecutarPruebaCarga } from './prueba-carga.mjs';
+import { evaluarCabeceras, generarNonce, politicaEstricta, crearCors } from './cabeceras.mjs';
+import { crearCuarentena, analizadorDemostrativo } from './subidas.mjs';
+import { probarAislamiento } from './aislamiento.mjs';
+import { crearServicioPatrullas, casosPatrullas } from './servicio-patrullas.mjs';
+import { evaluarPolitica } from './politica-seguridad.mjs';
 
 const escenario = JSON.parse(await readFile(new URL('./escenario.json', import.meta.url), 'utf8'));
 const { limitesPorInstancia: limites, usoObjetivo } = escenario;
@@ -39,6 +45,32 @@ const carga = await ejecutarPruebaCarga({
   ],
 });
 
+// Seguridad web. Primero dos juegos de cabeceras: uno con 'unsafe-inline' y otro con nonce.
+const base = { 'Strict-Transport-Security': 'max-age=31536000', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
+const cabeceras = {
+  conUnsafeInline: evaluarCabeceras({ ...base, 'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" }).hallazgos.map(h => h.code),
+  conNonce: evaluarCabeceras({ ...base, 'Content-Security-Policy': politicaEstricta({ nonce: generarNonce() }) }).hallazgos.map(h => h.code),
+};
+const cors = crearCors({ ambiente: 'produccion', origenes: { produccion: ['https://reservas.example.org'] } });
+
+// Una foto pasa la cuarentena; un PDF con acciones automáticas se rechaza.
+const cuarentena = crearCuarentena({ tamanoMaximo: 5_000_000, tiposPermitidos: ['image/png', 'application/pdf'], analizar: analizadorDemostrativo });
+const quien = { actorId: 'guardaparque-1', ambito: 'reserva-sur' };
+const foto = await cuarentena.recibir({ ...quien, nombre: 'huella.png', bytes: Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0]) });
+const pdf = await cuarentena.recibir({ ...quien, nombre: 'informe.pdf', bytes: Buffer.from('%PDF-1.7\n/OpenAction << /S /JavaScript >>\n%%EOF', 'latin1') });
+const subidas = [await cuarentena.liberar(foto.id), await cuarentena.liberar(pdf.id)].map(({ estado, motivo }) => ({ estado, ...(motivo ? { motivo } : {}) }));
+
+// Caso negativo por endpoint: el servicio correcto y uno que olvida el ámbito al borrar.
+const aislar = servicio => probarAislamiento({
+  endpoints: casosPatrullas, llamar: servicio.llamar, crear: servicio.crear,
+  rutaPropia: id => `/patrullas/${id}`, inquilinos: ['reserva-sur', 'reserva-norte'], declarados: servicio.endpoints,
+});
+const aislamiento = {
+  correcto: await aislar(crearServicioPatrullas()),
+  olvidaAmbitoAlBorrar: await aislar(crearServicioPatrullas({ olvidarAmbitoEn: ['borrar'] })),
+};
+const politica = evaluarPolitica(JSON.parse(await readFile(new URL('./seguridad.json', import.meta.url), 'utf8')));
+
 console.log(JSON.stringify({
   kind: 'taller-escala-local',
   marca: proyeccion.marca,
@@ -47,4 +79,11 @@ console.log(JSON.stringify({
   repartoNivelDiseno: { instancias: diseno.instancias, reservasPorInstancia: reparto },
   limiteDeTasa: { solicitudes: 15, permitidas, maximo: 10, instancias: 2 },
   pruebaDeCarga: carga,
+  seguridadWeb: {
+    cabeceras,
+    cors: { permitido: cors.cabeceras('https://reservas.example.org') !== null, ajeno: cors.cabeceras('https://otro.example.net') },
+    subidas,
+    aislamiento: Object.fromEntries(Object.entries(aislamiento).map(([k, r]) => [k, { ok: r.ok, fallas: r.fallas, ...(r.code ? { code: r.code } : {}) }])),
+    politica,
+  },
 }, null, 2));

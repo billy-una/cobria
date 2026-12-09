@@ -1,0 +1,25 @@
+{
+  "aviso": "Declaración ficticia de la red de reservas. Solo nombres y fechas: ningún valor de secreto.",
+  "fechaRevision": "2026-12-08",
+  "ambientes": {
+    "desarrollo": {
+      "mfaAdministradores": true,
+      "secretos": [
+        { "nombre": "CLAVE_API_MAPAS_DESARROLLO", "rotadoEl": "2026-05-01", "diasMaximos": 180 }
+      ],
+      "dependencias": { "puerta": true, "umbral": "high" },
+      "atestacion": { "aplica": false },
+      "pruebaIntrusion": { "estado": "no-aplica", "evidencia": null }
+    },
+    "produccion": {
+      "mfaAdministradores": true,
+      "secretos": [
+        { "nombre": "CLAVE_FIRMA_SESIONES", "rotadoEl": "2026-10-15", "diasMaximos": 90 },
+        { "nombre": "CLAVE_API_MAPAS", "rotadoEl": "2026-09-20", "diasMaximos": 180 }
+      ],
+      "dependencias": { "puerta": true, "umbral": "high" },
+      "atestacion": { "aplica": true, "activa": true },
+      "pruebaIntrusion": { "estado": "pendiente", "evidencia": null }
+    }
+  }
+}

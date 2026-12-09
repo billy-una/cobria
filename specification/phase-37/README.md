@@ -1,6 +1,6 @@
 # Fase 37 — COBRIA Engineering ampliado
 
-**Estado:** propuesta; ENG-009, ENG-010 y ENG-014 implementados en local, los demás propuestos
+**Estado:** propuesta; ENG-009, ENG-010, ENG-012 y ENG-014 implementados en local, los demás propuestos
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-ingenieria/PLAN.md](../../editorial/ampliacion-ingenieria/PLAN.md)
 
@@ -18,7 +18,7 @@ ENG-008 no cambian.
 | ENG-009 | Capacidad: modelo de carga y metas por nivel | implementado |
 | ENG-010 | Partición del almacén, límites del motor y límite de tasa compartido | implementado |
 | ENG-011 | Alcance mundial: región, latencia, conexión y caché local | propuesto |
-| ENG-012 | Seguridad web: cabeceras, orígenes, cuentas, subidas, secretos y aislamiento | propuesto |
+| ENG-012 | Seguridad web: cabeceras, orígenes, cuentas, subidas, secretos y aislamiento | implementado |
 | ENG-013 | Rendimiento del cliente medido por ruta | propuesto |
 | ENG-014 | Roadmap de un proyecto: diagnóstico, prioridades, olas, puertas y riesgos | implementado |
 

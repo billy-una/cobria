@@ -525,13 +525,23 @@
     },
     {
       "path": "examples/escala-c10/README.md",
-      "bytes": 2144,
-      "sha256": "747909d9bb33d6616781bfbaefa5648b247b001e0e01d38cf9195fed2fa8fae6"
+      "bytes": 3848,
+      "sha256": "a17648b2eda81a708e6e21852341b00fe715f134cf8d0d100dbbfa194f215248"
+    },
+    {
+      "path": "examples/escala-c10/aislamiento.mjs",
+      "bytes": 2722,
+      "sha256": "72bc50a1154d9cf83c16b0c5d1022b22c2991ff15ece3c98ce8578f346162d18"
+    },
+    {
+      "path": "examples/escala-c10/cabeceras.mjs",
+      "bytes": 6407,
+      "sha256": "d097ca8412a1898f8fa5f794d84b475d81d9157d9adefd970e69694bdd0f91e7"
     },
     {
       "path": "examples/escala-c10/demo.mjs",
-      "bytes": 2747,
-      "sha256": "cffd4eea8aef99012d34b8fd5ec797222200f3c416b02ed2d2eae2e3c5304311"
+      "bytes": 5680,
+      "sha256": "5b89184b53c38ba0c4787eb1c128850cc9e9a86a8e8af67a4e87e0ebec7a9fa7"
     },
     {
       "path": "examples/escala-c10/escenario.json",
@@ -564,9 +574,34 @@
       "sha256": "cf078f1f303e21055d3432051149229276af8eae2c7d80f88ddb100edac695fc"
     },
     {
+      "path": "examples/escala-c10/politica-seguridad.mjs",
+      "bytes": 3614,
+      "sha256": "7f10234c19387856a12e00b90eec6310331a8c263357e855133d57ccfe04a6b8"
+    },
+    {
       "path": "examples/escala-c10/prueba-carga.mjs",
       "bytes": 3035,
       "sha256": "327cab30f1976b36ee580cee7fda85a6c0d0e2b98e642b2092b249ddd8b626c8"
+    },
+    {
+      "path": "examples/escala-c10/revisar-cabeceras-sitio.mjs",
+      "bytes": 1162,
+      "sha256": "af9062c036411181c2e7496cde721cc4ac4d83c04585285548ee8a4da3d0dfc8"
+    },
+    {
+      "path": "examples/escala-c10/seguridad.json",
+      "bytes": 976,
+      "sha256": "36fd753cf65dc885ce441bf0d2c98cc711a86119c0ec47ec654d9fb0b0a18dec"
+    },
+    {
+      "path": "examples/escala-c10/servicio-patrullas.mjs",
+      "bytes": 2596,
+      "sha256": "06ebde8c560ca8d029b27de355dab3fa1dfc71374d3356773b2d6c9a67a31120"
+    },
+    {
+      "path": "examples/escala-c10/subidas.mjs",
+      "bytes": 4602,
+      "sha256": "c812dae51c87237c0984013d158506b451f14a99036f1c13fe7caa9dd2709189"
     },
     {
       "path": "examples/escala-c10/test/limite-tasa.test.mjs",
@@ -587,6 +622,11 @@
       "path": "examples/escala-c10/test/prueba-carga.test.mjs",
       "bytes": 2378,
       "sha256": "bfb586886b2c74111741c9bfe3a2394f10d79f76b5733eddfdadd2fe94dcd789"
+    },
+    {
+      "path": "examples/escala-c10/test/seguridad-web.test.mjs",
+      "bytes": 8832,
+      "sha256": "63277a6343c26f143168661d7b79abfd2115794306ef3f5e51c5975f2530a69a"
     },
     {
       "path": "examples/integral-c8/README.md",
