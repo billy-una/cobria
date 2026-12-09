@@ -1,6 +1,6 @@
 # Plan de ampliación: escala, alcance mundial, seguridad web, rendimiento del cliente y roadmaps
 
-**Estado:** aceptado el 8 de diciembre de 2026. Olas 0 a 4 cerradas; sigue la ola 5.
+**Estado:** aceptado el 8 de diciembre de 2026. Olas 0 a 5 cerradas; sigue la ola 6.
 **Fecha:** 8 de diciembre de 2026.
 **Pidió el plan:** Billy, después de comparar COBRIA con dos de los sistemas estudiados.
 **Alcance:** COBRIA Engineering y material pedagógico. No modifica COBRIA Core 1.0.
@@ -135,7 +135,7 @@ usa.
 | 2 | P0 | Tema A (H1, H2, H3, H4, H9): ENG-009 y ENG-010, manual 36, módulos de carga, partición, lotes, límite de tasa y arnés. Cerrada | Pruebas del taller; cada cifra marcada como sintética | Retirar el taller y el manual; los contratos vuelven a propuesto |
 | 3 | P1 | Tema C (H6, H7): ENG-012, manual 38, módulos de cabeceras, subidas y aislamiento. Cerrada; el sitio conserva `unsafe-inline`, registrado como hallazgo | Casos negativos por endpoint en verde; la prueba de intrusión queda pendiente y declarada | Revertir el lote; el sitio no cambia de configuración en esta ola |
 | 4 | P1 | Tema B (H5): ENG-011, manual 37 y módulo de conexión. Cerrada | Pruebas del módulo | Revertir el lote |
-| 5 | P2 | Tema D (H8): ENG-013, manual 39 y presupuesto del cliente medido sobre el sitio | Medición reproducible registrada con su comando | Revertir el lote; la medición anterior se conserva |
+| 5 | P2 | Tema D (H8): ENG-013, manual 39 y presupuesto del cliente medido sobre el sitio. Cerrada; el sitio excede fuentes en 144 rutas y JavaScript en 88, registrado como hallazgo | Medición reproducible registrada con su comando | Revertir el lote; la medición anterior se conserva |
 | 6 | P1 | Libro y sitio según D2, currículo, procedencia y validador de la fase 37 | `make verificar`; regeneración sin diferencias manuales | Regenerar libro y sitio desde el commit anterior |
 | 7 | P1 | Cierre: estado honesto de la fase y republicación sin etiqueta nueva (D4) | Árbol público idéntico; Actions deshabilitado | Republicar el árbol anterior en un commit nuevo, sin forzar |
 

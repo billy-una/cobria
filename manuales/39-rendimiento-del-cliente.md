@@ -1,0 +1,109 @@
+# Rendimiento del cliente: medir lo que el navegador descarga de verdad
+
+Un presupuesto escrito sobre el código fuente no dice cuánto baja el teléfono de quien
+visita. Esta guía mide, ruta por ruta, los bytes comprimidos que pide el HTML servido,
+separa lo que se carga después, comprueba que el contenido se ve sin JavaScript y lo
+aplica al sitio de COBRIA.
+
+Responsable: Billy Jak Cordero Porras. Versión local: 0.1.0, propuesta independiente.
+Contrato: [ENG-013](../specification/phase-37/REQUISITOS.md). Taller:
+[`escala-c10`](../replication/examples/escala-c10/README.md). Esta guía no amplía Core 1.0.
+
+## Abrir y probar
+
+Desde la raíz de COBRIA, con Node.js 22.13 o superior:
+
+```sh
+npm test --prefix replication/examples/escala-c10
+npm run build --prefix sitio
+node replication/examples/escala-c10/medir-sitio.mjs
+```
+
+La última orden escribe `replication/examples/escala-c10/mediciones/sitio-cliente.json`.
+Dos ejecuciones sobre la misma construcción producen el mismo archivo. No se edita a
+mano: si cambia el sitio, se construye y se mide otra vez.
+
+## 1. Qué se cuenta
+
+`medirRuta` parte del HTML que entrega el servidor y sigue lo que el navegador pediría:
+
+| Tipo | Qué entra |
+|---|---|
+| HTML | La página, con los datos del servidor que trae dentro |
+| JavaScript | Cada `<script src>` y `modulepreload`, más sus importaciones estáticas, una vez cada uno |
+| CSS | Hojas de estilo y precargas de estilo |
+| Fuentes | Archivos de las familias que esos estilos usan, también por variables CSS |
+
+Las importaciones dinámicas (`import("…")`) no se suman: son carga diferida y se cuentan
+aparte. Todo se mide comprimido con brotli de calidad 11; el HTML dinámico suele viajar con
+menos compresión, así que su cifra es un mínimo.
+
+Las fuentes son una cota superior: el navegador baja solo los pesos que la página usa,
+pero cada uno es un archivo completo.
+
+## 2. El presupuesto
+
+`presupuesto-cliente.json` declara los límites por ruta y marca cada uno como supuesto:
+60 KiB de HTML, 170 KiB de JavaScript, 50 KiB de CSS, 100 KiB de fuentes y 200 caracteres
+de contenido principal visibles sin JavaScript. Un límite se cambia con una medición en
+equipos reales, nunca para que la medición pase.
+
+## 3. El caso del sitio de COBRIA
+
+La medición registrada cubre las 144 rutas del mapa del sitio:
+
+| Tipo | Mínimo | Mediana | Máximo | Límite |
+|---|---:|---:|---:|---:|
+| HTML | 4 488 | 8 442 | 18 207 | 61 440 |
+| JavaScript | 127 672 | 178 279 | 226 404 | 174 080 |
+| CSS | 10 880 | 10 880 | 10 880 | 51 200 |
+| Fuentes (cota superior) | 882 913 | 882 913 | 882 913 | 102 400 |
+
+Cifras en bytes comprimidos. Lo que muestra:
+
+- **Fuentes.** Las 144 rutas exceden el límite. Las fuentes son TTF sin subconjunto: cada
+  peso de Inter pesa unos 130 KB comprimido y la variable de Bricolage Grotesque unos
+  208 KB. Pasarlas a WOFF2 con subconjunto latino y quitar los pesos que no se usan es el
+  cambio de mayor efecto.
+- **JavaScript.** 88 rutas exceden el límite: las 85 rutas de `/aprender`, `/comenzar`,
+  `/explorar` y `/laboratorio`. La mayor es `/explorar`, con 226 404 bytes en diez
+  módulos. Ninguna ruta usa importación dinámica: todo se baja al cargar.
+- **HTML, CSS y contenido.** Dentro del límite, y todas las rutas traen su título y su
+  texto principal en el HTML: se leen sin JavaScript.
+
+Esta fase registra los hallazgos y no cambia el sitio.
+
+## 4. Contenido sin JavaScript
+
+`evaluarPresupuesto` marca `CONTENT_REQUIRES_JS` cuando el HTML no trae un `<h1>` o el
+contenido principal tiene menos caracteres que el mínimo. Una página que se arma solo en el
+navegador queda en blanco si el script tarda o falla; la carga diferida se aplica a lo que
+se agrega después, no al contenido.
+
+## Caso adverso y recuperación
+
+Borre `sitio/dist` y ejecute `medir-sitio.mjs`: responde `SITE_BUILD_MISSING` con la orden
+para construir y termina con código 2, sin tocar la medición registrada. Se recupera
+construyendo el sitio y midiendo otra vez.
+
+## Alternativa y costo
+
+Un sitio pequeño puede revisar a mano el panel de red del navegador. Medir cada ruta
+cuesta una construcción y unos veinte segundos, pero detecta que 85 rutas de `/aprender` comparten el
+mismo exceso, algo que una revisión manual de la portada no ve.
+
+## Tu ejercicio
+
+Elija tres rutas de un sistema suyo. Diga cuántos bytes comprimidos de JavaScript pide cada
+una, cuántos se podrían diferir y si el contenido principal se ve sin JavaScript.
+
+## Solución explicada
+
+Una respuesta completa parte del HTML servido y no del código fuente, cuenta cada módulo
+una vez, separa lo diferido, declara las fuentes como cota superior, marca sus límites
+como supuestos y dice con qué comando se repite la medición.
+
+## Límites
+
+La medición no reproduce un navegador, la red, la caché ni las métricas de experiencia
+(Core Web Vitals), que requieren equipos reales y quedan pendientes en la fase 37.

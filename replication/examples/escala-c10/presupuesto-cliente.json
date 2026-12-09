@@ -1,0 +1,8 @@
+{
+  "aviso": "Límites en bytes comprimidos con brotli por ruta. Son supuestos de partida: se ajustan con mediciones en equipos reales, no para que la medición pase.",
+  "html": { "valor": 61440, "fuente": "supuesto", "nota": "60 KiB: el HTML incluye los datos del servidor para hidratar la página." },
+  "js": { "valor": 174080, "fuente": "supuesto", "nota": "170 KiB, referencia común para que un teléfono de gama media pueda interactuar pronto." },
+  "css": { "valor": 51200, "fuente": "supuesto", "nota": "50 KiB para todos los estilos de la ruta." },
+  "fuentes": { "valor": 102400, "fuente": "supuesto", "nota": "100 KiB: dos o tres archivos WOFF2 con subconjunto latino." },
+  "textoSinJs": { "valor": 200, "fuente": "supuesto", "nota": "Caracteres mínimos del contenido principal presentes en el HTML, sin ejecutar JavaScript." }
+}

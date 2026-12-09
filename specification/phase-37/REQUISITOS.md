@@ -10,7 +10,7 @@ adopta solo los que correspondan a sus riesgos.
 | ENG-010 | datos | implementado | Declarar qué límite del almacén llega primero, cómo se reparte por inquilino o grupo y cómo se limita la tasa entre instancias sin usar la IP como identidad. |
 | ENG-011 | operación | implementado | Ver abajo. |
 | ENG-012 | seguridad | implementado | Ver abajo. |
-| ENG-013 | rendimiento | propuesto | Presupuesto medido en bytes reales por ruta y construcción reproducible. |
+| ENG-013 | rendimiento | implementado | Ver abajo. |
 | ENG-014 | planificación | implementado | Ver abajo. |
 
 ENG-009, ENG-010 y ENG-014 se desarrollan abajo; los demás, cuando se implementen.
@@ -165,6 +165,45 @@ Aplicado al sitio de COBRIA, la revisión encuentra `'unsafe-inline'` en `script
 
 **Retiro.** Una regla se retira solo si la plataforma la impone por otro medio verificable;
 el caso negativo de un endpoint se retira con el endpoint.
+
+## ENG-013 — Rendimiento del cliente
+
+**Problema.** Un presupuesto escrito sobre el tamaño del código fuente no dice cuánto
+descarga el navegador. Lo que pesa de verdad aparece al seguir el HTML servido: módulos
+precargados, sus importaciones, hojas de estilo y las fuentes que esas hojas piden. Y una
+página que solo muestra su contenido después de ejecutar JavaScript queda en blanco si el
+script tarda o falla.
+
+**Obligación.** El proyecto **DEBE**:
+
+1. declarar un presupuesto por ruta en bytes comprimidos para HTML, JavaScript, CSS y
+   fuentes, marcando cada límite como supuesto o medido;
+2. medir cada ruta desde el HTML que sirve una construcción reproducible, siguiendo las
+   importaciones estáticas y separando las dinámicas como carga diferida;
+3. contar cada recurso una sola vez por ruta y declarar las fuentes como cota superior;
+4. comprobar que el título y el texto principal están en el HTML sin ejecutar JavaScript;
+5. registrar la medición con el comando que la produce y regenerarla, nunca editarla.
+
+**Aceptación observable.** En el taller, un módulo importado de forma dinámica no se suma
+y se cuenta como diferido; una fuente declarada pero no usada no se cuenta; una página
+vacía sin JavaScript y un recurso ausente son hallazgos. La medición registrada del sitio
+de COBRIA cubre las 144 rutas de su mapa y sus conteos de excesos coinciden con el
+presupuesto.
+
+**Prueba.** `replication/examples/escala-c10/test/presupuesto-cliente.test.mjs`.
+
+**Responsable.** Quien responde por el rendimiento del cliente.
+
+**Costo.** Una construcción antes de medir, mantener el presupuesto y corregir lo que se
+exceda: subconjuntos y formato WOFF2 para fuentes, división del JavaScript por ruta.
+
+**Límite.** La medición usa brotli de calidad 11 y no reproduce un navegador, la red, la
+caché ni las métricas de experiencia (Core Web Vitals), que requieren equipos reales.
+Aplicada al sitio, encuentra que todas las rutas exceden el límite de fuentes (archivos
+TTF) y 88 exceden el de JavaScript; esta fase lo registra y no cambia el sitio.
+
+**Retiro.** Un límite se retira o se cambia con una medición en equipos reales que lo
+justifique, nunca para que la medición pase.
 
 ## ENG-014 — Roadmap de un proyecto
 

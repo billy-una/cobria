@@ -5,12 +5,13 @@
   "state": "proposal",
   "coreImpact": "none",
   "contracts": 6,
-  "implemented": 5,
+  "implemented": 6,
   "plan": "editorial/ampliacion-ingenieria/PLAN.md",
   "externalPending": [
     "prueba de carga en infraestructura autorizada",
     "medición de latencia real por región",
     "prueba de intrusión externa",
+    "métricas de experiencia en equipos reales",
     "revisión humana"
   ],
   "localEvidence": [

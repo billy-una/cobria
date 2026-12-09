@@ -1,6 +1,6 @@
 # Fase 37 — COBRIA Engineering ampliado
 
-**Estado:** propuesta; ENG-009 a ENG-012 y ENG-014 implementados en local; ENG-013 propuesto
+**Estado:** propuesta; los seis contratos implementados en local; falta el cierre de la fase y la evidencia externa
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-ingenieria/PLAN.md](../../editorial/ampliacion-ingenieria/PLAN.md)
 
@@ -19,7 +19,7 @@ ENG-008 no cambian.
 | ENG-010 | Partición del almacén, límites del motor y límite de tasa compartido | implementado |
 | ENG-011 | Alcance mundial: región, latencia, conexión y caché local | implementado |
 | ENG-012 | Seguridad web: cabeceras, orígenes, cuentas, subidas, secretos y aislamiento | implementado |
-| ENG-013 | Rendimiento del cliente medido por ruta | propuesto |
+| ENG-013 | Rendimiento del cliente medido por ruta | implementado |
 | ENG-014 | Roadmap de un proyecto: diagnóstico, prioridades, olas, puertas y riesgos | implementado |
 
 [REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato. `requirements.json` guarda cada contrato con su responsable, aceptación y prueba prevista.

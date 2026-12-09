@@ -34,6 +34,10 @@ estado real de la base.
 `unsafe-inline`, SRI, CORS por ambiente, subidas en cuarentena, un caso negativo de
 aislamiento por endpoint y política de secretos y dependencias.
 
+[Rendimiento del cliente](39-rendimiento-del-cliente.md): bytes comprimidos por ruta
+desde el HTML servido, carga diferida, fuentes, contenido sin JavaScript y la medición del
+sitio de COBRIA.
+
 [Crear el roadmap de un proyecto](40-crear-un-roadmap.md): diagnóstico medido,
 hallazgos priorizados, decisiones, olas con puerta y reversión, y su validador.
 

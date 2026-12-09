@@ -1,0 +1,1555 @@
+{
+  "kind": "medicion-presupuesto-cliente",
+  "comando": "node replication/examples/escala-c10/medir-sitio.mjs",
+  "construccion": {
+    "buildId": "cobria-ecosistema-1-0-0-rc12",
+    "requisito": "npm run build --prefix sitio"
+  },
+  "compresion": "brotli calidad 11",
+  "rutas": 144,
+  "resumen": {
+    "html": {
+      "minimo": 4488,
+      "mediana": 8442,
+      "maximo": 18207,
+      "limite": 61440
+    },
+    "js": {
+      "minimo": 127672,
+      "mediana": 178279,
+      "maximo": 226404,
+      "limite": 174080
+    },
+    "css": {
+      "minimo": 10880,
+      "mediana": 10880,
+      "maximo": 10880,
+      "limite": 51200
+    },
+    "fuentes": {
+      "minimo": 882913,
+      "mediana": 882913,
+      "maximo": 882913,
+      "limite": 102400
+    }
+  },
+  "formatosDeFuente": [
+    "ttf"
+  ],
+  "fuentesPorArchivo": [
+    {
+      "ruta": "/fonts/Inter-400.ttf",
+      "crudo": 341396,
+      "comprimido": 127162
+    },
+    {
+      "ruta": "/fonts/Inter-600.ttf",
+      "crudo": 342660,
+      "comprimido": 130808
+    },
+    {
+      "ruta": "/fonts/Inter-700.ttf",
+      "crudo": 343104,
+      "comprimido": 130993
+    },
+    {
+      "ruta": "/fonts/Inter-900.ttf",
+      "crudo": 343856,
+      "comprimido": 128316
+    },
+    {
+      "ruta": "/fonts/RobotoMono-400.ttf",
+      "crudo": 88120,
+      "comprimido": 48755
+    },
+    {
+      "ruta": "/fonts/RobotoMono-700.ttf",
+      "crudo": 88260,
+      "comprimido": 49018
+    },
+    {
+      "ruta": "/fonts/BricolageGrotesque-variable.ttf",
+      "crudo": 408496,
+      "comprimido": 208493
+    },
+    {
+      "ruta": "/fonts/Manrope-variable.ttf",
+      "crudo": 164700,
+      "comprimido": 59368
+    }
+  ],
+  "rutasJsMayores": [
+    {
+      "ruta": "/explorar",
+      "js": 226404,
+      "modulos": 10
+    },
+    {
+      "ruta": "/laboratorio",
+      "js": 180763,
+      "modulos": 11
+    },
+    {
+      "ruta": "/aprender/apiux/1",
+      "js": 178279,
+      "modulos": 10
+    },
+    {
+      "ruta": "/aprender/apiux/2",
+      "js": 178279,
+      "modulos": 10
+    },
+    {
+      "ruta": "/aprender/apiux/3",
+      "js": 178279,
+      "modulos": 10
+    }
+  ],
+  "rutasSinContenidoSinJs": [],
+  "hallazgosPorCodigo": {
+    "BUDGET_FUENTES_EXCEEDED": 144,
+    "BUDGET_JS_EXCEEDED": 88
+  },
+  "detalle": [
+    {
+      "ruta": "/",
+      "html": 8442,
+      "js": 128837,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6640
+    },
+    {
+      "ruta": "/comenzar",
+      "html": 14024,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 21284
+    },
+    {
+      "ruta": "/fundamentos",
+      "html": 12201,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 18412
+    },
+    {
+      "ruta": "/arquitectura",
+      "html": 17155,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 30848
+    },
+    {
+      "ruta": "/capas",
+      "html": 17130,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 30771
+    },
+    {
+      "ruta": "/codigo",
+      "html": 11932,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 13695
+    },
+    {
+      "ruta": "/datos",
+      "html": 15678,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 24937
+    },
+    {
+      "ruta": "/core",
+      "html": 11749,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 13568
+    },
+    {
+      "ruta": "/patrones-diseno",
+      "html": 15706,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 22598
+    },
+    {
+      "ruta": "/api-ux",
+      "html": 12886,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 16139
+    },
+    {
+      "ruta": "/documentacion",
+      "html": 12458,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 15280
+    },
+    {
+      "ruta": "/seguridad",
+      "html": 13323,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 16902
+    },
+    {
+      "ruta": "/calidad",
+      "html": 14167,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 18981
+    },
+    {
+      "ruta": "/operaciones",
+      "html": 13402,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 17517
+    },
+    {
+      "ruta": "/ia",
+      "html": 13505,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 17570
+    },
+    {
+      "ruta": "/construir",
+      "html": 18025,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 27786
+    },
+    {
+      "ruta": "/herramientas",
+      "html": 11505,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 13966
+    },
+    {
+      "ruta": "/evidencia",
+      "html": 10759,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 12476
+    },
+    {
+      "ruta": "/explorar",
+      "html": 18207,
+      "js": 226404,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 47235
+    },
+    {
+      "ruta": "/sintomas",
+      "html": 10262,
+      "js": 127672,
+      "modulosJs": 7,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 11190
+    },
+    {
+      "ruta": "/mapa",
+      "html": 7410,
+      "js": 127672,
+      "modulosJs": 7,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5622
+    },
+    {
+      "ruta": "/laboratorio",
+      "html": 9560,
+      "js": 180763,
+      "modulosJs": 11,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 26552
+    },
+    {
+      "ruta": "/recursos",
+      "html": 5882,
+      "js": 127672,
+      "modulosJs": 7,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3588
+    },
+    {
+      "ruta": "/historia",
+      "html": 4488,
+      "js": 127672,
+      "modulosJs": 7,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 1455
+    },
+    {
+      "ruta": "/privacidad",
+      "html": 5461,
+      "js": 127672,
+      "modulosJs": 7,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 2689
+    },
+    {
+      "ruta": "/comenzar/preparar",
+      "html": 6295,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3499
+    },
+    {
+      "ruta": "/patrones",
+      "html": 7656,
+      "js": 127672,
+      "modulosJs": 7,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5237
+    },
+    {
+      "ruta": "/comenzar/desde-cero",
+      "html": 14809,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 29643
+    },
+    {
+      "ruta": "/comenzar/proyecto-integral",
+      "html": 9743,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 12036
+    },
+    {
+      "ruta": "/aprender/inicio/1",
+      "html": 8687,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6189
+    },
+    {
+      "ruta": "/aprender/inicio/2",
+      "html": 8390,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5553
+    },
+    {
+      "ruta": "/aprender/inicio/3",
+      "html": 8425,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5596
+    },
+    {
+      "ruta": "/aprender/inicio/4",
+      "html": 8476,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5907
+    },
+    {
+      "ruta": "/aprender/inicio/5",
+      "html": 8399,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5406
+    },
+    {
+      "ruta": "/aprender/fundamentos/1",
+      "html": 8582,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5869
+    },
+    {
+      "ruta": "/aprender/fundamentos/2",
+      "html": 8374,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5449
+    },
+    {
+      "ruta": "/aprender/fundamentos/3",
+      "html": 8413,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5412
+    },
+    {
+      "ruta": "/aprender/fundamentos/4",
+      "html": 8437,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5458
+    },
+    {
+      "ruta": "/aprender/fundamentos/5",
+      "html": 8490,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5577
+    },
+    {
+      "ruta": "/aprender/arquitectura/1",
+      "html": 12741,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 16192
+    },
+    {
+      "ruta": "/aprender/arquitectura/2",
+      "html": 8839,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6610
+    },
+    {
+      "ruta": "/aprender/arquitectura/3",
+      "html": 8817,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6546
+    },
+    {
+      "ruta": "/aprender/arquitectura/4",
+      "html": 8835,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6710
+    },
+    {
+      "ruta": "/aprender/arquitectura/5",
+      "html": 8789,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6659
+    },
+    {
+      "ruta": "/aprender/capas/1",
+      "html": 12693,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 15923
+    },
+    {
+      "ruta": "/aprender/capas/2",
+      "html": 8804,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6613
+    },
+    {
+      "ruta": "/aprender/capas/3",
+      "html": 8853,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6930
+    },
+    {
+      "ruta": "/aprender/capas/4",
+      "html": 8795,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6605
+    },
+    {
+      "ruta": "/aprender/capas/5",
+      "html": 8790,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6525
+    },
+    {
+      "ruta": "/aprender/codigo/1",
+      "html": 7329,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4079
+    },
+    {
+      "ruta": "/aprender/codigo/2",
+      "html": 7304,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4031
+    },
+    {
+      "ruta": "/aprender/codigo/3",
+      "html": 7338,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4083
+    },
+    {
+      "ruta": "/aprender/codigo/4",
+      "html": 7295,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4049
+    },
+    {
+      "ruta": "/aprender/codigo/5",
+      "html": 7299,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4149
+    },
+    {
+      "ruta": "/aprender/datos/1",
+      "html": 9883,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7854
+    },
+    {
+      "ruta": "/aprender/datos/2",
+      "html": 8869,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6546
+    },
+    {
+      "ruta": "/aprender/datos/3",
+      "html": 8887,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6750
+    },
+    {
+      "ruta": "/aprender/datos/4",
+      "html": 8825,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6566
+    },
+    {
+      "ruta": "/aprender/datos/5",
+      "html": 8922,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6825
+    },
+    {
+      "ruta": "/aprender/core/1",
+      "html": 7259,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3861
+    },
+    {
+      "ruta": "/aprender/core/2",
+      "html": 7231,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3943
+    },
+    {
+      "ruta": "/aprender/core/3",
+      "html": 7166,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3845
+    },
+    {
+      "ruta": "/aprender/core/4",
+      "html": 7210,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3923
+    },
+    {
+      "ruta": "/aprender/core/5",
+      "html": 7226,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3919
+    },
+    {
+      "ruta": "/aprender/patrones/1",
+      "html": 7245,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3946
+    },
+    {
+      "ruta": "/aprender/patrones/2",
+      "html": 7250,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4065
+    },
+    {
+      "ruta": "/aprender/patrones/3",
+      "html": 7171,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3833
+    },
+    {
+      "ruta": "/aprender/patrones/4",
+      "html": 7225,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3884
+    },
+    {
+      "ruta": "/aprender/patrones/5",
+      "html": 7235,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3997
+    },
+    {
+      "ruta": "/aprender/apiux/1",
+      "html": 7267,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4071
+    },
+    {
+      "ruta": "/aprender/apiux/2",
+      "html": 7270,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4023
+    },
+    {
+      "ruta": "/aprender/apiux/3",
+      "html": 7266,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3936
+    },
+    {
+      "ruta": "/aprender/apiux/4",
+      "html": 7218,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4049
+    },
+    {
+      "ruta": "/aprender/apiux/5",
+      "html": 7276,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4021
+    },
+    {
+      "ruta": "/aprender/documentacion/1",
+      "html": 7403,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4246
+    },
+    {
+      "ruta": "/aprender/documentacion/2",
+      "html": 7301,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4072
+    },
+    {
+      "ruta": "/aprender/documentacion/3",
+      "html": 7377,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4274
+    },
+    {
+      "ruta": "/aprender/documentacion/4",
+      "html": 7343,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4126
+    },
+    {
+      "ruta": "/aprender/documentacion/5",
+      "html": 7293,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4021
+    },
+    {
+      "ruta": "/aprender/seguridad/1",
+      "html": 7324,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4097
+    },
+    {
+      "ruta": "/aprender/seguridad/2",
+      "html": 7303,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4107
+    },
+    {
+      "ruta": "/aprender/seguridad/3",
+      "html": 7314,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4063
+    },
+    {
+      "ruta": "/aprender/seguridad/4",
+      "html": 7283,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4080
+    },
+    {
+      "ruta": "/aprender/seguridad/5",
+      "html": 7289,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4063
+    },
+    {
+      "ruta": "/aprender/calidad/1",
+      "html": 7367,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4234
+    },
+    {
+      "ruta": "/aprender/calidad/2",
+      "html": 7340,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4214
+    },
+    {
+      "ruta": "/aprender/calidad/3",
+      "html": 7669,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5126
+    },
+    {
+      "ruta": "/aprender/calidad/4",
+      "html": 7330,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4227
+    },
+    {
+      "ruta": "/aprender/calidad/5",
+      "html": 7892,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 5319
+    },
+    {
+      "ruta": "/aprender/operaciones/1",
+      "html": 7294,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4226
+    },
+    {
+      "ruta": "/aprender/operaciones/2",
+      "html": 7318,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4125
+    },
+    {
+      "ruta": "/aprender/operaciones/3",
+      "html": 7298,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4266
+    },
+    {
+      "ruta": "/aprender/operaciones/4",
+      "html": 7377,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4396
+    },
+    {
+      "ruta": "/aprender/operaciones/5",
+      "html": 7351,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4171
+    },
+    {
+      "ruta": "/aprender/ia/1",
+      "html": 7252,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3952
+    },
+    {
+      "ruta": "/aprender/ia/2",
+      "html": 7290,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4118
+    },
+    {
+      "ruta": "/aprender/ia/3",
+      "html": 7222,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3953
+    },
+    {
+      "ruta": "/aprender/ia/4",
+      "html": 7178,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3943
+    },
+    {
+      "ruta": "/aprender/ia/5",
+      "html": 7200,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4022
+    },
+    {
+      "ruta": "/aprender/construir/1",
+      "html": 7346,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4313
+    },
+    {
+      "ruta": "/aprender/construir/2",
+      "html": 7237,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4050
+    },
+    {
+      "ruta": "/aprender/construir/3",
+      "html": 7339,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4334
+    },
+    {
+      "ruta": "/aprender/construir/4",
+      "html": 7284,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4225
+    },
+    {
+      "ruta": "/aprender/construir/5",
+      "html": 7223,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4036
+    },
+    {
+      "ruta": "/aprender/toolkit/1",
+      "html": 7120,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3892
+    },
+    {
+      "ruta": "/aprender/toolkit/2",
+      "html": 7078,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3773
+    },
+    {
+      "ruta": "/aprender/toolkit/3",
+      "html": 7029,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3741
+    },
+    {
+      "ruta": "/aprender/toolkit/4",
+      "html": 7089,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3759
+    },
+    {
+      "ruta": "/aprender/toolkit/5",
+      "html": 7059,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3747
+    },
+    {
+      "ruta": "/aprender/evidencia/1",
+      "html": 7217,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3952
+    },
+    {
+      "ruta": "/aprender/evidencia/2",
+      "html": 7243,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4008
+    },
+    {
+      "ruta": "/aprender/evidencia/3",
+      "html": 7209,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 4000
+    },
+    {
+      "ruta": "/aprender/evidencia/4",
+      "html": 7213,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3898
+    },
+    {
+      "ruta": "/aprender/evidencia/5",
+      "html": 7170,
+      "js": 178279,
+      "modulosJs": 10,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 3887
+    },
+    {
+      "ruta": "/patrones/objeto-canonico",
+      "html": 9456,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7669
+    },
+    {
+      "ruta": "/patrones/dato-fechado",
+      "html": 9419,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7786
+    },
+    {
+      "ruta": "/patrones/repositorio-con-ambito",
+      "html": 9650,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 8330
+    },
+    {
+      "ruta": "/patrones/catalogo-versionado",
+      "html": 9332,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7701
+    },
+    {
+      "ruta": "/patrones/proyeccion-de-lectura",
+      "html": 9629,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 8090
+    },
+    {
+      "ruta": "/patrones/proyeccion-de-cobertura",
+      "html": 9064,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6948
+    },
+    {
+      "ruta": "/patrones/reconstruccion-total",
+      "html": 9347,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7631
+    },
+    {
+      "ruta": "/patrones/reconstruccion-incremental",
+      "html": 9327,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7413
+    },
+    {
+      "ruta": "/patrones/publicacion-por-version",
+      "html": 9498,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 8119
+    },
+    {
+      "ruta": "/patrones/procesamiento-idempotente",
+      "html": 9678,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 8233
+    },
+    {
+      "ruta": "/patrones/revision-obsoleta-rechazada",
+      "html": 9084,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6902
+    },
+    {
+      "ruta": "/patrones/cola-de-salida-transaccional",
+      "html": 9277,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7412
+    },
+    {
+      "ruta": "/patrones/reparacion-verificable",
+      "html": 9224,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7239
+    },
+    {
+      "ruta": "/patrones/conjunto-de-datos-reproducible",
+      "html": 9535,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7708
+    },
+    {
+      "ruta": "/patrones/caracteristica-versionada",
+      "html": 9173,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7096
+    },
+    {
+      "ruta": "/patrones/recuperacion-limitada-por-ambito",
+      "html": 9375,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7639
+    },
+    {
+      "ruta": "/patrones/herramienta-de-agente-gobernada",
+      "html": 9061,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7269
+    },
+    {
+      "ruta": "/patrones/frontera-lectura-escritura",
+      "html": 9029,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6961
+    },
+    {
+      "ruta": "/patrones/indice-antes-que-proyeccion",
+      "html": 9109,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6953
+    },
+    {
+      "ruta": "/patrones/retiro-de-proyeccion",
+      "html": 9100,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 6951
+    },
+    {
+      "ruta": "/patrones/identidad-documental-estable",
+      "html": 9244,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7738
+    },
+    {
+      "ruta": "/patrones/validacion-en-frontera",
+      "html": 9330,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7407
+    },
+    {
+      "ruta": "/patrones/contrato-documental-versionado",
+      "html": 9171,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7188
+    },
+    {
+      "ruta": "/patrones/lectura-coherente-por-revision",
+      "html": 9113,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7159
+    },
+    {
+      "ruta": "/patrones/ventana-de-frescura-declarada",
+      "html": 9193,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7198
+    },
+    {
+      "ruta": "/patrones/manifiesto-de-proyeccion",
+      "html": 9199,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7353
+    },
+    {
+      "ruta": "/patrones/particion-analitica-sin-fuga",
+      "html": 9164,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7271
+    },
+    {
+      "ruta": "/patrones/abstencion-con-evidencia",
+      "html": 9074,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7063
+    },
+    {
+      "ruta": "/patrones/presupuesto-de-derivados",
+      "html": 9282,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 7346
+    },
+    {
+      "ruta": "/patrones/auditoria-narrativa-reconstruible",
+      "html": 9730,
+      "js": 128146,
+      "modulosJs": 8,
+      "css": 10880,
+      "fuentes": 882913,
+      "diferidos": 0,
+      "caracteresSinJs": 8518
+    }
+  ]
+}

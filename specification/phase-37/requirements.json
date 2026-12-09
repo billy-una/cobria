@@ -35,7 +35,7 @@
       "owner": "rendimiento",
       "acceptance": "El presupuesto mide los bytes que el navegador descarga por ruta en una construcción reproducible.",
       "test": "replication/examples/escala-c10/test/presupuesto-cliente.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-014",
