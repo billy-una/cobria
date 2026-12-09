@@ -8,7 +8,7 @@ adopta solo los que correspondan a sus riesgos.
 |---|---|---|---|
 | ENG-009 | capacidad | implementado | Modelo de carga con usuarios simultáneos por rol, operaciones, escuchas, escrituras y picos por nivel; lo supuesto se marca como supuesto. |
 | ENG-010 | datos | implementado | Declarar qué límite del almacén llega primero, cómo se reparte por inquilino o grupo y cómo se limita la tasa entre instancias sin usar la IP como identidad. |
-| ENG-011 | operación | propuesto | Región, presupuesto de latencia por zona, reutilización de conexión, caché local y detección de la conexión real a la base. |
+| ENG-011 | operación | implementado | Ver abajo. |
 | ENG-012 | seguridad | implementado | Ver abajo. |
 | ENG-013 | rendimiento | propuesto | Presupuesto medido en bytes reales por ruta y construcción reproducible. |
 | ENG-014 | planificación | implementado | Ver abajo. |
@@ -78,6 +78,46 @@ del proveedor. El taller no mide un motor real ni arranques en frío.
 
 **Retiro.** Una partición se retira cuando la carga vuelve a caber en una instancia con el
 uso objetivo; se migra primero y se retira después.
+
+## ENG-011 — Alcance mundial
+
+**Problema.** Con usuarios lejos de la región, la distancia pone un piso que ningún
+proveedor baja: la luz en fibra tarda. Cada conexión nueva paga varias idas y vueltas más
+y cada consulta en serie paga otra. Además, que el navegador diga «en línea» no significa
+que la base responda, y una caché local sin límite muestra datos viejos como si fueran
+actuales.
+
+**Obligación.** La aplicación **DEBE**:
+
+1. declarar su región y, por zona de usuarios, un presupuesto de latencia;
+2. calcular el mínimo físico de cada zona con las idas y vueltas reales de una pantalla y
+   compararlo con el presupuesto antes de elegir región;
+3. reutilizar conexiones con un grupo acotado, sin abrir una por operación;
+4. guardar en el equipo una caché por ámbito con tiempo de frescura y límite de
+   vencimiento, marcando lo vencido cuando lo sirve;
+5. decidir el estado de la conexión sondeando la base con tiempo máximo, distinguiendo
+   «sin red», «degradado» y «base caída».
+
+**Aceptación observable.** En el taller, con tres consultas en serie la mejor región cubre
+el 60 % de los usuarios; con una sola consulta y conexión reutilizada cubre todas las
+zonas, y con las tres consultas y sin reutilizar la conexión no cubre ninguna.
+Diez operaciones con un grupo de dos abren dos conexiones. Sin red, la caché sirve lo
+vencido hasta su límite y después informa el error. Dos sondeos fallidos seguidos
+declaran la base caída aunque el navegador esté en línea.
+
+**Prueba.** `replication/examples/escala-c10/test/conexion.test.mjs`.
+
+**Responsable.** Quien opera la aplicación.
+
+**Costo.** Juntar consultas en el servidor, mantener el grupo de conexiones, decidir qué
+datos pueden mostrarse vencidos y sondear la base.
+
+**Límite.** El taller calcula el mínimo físico con un factor de ruta supuesto; no mide
+latencia entre regiones ni representa a un proveedor. Una medición real se hace desde
+cada zona contra staging.
+
+**Retiro.** Si todos los usuarios quedan en la misma zona que la región, el presupuesto
+por zona se reduce a uno y la caché vencida puede retirarse.
 
 ## ENG-012 — Seguridad web aplicada
 

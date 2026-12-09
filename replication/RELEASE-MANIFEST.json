@@ -525,8 +525,8 @@
     },
     {
       "path": "examples/escala-c10/README.md",
-      "bytes": 3848,
-      "sha256": "a17648b2eda81a708e6e21852341b00fe715f134cf8d0d100dbbfa194f215248"
+      "bytes": 4452,
+      "sha256": "0f64d303dd696bbaa74d55b703d03370bad791c288d37a98b52ea895fa480144"
     },
     {
       "path": "examples/escala-c10/aislamiento.mjs",
@@ -534,14 +534,24 @@
       "sha256": "72bc50a1154d9cf83c16b0c5d1022b22c2991ff15ece3c98ce8578f346162d18"
     },
     {
+      "path": "examples/escala-c10/alcance.json",
+      "bytes": 1083,
+      "sha256": "1b8b0ab3a75744c0d20e79b96b18b11dfffd854b4782c2a0e807665e35e599fb"
+    },
+    {
       "path": "examples/escala-c10/cabeceras.mjs",
       "bytes": 6407,
       "sha256": "d097ca8412a1898f8fa5f794d84b475d81d9157d9adefd970e69694bdd0f91e7"
     },
     {
+      "path": "examples/escala-c10/conexion.mjs",
+      "bytes": 7701,
+      "sha256": "bbcb95ea67bd6686a8aad56eda9b4cafdae94709417aea95dd2210f8f367c154"
+    },
+    {
       "path": "examples/escala-c10/demo.mjs",
-      "bytes": 5680,
-      "sha256": "5b89184b53c38ba0c4787eb1c128850cc9e9a86a8e8af67a4e87e0ebec7a9fa7"
+      "bytes": 7595,
+      "sha256": "9a6dd7737bd1f37dc39885383c8082cef5b6f7549d82c21e4c19253f4e8f19e7"
     },
     {
       "path": "examples/escala-c10/escenario.json",
@@ -602,6 +612,11 @@
       "path": "examples/escala-c10/subidas.mjs",
       "bytes": 4602,
       "sha256": "c812dae51c87237c0984013d158506b451f14a99036f1c13fe7caa9dd2709189"
+    },
+    {
+      "path": "examples/escala-c10/test/conexion.test.mjs",
+      "bytes": 6374,
+      "sha256": "b8f4a88c8f846b9f078d1560da3fa87405382a4f5da59d0f95642be8b96af92f"
     },
     {
       "path": "examples/escala-c10/test/limite-tasa.test.mjs",

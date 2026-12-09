@@ -1,0 +1,16 @@
+{
+  "aviso": "Supuestos didácticos de la red ficticia de reservas. Las coordenadas son aproximadas y las regiones no corresponden a un proveedor.",
+  "factorRuta": { "valor": 1.5, "fuente": "supuesto", "nota": "Las rutas de fibra no son líneas rectas; medir en staging para reemplazarlo." },
+  "consultasEnSerie": { "valor": 3, "fuente": "supuesto", "nota": "La pantalla de patrullas hace tres consultas, una después de otra." },
+  "candidatas": [
+    { "nombre": "region-norteamerica-este", "lat": 39.0, "lon": -77.5 },
+    { "nombre": "region-sudamerica-este", "lat": -23.5, "lon": -46.6 },
+    { "nombre": "region-europa-oeste", "lat": 50.1, "lon": 8.7 }
+  ],
+  "zonas": [
+    { "nombre": "centroamerica", "lat": 9.9, "lon": -84.1, "usuarios": 600, "presupuestoMs": 150 },
+    { "nombre": "sudamerica-andina", "lat": -12.0, "lon": -77.0, "usuarios": 250, "presupuestoMs": 200 },
+    { "nombre": "europa", "lat": 40.4, "lon": -3.7, "usuarios": 120, "presupuestoMs": 250 },
+    { "nombre": "asia-oriental", "lat": 35.7, "lon": 139.7, "usuarios": 30, "presupuestoMs": 300 }
+  ]
+}

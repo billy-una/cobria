@@ -2,6 +2,7 @@
 // límite llega primero, cuántas instancias hacen falta y cómo se reparten, aplica un
 // límite de tasa compartido, ejecuta una prueba de carga contra un servicio en memoria y
 // revisa la seguridad web: cabeceras, CORS, subidas, aislamiento y política por ambiente.
+// Por último evalúa el alcance mundial: región, latencia por zona, conexiones y caché.
 // No usa red ni escribe archivos. Uso: npm start --prefix replication/examples/escala-c10
 import { readFile } from 'node:fs/promises';
 import { proyectarCarga } from './modelo-carga.mjs';
@@ -13,6 +14,7 @@ import { crearCuarentena, analizadorDemostrativo } from './subidas.mjs';
 import { probarAislamiento } from './aislamiento.mjs';
 import { crearServicioPatrullas, casosPatrullas } from './servicio-patrullas.mjs';
 import { evaluarPolitica } from './politica-seguridad.mjs';
+import { elegirRegion, evaluarZonas, crearGrupoConexiones, crearMonitorConexion } from './conexion.mjs';
 
 const escenario = JSON.parse(await readFile(new URL('./escenario.json', import.meta.url), 'utf8'));
 const { limitesPorInstancia: limites, usoObjetivo } = escenario;
@@ -71,6 +73,20 @@ const aislamiento = {
 };
 const politica = evaluarPolitica(JSON.parse(await readFile(new URL('./seguridad.json', import.meta.url), 'utf8')));
 
+// Alcance mundial: qué región conviene, y cuánto cambia si se juntan las consultas.
+const alcance = JSON.parse(await readFile(new URL('./alcance.json', import.meta.url), 'utf8'));
+const regionMundial = elegirRegion({ candidatas: alcance.candidatas, zonas: alcance.zonas, consultasEnSerie: alcance.consultasEnSerie.valor, factorRuta: alcance.factorRuta.valor });
+const resumenZonas = opciones => evaluarZonas({ region: alcance.candidatas.find(c => c.nombre === regionMundial.elegida), zonas: alcance.zonas, factorRuta: alcance.factorRuta.valor, ...opciones })
+  .map(({ zona, minimoMs, presupuestoMs, cumple }) => ({ zona, minimoMs, presupuestoMs, cumple }));
+let aperturas = 0;
+const grupo = crearGrupoConexiones({ abrir: async () => ({ id: ++aperturas }), maximo: 4 });
+await Promise.all(Array.from({ length: 200 }, () => grupo.usar(async () => new Promise(r => setImmediate(r)))));
+let baseResponde = true;
+const monitor = crearMonitorConexion({ sondear: async () => { if (!baseResponde) throw new Error('sin respuesta'); }, tiempoMaximoMs: 100, fallasParaCaida: 2 });
+const estados = [(await monitor.actualizar({ navegadorEnLinea: true })).estado];
+baseResponde = false;
+for (let i = 0; i < 2; i++) estados.push((await monitor.actualizar({ navegadorEnLinea: true })).estado);
+
 console.log(JSON.stringify({
   kind: 'taller-escala-local',
   marca: proyeccion.marca,
@@ -85,5 +101,14 @@ console.log(JSON.stringify({
     subidas,
     aislamiento: Object.fromEntries(Object.entries(aislamiento).map(([k, r]) => [k, { ok: r.ok, fallas: r.fallas, ...(r.code ? { code: r.code } : {}) }])),
     politica,
+  },
+  alcanceMundial: {
+    aviso: alcance.aviso,
+    elegida: regionMundial.elegida,
+    coberturaPorRegion: Object.fromEntries(regionMundial.candidatas.map(c => [c.region, c.cubiertos])),
+    tresConsultasEnSerie: resumenZonas({ consultasEnSerie: alcance.consultasEnSerie.valor }),
+    unaConsulta: resumenZonas({ consultasEnSerie: 1 }),
+    conexiones: { operaciones: 200, ...grupo.estadisticas() },
+    estadosDeLaBase: estados,
   },
 }, null, 2));

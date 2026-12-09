@@ -21,7 +21,7 @@
       "owner": "operación",
       "acceptance": "La aplicación declara región, presupuesto de latencia por zona, reutilización de conexión, caché local y detección de la conexión real a la base.",
       "test": "replication/examples/escala-c10/test/conexion.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-012",

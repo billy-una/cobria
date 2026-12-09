@@ -1,13 +1,16 @@
 # Taller de capacidad y escala
 
-Taller de los contratos ENG-009, ENG-010 y ENG-012 de la
+Taller de los contratos ENG-009, ENG-010, ENG-011 y ENG-012 de la
 [fase 37](../../../specification/phase-37/REQUISITOS.md). Una red ficticia de reservas
 naturales crece de 20 a 1200 reservas: el taller calcula su carga, dice qué límite del
 almacén llega primero, cuántas instancias hacen falta y cómo se reparten, limita la tasa
 entre instancias y mide una prueba de carga local. Después revisa su seguridad web:
 cabeceras, CORS, subidas en cuarentena, aislamiento entre reservas y política por ambiente.
+Por último, con visitantes en varios continentes, elige región y revisa latencia, conexiones,
+caché local y el estado real de la base.
 
-Guías paso a paso: [Capacidad y escala](../../../manuales/36-capacidad-y-escala.md) y
+Guías paso a paso: [Capacidad y escala](../../../manuales/36-capacidad-y-escala.md),
+[Usuarios en todo el mundo](../../../manuales/37-usuarios-en-todo-el-mundo.md) y
 [Seguridad web aplicada](../../../manuales/38-seguridad-web-aplicada.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
@@ -34,6 +37,8 @@ node replication/examples/escala-c10/revisar-cabeceras-sitio.mjs
 | `lotes.mjs` | `recorrerPorLotes`: tarea nocturna acotada con cursor para reanudar | Secuencial; no reparte entre procesos |
 | `limite-tasa.mjs` | `crearLimitador` con almacén compartido, por actor y ámbito | El almacén en memoria solo se comparte dentro de un proceso |
 | `prueba-carga.mjs` | `ejecutarPruebaCarga`: escenarios con peso, semilla, concurrencia máxima y p50, p95 y p99 | No predice capacidad ni latencia en la nube |
+| `alcance.json` | Regiones candidatas, zonas con usuarios y presupuesto, factor de ruta y consultas en serie | Coordenadas aproximadas; regiones que no son de un proveedor |
+| `conexion.mjs` | `idaYVueltaMinimaMs`, `evaluarZonas`, `elegirRegion`, `crearGrupoConexiones`, `crearCacheLocal` y `crearMonitorConexion` | Calcula el mínimo físico; no mide la red |
 | `cabeceras.mjs` | `evaluarCabeceras`, `politicaEstricta` con nonce, `calcularIntegridad`, `verificarSri` y `crearCors` por ambiente | Revisa texto; no comprueba lo que sirve un servidor |
 | `subidas.mjs` | `crearCuarentena`: tipo por contenido, tamaño, análisis antes de liberar y descarga solo en el mismo ámbito | El analizador de ejemplo solo mira acciones en PDF; no reemplaza un antivirus |
 | `aislamiento.mjs` | `probarAislamiento`: un caso negativo por endpoint, fugas en la respuesta, recurso intacto y cobertura | Prueba dos inquilinos; no explora parámetros |
@@ -42,11 +47,12 @@ node replication/examples/escala-c10/revisar-cabeceras-sitio.mjs
 | `seguridad.json` | Declaración ficticia por ambiente, con nombres de secretos y fechas, sin valores | |
 | `revisar-cabeceras-sitio.mjs` | Aplica `evaluarCabeceras` a las cabeceras que fija el worker del sitio | Lee el código, no el sitio desplegado |
 | `demo.mjs` | Recorrido completo con salida JSON | |
-| `test/` | 33 pruebas: un caso aceptado y uno rechazado por mecanismo | |
+| `test/` | 40 pruebas: un caso aceptado y uno rechazado por mecanismo | |
 
 ## Qué no demuestra
 
-Capacidad real de un proveedor, latencia de red, arranque en frío de funciones ni costo.
+Capacidad real de un proveedor, latencia medida entre regiones, arranque en frío de
+funciones ni costo.
 Tampoco reemplaza una prueba de intrusión externa ni demuestra que un servidor real envíe
 las cabeceras revisadas.
 Para eso hace falta repetir el modelo con mediciones de staging y una prueba de carga
