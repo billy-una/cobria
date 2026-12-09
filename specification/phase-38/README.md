@@ -1,6 +1,6 @@
 # Fase 38 — Operación de negocio
 
-**Estado:** propuesta; ENG-015 a ENG-017 implementados en local
+**Estado:** propuesta; ENG-015, ENG-016, ENG-017 y ENG-019 implementados en local
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-operacion/PLAN.md](../../editorial/ampliacion-operacion/PLAN.md)
 
@@ -22,7 +22,7 @@ fiscal de Costa Rica.
 | ENG-016 | Pagos: máquina de estados, reembolsos acotados y conciliación | implementado |
 | ENG-017 | Migración de datos en producción y datos maestros | implementado |
 | ENG-018 | Proveedores externos: ambiente, secreto por referencia y cortacircuito | propuesto |
-| ENG-019 | Trabajo en segundo plano: leases, reservas que vencen y tiempo del negocio | propuesto |
+| ENG-019 | Trabajo en segundo plano: leases, reservas que vencen y tiempo del negocio | implementado |
 | ENG-020 | Salida a producción: puertas, aceptación, decisión y acompañamiento | propuesto |
 | ENG-021 | Notificaciones con preferencias y entrega auditada | propuesto |
 | ENG-022 | Costo de infraestructura por cliente y plan | propuesto |

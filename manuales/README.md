@@ -49,6 +49,10 @@ anexa, estados de un pago con proveedor y conciliación.
 huella, simulacro, lotes reanudables, conciliación, activación por inquilino, datos
 maestros reales y reversión por compensación.
 
+[Trabajo en segundo plano](44-trabajo-en-segundo-plano.md): trabajos que llegan dos
+veces, leases con ficha, reintentos y trabajos muertos, cupos que se retienen y vencen,
+pasadas acotadas y el «hoy» del negocio según su zona horaria.
+
 [Cómo recorrer el libro y la web](35-como-recorrer-el-libro-y-la-web.md): rutas de
 entrada, búsqueda, lectura de fragmentos y repaso con límites explícitos.
 

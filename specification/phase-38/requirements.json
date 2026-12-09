@@ -35,7 +35,7 @@
       "owner": "operación",
       "acceptance": "Un trabajo repetido se reclama con un lease que vence y reconoce un resultado completado; las reservas temporales vencen sin duplicar eventos; los procesos programados leen por páginas acotadas y «hoy» usa la zona horaria declarada.",
       "test": "replication/examples/negocio-c11/test/trabajos.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-020",

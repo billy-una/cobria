@@ -5,10 +5,13 @@ ejemplo es la tienda y las visitas guiadas de la reserva natural del proyecto in
 cobran en colones y en dólares, reparten el pago de una visita entre guías, aceptan
 tarjetas por medio de un proveedor y al final del día comparan sus cobros con el corte del
 proveedor. Además, cada tienda pasa su inventario de un contador que se sobrescribe a un
-libro de movimientos, una reserva a la vez y sin cerrar.
+libro de movimientos, una reserva a la vez y sin cerrar. Las fotos de la reserva se
+procesan en segundo plano y los cupos de las visitas se retienen unos minutos mientras se
+paga.
 
-Guías paso a paso: [Dinero y pagos](../../../manuales/41-dinero-y-pagos.md) y
-[Migrar datos en producción](../../../manuales/42-migrar-datos-en-produccion.md).
+Guías paso a paso: [Dinero y pagos](../../../manuales/41-dinero-y-pagos.md),
+[Migrar datos en producción](../../../manuales/42-migrar-datos-en-produccion.md) y
+[Trabajo en segundo plano](../../../manuales/44-trabajo-en-segundo-plano.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 
@@ -28,6 +31,7 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `dinero.mjs` | `crearMonto`, `desdeTexto`, `sumar`, `multiplicar`, `convertir`, `repartir`, `formatear`, `redondear` y `crearLibro`: montos enteros en la unidad mínima, un único redondeo (mitad al par), formato aparte y libro que solo se anexa | Tabla de monedas reducida; no calcula impuestos |
 | `pagos.mjs` | `crearPagos`: intención, autorización, captura, cancelación y reembolso; avisos repetidos, tempranos y viejos; incidentes y conciliación por referencia y tipo | Proveedor simulado; supone avisos ya verificados (firma y antirrepetición, manual 16) |
 | `migracion.mjs` | `planificar`, `crearMigrador` (simulacro, lotes, conciliación, activación y compensación), `crearTienda` y `revisarDatosMaestros` | Tienda en memoria; no mide un motor real |
+| `trabajos.mjs` | `crearCola` (leases con ficha, reintentos con espera, muertos y monitor de atraso), `crearCupos` (retenciones que vencen y pasada acotada), `ejecutarPasada`, `hoyEn`, `inicioDelDia` y `nochesEntre` | Reloj inyectado; cola en memoria |
 | `demo.mjs` | Recorrido completo con una visita guiada | Cifras didácticas |
 | `test/` | Un caso aceptado y uno adverso por regla | Sin red |
 
@@ -55,4 +59,11 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `MIGRATION_NOT_RECONCILED` | Se intentó activar una migración incompleta o con diferencias |
 | `MASTER_DATA_INCOMPLETE` | Faltan datos maestros o tienen valores de relleno |
 | `MIGRATION_COMPENSATED` | El run ya se revirtió; hay que planificar otro |
+| `LEASE_LOST` | El trabajador perdió el lease: otro tomó el trabajo |
+| `QUEUE_BACKLOG`, `QUEUE_LEASE_EXPIRED`, `QUEUE_DEAD_LETTER` | Alertas del monitor de atraso |
+| `HOLD_NO_CAPACITY` | No hay cupo: se evitó una sobreventa |
+| `HOLD_EXPIRED` | La retención venció antes de confirmar |
+| `JOB_PASS_FAILED` | La pasada programada falló; no significa «sin trabajo» |
+| `TIME_ZONE_REQUIRED`, `TIME_ZONE_INVALID` | Falta la zona horaria del negocio o no existe |
+| `DATE_INVALID`, `DATE_RANGE_INVALID` | Fecha sin hora inválida o rango vacío |
 | `RECON_*` | Diferencia al conciliar: con el corte del proveedor o con el plan de migración |

@@ -12,12 +12,12 @@ asesoría financiera ni contable.
 | ENG-016 | finanzas | implementado | Ver abajo. |
 | ENG-017 | datos | implementado | Ver abajo. |
 | ENG-018 | integraciones | propuesto | Proveedores con ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y estado explícito. |
-| ENG-019 | operación | propuesto | Leases que vencen, reservas temporales con vencimiento, lecturas acotadas y zona horaria declarada. |
+| ENG-019 | operación | implementado | Ver abajo. |
 | ENG-020 | liberación | propuesto | Puertas con evidencia, aceptación con usuarios, decisión de salida y acompañamiento. |
 | ENG-021 | comunicación | propuesto | Notificaciones con preferencias y bandeja de entrega auditada sin duplicados. |
 | ENG-022 | costos | propuesto | Modelo ejecutable de costo por plan frente a un tope declarado. |
 
-ENG-015 a ENG-017 se desarrollan abajo; los demás, cuando se implementen.
+ENG-015, ENG-016, ENG-017 y ENG-019 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-015 — Dinero
 
@@ -165,3 +165,55 @@ datos reales es evidencia externa, pendiente y declarada en la fase.
 
 **Retiro.** El formato viejo se retira cuando todos los inquilinos están activados,
 conciliados y estables durante el período acordado, y ningún consumidor lo lee.
+
+## ENG-019 — Trabajo en segundo plano y tiempo del negocio
+
+**Problema.** Las colas entregan cada trabajo «al menos una vez»: puede llegar dos veces, y
+el trabajador que lo tomó puede colgarse y despertar cuando otro ya lo terminó. Si los dos
+escriben, el resultado se duplica. Los cupos retenidos mientras alguien paga quedan
+bloqueados para siempre si nadie los libera, y una pasada que lee toda la base cada cinco
+minutos se vuelve cara y lenta. Además, «hoy» calculado con la hora del servidor (casi
+siempre UTC) cambia de día seis horas antes que en Costa Rica, y un día con cambio de
+horario de verano no dura 24 horas.
+
+**Obligación.** Un sistema con trabajo en segundo plano **DEBE**:
+
+1. encolar con un identificador estable, de modo que encolar dos veces no cree dos trabajos;
+2. entregar cada trabajo con un lease que vence y una ficha que cambia en cada entrega;
+3. rechazar la escritura de un trabajador cuyo lease venció o pertenece a otro, y reconocer
+   un trabajo ya completado sin volver a escribir su resultado;
+4. reintentar los fallos con espera creciente y un máximo de intentos, y apartar los que lo
+   agotan en una lista de trabajos muertos;
+5. vigilar el atraso: trabajos esperando demasiado, leases vencidos y trabajos muertos;
+6. dar a toda reserva temporal de cupo un vencimiento, no aceptar una retención que exceda
+   el cupo disponible y liberar las vencidas con una pasada que no duplica eventos;
+7. leer en las pasadas programadas por páginas acotadas, en orden, y hacer fallar la
+   pasada de forma visible ante un error de lectura, sin confundirlo con «no había
+   trabajo»;
+8. calcular «hoy» y los límites de un día con la zona horaria declarada del negocio, y
+   contar noches o días por fechas de calendario, no dividiendo milisegundos entre 24
+   horas.
+
+**Aceptación observable.** Un trabajo encolado dos veces y completado dos veces deja un
+solo resultado. Un trabajador lento que perdió el lease recibe `LEASE_LOST`. Tras tres
+fallos, el monitor informa `QUEUE_DEAD_LETTER`. Una retención mayor que el cupo falla con
+`HOLD_NO_CAPACITY`, y una vencida, con `HOLD_EXPIRED`. La pasada con límite 3 libera tres
+retenciones e informa cuántas quedan; repetida, no emite eventos nuevos. A las 03:30 UTC del
+9 de diciembre de 2026, «hoy» en `America/Costa_Rica` es el 8 de diciembre. En
+`Europe/Madrid`, el 29 de marzo de 2026 dura 23 horas.
+
+**Prueba.** `replication/examples/negocio-c11/test/trabajos.test.mjs`.
+
+**Responsable.** Quien diseña el procesamiento en segundo plano; operaciones atiende las
+alertas del monitor y los trabajos muertos.
+
+**Costo.** Guardar leases, intentos y estados; renovar el lease en trabajos largos;
+mantener un índice por vencimiento; revisar la lista de muertos. Cada fecha guardada
+necesita saber si es un instante o una fecha sin hora.
+
+**Límite.** La cola y el reloj del taller son simulados: no prueban un servicio de colas
+real, su orden de entrega ni su autenticación del trabajador. La zona horaria depende de
+los datos de zonas que trae el entorno de ejecución.
+
+**Retiro.** No se retira mientras haya trabajo en segundo plano. Una pasada se retira
+cuando su trabajo pasa a otro mecanismo que cumple las mismas reglas.

@@ -3,11 +3,13 @@
 // convierte dólares a colones con un tipo de cambio que declara su procedencia, registra
 // cobros en un libro que solo se anexa, sigue un pago con avisos repetidos y fuera de
 // orden, y lo concilia con el corte de un proveedor simulado. Después migra el inventario
-// de una tienda a un libro de movimientos, con un lote interrumpido y su reanudación.
+// de una tienda a un libro de movimientos, con un lote interrumpido y su reanudación, y
+// muestra trabajos en segundo plano, cupos de visitas que vencen y el «hoy» del negocio.
 // No usa red ni escribe archivos. Uso: npm start --prefix replication/examples/negocio-c11
 import { crearMonto, desdeTexto, multiplicar, convertir, repartir, formatear, crearLibro } from './dinero.mjs';
 import { crearPagos } from './pagos.mjs';
 import { crearTienda, planificar, crearMigrador, revisarDatosMaestros } from './migracion.mjs';
+import { crearCola, crearCupos, hoyEn } from './trabajos.mjs';
 
 // Todas las cifras son didácticas; el tipo de cambio no es una cotización real.
 const visita = desdeTexto('45.00', 'USD');
@@ -47,6 +49,25 @@ pasos.push(migrador.aplicarLote(plan, { lote: 1, confirmacion }));
 const datosMaestros = revisarDatosMaestros({ razonSocial: 'Reserva Sur', moneda: 'CRC', zonaHoraria: 'America/Costa_Rica', telefono: '2222-3333' }, ['razonSocial', 'moneda', 'zonaHoraria', 'telefono']);
 const activacion = migrador.activar(plan, { datosMaestros });
 
+// Trabajo en segundo plano con un reloj simulado: un trabajador lento pierde su lease.
+let ahora = Date.UTC(2026, 11, 9, 3, 30);
+const reloj = () => ahora;
+const cola = crearCola({ reloj, duracionLeaseMs: 30_000 });
+cola.encolar({ id: 'miniatura-foto-7', tipo: 'miniatura' });
+cola.encolar({ id: 'miniatura-foto-7', tipo: 'miniatura' }); // la cola lo entrega dos veces
+const lento = cola.reclamar('trabajador-1');
+ahora += 31_000;
+const rapido = cola.reclamar('trabajador-2');
+cola.completar(rapido.id, rapido.token, 'lista');
+// El lento termina después: el trabajo ya está completo, así que no escribe otra vez.
+const tarde = cola.completar(lento.id, lento.token, 'tarde');
+const cupos = crearCupos({ reloj, salidas: { 'colibries-06h': 10 } });
+cupos.retener({ id: 'r-1', salidaId: 'colibries-06h', personas: 6, minutos: 10 });
+let sobreventa;
+try { cupos.retener({ id: 'r-2', salidaId: 'colibries-06h', personas: 5, minutos: 10 }); } catch (e) { sobreventa = e.code; }
+ahora += 11 * 60_000;
+const pasada = cupos.liberarVencidas({ limite: 100 });
+
 const ver = m => ({ ...m, texto: formatear(m) });
 console.log(JSON.stringify({
   kind: 'negocio-c11',
@@ -59,4 +80,6 @@ console.log(JSON.stringify({
   conciliacion,
   migracion: { huellaPlan: plan.huellaPlan.slice(0, 12), simulacro, pasos, conciliacion: migrador.conciliar(plan), activacion,
     mapaSur: tienda.existencias('reserva-sur', 'mapa'), norteSigueEnLegado: !tienda.activada('reserva-norte') },
+  trabajos: { resultados: cola.resultados(), trabajadorLento: tarde, sobreventa, pasada, cuposLibres: cupos.disponibles('colibries-06h'),
+    hoy: { utc: new Date(ahora).toISOString().slice(0, 10), costaRica: hoyEn('America/Costa_Rica', ahora) } },
 }, null, 2));
