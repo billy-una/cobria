@@ -1,6 +1,6 @@
 # Fase 37 — COBRIA Engineering ampliado
 
-**Estado:** propuesta; los seis contratos implementados en local; falta el cierre de la fase y la evidencia externa
+**Estado:** implementada en local el 8 de diciembre de 2026, sin validación operativa; la evidencia externa sigue pendiente  
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-ingenieria/PLAN.md](../../editorial/ampliacion-ingenieria/PLAN.md)  
 **Procedencia:** [PROCEDENCIA.md](PROCEDENCIA.md), por dominio
@@ -35,6 +35,17 @@ make verificar-fase-37
 
 Comprueba que los seis contratos estén completos, que su estado coincida con sus pruebas
 y que la fase no se declare implementada ni validada antes de tiempo.
+
+## Pendiente fuera del repositorio
+
+`status.json` lista lo que esta fase no puede demostrar por sí misma: prueba de carga en
+infraestructura autorizada, latencia real por región, prueba de intrusión externa, métricas
+de experiencia en equipos reales y revisión humana. Hasta tenerlas, la fase no se declara
+validada.
+
+Hallazgos sobre el propio sitio de COBRIA, registrados y sin corregir en esta fase: la
+política de contenido permite `'unsafe-inline'`, las fuentes TTF exceden el presupuesto en
+las 144 rutas y el JavaScript lo excede en 88.
 
 ## Límites
 

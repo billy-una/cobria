@@ -1,6 +1,6 @@
 # Plan de ampliación: escala, alcance mundial, seguridad web, rendimiento del cliente y roadmaps
 
-**Estado:** aceptado el 8 de diciembre de 2026. Olas 0 a 6 cerradas; sigue la ola 7.
+**Estado:** aceptado el 8 de diciembre de 2026. Olas 0 a 7 cerradas: fase 37 implementada en local, sin validación operativa.
 **Fecha:** 8 de diciembre de 2026.
 **Pidió el plan:** Billy, después de comparar COBRIA con dos de los sistemas estudiados.
 **Alcance:** COBRIA Engineering y material pedagógico. No modifica COBRIA Core 1.0.
@@ -137,7 +137,7 @@ usa.
 | 4 | P1 | Tema B (H5): ENG-011, manual 37 y módulo de conexión. Cerrada | Pruebas del módulo | Revertir el lote |
 | 5 | P2 | Tema D (H8): ENG-013, manual 39 y presupuesto del cliente medido sobre el sitio. Cerrada; el sitio excede fuentes en 144 rutas y JavaScript en 88, registrado como hallazgo | Medición reproducible registrada con su comando | Revertir el lote; la medición anterior se conserva |
 | 6 | P1 | Libro y sitio según D2, currículo, procedencia y validador de la fase 37. Cerrada: prácticas OP13-OP18 en seguridad, calidad, operaciones y construir | `make verificar`; regeneración sin diferencias manuales | Regenerar libro y sitio desde el commit anterior |
-| 7 | P1 | Cierre: estado honesto de la fase y republicación sin etiqueta nueva (D4) | Árbol público idéntico; Actions deshabilitado | Republicar el árbol anterior en un commit nuevo, sin forzar |
+| 7 | P1 | Cierre: estado honesto de la fase y republicación sin etiqueta nueva (D4). Cerrada | Árbol público idéntico; Actions deshabilitado | Republicar el árbol anterior en un commit nuevo, sin forzar |
 
 Cada lote termina con `make verificar`, un commit sin coautoría y la lista de lo que queda
 sin demostrar.
