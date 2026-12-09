@@ -12,6 +12,7 @@ import { ArchitectureMap } from "../../../architecture-map";
 import { SiteFrame } from "../../../site-frame";
 import reading from "../../../../../editorial/c10/reader-guide.json";
 import { LearningProgress } from "../../../learning-progress";
+import { leccionesDelCurso } from "../../../lecciones";
 
 type Props = { params: Promise<{ modulo: string; leccion: string }> };
 
@@ -200,6 +201,7 @@ export default async function LessonPage({ params }: Props) {
             · <Link href="/recursos">Abrir el libro y sus versiones</Link>
           </section>
           <LearningProgress
+            lessons={leccionesDelCurso}
             lessonId={`${module.key}:${Number(value.leccion)}:${lesson.title}`}
           />
         </article>

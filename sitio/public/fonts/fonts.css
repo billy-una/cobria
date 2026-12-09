@@ -1,9 +1,5 @@
-/* Tipografías servidas desde el propio sitio (sin servicios externos). Licencia SIL OFL junto a cada archivo. */
-@font-face{font-family:Inter;src:url('/fonts/Inter-400.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url('/fonts/Inter-600.ttf') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:Inter;src:url('/fonts/Inter-700.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:Inter;src:url('/fonts/Inter-900.ttf') format('truetype');font-weight:900;font-display:swap}
-@font-face{font-family:'COBRIA Mono';src:url('/fonts/RobotoMono-400.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'COBRIA Mono';src:url('/fonts/RobotoMono-700.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Bricolage Grotesque';src:url('/fonts/BricolageGrotesque-variable.ttf') format('truetype');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:Manrope;src:url('/fonts/Manrope-variable.ttf') format('truetype');font-weight:200 800;font-display:swap}
+/* Generado por editorial/build-web-fonts.py: no editar a mano. Tipografías del propio sitio en WOFF2,
+   subconjunto latino y solo los pesos usados. Licencia SIL OFL junto a cada TTF de origen. */
+@font-face{font-family:Manrope;src:url('/fonts/Manrope-web.woff2') format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+2713,U+2717,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';src:url('/fonts/BricolageGrotesque-web.woff2') format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+2713,U+2717,U+FEFF,U+FFFD}
+@font-face{font-family:'COBRIA Mono';src:url('/fonts/RobotoMono-web.woff2') format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+2713,U+2717,U+FEFF,U+FFFD}

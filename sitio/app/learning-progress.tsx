@@ -7,20 +7,17 @@
  * navegador bloquea el almacenamiento, se guardan en memoria y duran lo que
  * dure la pestaña. La lógica de leer y alternar marcas es pura y vive en
  * progress.mjs (con sus pruebas); este archivo solo conecta esa lógica con React.
+ * La lista de lecciones llega como propiedad desde el servidor (app/lecciones.ts):
+ * importar aquí el currículo completo lo enviaría entero al navegador.
  */
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import curriculum from "../../editorial/curriculum.json";
+import type { LeccionDelCurso } from "./lecciones";
 import {
-  lessonsOf,
   readProgress,
   toggleProgress,
   storageKey,
 } from "../../editorial/ep5/progress.mjs";
-// Lista lineal de lecciones e identificadores válidos: una marca con un id
-// desconocido (por ejemplo, de una versión anterior) se ignora al leer.
-const lessons = lessonsOf(curriculum),
-  allowed = lessons.map((item) => item.id);
 // Copia en memoria para cuando localStorage no está disponible.
 let memory = "";
 let memoryOnly = false;
@@ -66,7 +63,10 @@ function save(raw: string) {
 }
 /** Con `lessonId` muestra el botón para marcar esa lección; sin él, muestra el
  *  resumen, el enlace a la siguiente lección pendiente y la opción de borrar. */
-export function LearningProgress({ lessonId }: { lessonId?: string }) {
+export function LearningProgress({ lessons, lessonId }: { lessons: LeccionDelCurso[]; lessonId?: string }) {
+  // Identificadores válidos: una marca con un id desconocido (por ejemplo, de una
+  // versión anterior) se ignora al leer.
+  const allowed = lessons.map((item) => item.id);
   // En el servidor no hay localStorage: se construye con avance vacío ("").
   const raw = useSyncExternalStore(subscribe, snapshot, () => ""),
     completed = readProgress(raw, allowed);

@@ -167,7 +167,7 @@ pre{max-width:100%;overflow:auto}
 @media(max-width:900px){.nav{align-items:flex-start;flex-direction:column}.nav nav{display:flex!important;width:100%;overflow-x:auto;padding:4px 0 10px}.nav nav a{white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .manual-code>div:first-child{display:flex;align-items:center;justify-content:space-between}
-.manual-code button{border:1px solid #6fa086;background:var(--forest);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font:800 13px/1 Inter,sans-serif;cursor:pointer}
+.manual-code button{border:1px solid #6fa086;background:var(--forest);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font:800 13px/1 var(--font-geist-sans),sans-serif;cursor:pointer}
 .manual-code button:hover{background:var(--leaf)}
 .copy-toast{position:fixed;right:24px;bottom:24px;z-index:50;background:#fff;color:var(--deep);border-left:5px solid var(--gold);box-shadow:0 12px 35px #082b2340;border-radius:10px;padding:14px 18px!important;opacity:0;transform:translateY(20px);pointer-events:none;transition:.2s}
 .copy-toast[data-visible=true]{opacity:1;transform:none}
@@ -202,7 +202,7 @@ pre{max-width:100%;overflow:auto}
 .module-card{min-width:0;grid-template-columns:auto minmax(0,1fr) auto}.module-card>div,.search-card{min-width:0;overflow-wrap:anywhere}.search-grid,.search-controls,.search-controls label{min-width:0}
 .learning-progress h2{font-size:1.5rem;color:#123d31}.learning-progress progress{width:100%;height:14px;accent-color:#25634b;margin:8px 0 18px}
 .learning-progress progress{appearance:none;border:0;border-radius:999px;overflow:hidden;background:#ccddd2}.learning-progress progress::-webkit-progress-bar{background:#ccddd2;border-radius:999px}.learning-progress progress::-webkit-progress-value{background:#25634b;border-radius:999px}.learning-progress progress::-moz-progress-bar{background:#25634b;border-radius:999px}.learning-progress a{text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
-.learning-progress button{min-height:44px;padding:12px 20px;border:1px solid #25634b;border-radius:24px;background:#fffdf7;color:#123d31;font:700 1rem Inter,sans-serif;cursor:pointer;white-space:normal}
+.learning-progress button{min-height:44px;padding:12px 20px;border:1px solid #25634b;border-radius:24px;background:#fffdf7;color:#123d31;font:700 1rem var(--font-geist-sans),sans-serif;cursor:pointer;white-space:normal}
 .learning-progress button[aria-pressed=true]{background:#123d31;color:#fffdf7}.learning-progress summary{min-height:44px;cursor:pointer;padding-block:10px;font-weight:700}
 .book-connections{margin-block:48px}.connection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}.connection-grid article{border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0;overflow-wrap:anywhere}.connection-grid h3{color:#123d31;font-size:1.25rem}.connection-grid a{display:inline-block;padding-block:8px;min-height:44px}
 
@@ -494,3 +494,6 @@ a,u,ins{text-decoration:none!important}
 .lesson-progreso span{padding:6px 12px;border-radius:999px;background:#fffdf7;color:var(--forest);font-size:.9rem;font-weight:600}
 .nav nav{align-items:center}
 .patrones-familias li,.patrones-tarjetas>li{margin:0!important}
+/* Resultado esperado de una lección ejecutable: conserva saltos y corta líneas largas.
+   Va en la hoja de estilos y no en un atributo style, que la CSP sin unsafe-inline bloquea. */
+.execution-expected{white-space:pre-wrap;overflow-wrap:anywhere}

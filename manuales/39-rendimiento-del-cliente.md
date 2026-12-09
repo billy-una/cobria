@@ -50,30 +50,35 @@ equipos reales, nunca para que la medición pase.
 
 ## 3. El caso del sitio de COBRIA
 
-La medición registrada cubre las 144 rutas del mapa del sitio. Las cifras cambian un poco
-con cada construcción, porque el contenido viaja en los módulos; la fuente es el archivo
-registrado, no esta tabla:
+La primera medición, sobre las 144 rutas del mapa del sitio, encontró dos excesos:
+
+- **Fuentes:** 882 913 bytes por ruta en todas, porque el sitio servía TTF completos (cada
+  peso de Inter, unos 130 KB; la variable de Bricolage Grotesque, unos 208 KB).
+- **JavaScript:** 88 rutas por encima de 170 KiB (las 85 de `/aprender`, `/comenzar`,
+  `/explorar` y `/laboratorio`). Tres componentes de cliente importaban
+  `editorial/curriculum.json` completo, unos 51 KB comprimidos en cada una.
+
+La corrección:
+
+- `editorial/build-web-fonts.py` genera WOFF2 con subconjunto latino y solo los pesos
+  usados: Manrope, Bricolage Grotesque (ancho y tamaño óptico fijos) y la mono. Inter
+  dejó de pedirse en el sitio; sus TTF siguen para el libro y las lecturas.
+- El servidor arma la lista de lecciones, el índice del buscador y los laboratorios y los
+  pasa como propiedades: el navegador recibe solo esos datos, no el currículo.
+
+Medición registrada después de la corrección:
 
 | Tipo | Mínimo | Mediana | Máximo | Límite |
 |---|---:|---:|---:|---:|
-| HTML | 4 494 | 8 444 | 21 264 | 61 440 |
-| JavaScript | 127 662 | 180 740 | 228 905 | 174 080 |
-| CSS | 10 880 | 10 880 | 10 880 | 51 200 |
-| Fuentes (cota superior) | 882 913 | 882 913 | 882 913 | 102 400 |
+| HTML | 4 512 | 9 506 | 32 952 | 61 440 |
+| JavaScript | 127 698 | 129 452 | 132 007 | 174 080 |
+| CSS | 11 003 | 11 003 | 11 003 | 51 200 |
+| Fuentes (cota superior) | 95 908 | 95 908 | 95 908 | 102 400 |
 
-Cifras en bytes comprimidos. Lo que muestra:
-
-- **Fuentes.** Las 144 rutas exceden el límite. Las fuentes son TTF sin subconjunto: cada
-  peso de Inter pesa unos 130 KB comprimido y la variable de Bricolage Grotesque unos
-  208 KB. Pasarlas a WOFF2 con subconjunto latino y quitar los pesos que no se usan es el
-  cambio de mayor efecto.
-- **JavaScript.** 88 rutas exceden el límite: las 85 rutas de `/aprender`, `/comenzar`,
-  `/explorar` y `/laboratorio`. La mayor es `/explorar`, con 228 905 bytes en diez
-  módulos. Ninguna ruta usa importación dinámica: todo se baja al cargar.
-- **HTML, CSS y contenido.** Dentro del límite, y todas las rutas traen su título y su
-  texto principal en el HTML: se leen sin JavaScript.
-
-Esta fase registra los hallazgos y no cambia el sitio.
+Cifras en bytes comprimidos; no quedan hallazgos. El costo se ve en el HTML: `/explorar`
+trae ahora su índice dentro de la página (33 KB, antes 21 KB), a cambio de unos 97 KB
+menos de JavaScript. Las cifras cambian un poco con cada construcción; la fuente es el
+archivo registrado, no esta tabla.
 
 ## 4. Contenido sin JavaScript
 
@@ -91,8 +96,8 @@ construyendo el sitio y midiendo otra vez.
 ## Alternativa y costo
 
 Un sitio pequeño puede revisar a mano el panel de red del navegador. Medir cada ruta
-cuesta una construcción y unos veinte segundos, pero detecta que 85 rutas de `/aprender` comparten el
-mismo exceso, algo que una revisión manual de la portada no ve.
+cuesta una construcción y unos veinte segundos, pero detectó que 85 rutas de `/aprender`
+compartían el mismo exceso, algo que una revisión manual de la portada no ve.
 
 ## Tu ejercicio
 

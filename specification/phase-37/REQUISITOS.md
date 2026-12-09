@@ -160,8 +160,9 @@ analizador de archivos, la rotación de secretos y un caso negativo por cada end
 
 **Límite.** El taller revisa texto y declaraciones; no comprueba lo que sirve un servidor
 desplegado ni reemplaza la prueba de intrusión externa, que queda como evidencia pendiente.
-Aplicado al sitio de COBRIA, la revisión encuentra `'unsafe-inline'` en `script-src` y
-`style-src`; esta fase lo registra y no cambia la configuración del sitio.
+Aplicada al sitio de COBRIA, la revisión encontró `'unsafe-inline'` en `script-src` y
+`style-src`. Se corrigió con un nonce por respuesta y sin estilos en línea; la revisión
+del Worker construido ya no tiene hallazgos.
 
 **Retiro.** Una regla se retira solo si la plataforma la impone por otro medio verificable;
 el caso negativo de un endpoint se retira con el endpoint.
@@ -187,8 +188,7 @@ script tarda o falla.
 **Aceptación observable.** En el taller, un módulo importado de forma dinámica no se suma
 y se cuenta como diferido; una fuente declarada pero no usada no se cuenta; una página
 vacía sin JavaScript y un recurso ausente son hallazgos. La medición registrada del sitio
-de COBRIA cubre las 144 rutas de su mapa y sus conteos de excesos coinciden con el
-presupuesto.
+de COBRIA cubre las 144 rutas de su mapa, sin excesos.
 
 **Prueba.** `replication/examples/escala-c10/test/presupuesto-cliente.test.mjs`.
 
@@ -199,8 +199,9 @@ exceda: subconjuntos y formato WOFF2 para fuentes, división del JavaScript por 
 
 **Límite.** La medición usa brotli de calidad 11 y no reproduce un navegador, la red, la
 caché ni las métricas de experiencia (Core Web Vitals), que requieren equipos reales.
-Aplicada al sitio, encuentra que todas las rutas exceden el límite de fuentes (archivos
-TTF) y 88 exceden el de JavaScript; esta fase lo registra y no cambia el sitio.
+Aplicada al sitio, encontró que todas las rutas excedían el límite de fuentes (archivos
+TTF) y 88 el de JavaScript. Se corrigió con WOFF2 en subconjunto y sin el currículo en el
+JavaScript del cliente; la medición registrada ya no tiene hallazgos.
 
 **Retiro.** Un límite se retira o se cambia con una medición en equipos reales que lo
 justifique, nunca para que la medición pase.

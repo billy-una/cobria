@@ -29,3 +29,5 @@ details{border-left:3px solid #2f7d62;padding:.6rem 1rem;margin-block:1rem}summa
 @media(max-width:600px){body{padding:.8rem}h1{font-size:1.65rem}h2{font-size:1.35rem}.table-scroll:focus-visible{outline:3px solid #a84330}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.skip,.reader-navigation{display:none}body{max-width:none}a{color:inherit}}
+/* Alineación de celdas de pandoc, como clases: la CSP del sitio no permite estilos en línea. */
+.align-left{text-align:left}.align-right{text-align:right}.align-center{text-align:center}.sin-relleno-izquierdo{padding-left:0}.sin-relleno-derecho{padding-right:0}

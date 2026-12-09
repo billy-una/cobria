@@ -49,6 +49,22 @@ def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
 def normalized(text):return re.sub(r'\s+','',text)
 def parse(text):return Tree(text).root
 
+# Pandoc alinea las celdas con atributos style. La política de contenido del sitio no
+# permite estilos en línea, así que cada alineación conocida pasa a una clase de
+# reader.css. Un estilo desconocido detiene la generación en lugar de perderse sin aviso.
+# «color: bosque» no es CSS válido (el navegador ya lo ignoraba) y se descarta.
+STYLE_CLASSES={
+    'text-align: left;':'align-left','text-align: right;':'align-right','text-align: center;':'align-center',
+    'text-align: left; padding-left: 0':'align-left sin-relleno-izquierdo',
+    'text-align: right; padding-right: 0':'align-right sin-relleno-derecho',
+    'color: bosque':'',
+}
+def style_to_class(node):
+    style=node.attrs.pop('style').strip()
+    if style not in STYLE_CLASSES:raise ValueError('Estilo en línea sin clase equivalente: '+style)
+    extra=STYLE_CLASSES[style]
+    if extra:node.attrs['class']=(node.attrs.get('class','')+' '+extra).strip()
+
 # Adapta un HTML del libro o científico a lectura accesible sin cambiar su texto:
 # - un único h1 (los demás bajan un nivel) e id en cada encabezado;
 # - scope en tablas, alt en imágenes, nombre accesible en figuras y diagramas como lista;
@@ -71,6 +87,7 @@ def reader(text,title):
                 counter+=1;candidate='lectura-seccion-'+str(counter)
                 while candidate in used:counter+=1;candidate='lectura-seccion-'+str(counter)
                 n.attrs['id']=candidate;used.add(candidate)
+        if 'style' in n.attrs:style_to_class(n)
         if n.tag=='th':n.attrs.setdefault('scope','col')
         if n.tag=='img' and not n.attrs.get('alt'):n.attrs['alt']='';n.attrs['role']='presentation'
         if n.attrs.get('role')=='img' and 'family-flow' in n.attrs.get('class',''):

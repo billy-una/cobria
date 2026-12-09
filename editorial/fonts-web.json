@@ -1,0 +1,51 @@
+{
+  "license": "OFL-1.1",
+  "generator": "fontTools 4.60.1 + woff2_compress",
+  "source": "editorial/fonts.json",
+  "files": [
+    {
+      "file": "Manrope-web.woff2",
+      "family": "Manrope",
+      "origin": "Manrope-variable.ttf",
+      "axes": {
+        "wght": [
+          400,
+          800
+        ]
+      },
+      "unicodes": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+2713,U+2717,U+FEFF,U+FFFD",
+      "bytes": 23932,
+      "sha256": "8b986e77c7c444ca984e4fac34bb8bf9feb6bcc27af3d99c05a00fdb7da3619b"
+    },
+    {
+      "file": "BricolageGrotesque-web.woff2",
+      "family": "Bricolage Grotesque",
+      "origin": "BricolageGrotesque-variable.ttf",
+      "axes": {
+        "wght": [
+          400,
+          800
+        ],
+        "wdth": 100,
+        "opsz": 96
+      },
+      "unicodes": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+2713,U+2717,U+FEFF,U+FFFD",
+      "bytes": 45832,
+      "sha256": "4880c69ffe505e19b1c8fa41c1d35daf0b446bf04c1139ee52662f01109e2ec6"
+    },
+    {
+      "file": "RobotoMono-web.woff2",
+      "family": "COBRIA Mono",
+      "origin": "RobotoMono-variable.ttf",
+      "axes": {
+        "wght": [
+          400,
+          700
+        ]
+      },
+      "unicodes": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+2713,U+2717,U+FEFF,U+FFFD",
+      "bytes": 26144,
+      "sha256": "938578b2502979376393167050b6dfddeca745f7f067c582bdc9d7fba21cf512"
+    }
+  ]
+}

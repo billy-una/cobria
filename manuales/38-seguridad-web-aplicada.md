@@ -15,11 +15,12 @@ Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 ```sh
 npm test --prefix replication/examples/escala-c10
 npm start --prefix replication/examples/escala-c10
+npm run build --prefix sitio
 node replication/examples/escala-c10/revisar-cabeceras-sitio.mjs
 ```
 
-La sección `seguridadWeb` de la demostración resume cada mecanismo. La última orden revisa
-las cabeceras del sitio de COBRIA y termina con código 1 si encuentra hallazgos.
+La sección `seguridadWeb` de la demostración resume cada mecanismo. Las dos últimas
+órdenes construyen el sitio y revisan sus cabeceras; terminan con código 1 si hay hallazgos.
 
 ## 1. La política de contenido
 
@@ -41,15 +42,24 @@ solo los `<script>` y `<style>` que lo llevan se ejecutan. Lo inyectado no lo co
 
 ## 2. El caso del sitio de COBRIA
 
-`revisar-cabeceras-sitio.mjs` lee las cabeceras que fija `sitio/worker/index.ts` y las
-evalúa. El resultado actual tiene dos hallazgos: `HEADERS_CSP_UNSAFE_INLINE` en
-`script-src` y en `style-src`. Lo demás pasa: HSTS de un año, `nosniff`,
-`Referrer-Policy`, `object-src 'none'`, `base-uri` y `frame-ancestors`.
+La primera revisión encontró `HEADERS_CSP_UNSAFE_INLINE` en `script-src` y en `style-src`
+del sitio. Cada página traía entre 26 y 51 scripts en línea que el framework genera para
+hidratar, y tres lecturas tenían cientos de atributos `style` en sus tablas.
 
-Quitarlo exige que el worker genere un nonce por respuesta y que el HTML lo lleve en cada
-script y estilo inline, o mover lo inline a archivos. Esta fase lo registra como hallazgo
-y no cambia la configuración del sitio: el cambio se probaría antes en un ambiente de
-prueba.
+La corrección:
+
+- `sitio/worker/index.ts` crea un nonce nuevo por respuesta y lo pone en la cabecera
+  `Content-Security-Policy` de la petición. Vinext lo lee de ahí y lo agrega a cada
+  `<script>` que genera; la respuesta lleva `script-src 'self' 'nonce-…'`.
+- `style-src` queda en `'self'`. Los dos estilos en línea del código pasaron a la hoja
+  de estilos o a JavaScript (CSSOM), y el generador de lecturas convierte las
+  alineaciones de pandoc en clases.
+- Los archivos estáticos reciben la política sin nonce: ningún script en línea.
+
+`revisar-cabeceras-sitio.mjs` carga el Worker construido, pide la portada y un archivo
+estático, evalúa las cabeceras que devuelve y comprueba que cada script ejecutable lleve
+el nonce. El resultado actual no tiene hallazgos. El JSON-LD no lleva nonce porque el
+navegador no lo ejecuta.
 
 ## 3. Recursos de otro origen
 

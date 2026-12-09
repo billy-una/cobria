@@ -7802,7 +7802,7 @@
         "Escribe, por endpoint, qué crea un inquilino y qué intenta el otro; un endpoint sin caso rompe la prueba."
       ],
       "code": "evaluarCabeceras(cabeceras).hallazgos; // HEADERS_CSP_UNSAFE_INLINE\nconst r = await probarAislamiento({ endpoints, llamar, crear, rutaPropia, inquilinos: ['reserva-sur', 'reserva-norte'], declarados });\n// r.code === 'ISOLATION_LEAK' si un endpoint olvida el ámbito",
-      "verification": "Olvidar el ámbito en cualquiera de los cuatro endpoints se detecta; un PDF con acciones automáticas queda rechazado; la revisión del sitio de COBRIA encuentra 'unsafe-inline'.",
+      "verification": "Olvidar el ámbito en cualquiera de los cuatro endpoints se detecta; un PDF con acciones automáticas queda rechazado; la revisión del Worker construido de COBRIA no encuentra 'unsafe-inline' y cada script lleva el nonce.",
       "limit": "Revisa texto y declaraciones, no un servidor desplegado, y no reemplaza la prueba de intrusión externa. Contrato ENG-012 y manual 38."
     },
     {
@@ -7819,8 +7819,8 @@
         "Construye y mide cada ruta del mapa del sitio.",
         "Comprueba que el contenido principal está en el HTML sin JavaScript."
       ],
-      "code": "npm run build --prefix sitio\nnode replication/examples/escala-c10/medir-sitio.mjs\n# 144 rutas; fuentes TTF exceden el límite en todas",
-      "verification": "Dos mediciones de la misma construcción son idénticas; en el sitio, 144 rutas exceden el límite de fuentes y 88 el de JavaScript.",
+      "code": "npm run build --prefix sitio\nnode replication/examples/escala-c10/medir-sitio.mjs\n# 144 rutas medidas; fuentes WOFF2 dentro del límite",
+      "verification": "Dos mediciones de la misma construcción son idénticas; el sitio cumple el presupuesto en sus 144 rutas.",
       "limit": "No reproduce un navegador, la red ni Core Web Vitals, que requieren equipos reales. Contrato ENG-013 y manual 39."
     },
     {

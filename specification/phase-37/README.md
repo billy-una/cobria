@@ -43,9 +43,9 @@ infraestructura autorizada, latencia real por región, prueba de intrusión exte
 de experiencia en equipos reales y revisión humana. Hasta tenerlas, la fase no se declara
 validada.
 
-Hallazgos sobre el propio sitio de COBRIA, registrados y sin corregir en esta fase: la
-política de contenido permite `'unsafe-inline'`, las fuentes TTF exceden el presupuesto en
-las 144 rutas y el JavaScript lo excede en 88.
+Los hallazgos sobre el propio sitio de COBRIA (`'unsafe-inline'` en la política de
+contenido, fuentes TTF sobre el presupuesto en las 144 rutas y JavaScript sobre él en 88)
+se corrigieron en local; falta comprobarlos en el sitio desplegado.
 
 ## Límites
 

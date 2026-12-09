@@ -16,3 +16,17 @@ test('PC7 fuentes y licencias locales coinciden en libro y web',()=>{
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root,'sitio/app/layout.tsx'),'utf8'),/next\/font\/google/);
 });
+test('PC7 el sitio sirve WOFF2 registrados y su hoja de fuentes no pide TTF',()=>{
+  // Generados por editorial/build-web-fonts.py (presupuesto del cliente, ENG-013).
+  const web=JSON.parse(fs.readFileSync(path.join(root,'editorial/fonts-web.json')));
+  assert.equal(web.license,'OFL-1.1');assert.equal(web.files.length,3);
+  const css=fs.readFileSync(path.join(root,'sitio/public/fonts/fonts.css'),'utf8');
+  for(const item of web.files){
+    const data=fs.readFileSync(path.join(root,'sitio/public/fonts',item.file));
+    assert.equal(data.toString('latin1',0,4),'wOF2');
+    assert.equal(data.length,item.bytes);assert.equal(createHash('sha256').update(data).digest('hex'),item.sha256);
+    assert.ok(css.includes(`/fonts/${item.file}`),item.file);
+  }
+  assert.doesNotMatch(css,/\.ttf/);
+  assert.ok(web.files.reduce((total,item)=>total+item.bytes,0)<=102400,'las fuentes web superan el presupuesto de 100 KiB');
+});

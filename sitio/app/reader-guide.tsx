@@ -7,6 +7,7 @@ import Link from "next/link";
 import guide from "../../editorial/c10/reader-guide.json";
 import curriculum from "../../editorial/curriculum.json";
 import { LearningProgress } from "./learning-progress";
+import { leccionesDelCurso } from "./lecciones";
 
 /** Recorridos sugeridos (cada uno, una lista de módulos) con el cuaderno de avance. */
 export function ReaderGuide() {
@@ -14,7 +15,7 @@ export function ReaderGuide() {
     <section className="reader-guide" aria-labelledby="guia-lectura">
       <h2 id="guia-lectura">{guide.title}</h2>
       <p>{guide.intro}</p>
-      <LearningProgress />
+      <LearningProgress lessons={leccionesDelCurso} />
       <div className="reader-tracks">
         {guide.tracks.map((track) => (
           <section key={track.title}>

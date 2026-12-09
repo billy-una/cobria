@@ -25,7 +25,7 @@ export function LessonExecution({execution}: {execution?: LessonExecutionData | 
       <CopyCode code={execution.shortCommand}/>
       <details className="execution-full"><summary>Ver el comando completo que ejecuta el atajo</summary><CopyCode code={execution.command}/></details>
     </> : <CopyCode code={execution.command}/>}
-    <h3>Resultado esperado</h3><p className="execution-expected" style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{execution.expected}</p>
+    <h3>Resultado esperado</h3><p className="execution-expected">{execution.expected}</p>
     <h3>Si no coincide</h3><ul>{execution.troubleshooting.map(value=><li key={value}>{value}</li>)}</ul>
     <p><strong>Pruebas relacionadas:</strong> {execution.tests.join(' · ')}</p>
   </section>;

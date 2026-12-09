@@ -11,6 +11,7 @@ type Ejemplo = { sintoma: string; nombre: string; problema: string; enPalabrasSi
  *  estadoTransicion (transicion-codigo.mjs); aquí solo se mide el scroll. */
 export function AntesDespuesVivo({ ejemplo }: { ejemplo: Ejemplo }) {
   const seccion = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const [estado, setEstado] = useState(() => estadoTransicion(0, ejemplo.despues.length));
   // pausado: la persona detuvo el movimiento; reducido: el sistema pide menos movimiento.
   const [pausado, setPausado] = useState(false);
@@ -43,6 +44,9 @@ export function AntesDespuesVivo({ ejemplo }: { ejemplo: Ejemplo }) {
   const visible = animar ? estado : estadoTransicion(1, ejemplo.despues.length);
   // fase: «antes», «tachando» o «despues»; --tachado (0 a 1) lo usa el CSS para tachar.
   const fase = visible.fase;
+  // --tachado se escribe desde JavaScript (CSSOM) y no como atributo style: la CSP del
+  // sitio no permite estilos en línea. Antes de cargar el script, el CSS usa 0.
+  useEffect(() => { panel.current?.style.setProperty("--tachado", String(visible.tachado)); }, [visible.tachado]);
   return <section ref={seccion} className={`inicio-fijada${animar ? "" : " sin-movimiento"}`} aria-labelledby="inicio-sintoma">
     <div className="inicio-fijada-interior">
       <div className="inicio-ejemplo-texto">
@@ -53,7 +57,7 @@ export function AntesDespuesVivo({ ejemplo }: { ejemplo: Ejemplo }) {
         <p className="inicio-comando">Compruébalo: <code>{ejemplo.comando}</code></p>
         <p className="inicio-acciones-ejemplo"><Link href={ejemplo.href}>Ver la ficha completa</Link>{!reducido && <button type="button" onClick={() => setPausado(p => !p)} aria-pressed={pausado}>{pausado ? "Reanudar movimiento" : "Pausar movimiento"}</button>}</p>
       </div>
-      <figure className="inicio-panel" data-fase={fase} style={{ ["--tachado" as string]: visible.tachado }}>
+      <figure ref={panel} className="inicio-panel" data-fase={fase}>
         <figcaption><span className="inicio-punto" aria-hidden="true" />{fase === "despues" ? "Después" : "Antes"}</figcaption>
         <pre className="inicio-codigo inicio-codigo-antes" aria-label="Código antes">{ejemplo.antes.map((l, i) => <span key={i} className="inicio-linea">{l || " "}</span>)}</pre>
         <pre className="inicio-codigo inicio-codigo-despues" aria-label="Código después">{ejemplo.despues.map((l, i) => <span key={i} className={`inicio-linea${i < visible.mostradas ? " visible" : ""}`}>{l || " "}</span>)}</pre>

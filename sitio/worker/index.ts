@@ -8,6 +8,9 @@
  * 4. el optimizador de imágenes de Vinext;
  * 5. todo lo demás lo dibuja la aplicación React (handler).
  * Toda respuesta pasa por secure(), que añade las cabeceras de seguridad y caché.
+ * Las páginas de la aplicación reciben un nonce nuevo por respuesta: Vinext lo lee de
+ * la cabecera Content-Security-Policy de la petición y lo pone en cada <script> que
+ * genera, así la política no necesita 'unsafe-inline'.
  * Lo prueban tests/rendered-html.test.mjs (cabeceras, rutas) y tests/stream-pc8.test.mjs.
  */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
@@ -83,9 +86,31 @@ const worker = {
     }
 
     // 5. Páginas de la aplicación.
-    return secure(await handler.fetch(request, env, ctx), url.pathname.startsWith("/archivo/"));
+    const nonce = crearNonce();
+    const conNonce = new Request(request, { headers: cabecerasConNonce(request.headers, nonce) });
+    return secure(await handler.fetch(conNonce, env, ctx), url.pathname.startsWith("/archivo/"), nonce);
   },
 };
+
+/** 16 bytes aleatorios en base64: un valor que un atacante no puede adivinar ni reutilizar. */
+function crearNonce(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return btoa(String.fromCharCode(...bytes));
+}
+
+/** Política de contenido. Sin nonce (archivos estáticos) no se permite ningún script
+ *  en línea; con nonce, solo los que lo llevan. Ningún estilo en línea se permite. */
+function politicaDeContenido(nonce?: string): string {
+  const scripts = nonce ? `'self' 'nonce-${nonce}'` : "'self'";
+  return `default-src 'self'; script-src ${scripts}; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests`;
+}
+
+/** Copia las cabeceras de la petición y añade la política con el nonce para Vinext. */
+function cabecerasConNonce(original: Headers, nonce: string): Headers {
+  const headers = new Headers(original);
+  headers.set("Content-Security-Policy", politicaDeContenido(nonce));
+  return headers;
+}
 
 /**
  * Copia la respuesta y añade cabeceras de seguridad: política de contenido que solo
@@ -95,9 +120,9 @@ const worker = {
  * mutableCacheControl (ambos en routing-policy.json). Con `archive` se pide a los
  * buscadores no indexar la página.
  */
-function secure(response: Response, archive = false): Response {
+function secure(response: Response, archive = false, nonce?: string): Response {
   const headers = new Headers(response.headers);
-  headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests");
+  headers.set("Content-Security-Policy", politicaDeContenido(nonce));
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Frame-Options", "DENY");
