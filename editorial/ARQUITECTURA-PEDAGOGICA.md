@@ -22,12 +22,16 @@ educativa. El maestro y la especificación no se copian completos dentro de cada
 se traducen según la necesidad del lector y se enlazan cuando una precisión normativa o
 metodológica resulta necesaria.
 
-Doce prácticas OP01-OP12 conectan los módulos con organización, diccionario, catálogos,
-consultas, cachés, listeners, offline, UX, Functions, cobertura, telemetría y entrega.
+Dieciocho prácticas OP01-OP18 conectan los módulos con organización, diccionario,
+catálogos, consultas, cachés, listeners, offline, UX, Functions, cobertura, telemetría,
+entrega y, desde la fase 37, capacidad, partición, alcance mundial, seguridad web,
+rendimiento del cliente y roadmap.
 Son profundización transversal y no incrementan el número de lecciones ni laboratorios
 de la ruta. Se publican íntegramente en el libro y `/construir`, con vínculos desde los
-módulos y el buscador. Cinco mecanismos tienen código y pruebas en
-`replication/examples/operacion-documental/`; los otros fragmentos son contratos orientativos.
+módulos y el buscador. Cinco mecanismos de OP01-OP12 tienen código y pruebas en
+`replication/examples/operacion-documental/`; OP13-OP17 se ejecutan en
+`replication/examples/escala-c10/` y OP18 en `replication/scripts/validar-roadmap.mjs`.
+Los otros fragmentos son contratos orientativos.
 
 ## Modelo de una lección
 

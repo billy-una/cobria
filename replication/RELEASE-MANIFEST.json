@@ -571,7 +571,7 @@
     {
       "path": "examples/escala-c10/mediciones/sitio-cliente.json",
       "bytes": 32775,
-      "sha256": "70accfde02f711622bb184fcbcc08e16eeceba9fa93dd6e781dd4b75837fdad0"
+      "sha256": "2d5ce0ba46d392a0661f86d64e591119b586f374ecbd2638e3b1424df6e0988b"
     },
     {
       "path": "examples/escala-c10/medir-sitio.mjs",
@@ -2231,7 +2231,7 @@
     {
       "path": "scripts/validate-curriculum.py",
       "bytes": 2481,
-      "sha256": "7f74f7f54b9ef67f4428cf5f2114258b701094c3cab0a4c61bf3feb96d812a46"
+      "sha256": "ad0ced9fc9db6ead77db61dda5bc275919edc422dffd5160c3213f389e68b66b"
     },
     {
       "path": "scripts/validate-operational-phase89.py",
@@ -2385,8 +2385,8 @@
     },
     {
       "path": "scripts/validate-phase37.py",
-      "bytes": 2899,
-      "sha256": "f6c97b2eefca947f74cde7cbaf8456b2523e6215bdbc46cfe463ba4872c64a97"
+      "bytes": 5209,
+      "sha256": "9c4e0b42f4c19fabb248052bc0a80544d3d84d98cccd2e4c7e7cd15804fbd904"
     },
     {
       "path": "scripts/validate-phase4.py",
@@ -2700,8 +2700,8 @@
     },
     {
       "path": "tests/c10-reader.test.mjs",
-      "bytes": 3095,
-      "sha256": "99f92e88041e2cb9205b95f69243b2cfcbef6306ce7a33d97001f6d2f7d1e27d"
+      "bytes": 3132,
+      "sha256": "cd24f27d0c79e6252efe90172badc141a256591d3a85d089205c4a239a433575"
     },
     {
       "path": "tests/c12-portability.test.mjs",

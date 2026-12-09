@@ -14,7 +14,7 @@
   "moduleCount": 17,
   "lessonCount": 85,
   "labCount": 30,
-  "practiceCount": 12,
+  "practiceCount": 18,
   "practiceSource": "manuales/24-organizacion-y-operacion-del-proyecto.md",
   "practiceExample": "replication/examples/operacion-documental",
   "modules": [
@@ -4323,6 +4323,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/38-seguridad-web-aplicada.md",
+                "responsibility": "Prueba cabeceras, CORS, subidas, secretos y aislamiento entre inquilinos con casos que fallan."
               }
             ],
             "steps": [
@@ -4392,6 +4396,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/38-seguridad-web-aplicada.md",
+                "responsibility": "Prueba cabeceras, CORS, subidas, secretos y aislamiento entre inquilinos con casos que fallan."
               }
             ],
             "steps": [
@@ -4460,6 +4468,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/38-seguridad-web-aplicada.md",
+                "responsibility": "Prueba cabeceras, CORS, subidas, secretos y aislamiento entre inquilinos con casos que fallan."
               }
             ],
             "steps": [
@@ -4527,6 +4539,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/38-seguridad-web-aplicada.md",
+                "responsibility": "Prueba cabeceras, CORS, subidas, secretos y aislamiento entre inquilinos con casos que fallan."
               }
             ],
             "steps": [
@@ -4594,6 +4610,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/38-seguridad-web-aplicada.md",
+                "responsibility": "Prueba cabeceras, CORS, subidas, secretos y aislamiento entre inquilinos con casos que fallan."
               }
             ],
             "steps": [
@@ -4621,7 +4641,8 @@
       "sources": [
         "manuales/16-security.md",
         "specification/phase-7/security.json",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/38-seguridad-web-aplicada.md"
       ],
       "estimatedMinutes": 210
     },
@@ -4689,6 +4710,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/39-rendimiento-del-cliente.md",
+                "responsibility": "Mide los bytes que el navegador descarga por ruta y comprueba el contenido sin JavaScript."
               }
             ],
             "steps": [
@@ -4761,6 +4786,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/39-rendimiento-del-cliente.md",
+                "responsibility": "Mide los bytes que el navegador descarga por ruta y comprueba el contenido sin JavaScript."
               }
             ],
             "steps": [
@@ -4836,6 +4865,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/39-rendimiento-del-cliente.md",
+                "responsibility": "Mide los bytes que el navegador descarga por ruta y comprueba el contenido sin JavaScript."
               }
             ],
             "steps": [
@@ -4910,6 +4943,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/39-rendimiento-del-cliente.md",
+                "responsibility": "Mide los bytes que el navegador descarga por ruta y comprueba el contenido sin JavaScript."
               }
             ],
             "steps": [
@@ -4982,6 +5019,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/39-rendimiento-del-cliente.md",
+                "responsibility": "Mide los bytes que el navegador descarga por ruta y comprueba el contenido sin JavaScript."
               }
             ],
             "steps": [
@@ -5011,7 +5052,8 @@
         "manuales/17-quality-performance.md",
         "specification/phase-9/quality.json",
         "manuales/23-metodologia-de-correccion-verificable.md",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/39-rendimiento-del-cliente.md"
       ],
       "estimatedMinutes": 240
     },
@@ -5076,6 +5118,14 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/36-capacidad-y-escala.md",
+                "responsibility": "Convierte una meta de usuarios en un modelo de carga, encuentra el primer límite del almacén y reparte por ámbito."
+              },
+              {
+                "path": "manuales/37-usuarios-en-todo-el-mundo.md",
+                "responsibility": "Calcula la latencia mínima por zona y enseña conexiones reutilizadas, caché local y estado real de la base."
               }
             ],
             "steps": [
@@ -5145,6 +5195,14 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/36-capacidad-y-escala.md",
+                "responsibility": "Convierte una meta de usuarios en un modelo de carga, encuentra el primer límite del almacén y reparte por ámbito."
+              },
+              {
+                "path": "manuales/37-usuarios-en-todo-el-mundo.md",
+                "responsibility": "Calcula la latencia mínima por zona y enseña conexiones reutilizadas, caché local y estado real de la base."
               }
             ],
             "steps": [
@@ -5213,6 +5271,14 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/36-capacidad-y-escala.md",
+                "responsibility": "Convierte una meta de usuarios en un modelo de carga, encuentra el primer límite del almacén y reparte por ámbito."
+              },
+              {
+                "path": "manuales/37-usuarios-en-todo-el-mundo.md",
+                "responsibility": "Calcula la latencia mínima por zona y enseña conexiones reutilizadas, caché local y estado real de la base."
               }
             ],
             "steps": [
@@ -5280,6 +5346,14 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/36-capacidad-y-escala.md",
+                "responsibility": "Convierte una meta de usuarios en un modelo de carga, encuentra el primer límite del almacén y reparte por ámbito."
+              },
+              {
+                "path": "manuales/37-usuarios-en-todo-el-mundo.md",
+                "responsibility": "Calcula la latencia mínima por zona y enseña conexiones reutilizadas, caché local y estado real de la base."
               }
             ],
             "steps": [
@@ -5347,6 +5421,14 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/36-capacidad-y-escala.md",
+                "responsibility": "Convierte una meta de usuarios en un modelo de carga, encuentra el primer límite del almacén y reparte por ámbito."
+              },
+              {
+                "path": "manuales/37-usuarios-en-todo-el-mundo.md",
+                "responsibility": "Calcula la latencia mínima por zona y enseña conexiones reutilizadas, caché local y estado real de la base."
               }
             ],
             "steps": [
@@ -5374,7 +5456,9 @@
       "sources": [
         "manuales/18-cloud-operations.md",
         "specification/phase-8/environments.json",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/36-capacidad-y-escala.md",
+        "manuales/37-usuarios-en-todo-el-mundo.md"
       ],
       "estimatedMinutes": 210
     },
@@ -5781,6 +5865,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/40-crear-un-roadmap.md",
+                "responsibility": "Enseña a construir y validar el roadmap de un proyecto: hallazgos, decisiones, olas, puertas y riesgos."
               }
             ],
             "steps": [
@@ -5850,6 +5938,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/40-crear-un-roadmap.md",
+                "responsibility": "Enseña a construir y validar el roadmap de un proyecto: hallazgos, decisiones, olas, puertas y riesgos."
               }
             ],
             "steps": [
@@ -5918,6 +6010,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/40-crear-un-roadmap.md",
+                "responsibility": "Enseña a construir y validar el roadmap de un proyecto: hallazgos, decisiones, olas, puertas y riesgos."
               }
             ],
             "steps": [
@@ -5985,6 +6081,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/40-crear-un-roadmap.md",
+                "responsibility": "Enseña a construir y validar el roadmap de un proyecto: hallazgos, decisiones, olas, puertas y riesgos."
               }
             ],
             "steps": [
@@ -6052,6 +6152,10 @@
               {
                 "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
                 "responsibility": "Muestra cómo ordenar el repositorio y operar el proyecto para que otra persona continúe."
+              },
+              {
+                "path": "manuales/40-crear-un-roadmap.md",
+                "responsibility": "Enseña a construir y validar el roadmap de un proyecto: hallazgos, decisiones, olas, puertas y riesgos."
               }
             ],
             "steps": [
@@ -6079,7 +6183,8 @@
       "sources": [
         "manuales/20-build-reference.md",
         "replication/examples/ecosistema-app/GUIA-PASO-A-PASO.md",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/40-crear-un-roadmap.md"
       ],
       "estimatedMinutes": 300
     },
@@ -7627,6 +7732,114 @@
       "code": "const resultado = verificarEntrega({\n  sha, digest, evidencias,\n  ahora: Date.now(),\n  maxEdadMs: 60 * 60 * 1000\n});\n// Registros sintéticos solo en las pruebas.",
       "verification": "El ejemplo rechaza SHA/digest mezclados, evidencia vieja o futura, registros duplicados y fallos.",
       "limit": "La coherencia de un JSON no acredita autenticidad, firma ni ejecución de un despliegue. Una aprobación real exige identidad y procedimiento propios."
+    },
+    {
+      "id": "OP13",
+      "modules": [
+        "construir",
+        "operaciones"
+      ],
+      "title": "Convertir «muchos usuarios» en un modelo de carga",
+      "situation": "El pedido dice que el sistema debe aguantar a todo el país, pero nadie sabe cuántas personas estarán conectadas a la vez ni cuántas escrituras por segundo habrá.",
+      "rule": "Cada nivel de crecimiento declara cuentas, simultáneos por rol, operaciones, escrituras, escuchas y bytes; cada dato se marca como supuesto o medido.",
+      "steps": [
+        "Separa cuentas de usuarios simultáneos y escribe la fracción de cada rol.",
+        "Define niveles crecientes, del piloto al diseño.",
+        "Proyecta la carga y conserva la marca de proyección sintética mientras haya supuestos."
+      ],
+      "code": "const proyeccion = proyectarCarga(escenario);\n// proyeccion.marca === 'PROYECCION_SINTETICA'\n// N3: 27 000 simultáneos, 237 escrituras/s, 48 GB\nnpm test --prefix replication/examples/escala-c10",
+      "verification": "El modelo rechaza datos sin fuente y niveles que no crecen; con el escenario del taller, el nivel de diseño da 27 000 usuarios simultáneos.",
+      "limit": "Un modelo con supuestos no mide un proveedor ni predice costo. Se reemplazan los supuestos con mediciones de staging. Contrato ENG-009 y manual 36."
+    },
+    {
+      "id": "OP14",
+      "modules": [
+        "construir",
+        "operaciones"
+      ],
+      "title": "Encontrar el primer límite y repartir por ámbito",
+      "situation": "Se agregan instancias por conexiones, pero lo primero que se agota es el espacio, y un límite de peticiones contado por instancia deja pasar el doble.",
+      "rule": "Se compara la carga con los límites del almacén, se reparte por inquilino o grupo con un hash estable y la tasa se limita en un almacén compartido por actor y ámbito, nunca por IP.",
+      "steps": [
+        "Calcula qué recurso se agota primero y cuántas instancias hacen falta con un uso objetivo menor que 100 %.",
+        "Enruta por ámbito, rechaza operaciones sin ámbito y vigila claves calientes.",
+        "Haz las tareas nocturnas por lotes con cursor para reanudar."
+      ],
+      "code": "const n = instanciasNecesarias(carga, limites, 0.7); // 7 en el nivel de diseño\nconst destino = crearEnrutador({ instancias: n }).instancia('reserva-sur');\nconst limitador = crearLimitador({ almacen, maximo: 10, ventanaMs: 60_000 });",
+      "verification": "Dos instancias con almacén compartido permiten exactamente el máximo; un inquilino que no cabe en una instancia se rechaza con PARTITION_TENANT_TOO_LARGE.",
+      "limit": "Los límites del taller son de un almacén hipotético. La partición agrega migraciones y consultas por ámbito. Contrato ENG-010 y manual 36."
+    },
+    {
+      "id": "OP15",
+      "modules": [
+        "operaciones",
+        "calidad"
+      ],
+      "title": "Servir a usuarios lejos de la región",
+      "situation": "La pantalla tarda medio segundo en otro continente, se piensa en mudar la base y nadie contó las consultas que hace en serie.",
+      "rule": "Cada zona tiene presupuesto de latencia; se calcula el mínimo físico con las idas y vueltas reales, se reutilizan conexiones, la caché local marca lo vencido y la base se sondea, no se confía en «en línea».",
+      "steps": [
+        "Declara zonas, usuarios y presupuesto, y compara regiones candidatas.",
+        "Junta consultas en el servidor y reutiliza conexiones con un grupo acotado.",
+        "Guarda una caché por ámbito con límite de vencimiento y distingue sin red, degradado y base caída."
+      ],
+      "code": "const r = elegirRegion({ candidatas, zonas, consultasEnSerie: 3 });\n// 60 % de usuarios dentro del presupuesto\nevaluarZonas({ region, zonas, consultasEnSerie: 1 }); // todas cumplen",
+      "verification": "Con tres consultas en serie ninguna región cubre todas las zonas; con una consulta y conexión reutilizada, la misma región sí. Dos sondeos fallidos declaran la base caída.",
+      "limit": "El taller calcula un mínimo físico con un factor de ruta supuesto; no mide la red. Contrato ENG-011 y manual 37."
+    },
+    {
+      "id": "OP16",
+      "modules": [
+        "seguridad",
+        "calidad"
+      ],
+      "title": "Probar la seguridad web con casos que fallan",
+      "situation": "Hay una política de contenido escrita, pero permite lo inline; un endpoint nuevo busca por id y nadie probó qué ve otra reserva.",
+      "rule": "Cada ambiente revisa cabeceras, SRI y CORS cerrado, deja las subidas en cuarentena, declara secretos por nombre con rotación, bloquea dependencias vulnerables y tiene un caso negativo de aislamiento por endpoint.",
+      "steps": [
+        "Evalúa las cabeceras y reemplaza 'unsafe-inline' por un nonce por respuesta.",
+        "Decide el tipo de cada subida por su contenido y sírvela solo después del análisis.",
+        "Escribe, por endpoint, qué crea un inquilino y qué intenta el otro; un endpoint sin caso rompe la prueba."
+      ],
+      "code": "evaluarCabeceras(cabeceras).hallazgos; // HEADERS_CSP_UNSAFE_INLINE\nconst r = await probarAislamiento({ endpoints, llamar, crear, rutaPropia, inquilinos: ['reserva-sur', 'reserva-norte'], declarados });\n// r.code === 'ISOLATION_LEAK' si un endpoint olvida el ámbito",
+      "verification": "Olvidar el ámbito en cualquiera de los cuatro endpoints se detecta; un PDF con acciones automáticas queda rechazado; la revisión del sitio de COBRIA encuentra 'unsafe-inline'.",
+      "limit": "Revisa texto y declaraciones, no un servidor desplegado, y no reemplaza la prueba de intrusión externa. Contrato ENG-012 y manual 38."
+    },
+    {
+      "id": "OP17",
+      "modules": [
+        "calidad",
+        "construir"
+      ],
+      "title": "Medir los bytes que el navegador descarga por ruta",
+      "situation": "El presupuesto se revisa sobre el código fuente; nadie sabe cuánto bajan las fuentes ni cuánto JavaScript pide cada lección.",
+      "rule": "El presupuesto por ruta se mide desde el HTML servido por una construcción reproducible, en bytes comprimidos, separando lo diferido; la medición se registra con su comando y no se edita.",
+      "steps": [
+        "Declara límites por tipo y márcalos como supuestos.",
+        "Construye y mide cada ruta del mapa del sitio.",
+        "Comprueba que el contenido principal está en el HTML sin JavaScript."
+      ],
+      "code": "npm run build --prefix sitio\nnode replication/examples/escala-c10/medir-sitio.mjs\n# 144 rutas; fuentes TTF exceden el límite en todas",
+      "verification": "Dos mediciones de la misma construcción son idénticas; en el sitio, 144 rutas exceden el límite de fuentes y 88 el de JavaScript.",
+      "limit": "No reproduce un navegador, la red ni Core Web Vitals, que requieren equipos reales. Contrato ENG-013 y manual 39."
+    },
+    {
+      "id": "OP18",
+      "modules": [
+        "construir",
+        "operaciones"
+      ],
+      "title": "Construir el roadmap de un proyecto",
+      "situation": "El plan es una lista de deseos sin evidencia, sin orden de riesgo y sin forma de volver atrás si una etapa sale mal.",
+      "rule": "Un roadmap parte de un diagnóstico, prioriza hallazgos de P0 a P2 con evidencia, separa decisiones del dueño y ordena olas con puerta de salida y reversión.",
+      "steps": [
+        "Escribe hallazgos con prioridad y evidencia, y planifica cada uno en una ola.",
+        "Separa las decisiones que tomará el dueño del producto.",
+        "Da a cada ola su puerta, su reversión y sus riesgos con mitigación."
+      ],
+      "code": "node replication/scripts/validar-roadmap.mjs editorial/ampliacion-ingenieria/PLAN.md\n# Roadmap completo: 10 hallazgos y 8 olas.",
+      "verification": "El validador rechaza hallazgos sin evidencia o sin ola, olas sin puerta o sin reversión y riesgos sin mitigación.",
+      "limit": "El validador revisa la forma del plan, no si sus prioridades son correctas; eso lo decide quien responde por el producto. Contrato ENG-014 y manual 40."
     }
   ]
 }

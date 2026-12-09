@@ -2,7 +2,8 @@
 
 **Estado:** propuesta; los seis contratos implementados en local; falta el cierre de la fase y la evidencia externa
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
-**Plan:** [editorial/ampliacion-ingenieria/PLAN.md](../../editorial/ampliacion-ingenieria/PLAN.md)
+**Plan:** [editorial/ampliacion-ingenieria/PLAN.md](../../editorial/ampliacion-ingenieria/PLAN.md)  
+**Procedencia:** [PROCEDENCIA.md](PROCEDENCIA.md), por dominio
 
 ## Propósito
 

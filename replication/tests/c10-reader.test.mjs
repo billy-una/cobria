@@ -13,7 +13,7 @@ test('C10 búsqueda equivale con tildes, espacios y mayúsculas',()=>{
   assert.deepEqual(buscar(index,'   '),index);assert.equal(buscar(index,'qzxj-no-existe').length,0);
 });
 test('C10 cinco talleres son localizables y enlazan sus fuentes reales',()=>{
-  assert.equal(index.length,162);assert.equal(new Set(index.map(item=>`${item.kind}:${item.href}`)).size,index.length);
+  assert.equal(index.length,168); /* 162 + OP13-OP18 de la fase 37 */ assert.equal(new Set(index.map(item=>`${item.kind}:${item.href}`)).size,index.length);
   assert.equal(buscar(index,'','Taller').length,5);
   assert.ok(buscar(index,'pouchdb disco','Taller').some(item=>item.href.includes('integral-c8')));
   assert.ok(buscar(index,'comentarios','Taller').some(item=>item.href.startsWith('/herramientas')));

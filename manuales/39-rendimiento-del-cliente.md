@@ -50,12 +50,14 @@ equipos reales, nunca para que la medición pase.
 
 ## 3. El caso del sitio de COBRIA
 
-La medición registrada cubre las 144 rutas del mapa del sitio:
+La medición registrada cubre las 144 rutas del mapa del sitio. Las cifras cambian un poco
+con cada construcción, porque el contenido viaja en los módulos; la fuente es el archivo
+registrado, no esta tabla:
 
 | Tipo | Mínimo | Mediana | Máximo | Límite |
 |---|---:|---:|---:|---:|
-| HTML | 4 488 | 8 442 | 18 207 | 61 440 |
-| JavaScript | 127 672 | 178 279 | 226 404 | 174 080 |
+| HTML | 4 494 | 8 444 | 21 264 | 61 440 |
+| JavaScript | 127 662 | 180 740 | 228 905 | 174 080 |
 | CSS | 10 880 | 10 880 | 10 880 | 51 200 |
 | Fuentes (cota superior) | 882 913 | 882 913 | 882 913 | 102 400 |
 
@@ -66,7 +68,7 @@ Cifras en bytes comprimidos. Lo que muestra:
   208 KB. Pasarlas a WOFF2 con subconjunto latino y quitar los pesos que no se usan es el
   cambio de mayor efecto.
 - **JavaScript.** 88 rutas exceden el límite: las 85 rutas de `/aprender`, `/comenzar`,
-  `/explorar` y `/laboratorio`. La mayor es `/explorar`, con 226 404 bytes en diez
+  `/explorar` y `/laboratorio`. La mayor es `/explorar`, con 228 905 bytes en diez
   módulos. Ninguna ruta usa importación dinámica: todo se baja al cargar.
 - **HTML, CSS y contenido.** Dentro del límite, y todas las rutas traen su título y su
   texto principal en el HTML: se leen sin JavaScript.

@@ -91,7 +91,8 @@
       "sources": [
         "manuales/16-security.md",
         "specification/phase-7/security.json",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/38-seguridad-web-aplicada.md"
       ],
       "estimatedMinutes": 210
     },
@@ -101,7 +102,8 @@
         "manuales/17-quality-performance.md",
         "specification/phase-9/quality.json",
         "manuales/23-metodologia-de-correccion-verificable.md",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/39-rendimiento-del-cliente.md"
       ],
       "estimatedMinutes": 240
     },
@@ -110,7 +112,9 @@
       "sources": [
         "manuales/18-cloud-operations.md",
         "specification/phase-8/environments.json",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/36-capacidad-y-escala.md",
+        "manuales/37-usuarios-en-todo-el-mundo.md"
       ],
       "estimatedMinutes": 210
     },
@@ -127,7 +131,8 @@
       "sources": [
         "manuales/20-build-reference.md",
         "replication/examples/ecosistema-app/GUIA-PASO-A-PASO.md",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/40-crear-un-roadmap.md"
       ],
       "estimatedMinutes": 300
     },

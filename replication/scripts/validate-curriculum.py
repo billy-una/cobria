@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Validador. Libro y sitio comparten la misma ruta pedagógica: 17 partes, 85 lecciones,
-# 30 laboratorios y 12 prácticas, leídas de editorial/curriculum.json.
+# 30 laboratorios y 18 prácticas, leídas de editorial/curriculum.json.
 # Orden: make verificar-curriculo.
 """Comprueba que libro y sitio comparten una ruta pedagógica completa."""
 from __future__ import annotations
@@ -21,8 +21,8 @@ assert curriculum["moduleCount"] == 17 == len(curriculum["modules"])
 assert curriculum["lessonCount"] == 85
 assert curriculum["labCount"] == 30 == len(curriculum["labs"])
 assert len(content_map["modules"]) == 17
-assert curriculum["practiceCount"] == 12 == len(curriculum["practices"])
-assert len({item["id"] for item in curriculum["practices"]}) == 12
+assert curriculum["practiceCount"] == 18 == len(curriculum["practices"])
+assert len({item["id"] for item in curriculum["practices"]}) == 18
 for item in curriculum["practices"]:
     assert item["steps"] and item["verification"] and item["limit"]
     assert all(key in {module["key"] for module in curriculum["modules"]} for key in item["modules"])
@@ -56,4 +56,4 @@ if generated_book.exists():
     assert "Fase 23 ·" not in text
     assert "85 lecciones" in text
 
-print("Currículo verificado: 17 partes, 85 lecciones, 30 laboratorios y 12 prácticas; fuente compartida.")
+print("Currículo verificado: 17 partes, 85 lecciones, 30 laboratorios y 18 prácticas; fuente compartida.")

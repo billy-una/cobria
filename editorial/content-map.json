@@ -312,7 +312,8 @@
       "sources": [
         "manuales/16-security.md",
         "specification/phase-7/security.json",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/38-seguridad-web-aplicada.md"
       ],
       "bookSection": "Parte 11: Seguridad y privacidad",
       "lessonCount": 5,
@@ -323,7 +324,8 @@
       "practiceIds": [
         "OP05",
         "OP07",
-        "OP11"
+        "OP11",
+        "OP16"
       ]
     },
     {
@@ -343,7 +345,8 @@
         "manuales/17-quality-performance.md",
         "specification/phase-9/quality.json",
         "manuales/23-metodologia-de-correccion-verificable.md",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/39-rendimiento-del-cliente.md"
       ],
       "bookSection": "Parte 12: Calidad, pruebas y rendimiento",
       "lessonCount": 5,
@@ -355,7 +358,10 @@
         "OP04",
         "OP06",
         "OP08",
-        "OP11"
+        "OP11",
+        "OP15",
+        "OP16",
+        "OP17"
       ]
     },
     {
@@ -374,7 +380,9 @@
       "sources": [
         "manuales/18-cloud-operations.md",
         "specification/phase-8/environments.json",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/36-capacidad-y-escala.md",
+        "manuales/37-usuarios-en-todo-el-mundo.md"
       ],
       "bookSection": "Parte 13: Nube, ambientes y operaciones",
       "lessonCount": 5,
@@ -386,7 +394,11 @@
         "OP07",
         "OP09",
         "OP11",
-        "OP12"
+        "OP12",
+        "OP13",
+        "OP14",
+        "OP15",
+        "OP18"
       ]
     },
     {
@@ -430,7 +442,8 @@
       "sources": [
         "manuales/20-build-reference.md",
         "replication/examples/ecosistema-app/GUIA-PASO-A-PASO.md",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/40-crear-un-roadmap.md"
       ],
       "bookSection": "Parte 15: Aplicación completa",
       "lessonCount": 5,
@@ -440,7 +453,11 @@
       "practiceIds": [
         "OP01",
         "OP05",
-        "OP08"
+        "OP08",
+        "OP13",
+        "OP14",
+        "OP17",
+        "OP18"
       ]
     },
     {

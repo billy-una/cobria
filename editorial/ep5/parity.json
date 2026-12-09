@@ -8,7 +8,7 @@
     "editorial/ep4/recorrido.json"
   ],
   "sourcesSha256": {
-    "curriculum": "0f80d12601d56b2c44ff7e19aab9dc6a90ae8d7aa3457e3e401e1e6fcb5cff6e",
+    "curriculum": "da38e2d5bf5920750b2e13f728acd43156fcfedaa8eaa6de65816266d55087f9",
     "areas": "df41aafebc09ed5ba691d3b5a20d1322cb9cd33fd990f86e8f9824ea7c761ab3",
     "project": "217fbf85d8f3ec42b2069328d9c5ca89950303de6661b220e53a60a5db721b0f"
   },
@@ -1111,31 +1111,31 @@
         {
           "title": "Amenazas desde el flujo",
           "route": "/aprender/seguridad/1",
-          "sharedContentSha256": "5a0be7bd9e861ab5f58a3dfaadd3940f88217ad6a8f4f3be48a17c15f7d8c9b1",
+          "sharedContentSha256": "621b8a1506a0344de111c99c2794ffb3bcdfd0a54e7e4739f8608e95137c53a5",
           "execution": null
         },
         {
           "title": "Secretos, suministro y respuesta",
           "route": "/aprender/seguridad/2",
-          "sharedContentSha256": "b08c6d91cc657b5c735312d877b9c8a0bd14a57b5388a6823fa1189ddcad1620",
+          "sharedContentSha256": "164daa724ce6676123ab7df366964395064eeeaf2100ce7d83ff4418be10c154",
           "execution": null
         },
         {
           "title": "Modelar amenazas desde el flujo",
           "route": "/aprender/seguridad/3",
-          "sharedContentSha256": "2c3fa09715daec77e2aaf7cf4742f21bf184aaf64ceac06153f6c10c51b1e896",
+          "sharedContentSha256": "81c2753ce63b2b667a46a8bfde2b689a661d77198fac67d5ca3fb54e38926df4",
           "execution": null
         },
         {
           "title": "Autenticar actor y autorizar capacidad",
           "route": "/aprender/seguridad/4",
-          "sharedContentSha256": "04a35d3ffa601d8518aecb75a6c855651bb2b575108091f46796d2233a0c19ac",
+          "sharedContentSha256": "b0067912e7c8564dd408223560cbc481a7123145d51ae7a3b7dcdd90ccb7153a",
           "execution": null
         },
         {
           "title": "Proteger secretos y cadena de suministro",
           "route": "/aprender/seguridad/5",
-          "sharedContentSha256": "c923361e232cf18ce8788e186ab02fcb93e1c9d82f93fa493e8f3de61eb93ef4",
+          "sharedContentSha256": "56fe4da8db464139697179a926c3af275195f4626c78325e7ac83a03caabf3ad",
           "execution": null
         }
       ],
@@ -1156,31 +1156,31 @@
         {
           "title": "Pruebas que cubren decisiones",
           "route": "/aprender/calidad/1",
-          "sharedContentSha256": "83cf0aa47243e4fa88856a8d57d830548e8dc1444dfc25f25c3b5d20da969776",
+          "sharedContentSha256": "f851de9ba3b9e69ca002915acef4865f7c77c84fe94d78efa6bff458a4f3b26f",
           "execution": null
         },
         {
           "title": "Optimizar sin engañarse",
           "route": "/aprender/calidad/2",
-          "sharedContentSha256": "b7c43e1ebc0337498e700b98a337bec2bdf6f089b24c666b8271ff33aa8f2382",
+          "sharedContentSha256": "61b77f9fd3a8f877ebdfc0c2a10530ae170a41dd1c16b565ae0bf2395a341aeb",
           "execution": null
         },
         {
           "title": "Del reporte al cierre verificable",
           "route": "/aprender/calidad/3",
-          "sharedContentSha256": "6fa4803152b077f8cbd28a214bd05e0f4578c85be3a79377c965d2f56005b566",
+          "sharedContentSha256": "b783aac3bc40d0c152f4ee5ee21078cc90dcc7ca1c3f682ba2132e43f7243dda",
           "execution": null
         },
         {
           "title": "Probar propiedades y casos adversos",
           "route": "/aprender/calidad/4",
-          "sharedContentSha256": "6d80f65c5f616f827ab1f5d2cc559fcca6ca928b4c45a5bb5b91d5ab5048270e",
+          "sharedContentSha256": "b705170a7779033dfc7567aba46082e649be2eb16033ab6cb914fb609cf69774",
           "execution": null
         },
         {
           "title": "Evaluar calidad con SQuaRE y medir sin engañarse",
           "route": "/aprender/calidad/5",
-          "sharedContentSha256": "e4687de11726c75db86a3a6db30257ad86f3fe4a65f27af43d374c17eb911eba",
+          "sharedContentSha256": "50a3e4d89989cd064ea252669cd6cd4638b73a4f0b26b3d4b8ce09038de074e6",
           "execution": null
         }
       ],
@@ -1201,31 +1201,31 @@
         {
           "title": "Del desarrollo a producción",
           "route": "/aprender/operaciones/1",
-          "sharedContentSha256": "ccab93fe081f59a6fa9ee6a0a0159e756ff74205baf7edd6dbee1a1edefcdaf5",
+          "sharedContentSha256": "69f2919be855a4c720e286ea4449543ab061ecfabcdf98a5832524d1ef5f3785",
           "execution": null
         },
         {
           "title": "Funciones, colas y tareas idempotentes",
           "route": "/aprender/operaciones/2",
-          "sharedContentSha256": "f5dd835047685aa9922908cba6d76e8af30a5710f70a090b861dc06d73be3dc0",
+          "sharedContentSha256": "296a008bb07d41bbeefc611c6f7046136a1f37f6ebcbd63e2ce540ae1d3b2146",
           "execution": null
         },
         {
           "title": "Separar desarrollo, preview, staging y producción",
           "route": "/aprender/operaciones/3",
-          "sharedContentSha256": "a9f29bfad92dae7067cbf5d96f2095243f5728e7fc23f47c90d95834c480c743",
+          "sharedContentSha256": "86b84cde14132c606ca98978a44e5a1ebb7f3979ba47b0a9fe24fd432186d82e",
           "execution": null
         },
         {
           "title": "Offline con fronteras explícitas",
           "route": "/aprender/operaciones/4",
-          "sharedContentSha256": "649b1390945492255c08809a2b685cc295baef9afda056a77e4d350278d5259d",
+          "sharedContentSha256": "6565e95d884ae5fba6472134e2b71783e91acb18b449f4ff092abb9b1f5ebff6",
           "execution": null
         },
         {
           "title": "Desplegar, observar y revertir",
           "route": "/aprender/operaciones/5",
-          "sharedContentSha256": "16f12a57de5adf51d726f8013dcf6639675ed34dd132379f675a614326f0b703",
+          "sharedContentSha256": "a17499c17688435987e7057564351e546fae1690dabe2cc189aaf22adcda2a19",
           "execution": null
         }
       ],
@@ -1291,31 +1291,31 @@
         {
           "title": "Del caso de uso al adaptador",
           "route": "/aprender/construir/1",
-          "sharedContentSha256": "b0c106c26956ad5fa0e55922ddb78c02fee77cba66d2e6e2407e17772d8417ba",
+          "sharedContentSha256": "69d19043dd741c8e5d1b9d1f3e76e162e425562c5cf1c68d3add044364cb93bc",
           "execution": null
         },
         {
           "title": "Extender sin romper contratos",
           "route": "/aprender/construir/2",
-          "sharedContentSha256": "81142bc731e833c490034df477888199c3fb409528de7aea88a9fe638179617b",
+          "sharedContentSha256": "f0086dffdfccb8389c7e2bd9471b6960b5f5fb1ea287caaccbe8a0f3c55a67e4",
           "execution": null
         },
         {
           "title": "Ejecutar el proyecto conductor",
           "route": "/aprender/construir/3",
-          "sharedContentSha256": "5de81b94e25ee36ef17e757ef4bd0df37d30de5aaaacbd4220b7090698994c4a",
+          "sharedContentSha256": "084476fee5f019852bbea603b39ef6585da226d8e30408962efc7b997d641125",
           "execution": null
         },
         {
           "title": "Cambiar el adaptador sin cambiar el núcleo",
           "route": "/aprender/construir/4",
-          "sharedContentSha256": "e95a19fdd07eb9b62948a81ecec54a06ce256c9cf7ece24ffd6945986d4a38b9",
+          "sharedContentSha256": "d9bc1202cae3077bfe156751a56cc65defadb87bf272caa8b1ad7877dfc86727",
           "execution": null
         },
         {
           "title": "Cerrar una entrega demostrable",
           "route": "/aprender/construir/5",
-          "sharedContentSha256": "c34acdfea689b16ce1fd96932a0b50179e731ceaf542008068fb934ee4c49430",
+          "sharedContentSha256": "ebc5f19b2e481b326bb8c917e1f8e1882fe7368376416e071e1a0957081eed94",
           "execution": null
         }
       ],
