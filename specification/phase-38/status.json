@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "phase": 38,
+  "name": "Operación de negocio",
+  "state": "proposal",
+  "coreImpact": "none",
+  "contracts": 8,
+  "implemented": 0,
+  "plan": "editorial/ampliacion-operacion/PLAN.md",
+  "excluded": [
+    "facturación electrónica y cumplimiento fiscal de Costa Rica"
+  ],
+  "externalPending": [
+    "pagos con un proveedor real en sandbox y certificación",
+    "migración sobre datos reales con respaldo",
+    "aceptación con usuarios reales",
+    "costo con tarifas reales del proveedor de nube",
+    "revisión humana"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "phase": 38,
+  "status": "proposal",
+  "requirements": [
+    {
+      "id": "ENG-015",
+      "owner": "dinero",
+      "acceptance": "Los montos se guardan como enteros en la unidad mínima con su moneda, el redondeo ocurre en una sola función declarada, el formato visible no cambia el valor y los movimientos se anexan a un libro que no se edita.",
+      "test": "replication/examples/negocio-c11/test/dinero.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-016",
+      "owner": "finanzas",
+      "acceptance": "El pago sigue una máquina de estados declarada con transiciones idempotentes; un reembolso no excede lo capturado, un evento fuera de orden no retrocede el estado y la conciliación contra el corte del proveedor abre un caso por cada diferencia.",
+      "test": "replication/examples/negocio-c11/test/pagos.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-017",
+      "owner": "datos",
+      "acceptance": "La migración parte de un plan determinista con huella, se ensaya en simulacro, avanza en lotes reanudables con punto de control y conciliación, se activa por inquilino y se revierte por compensación; los datos maestros reales se exigen antes de operar.",
+      "test": "replication/examples/negocio-c11/test/migracion.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-018",
+      "owner": "integraciones",
+      "acceptance": "Cada proveedor declara ambiente, referencia de secreto, tiempo límite, reintentos acotados, cortacircuito y estado explícito (sintético, sandbox, certificado o producción); una prueba sintética no se presenta como certificación.",
+      "test": "replication/examples/negocio-c11/test/proveedor.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-019",
+      "owner": "operación",
+      "acceptance": "Un trabajo repetido se reclama con un lease que vence y reconoce un resultado completado; las reservas temporales vencen sin duplicar eventos; los procesos programados leen por páginas acotadas y «hoy» usa la zona horaria declarada.",
+      "test": "replication/examples/negocio-c11/test/trabajos.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-020",
+      "owner": "liberación",
+      "acceptance": "Las puertas de producción tienen estado y evidencia; la aceptación se registra por persona y escenario; la decisión de salir usa estados declarados y no supera su evidencia; hay acompañamiento con puntos de control y guías por síntoma para incidentes y soporte.",
+      "test": "replication/examples/negocio-c11/test/salida.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-021",
+      "owner": "comunicación",
+      "acceptance": "Cada notificación pasa por una bandeja de entrega que registra intento, canal y resultado, respeta las preferencias por canal y tipo y no se entrega dos veces.",
+      "test": "replication/examples/negocio-c11/test/notificaciones.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-022",
+      "owner": "costos",
+      "acceptance": "Un modelo ejecutable calcula el costo de infraestructura por plan frente a un tope declarado, marca cada precio como supuesto y se recalcula cuando cambia el consumo.",
+      "test": "replication/examples/negocio-c11/test/costo.test.mjs",
+      "state": "propuesto"
+    }
+  ]
+}
