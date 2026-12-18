@@ -25,6 +25,9 @@ export class RepositorioCouchDB {
       method: 'PUT', headers: { ...this.headers, 'content-type': 'application/json' },
       body: JSON.stringify({ ...documento, _id: id, ...(actual?._rev ? { _rev: actual._rev } : {}) }),
     });
+    // CouchDB rechaza con 409 si otro escritor cambió el documento después de leerlo: es un
+    // conflicto de revisión del dominio, no una falla del proveedor.
+    if (respuesta.status === 409) throw new ErrorCobria('STALE_REVISION', 'Revisión obsoleta');
     if (!respuesta.ok) throw new ErrorCobria('PROVIDER_FAILURE', 'CouchDB no está disponible', { providerStatus: respuesta.status });
   }
 

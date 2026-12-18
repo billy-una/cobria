@@ -27,5 +27,11 @@ try{
   await page.getByLabel('Sesión DEMO temporal de la terminal').fill('');await page.getByLabel('Ámbito autorizado').fill('reserva-sur');
   if(process.env.COBRIA_C8_SCREENSHOT)await page.screenshot({path:process.env.COBRIA_C8_SCREENSHOT,fullPage:true});
   assert.deepEqual(errores,[]);checks++;
+  // Sin JavaScript: las consultas no aparecen y guardar en disco sigue funcionando.
+  const sinJs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),plana=await sinJs.newPage();
+  await plana.goto(app.url);assert.equal(await plana.getByRole('button',{name:'Ver proyección'}).count(),0);
+  await plana.getByLabel('Sesión DEMO temporal de la terminal').fill(token);await plana.getByLabel('Identificador').fill('obs-c8-sin-js');
+  await plana.getByRole('button',{name:'Guardar en disco'}).click();await plana.getByRole('status').filter({hasText:'confirmada en disco'}).waitFor();checks++;
+  await sinJs.close();
   console.log(JSON.stringify({kind:'navegador-con-motor-real-local',directory,checksPassed:checks,reopenVerified:true,manualAccessibilityReview:false,published:false},null,2));
 }finally{await browser.close();if(app)await app.cerrar();}

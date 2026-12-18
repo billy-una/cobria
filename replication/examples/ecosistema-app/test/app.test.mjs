@@ -142,7 +142,13 @@ test('el adaptador MongoDB conserva el contrato del repositorio', async () => {
   const datos = new Map();
   const coleccion = {
     findOne: async (f) => datos.get(`${f.ambito}:${f.id}`) ?? null,
-    replaceOne: async (f, doc) => datos.set(`${f.ambito}:${f.id}`, doc),
+    // Imita el índice único { ambito, id }: si el filtro con revisión no coincide y el
+    // documento ya existe, el upsert falla con clave duplicada.
+    replaceOne: async (f, doc) => {
+      const actual = datos.get(`${f.ambito}:${f.id}`);
+      if (actual && !(actual.revision < f.revision.$lt)) throw Object.assign(new Error('E11000'), { code: 11000 });
+      datos.set(`${f.ambito}:${f.id}`, doc);
+    },
     find: (f) => ({ toArray: async () => [...datos.values()].filter((d) => d.ambito === f.ambito) }),
   };
   const operaciones = { findOne: async () => null, updateOne: async () => undefined };

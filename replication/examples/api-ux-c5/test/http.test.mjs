@@ -98,3 +98,47 @@ test('HTTP publica formulario etiquetado y cabeceras restrictivas', async t => {
   assert.match(html,/role="status"/); assert.match(html,/type="password"/);
   for (const id of ['sesion','id','ambito','especie','cantidad','fecha']) assert.ok(html.includes(`for="${id}"`));
 });
+
+// Mejora progresiva y errores por campo (ola 0 del plan de ampliación desde la biblioteca).
+const formulario = (s, campos, headers = {}) => fetch(`${s.url}/formulario`, {method:'POST',redirect:'manual',
+  headers:{'content-type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams(campos).toString()});
+const valido = {sesion:token,clave:'form-c5-1',id:'obs-form',ambito:'reserva-sur',especie:'colibri',cantidad:'3',observadaEn:'2026-10-18T12:00:00Z'};
+test('la página se arma en el servidor y su formulario se envía sin JavaScript', async t => {
+  const s = await abrir(t);
+  const html = await (await fetch(s.url)).text();
+  assert.match(html,/<form id="registro" action="\/formulario" method="post"/);
+  for (const name of ['sesion','clave','id','ambito','especie','cantidad','observadaEn']) assert.match(html,new RegExp(`name="${name}"`));
+  assert.match(html,/id="listar" type="button" hidden/);
+  const r = await formulario(s, valido);
+  assert.equal(r.status,303); assert.equal(r.headers.get('location'),'/?guardada=1');
+  assert.equal((await s.app.repositorio.listar('reserva-sur')).length,1);
+  assert.match(await (await fetch(`${s.url}/?guardada=1`)).text(),/Observación guardada\./);
+  // Reenviar la misma página (doble clic) no duplica: la clave oculta es la misma.
+  assert.equal((await formulario(s, valido)).status,303);
+  assert.equal((await s.app.repositorio.listar('reserva-sur')).length,1);
+});
+test('sin JavaScript, un error vuelve con el campo marcado, lo escrito y sin la sesión', async t => {
+  const s = await abrir(t);
+  const r = await formulario(s, {...valido,cantidad:'0',id:'<b>obs</b>'});
+  assert.equal(r.status,400);
+  const html = await r.text();
+  assert.match(html,/<title>Error: /);
+  assert.match(html,/id="cantidad" name="cantidad"[^>]*aria-describedby="cantidad-error" aria-invalid="true"/);
+  assert.match(html,/<a href="#cantidad">Cantidad observada: La cantidad debe ser positiva\.<\/a>/);
+  assert.match(html,/value="&lt;b&gt;obs&lt;\/b&gt;"/);
+  assert.doesNotMatch(html,new RegExp(token));
+  assert.equal((await s.app.repositorio.listar('reserva-sur')).length,0);
+  const sinSesion = await formulario(s, {...valido,sesion:''});
+  assert.equal(sinSesion.status,401); assert.match(await sinSesion.text(),/Sesión de demostración ausente o vencida/);
+  assert.equal((await formulario(s, valido, {'content-type':'text/plain'})).status,415);
+  assert.equal((await formulario(s, {...valido,permisos:'admin'})).status,400);
+});
+test('la API dice qué campo falla, en la frontera y en el dominio', async t => {
+  const s = await abrir(t);
+  const frontera = await (await s.post({...entrada,cantidad:'tres',observadaEn:'2026-02-31T12:00:00Z'})).json();
+  assert.deepEqual(frontera.errors.map(e => [e.field,e.code]),[['cantidad','FIELD_INTEGER_INVALID'],['observadaEn','OBS_DATE_INVALID']]);
+  const dominio = await s.post({...entrada,cantidad:0});
+  assert.equal(dominio.status,400);
+  assert.deepEqual((await dominio.json()).errors,[{field:'cantidad',code:'OBS_QUANTITY_INVALID',detail:'La cantidad debe ser positiva.'}]);
+  assert.equal((await (await s.post('{')).json()).errors,undefined);
+});

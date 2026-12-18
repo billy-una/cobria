@@ -11,6 +11,7 @@ import { AuditoriaMemoria } from '../ecosistema-app/src/infrastructure/security/
 import { crearAsistente } from '../analitica-c7/taller.mjs';
 import { ErrorCobria } from '../ecosistema-app/src/domain/error-cobria.mjs';
 import catalogo from './catalogo.json' with { type: 'json' };
+import { pagina } from './pagina.mjs';
 
 export function componer({repositorio}) {
   const auditoria = new AuditoriaMemoria();
@@ -58,7 +59,7 @@ export async function abrirIntegral({directory,sesiones=new Map(),puerto=0}) {
   try {
     await repositorio.info();
     const {app,rutasLectura,autorizar}=componer({repositorio});
-    const http=await abrirTaller({app,sesiones,puerto,rutasLectura,finalidad:'aprendizaje-c8',directorioPublico:new URL('./public/',import.meta.url)});
+    const http=await abrirTaller({app,sesiones,puerto,rutasLectura,finalidad:'aprendizaje-c8',pagina,mensajeGuardado:'Observación confirmada en disco.',directorioPublico:new URL('./public/',import.meta.url)});
     return {...http,repo:repositorio,autorizar,cerrar:async()=>{await http.cerrar();await repositorio.cerrar();}};
   } catch(error) {await repositorio.cerrar();throw error;}
 }

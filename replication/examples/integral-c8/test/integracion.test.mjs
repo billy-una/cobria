@@ -90,3 +90,17 @@ test('C8 reinicio de otro proceso conserva documento y clave idempotente',async(
     assert.equal(child.status,0,child.stderr);const report=JSON.parse(child.stdout);assert.equal(report.documentos,1);assert.equal(report.operaciones,1);assert.equal(report.adaptador,'leveldb');
   }
 });
+test('C8 guarda en disco sin JavaScript y marca el campo que falla',async t=>{
+  const app=await abrir(t);
+  const html=await (await fetch(app.url)).text();
+  assert.match(html,/action="\/formulario" method="post"/);assert.match(html,/<div id="consultas" hidden>/);
+  const enviar=campos=>fetch(`${app.url}/formulario`,{method:'POST',redirect:'manual',headers:{'content-type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({sesion:token,clave:'form-c8-1',id:'obs-c8-form',ambito:'reserva-sur',especie:'colibri',cantidad:'2',revision:'1',observadaEn:'2026-10-18T12:00:00Z',...campos}).toString()});
+  const fuera=await enviar({especie:'puma',clave:'form-c8-0'});
+  assert.equal(fuera.status,400);
+  assert.match(await fuera.text(),/id="especie" name="especie"[^>]*aria-invalid="true"/);
+  const ok=await enviar({});
+  assert.equal(ok.status,303);
+  assert.match(await (await fetch(`${app.url}/?guardada=1`)).text(),/Observación confirmada en disco\./);
+  assert.equal((await (await app.get()).json()).datos.length,1);
+});

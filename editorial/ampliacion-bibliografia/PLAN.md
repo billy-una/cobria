@@ -1,6 +1,6 @@
 # Plan de ampliación: lo que la biblioteca de informática enseña y COBRIA todavía no
 
-**Estado:** propuesto el 18 de diciembre de 2026. Las decisiones D1 a D8 esperan a Billy.
+**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; las decisiones D1 y D3 a D8 esperan.
 **Fecha:** 18 de diciembre de 2026.
 **Pidió el plan:** Billy, después de reunir 28 libros de informática en `Documentos/libros`.
 **Alcance:** COBRIA Engineering, talleres y material pedagógico. No modifica COBRIA Core 1.0.
@@ -190,7 +190,7 @@ Nada se implementa hasta que Billy decida. Cada fila trae la opción recomendada
 
 | Ola | Prioridad | Contenido | Puerta | Reversión |
 |---|---|---|---|---|
-| 0 | P0 | Corregir los defectos (D2): escritura condicional en MongoDB, 409 de CouchDB como `STALE_REVISION`, prueba de dos escrituras simultáneas, errores por campo y formularios sin JavaScript en C5 y C8 | La prueba de concurrencia falla antes de la corrección y pasa después; `make verificar` | Revertir el commit |
+| 0 | P0 | Corregir los defectos (D2): escritura condicional en MongoDB, 409 de CouchDB como `STALE_REVISION`, prueba de dos escrituras simultáneas, errores por campo y formularios sin JavaScript en C5 y C8. Cerrada | La prueba de concurrencia falla antes de la corrección y pasa después; `make verificar` | Revertir el commit |
 | 1 | P0 | Esqueleto de la fase 40 y tema A (H1, H17): ENG-028 y manual 55 | Dos retenciones simultáneas no sobrevenden; la reconexión detecta el conflicto | Revertir el lote |
 | 2 | P0 | Tema B (H2, H3): ENG-029, manual 56, módulo `identidad` | Respuesta idéntica con o sin cuenta; sesión rotada al entrar; CSRF rechazado | Revertir el lote |
 | 3 | P0 | Tema C (H4, H11, H12): ENG-030, manual 57, módulos `webhook`, `cifrado-campos` y `claves`; `pagos.mjs` deja de recibir avisos sin verificar; T-05 corregido | Una firma alterada se rechaza antes de leer el JSON; un cifrado copiado a otro ámbito no se descifra | Revertir el lote |
