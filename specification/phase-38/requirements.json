@@ -49,14 +49,14 @@
       "owner": "comunicación",
       "acceptance": "Cada notificación pasa por una bandeja de entrega que registra intento, canal y resultado, respeta las preferencias por canal y tipo y no se entrega dos veces.",
       "test": "replication/examples/negocio-c11/test/notificaciones.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-022",
       "owner": "costos",
       "acceptance": "Un modelo ejecutable calcula el costo de infraestructura por plan frente a un tope declarado, marca cada precio como supuesto y se recalcula cuando cambia el consumo.",
       "test": "replication/examples/negocio-c11/test/costo.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     }
   ]
 }

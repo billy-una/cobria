@@ -12,6 +12,8 @@ import { crearPagos } from './pagos.mjs';
 import { crearTienda, planificar, crearMigrador, revisarDatosMaestros } from './migracion.mjs';
 import { crearCola, crearCupos, hoyEn } from './trabajos.mjs';
 import { declararProveedor, promover, crearCliente } from './proveedor.mjs';
+import { declararTipos, crearPreferencias, crearBandeja } from './notificaciones.mjs';
+import { declararPrecios, costoPorPlan, alertas, conDefecto } from './costo.mjs';
 import { crearPuertas, avanzarPuerta, registrarAceptacion, resumenAceptacion, decidirSalida, crearBitacora } from './salida.mjs';
 
 // Todas las cifras son didácticas; el tipo de cambio no es una cotización real.
@@ -99,6 +101,25 @@ const decisionSalida = decidirSalida({ puertas, aceptacion: aceptacionTienda, pr
 const bitacora = crearBitacora({ reloj: () => ahora });
 const incidente = bitacora.abrir({ sintoma: 'venta cobrada sin confirmación', errorObservable: 'Pago capturado sin pedido', impacto: { dineroODatosIncorrectos: true } });
 
+// Notificaciones: el aviso de pago llega una vez aunque se encole dos veces.
+const tiposAviso = declararTipos([{ id: 'pago-confirmado', canales: ['app', 'correo'], transaccional: true }]);
+const correosEnviados = [];
+const bandeja = crearBandeja({ tipos: tiposAviso, preferencias: crearPreferencias(tiposAviso), reloj: () => ahora,
+  canales: { correo: async m => { correosEnviados.push(m.clave); } } });
+const visitante = { id: 'visitante-1', contactos: { correo: 'visitante@example.test' } };
+bandeja.encolar({ clave: 'aviso-pago-1', usuario: visitante, tipo: 'pago-confirmado', datos: { referencia: 'pago-1' } });
+bandeja.encolar({ clave: 'aviso-pago-1', usuario: visitante, tipo: 'pago-confirmado', datos: { referencia: 'pago-1' } });
+await bandeja.procesar(); await bandeja.procesar();
+
+// Costo por cliente: un listener que reescribe en cada cambio dispara el costo sobre el tope.
+const precios = declararPrecios({ moneda: 'USD', precios: {
+  lecturas: { centimosPorMillon: 6, unidad: 'lectura', fuente: 'precio publicado (supuesto didáctico)', fecha: '2026-12-01', supuesto: true },
+  escrituras: { centimosPorMillon: 18, unidad: 'escritura', fuente: 'precio publicado (supuesto didáctico)', fecha: '2026-12-01', supuesto: true } } });
+const consumoTienda = { lecturas: 300_000, escrituras: 40_000 };
+const costoSano = costoPorPlan(precios, { basico: { precioCentimos: 1500, topeCentimosPorCliente: 300, consumoPorCliente: consumoTienda } });
+const costoRoto = costoPorPlan(precios, { basico: { precioCentimos: 1500, topeCentimosPorCliente: 300,
+  consumoPorCliente: conDefecto(consumoTienda, { recurso: 'escrituras', factor: 1000, causa: 'listener que reescribe en cada cambio' }) } });
+
 const ver = m => ({ ...m, texto: formatear(m) });
 console.log(JSON.stringify({
   kind: 'negocio-c11',
@@ -117,4 +138,6 @@ console.log(JSON.stringify({
     registro: clienteProveedor.registro() },
   salida: { intentoListo, decision: decisionSalida.decision, permitida: decisionSalida.permitida, motivos: decisionSalida.motivos,
     restricciones: decisionSalida.restricciones, incidente: bitacora.ver(incidente).prioridad },
+  notificaciones: { correosEnviados, registro: bandeja.registro('aviso-pago-1') },
+  costo: { sano: costoSano[0].costoPorCliente, conDefecto: costoRoto[0].costoPorCliente, alertas: alertas(costoRoto), supuestos: costoSano[0].supuestos },
 }, null, 2));

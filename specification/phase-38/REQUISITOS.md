@@ -14,10 +14,10 @@ asesoría financiera ni contable.
 | ENG-018 | integraciones | implementado | Ver abajo. |
 | ENG-019 | operación | implementado | Ver abajo. |
 | ENG-020 | liberación | implementado | Ver abajo. |
-| ENG-021 | comunicación | propuesto | Notificaciones con preferencias y bandeja de entrega auditada sin duplicados. |
-| ENG-022 | costos | propuesto | Modelo ejecutable de costo por plan frente a un tope declarado. |
+| ENG-021 | comunicación | implementado | Ver abajo. |
+| ENG-022 | costos | implementado | Ver abajo. |
 
-ENG-015 a ENG-020 se desarrollan abajo; los demás, cuando se implementen.
+ENG-015 a ENG-022 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-015 — Dinero
 
@@ -323,3 +323,83 @@ corrección verificable de un defecto sigue el [manual 23](../../manuales/23-met
 
 **Retiro.** No se retira mientras el sistema tenga usuarios. Una puerta se retira cuando su
 riesgo deja de existir, con la razón escrita.
+
+## ENG-021 — Notificaciones con preferencias y entrega auditada
+
+**Problema.** El aviso de pago llega dos veces porque el evento se procesó dos veces; el de
+una salida nueva llega por SMS a quien lo apagó; el de un cambio de contraseña no llega y
+nadie sabe si se intentó; un correo lleva el código de acceso en el texto.
+
+**Obligación.** Todo aviso **DEBE**:
+
+1. declararse en un catálogo de tipos con sus canales, y marcarse como transaccional cuando
+   la persona necesita saberlo (pago, seguridad); un tipo transaccional no se puede apagar;
+2. respetar las preferencias por persona, tipo y canal; un canal apagado o sin contacto
+   queda registrado como suprimido, con su motivo, y no desaparece en silencio;
+3. entrar por una bandeja con clave de idempotencia; la misma clave no se entrega dos veces
+   por el mismo canal, y la clave por canal viaja al proveedor para que también descarte un
+   reenvío; la misma clave con otro contenido falla;
+4. registrar cada intento con fecha, canal y resultado; un fallo transitorio se reintenta
+   con espera creciente y un tope, uno permanente se detiene; los avisos que nadie recibió
+   se listan para operación;
+5. no llevar contraseñas, códigos, tokens ni datos de tarjeta, y no copiar el contenido en el
+   registro de auditoría.
+
+**Aceptación observable.** Encolar dos veces `pago-77` y procesar dos veces produce un solo
+correo con clave `pago-77:correo`. Apagar el correo de un pago falla con
+`NOTIFY_PREFERENCE_LOCKED`. Con el SMS apagado, la entrega por SMS figura como suprimida por
+preferencia. Dos fallos transitorios y un éxito dejan tres intentos registrados en ese orden.
+Un aviso con `contrasena` falla con `NOTIFY_SECRET_IN_PAYLOAD`.
+
+**Prueba.** `replication/examples/negocio-c11/test/notificaciones.test.mjs`.
+
+**Responsable.** Quien diseña la comunicación con usuarios; operación revisa los avisos sin
+entregar.
+
+**Costo.** Guardar la bandeja y los intentos, mantener el catálogo de tipos y la pantalla de
+preferencias, y autenticar el dominio de correo (SPF, DKIM y DMARC) para que no llegue como
+correo no deseado.
+
+**Límite.** Los canales del taller son simulados: no prueban la entrega real, los rebotes de
+un proveedor de correo ni la autenticación del dominio.
+
+**Retiro.** Un tipo se retira cuando deja de enviarse, conservando el registro de los avisos
+ya entregados durante el plazo de retención.
+
+## ENG-022 — Costo de infraestructura por cliente y plan
+
+**Problema.** La factura del proveedor llega un mes tarde y sumada. Nadie sabe cuánto cuesta
+atender a un cliente de cada plan, si el plan básico pierde dinero ni qué cambio del código
+multiplicó las escrituras.
+
+**Obligación.** Cada producto con planes **DEBE** tener un modelo ejecutable que:
+
+1. use precios con unidad, fuente y fecha, y declare de cada uno si es un supuesto;
+2. calcule el costo mensual por cliente de cada plan a partir de su consumo, en unidades
+   menores enteras y con un solo redondeo por recurso;
+3. compare ese costo con un tope declarado y con el precio de venta, y alerte cuando lo
+   supera, diciendo si el cálculo usa supuestos;
+4. se corrija con el consumo medido: un recurso que se desvía más que la tolerancia, o que
+   no tiene medición, se informa;
+5. permita simular un defecto (un factor sobre un recurso con su causa) para mostrar cómo
+   un error técnico se convierte en costo.
+
+**Aceptación observable.** Con 300 000 lecturas a 6 céntimos por millón, 40 000 escrituras
+a 18 y medio GB-mes a 18 dólares supuestos, el costo es 12 céntimos y el almacenamiento
+figura como supuesto. Con las escrituras multiplicadas por 1000 el plan supera su tope y la
+alerta es `COST_OVER_CAP`. Un precio sin fuente falla con `COST_PRICE_UNSOURCED`.
+
+**Prueba.** `replication/examples/negocio-c11/test/costo.test.mjs`.
+
+**Responsable.** Quien define los planes; ingeniería mantiene el consumo por plan y revisa
+las desviaciones con la medición.
+
+**Costo.** Medir el consumo por cliente o por plan, actualizar los precios cuando cambian y
+revisar el modelo con cada factura.
+
+**Límite.** El modelo estima con los precios y el consumo que recibe; no lee la factura del
+proveedor ni reemplaza la medición.
+
+**Retiro.** Se retira con el plan o el recurso; un precio vencido se actualiza con su nueva
+fuente y fecha.
+

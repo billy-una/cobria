@@ -53,6 +53,15 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Notificaciones](46-notificaciones.md): tipos y canales, preferencias que no apagan lo
+transaccional, bandeja con clave de idempotencia, intentos registrados y avisos sin secretos.
+
+[Costo por cliente](47-costo-por-cliente.md): precios con fuente y marcados como supuestos,
+costo por plan frente a un tope, un defecto convertido en costo y corrección con la medición.
+
+[Trabajo en equipo con git](48-trabajo-en-equipo-con-git.md): ramas cortas, solicitud de
+cambio y revisión, deshacer sin reescribir lo publicado y liberar con procedencia.
+
 [Salir a producción](45-salir-a-produccion.md): puertas con evidencia, aceptación por
 persona y escenario, una decisión que no supera su evidencia, acompañamiento, incidentes
 por síntoma y soporte que nunca pide secretos.

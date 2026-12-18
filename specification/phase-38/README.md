@@ -1,6 +1,6 @@
 # Fase 38 — Operación de negocio
 
-**Estado:** propuesta; ENG-015 a ENG-020 implementados en local
+**Estado:** propuesta; ENG-015 a ENG-022 implementados en local
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-operacion/PLAN.md](../../editorial/ampliacion-operacion/PLAN.md)
 
@@ -24,8 +24,8 @@ fiscal de Costa Rica.
 | ENG-018 | Proveedores externos: ambiente, secreto por referencia y cortacircuito | implementado |
 | ENG-019 | Trabajo en segundo plano: leases, reservas que vencen y tiempo del negocio | implementado |
 | ENG-020 | Salida a producción: puertas, aceptación, decisión y acompañamiento | implementado |
-| ENG-021 | Notificaciones con preferencias y entrega auditada | propuesto |
-| ENG-022 | Costo de infraestructura por cliente y plan | propuesto |
+| ENG-021 | Notificaciones con preferencias y entrega auditada | implementado |
+| ENG-022 | Costo de infraestructura por cliente y plan | implementado |
 
 [REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato implementado y el taller
 [`negocio-c11`](../../replication/examples/negocio-c11/README.md) lo demuestra.

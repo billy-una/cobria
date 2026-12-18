@@ -13,7 +13,9 @@ producción es una decisión con puertas y evidencia.
 Guías paso a paso: [Dinero y pagos](../../../manuales/41-dinero-y-pagos.md),
 [Migrar datos en producción](../../../manuales/42-migrar-datos-en-produccion.md),
 [Proveedores externos](../../../manuales/43-proveedores-externos.md),
-[Salir a producción](../../../manuales/45-salir-a-produccion.md) y
+[Salir a producción](../../../manuales/45-salir-a-produccion.md),
+[Notificaciones](../../../manuales/46-notificaciones.md),
+[Costo por cliente](../../../manuales/47-costo-por-cliente.md) y
 [Trabajo en segundo plano](../../../manuales/44-trabajo-en-segundo-plano.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
@@ -37,6 +39,8 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `trabajos.mjs` | `crearCola` (leases con ficha, reintentos con espera, muertos y monitor de atraso), `crearCupos` (retenciones que vencen y pasada acotada), `ejecutarPasada`, `hoyEn`, `inicioDelDia` y `nochesEntre` | Reloj inyectado; cola en memoria |
 | `proveedor.mjs` | `declararProveedor`, `promover` y `crearCliente`: secreto por referencia y por ambiente, tiempo límite, reintentos acotados de lo transitorio, cortacircuito y estados con evidencia | Adaptador inyectado; ningún proveedor real |
 | `salida.mjs` | Puertas con evidencia, aceptación por persona y escenario, decisión de salida que no supera su evidencia, acompañamiento, bitácora de incidentes y casos de soporte | Revisa estructura y evidencia; no reemplaza a quienes deciden |
+| `notificaciones.mjs` | `declararTipos`, `crearPreferencias` y `crearBandeja`: canales según tipo y preferencias, lo transaccional no se apaga, reintento de lo transitorio, registro por intento y ninguna entrega doble | Canales inyectados; no envía correos ni SMS |
+| `costo.mjs` | `declararPrecios`, `costoPorPlan`, `alertas`, `compararConMedicion` y `conDefecto`: costo por cliente frente a un tope, con cada precio marcado como supuesto o no | Precios didácticos; no lee la factura del proveedor |
 | `contabilidad.mjs` | `crearLibroMayor` de partida doble: cada asiento cuadra en una moneda, se corrige con su espejo y `verificarIntegridad` encuentra una alteración directa; `asientosDePago` asienta captura y liquidación y concilia el corte | Plan de cuentas didáctico; no es asesoría contable ni fiscal |
 | `importacion.mjs` | `analizarCsv`, `validarFilas`, `importar` y `exportarCsv`: comillas y saltos dentro de campos, BOM, Latin-1 rechazado, errores por línea, todo-o-nada con clave de lote, fórmulas neutralizadas y huella contra el truncado | Almacén en memoria; montos solo con coma decimal |
 | `reposicion.mjs` | `registrarConteo` (el conteo genera un ajuste, nunca sobrescribe), `tasaDeMerma`, `puntoDePedido` con bootstrap y semilla, `sugerirPedido` y `tasaConPrevia` | Supone días independientes; intervalo por aproximación normal |
@@ -93,4 +97,9 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `COUNT_INVALID`, `ADJUSTMENT_REASON_REQUIRED` | Conteo físico inválido o ajuste sin motivo |
 | `INSUFFICIENT_HISTORY`, `HORIZON_SHORTER_THAN_LEAD_TIME` | Poco historial para el punto de pedido, o un horizonte menor que el plazo |
 | `QUEUE_SCOPE_REQUIRED`, `QUEUE_TENANT_BACKLOG_EXCEEDED` | Trabajo sin inquilino, o el inquilino superó su tope de atraso |
+| `NOTIFY_PREFERENCE_LOCKED` | Se intentó apagar un aviso transaccional |
+| `NOTIFY_SECRET_IN_PAYLOAD` | El aviso traía una contraseña, un token o una tarjeta |
+| `NOTIFY_KEY_CONFLICT` | La misma clave de aviso llegó con otro contenido |
+| `COST_PRICE_UNSOURCED` | Un precio sin fuente, fecha o sin decir si es supuesto |
+| `COST_OVER_CAP` | El costo por cliente de un plan supera su tope |
 | `RECON_*` | Diferencia al conciliar: con el corte del proveedor o con el plan de migración |
