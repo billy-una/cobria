@@ -53,6 +53,10 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Salir a producción](45-salir-a-produccion.md): puertas con evidencia, aceptación por
+persona y escenario, una decisión que no supera su evidencia, acompañamiento, incidentes
+por síntoma y soporte que nunca pide secretos.
+
 [Trabajo en segundo plano](44-trabajo-en-segundo-plano.md): trabajos que llegan dos
 veces, leases con ficha, reintentos y trabajos muertos, cupos que se retienen y vencen,
 pasadas acotadas y el «hoy» del negocio según su zona horaria.

@@ -42,7 +42,7 @@
       "owner": "liberación",
       "acceptance": "Las puertas de producción tienen estado y evidencia; la aceptación se registra por persona y escenario; la decisión de salir usa estados declarados y no supera su evidencia; hay acompañamiento con puntos de control y guías por síntoma para incidentes y soporte.",
       "test": "replication/examples/negocio-c11/test/salida.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-021",

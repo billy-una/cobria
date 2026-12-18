@@ -13,11 +13,11 @@ asesoría financiera ni contable.
 | ENG-017 | datos | implementado | Ver abajo. |
 | ENG-018 | integraciones | implementado | Ver abajo. |
 | ENG-019 | operación | implementado | Ver abajo. |
-| ENG-020 | liberación | propuesto | Puertas con evidencia, aceptación con usuarios, decisión de salida y acompañamiento. |
+| ENG-020 | liberación | implementado | Ver abajo. |
 | ENG-021 | comunicación | propuesto | Notificaciones con preferencias y bandeja de entrega auditada sin duplicados. |
 | ENG-022 | costos | propuesto | Modelo ejecutable de costo por plan frente a un tope declarado. |
 
-ENG-015 a ENG-019 se desarrollan abajo; los demás, cuando se implementen.
+ENG-015 a ENG-020 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-015 — Dinero
 
@@ -270,3 +270,56 @@ los datos de zonas que trae el entorno de ejecución.
 
 **Retiro.** No se retira mientras haya trabajo en segundo plano. Una pasada se retira
 cuando su trabajo pasa a otro mecanismo que cumple las mismas reglas.
+
+## ENG-020 — Salida a producción y operación
+
+**Problema.** «Ya está en producción» suele significar que el código se subió. Nadie
+comprobó el respaldo, las personas que usarán el sistema no lo probaron con sus tareas, y la
+decisión de salir la tomó quien tenía prisa. Después de salir nadie mira hasta que llega la
+primera queja. Cuando algo falla, el incidente se resuelve de palabra y vuelve a pasar, y
+soporte pide la contraseña para «revisar la cuenta».
+
+**Obligación.** Antes y después de salir a producción **DEBE** existir:
+
+1. una lista de puertas con responsable, criticidad y estado (pendiente, documentada,
+   probada en staging, en producción); cada paso exige su evidencia con referencia y fecha,
+   y ninguna puerta se marca en producción con evidencia sintética;
+2. la aceptación de cada escenario por persona y rol, con el resultado (aprobado, con
+   observaciones o rechazado) y una explicación cuando no es aprobado;
+3. una decisión firmada con fecha, elegida entre estados declarados (no salir, bloqueado
+   interno, bloqueado externo, salir con restricciones o listo), que no supera lo que permite
+   la evidencia; salir con restricciones exige escribirlas;
+4. acompañamiento con puntos de control después de salir, cada uno revisado por una persona;
+5. una guía por síntoma, con prioridad P0 a P3 según el impacto, y una bitácora de
+   incidentes que no se cierra sin causa, decisión y prueba;
+6. casos de soporte con datos mínimos (rol, qué esperaba, qué pasó, cuándo, dónde), que
+   nunca piden ni guardan contraseñas, códigos ni datos de tarjeta.
+
+**Aceptación observable.** Saltar de pendiente a probada en staging falla con
+`GATE_STATE_SKIP`; una verificación sintética en producción, con `GATE_SYNTHETIC_EVIDENCE`.
+Con una puerta crítica sin probar, proponer «listo» falla con `DECISION_EXCEEDS_EVIDENCE` y
+la decisión permitida es «no salir». Con una puerta no crítica pendiente, la decisión
+permitida es «salir con restricciones», y sin restricciones escritas falla con
+`DECISION_RESTRICTIONS_REQUIRED`. Un bloqueo externo manda sobre todo lo demás. Un día
+después de salir, los puntos de 1 h y 24 h sin revisar aparecen como pendientes. «Venta
+cobrada sin confirmación» es P0. Cerrar un incidente sin prueba falla con
+`INCIDENT_CLOSE_INCOMPLETE`; un caso de soporte con contraseña, con
+`SUPPORT_SECRET_REQUESTED`.
+
+**Prueba.** `replication/examples/negocio-c11/test/salida.test.mjs`.
+
+**Responsable.** El responsable del producto firma la decisión; cada puerta tiene su
+responsable; operaciones revisa los puntos de control y mantiene la bitácora; soporte atiende
+los casos.
+
+**Costo.** Preparar y mantener la lista de puertas y su evidencia, organizar la aceptación
+con personas reales, reservar tiempo de acompañamiento después de salir y escribir la causa
+y la prueba de cada incidente.
+
+**Límite.** El módulo revisa estructura y evidencia: no sabe si la evidencia es verdadera ni
+reemplaza a las personas que deciden. La aceptación con usuarios reales y una salida real
+son evidencia externa ([ADR-0018](../ADR-0018-EVIDENCIA-EXTERNA-NO-SIMULABLE.md)). La
+corrección verificable de un defecto sigue el [manual 23](../../manuales/23-metodologia-de-correccion-verificable.md).
+
+**Retiro.** No se retira mientras el sistema tenga usuarios. Una puerta se retira cuando su
+riesgo deja de existir, con la razón escrita.

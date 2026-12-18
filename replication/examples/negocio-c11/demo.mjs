@@ -5,13 +5,14 @@
 // orden, y lo concilia con el corte de un proveedor simulado. Después migra el inventario
 // de una tienda a un libro de movimientos, con un lote interrumpido y su reanudación, y
 // muestra trabajos en segundo plano, cupos de visitas que vencen y el «hoy» del negocio.
-// Por último declara un proveedor externo y abre su cortacircuito.
+// Después declara un proveedor externo y abre su cortacircuito, y por último decide la salida.
 // No usa red ni escribe archivos. Uso: npm start --prefix replication/examples/negocio-c11
 import { crearMonto, desdeTexto, multiplicar, convertir, repartir, formatear, crearLibro } from './dinero.mjs';
 import { crearPagos } from './pagos.mjs';
 import { crearTienda, planificar, crearMigrador, revisarDatosMaestros } from './migracion.mjs';
 import { crearCola, crearCupos, hoyEn } from './trabajos.mjs';
 import { declararProveedor, promover, crearCliente } from './proveedor.mjs';
+import { crearPuertas, avanzarPuerta, registrarAceptacion, resumenAceptacion, decidirSalida, crearBitacora } from './salida.mjs';
 
 // Todas las cifras son didácticas; el tipo de cambio no es una cotización real.
 const visita = desdeTexto('45.00', 'USD');
@@ -83,6 +84,21 @@ const clienteProveedor = crearCliente({ contrato, resolverSecreto: async () => '
 const llamadas = [];
 for (const clave of ['c-1', 'c-2']) await clienteProveedor.llamar('capturar', {}, { claveIdempotente: clave }).catch(e => llamadas.push(e.code));
 
+// Salida a producción: la tienda no puede salir «lista» con una puerta crítica sin probar.
+const puertas = crearPuertas([{ id: 'respaldo', nombre: 'Respaldo restaurado', responsable: 'operaciones' },
+  { id: 'manual-usuario', nombre: 'Manual de usuario', responsable: 'soporte', critica: false }]);
+const escenariosTienda = [{ id: 'vender-en-tienda', roles: ['cajero'] }];
+const aceptacionTienda = resumenAceptacion(escenariosTienda, [registrarAceptacion(escenariosTienda,
+  { persona: 'cajero-1', rol: 'cajero', escenario: 'vender-en-tienda', resultado: 'aprobado', fecha: '2026-12-10' })]);
+const firma = { decide: 'responsable-producto', fecha: '2026-12-12' };
+const intentoListo = codigoDe(() => decidirSalida({ puertas, aceptacion: aceptacionTienda, propuesta: 'listo', ...firma }));
+puertas[0] = avanzarPuerta(avanzarPuerta(puertas[0], 'documentada', { tipo: 'documento', referencia: 'manuales/42', fecha: '2026-12-01' }),
+  'probada-staging', { tipo: 'prueba', ambiente: 'staging', referencia: 'staging/restauracion-01', fecha: '2026-12-05' });
+const decisionSalida = decidirSalida({ puertas, aceptacion: aceptacionTienda, propuesta: 'salir-con-restricciones', ...firma,
+  restricciones: ['Soporte responde por teléfono hasta publicar el manual de usuario'] });
+const bitacora = crearBitacora({ reloj: () => ahora });
+const incidente = bitacora.abrir({ sintoma: 'venta cobrada sin confirmación', errorObservable: 'Pago capturado sin pedido', impacto: { dineroODatosIncorrectos: true } });
+
 const ver = m => ({ ...m, texto: formatear(m) });
 console.log(JSON.stringify({
   kind: 'negocio-c11',
@@ -99,4 +115,6 @@ console.log(JSON.stringify({
     hoy: { utc: new Date(ahora).toISOString().slice(0, 10), costaRica: hoyEn('America/Costa_Rica', ahora) } },
   proveedor: { estado: contrato.estado, secretoDirecto, sinteticaComoCertificado, llamadas, circuito: clienteProveedor.circuito().estado,
     registro: clienteProveedor.registro() },
+  salida: { intentoListo, decision: decisionSalida.decision, permitida: decisionSalida.permitida, motivos: decisionSalida.motivos,
+    restricciones: decisionSalida.restricciones, incidente: bitacora.ver(incidente).prioridad },
 }, null, 2));

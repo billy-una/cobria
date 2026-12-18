@@ -7,11 +7,13 @@ tarjetas por medio de un proveedor y al final del día comparan sus cobros con e
 proveedor. Además, cada tienda pasa su inventario de un contador que se sobrescribe a un
 libro de movimientos, una reserva a la vez y sin cerrar. Las fotos de la reserva se
 procesan en segundo plano y los cupos de las visitas se retienen unos minutos mientras se
-paga. Cada proveedor externo (pagos, mensajería) se declara con un contrato.
+paga. Cada proveedor externo (pagos, mensajería) se declara con un contrato, y salir a
+producción es una decisión con puertas y evidencia.
 
 Guías paso a paso: [Dinero y pagos](../../../manuales/41-dinero-y-pagos.md),
 [Migrar datos en producción](../../../manuales/42-migrar-datos-en-produccion.md),
-[Proveedores externos](../../../manuales/43-proveedores-externos.md) y
+[Proveedores externos](../../../manuales/43-proveedores-externos.md),
+[Salir a producción](../../../manuales/45-salir-a-produccion.md) y
 [Trabajo en segundo plano](../../../manuales/44-trabajo-en-segundo-plano.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
@@ -34,6 +36,7 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `migracion.mjs` | `planificar`, `crearMigrador` (simulacro, lotes, conciliación, activación y compensación), `crearTienda` y `revisarDatosMaestros` | Tienda en memoria; no mide un motor real |
 | `trabajos.mjs` | `crearCola` (leases con ficha, reintentos con espera, muertos y monitor de atraso), `crearCupos` (retenciones que vencen y pasada acotada), `ejecutarPasada`, `hoyEn`, `inicioDelDia` y `nochesEntre` | Reloj inyectado; cola en memoria |
 | `proveedor.mjs` | `declararProveedor`, `promover` y `crearCliente`: secreto por referencia y por ambiente, tiempo límite, reintentos acotados de lo transitorio, cortacircuito y estados con evidencia | Adaptador inyectado; ningún proveedor real |
+| `salida.mjs` | Puertas con evidencia, aceptación por persona y escenario, decisión de salida que no supera su evidencia, acompañamiento, bitácora de incidentes y casos de soporte | Revisa estructura y evidencia; no reemplaza a quienes deciden |
 | `demo.mjs` | Recorrido completo con una visita guiada | Cifras didácticas |
 | `test/` | Un caso aceptado y uno adverso por regla | Sin red |
 
@@ -74,4 +77,9 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `PROVIDER_SYNTHETIC_NOT_EVIDENCE` | Se presentó una prueba sintética como evidencia de sandbox o certificación |
 | `PROVIDER_TIMEOUT` | El proveedor no respondió dentro del tiempo límite |
 | `PROVIDER_CIRCUIT_OPEN` | El cortacircuito está abierto: no se llama al proveedor |
+| `GATE_EVIDENCE_REQUIRED`, `GATE_SYNTHETIC_EVIDENCE` | La puerta no tiene la evidencia que su paso exige, o es sintética en producción |
+| `DECISION_EXCEEDS_EVIDENCE` | Se propuso una decisión más alta que la que permite la evidencia |
+| `DECISION_RESTRICTIONS_REQUIRED` | Salir con restricciones sin escribirlas |
+| `INCIDENT_CLOSE_INCOMPLETE` | Cerrar un incidente sin causa, decisión o prueba |
+| `SUPPORT_SECRET_REQUESTED` | Un caso de soporte trae una contraseña, un código o una tarjeta |
 | `RECON_*` | Diferencia al conciliar: con el corte del proveedor o con el plan de migración |
