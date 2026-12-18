@@ -28,7 +28,7 @@
       "owner": "integraciones",
       "acceptance": "Cada proveedor declara ambiente, referencia de secreto, tiempo límite, reintentos acotados, cortacircuito y estado explícito (sintético, sandbox, certificado o producción); una prueba sintética no se presenta como certificación.",
       "test": "replication/examples/negocio-c11/test/proveedor.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-019",

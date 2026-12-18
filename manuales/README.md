@@ -49,6 +49,10 @@ anexa, estados de un pago con proveedor y conciliación.
 huella, simulacro, lotes reanudables, conciliación, activación por inquilino, datos
 maestros reales y reversión por compensación.
 
+[Proveedores externos](43-proveedores-externos.md): contrato por proveedor con
+ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
+estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
+
 [Trabajo en segundo plano](44-trabajo-en-segundo-plano.md): trabajos que llegan dos
 veces, leases con ficha, reintentos y trabajos muertos, cupos que se retienen y vencen,
 pasadas acotadas y el «hoy» del negocio según su zona horaria.

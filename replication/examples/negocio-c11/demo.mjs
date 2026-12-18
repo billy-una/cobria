@@ -5,11 +5,13 @@
 // orden, y lo concilia con el corte de un proveedor simulado. Después migra el inventario
 // de una tienda a un libro de movimientos, con un lote interrumpido y su reanudación, y
 // muestra trabajos en segundo plano, cupos de visitas que vencen y el «hoy» del negocio.
+// Por último declara un proveedor externo y abre su cortacircuito.
 // No usa red ni escribe archivos. Uso: npm start --prefix replication/examples/negocio-c11
 import { crearMonto, desdeTexto, multiplicar, convertir, repartir, formatear, crearLibro } from './dinero.mjs';
 import { crearPagos } from './pagos.mjs';
 import { crearTienda, planificar, crearMigrador, revisarDatosMaestros } from './migracion.mjs';
 import { crearCola, crearCupos, hoyEn } from './trabajos.mjs';
+import { declararProveedor, promover, crearCliente } from './proveedor.mjs';
 
 // Todas las cifras son didácticas; el tipo de cambio no es una cotización real.
 const visita = desdeTexto('45.00', 'USD');
@@ -68,6 +70,19 @@ try { cupos.retener({ id: 'r-2', salidaId: 'colibries-06h', personas: 5, minutos
 ahora += 11 * 60_000;
 const pasada = cupos.liberarVencidas({ limite: 100 });
 
+// Proveedor externo simulado: contrato, rechazo de un secreto directo, una prueba sintética
+// que no cuenta como certificación y un cortacircuito que se abre.
+const contrato = declararProveedor({ dominio: 'pagos', proveedor: 'pasarela-demo', ambiente: 'staging', estado: 'sandbox',
+  secreto: { referencia: 'secretos/pagos/staging/clave-api' }, timeoutMs: 2_000,
+  reintentos: { max: 1, esperaBaseMs: 100 }, cortacircuito: { umbralFallos: 2, enfriamientoMs: 60_000 } });
+const codigoDe = f => { try { f(); } catch (e) { return e.code; } };
+const secretoDirecto = codigoDe(() => declararProveedor({ ...contrato, apiKey: 'no-se-escribe-aqui' }));
+const sinteticaComoCertificado = codigoDe(() => promover(contrato, 'certificado', { tipo: 'prueba-sintetica', referencia: 'test/pagos', fecha: '2026-12-08' }));
+const clienteProveedor = crearCliente({ contrato, resolverSecreto: async () => 'valor-simulado', reloj: () => ahora, esperar: async () => {},
+  adaptador: () => { throw Object.assign(new Error('503'), { code: 'PROVIDER_UNAVAILABLE', transitorio: true }); } });
+const llamadas = [];
+for (const clave of ['c-1', 'c-2']) await clienteProveedor.llamar('capturar', {}, { claveIdempotente: clave }).catch(e => llamadas.push(e.code));
+
 const ver = m => ({ ...m, texto: formatear(m) });
 console.log(JSON.stringify({
   kind: 'negocio-c11',
@@ -82,4 +97,6 @@ console.log(JSON.stringify({
     mapaSur: tienda.existencias('reserva-sur', 'mapa'), norteSigueEnLegado: !tienda.activada('reserva-norte') },
   trabajos: { resultados: cola.resultados(), trabajadorLento: tarde, sobreventa, pasada, cuposLibres: cupos.disponibles('colibries-06h'),
     hoy: { utc: new Date(ahora).toISOString().slice(0, 10), costaRica: hoyEn('America/Costa_Rica', ahora) } },
+  proveedor: { estado: contrato.estado, secretoDirecto, sinteticaComoCertificado, llamadas, circuito: clienteProveedor.circuito().estado,
+    registro: clienteProveedor.registro() },
 }, null, 2));

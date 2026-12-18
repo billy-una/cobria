@@ -11,13 +11,13 @@ asesoría financiera ni contable.
 | ENG-015 | dinero | implementado | Ver abajo. |
 | ENG-016 | finanzas | implementado | Ver abajo. |
 | ENG-017 | datos | implementado | Ver abajo. |
-| ENG-018 | integraciones | propuesto | Proveedores con ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y estado explícito. |
+| ENG-018 | integraciones | implementado | Ver abajo. |
 | ENG-019 | operación | implementado | Ver abajo. |
 | ENG-020 | liberación | propuesto | Puertas con evidencia, aceptación con usuarios, decisión de salida y acompañamiento. |
 | ENG-021 | comunicación | propuesto | Notificaciones con preferencias y bandeja de entrega auditada sin duplicados. |
 | ENG-022 | costos | propuesto | Modelo ejecutable de costo por plan frente a un tope declarado. |
 
-ENG-015, ENG-016, ENG-017 y ENG-019 se desarrollan abajo; los demás, cuando se implementen.
+ENG-015 a ENG-019 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-015 — Dinero
 
@@ -165,6 +165,59 @@ datos reales es evidencia externa, pendiente y declarada en la fase.
 
 **Retiro.** El formato viejo se retira cuando todos los inquilinos están activados,
 conciliados y estables durante el período acordado, y ningún consumidor lo lee.
+
+## ENG-018 — Proveedores externos
+
+**Problema.** Cada integración nueva (pagos, mensajería, mapas) se conecta a su manera. La
+clave queda escrita en la configuración, o la de pruebas termina en producción. Una
+llamada sin tiempo límite deja colgado al sistema cuando el proveedor tarda; reintentar
+sin límite ni espera empeora una caída; y si el proveedor está caído, cada usuario espera
+el tiempo límite completo. Además, «ya lo probamos» suele significar una prueba contra un
+simulador, que se presenta como si el proveedor estuviera certificado.
+
+**Obligación.** Cada integración con un proveedor externo **DEBE** declarar un contrato y un
+cliente que lo cumpla:
+
+1. dominio, proveedor y ambiente (local, staging o producción);
+2. el secreto por referencia, con el ambiente dentro de la referencia, nunca su valor; la
+   referencia de un ambiente no se usa en otro;
+3. un tiempo límite por llamada;
+4. reintentos con un máximo declarado y espera creciente, solo para errores transitorios;
+   un rechazo del proveedor no se reintenta;
+5. una clave idempotente por operación, igual en todos los reintentos;
+6. un cortacircuito: tras un número de fallos deja de llamar durante un enfriamiento,
+   después permite una prueba, y se cierra si la prueba sale bien;
+7. el estado del proveedor (sintético, sandbox, certificado o producción), que avanza de
+   uno en uno con su evidencia. Una prueba sintética nunca es evidencia de sandbox ni de
+   certificación;
+8. en producción, estado certificado o superior y una aprobación con referencia y fecha;
+9. un registro de llamadas sin el secreto ni los datos enviados.
+
+**Aceptación observable.** Un contrato con `apiKey` o `secreto.valor` falla con
+`PROVIDER_DIRECT_SECRET`; uno con un secreto de producción en staging, con
+`PROVIDER_SECRET_ENV_MISMATCH`. Dos fallos transitorios seguidos de un éxito se reintentan
+con la misma clave y esperas de 100 y 200 ms; un rechazo se intenta una sola vez. Una
+llamada colgada termina con `PROVIDER_TIMEOUT`. Con el circuito abierto, la llamada falla
+con `PROVIDER_CIRCUIT_OPEN` sin llegar al proveedor; pasado el enfriamiento y con el
+proveedor sano, el circuito se cierra. Promover a certificado con una prueba sintética falla
+con `PROVIDER_SYNTHETIC_NOT_EVIDENCE`.
+
+**Prueba.** `replication/examples/negocio-c11/test/proveedor.test.mjs`.
+
+**Responsable.** Quien integra el proveedor; seguridad custodia los secretos y el dueño del
+producto firma la aprobación de producción.
+
+**Costo.** Un gestor de secretos con referencias por ambiente, un contrato por proveedor,
+el seguimiento de su estado y la evidencia de cada paso. El cortacircuito necesita un
+estado compartido entre instancias; el del taller vive en memoria.
+
+**Límite.** El adaptador es inyectado y no hay red: el taller no prueba un proveedor real,
+su sandbox ni su certificación, que son evidencia externa
+([ADR-0018](../ADR-0018-EVIDENCIA-EXTERNA-NO-SIMULABLE.md)). La verificación de avisos
+entrantes (webhooks) sigue el [manual 16](../../manuales/16-security.md).
+
+**Retiro.** El contrato se retira con el proveedor, después de revocar sus secretos y
+conciliar sus últimas operaciones.
 
 ## ENG-019 — Trabajo en segundo plano y tiempo del negocio
 

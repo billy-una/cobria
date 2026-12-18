@@ -750,13 +750,13 @@
     },
     {
       "path": "examples/negocio-c11/README.md",
-      "bytes": 4903,
-      "sha256": "90d77e5c7c2359faf42d75c06632ba512f746d1acdf5e41527638f60ccd5cb2a"
+      "bytes": 5850,
+      "sha256": "0f695b6a91f0d3984ba67f074cedfdb5b65bebd173b716454961b7bfdf1c67ea"
     },
     {
       "path": "examples/negocio-c11/demo.mjs",
-      "bytes": 5839,
-      "sha256": "be8611849c0691b95ed11079e5ec2b72c033ca83feffe8a50fd7e8d447207160"
+      "bytes": 7407,
+      "sha256": "df076114850036a2c4ef7bd3bc6e11e81f33f34a884caa5f0042f0de8b6a4ddf"
     },
     {
       "path": "examples/negocio-c11/dinero.mjs",
@@ -779,6 +779,11 @@
       "sha256": "6e9f3294e402fa5b577f296ab21715f4669e2897afad0e1d1748c9f1103f2fd9"
     },
     {
+      "path": "examples/negocio-c11/proveedor.mjs",
+      "bytes": 7507,
+      "sha256": "92ee3dd620c60171d01686d3539544d6b0cb0f48852260fbf1af33e68fc485c9"
+    },
+    {
       "path": "examples/negocio-c11/test/dinero.test.mjs",
       "bytes": 4046,
       "sha256": "7c0b407bc70a7aebb866f93db333899210d2f63beff354e22164340965de19ae"
@@ -792,6 +797,11 @@
       "path": "examples/negocio-c11/test/pagos.test.mjs",
       "bytes": 5688,
       "sha256": "570ff2453ba6e665e72f8b218be6948abf004c5f2b5bbf2d7ffd61ec2414c9ad"
+    },
+    {
+      "path": "examples/negocio-c11/test/proveedor.test.mjs",
+      "bytes": 5838,
+      "sha256": "2d10020cf11abbbb89c2c5d09ad41efe0b296c237cb13de8704103cc48b58cc7"
     },
     {
       "path": "examples/negocio-c11/test/trabajos.test.mjs",
