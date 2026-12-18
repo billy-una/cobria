@@ -1,6 +1,6 @@
 # Plan de ampliación: lo que la biblioteca de informática enseña y COBRIA todavía no
 
-**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; las decisiones D1 y D3 a D8 esperan.
+**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; las decisiones D1 y D3 a D8 esperan. El mismo día, a pedido de Billy, una segunda lectura a fondo de los capítulos que la primera solo hojeó añadió H26 a H41 (sección «Segunda lectura») y adelantó ocho módulos de taller y cuatro correcciones.
 **Fecha:** 18 de diciembre de 2026.
 **Pidió el plan:** Billy, después de reunir 28 libros de informática en `Documentos/libros`.
 **Alcance:** COBRIA Engineering, talleres y material pedagógico. No modifica COBRIA Core 1.0.
@@ -66,6 +66,12 @@ archivo.
 | Actualización perdida | `replication/examples/ecosistema-app/src/infrastructure/repositorio-mongodb.mjs` | `guardar` lee con `findOne`, compara la revisión y escribe con `replaceOne` usando un filtro sin la revisión. Dos escrituras simultáneas con la misma revisión pasan la comprobación y la última pisa a la primera. |
 | Conflicto mal clasificado | `replication/examples/ecosistema-app/src/infrastructure/repositorio-couchdb.mjs` | CouchDB sí rechaza la escritura concurrente porque se envía `_rev`, pero el 409 llega como `PROVIDER_FAILURE` y no como `STALE_REVISION`. |
 | Manual y talleres no coinciden | `api-ux-c5` e `integral-c8` | El manual 15 pide el error junto al campo; el servidor responde 400 con un solo texto genérico. Los formularios no tienen `action` ni `method`: sin JavaScript no se puede guardar. |
+| Evidencia sellada según el sistema operativo | Raíz del repositorio (sin `.gitattributes`) | Al clonar con `core.autocrlf=true`, lo habitual en Windows, Git convierte LF en CRLF y `freeze-pc2.mjs --check` falla con «Protocolo congelado alterado». Reproducido en un clon temporal. Segunda lectura. |
+| Texto medido en UTF-16 y sin normalizar | `api-ux-c5/server.mjs` | `.length` cuenta dos por emoji, acepta un texto vacío o de espacios y no normaliza a NFC: «colibrí» con tilde combinada y precompuesta se guarda como dos especies. Segunda lectura. |
+| Campo vacío convertido en cero | `api-ux-c5/public/app.js`, `integral-c8/public/app.js` | `Number('')` da 0 y el cliente envía cantidad 0; un error del proxy en HTML se lee como JSON y se informa «No se pudo conectar». Segunda lectura. |
+
+Los tres últimos se corrigieron en la segunda lectura, cada uno con su prueba
+(`replication/tests/finales-de-linea.test.mjs` y `api-ux-c5/test/http.test.mjs`).
 
 ### Hallazgos
 
@@ -96,6 +102,39 @@ archivo.
 | H23 | P1 | Decisiones y asignación: asignar guías a salidas con restricciones, factible frente a óptimo, precio sombra, sobreventa e inventario por valor esperado con simulación antes de adoptar, y comprobar que una consulta usa su índice. | Programación lineal o precio sombra: 0. Valor esperado: 1. *Algorithms for Optimization*, caps. 12 y 22; *Algorithms for Decision Making*, caps. 6 y 14; *Convex Optimization* 4.3 y 5.6; MongoDB, cap. 7. |
 | H24 | P1 | Lo que el plan de datos debe añadir: calibración y prevalencia, prueba contrafactual de sesgo, explicación local de una decisión y cancelaciones con censura. | Calibración en modelos: 0 de uso. Supervivencia: 0. ISLR, caps. 4 y 11; Prince, cap. 21. |
 | H25 | P2 | Mejoras menores: tiempo real con WebSocket o SSE, subidas reanudables, cubo de fichas, TOTP propio, control de inferencia en exportaciones, ayuda para el usuario final, recomendaciones y fusión de clientes duplicados. | Cada concepto: 0. Dordal 9.7 y 21.4; Anderson, cap. 11; AIPO, cap. 14; *Dive into Deep Learning*, cap. 30. |
+| H26 | P0 | Contabilidad sin partida doble: los pagos se registran pero no se asientan; nadie comprueba que cada asiento sume cero ni detecta una alteración directa del almacén. | Partida doble: 1 mención, como «evolución natural». Anderson 12.2. Módulo `negocio-c11/contabilidad.mjs` (adelantado). |
+| H27 | P0 | Autorización dentro del inquilino: solo se prueba el aislamiento entre inquilinos; no se prueba que un cliente no lea lo de otro cliente (horizontal), que no ejecute una operación de otro rol (vertical) ni que el cuerpo o `X-HTTP-Method` cambien la decisión. | IDOR, horizontal y vertical: 0. WSTG 4.5.2–4.5.3 y 4.2.6. Módulo `escala-c10/matriz-autorizacion.mjs` (adelantado). |
+| H28 | P0 | Inventario sin conteo ni reposición: las existencias del sistema son una estimación que nunca se corrige; no hay merma, punto de pedido con plazo ni horizonte; una tasa con 0 de 5 se lee como 0. | Merma, punto de pedido y previa Beta: 0. *Decision Making* 4.1–4.2 y 9.1. Módulo `negocio-c11/reposicion.mjs` (adelantado). |
+| H29 | P0 | El modelo decide qué verdad se observa: si la etiqueta solo llega para lo aceptado, el error medido sale sesgado; falta una fracción de exploración o un grupo sin modelo, y distinguir cambio de entradas, de prevalencia y de concepto. | Bucle de retroalimentación: 0. D2L 3.6. Enmienda a ENG-027. |
+| H30 | P1 | Importar y exportar CSV: comillas y saltos dentro de campos, BOM y Latin-1, errores por línea, todo-o-nada con clave de lote, inyección de fórmulas al exportar y detección de archivos truncados. | CSV: 1. Inyección de fórmulas: 0. Eloquent 18 y 20; Grus 9 y 10. Módulo `negocio-c11/importacion.mjs` (adelantado). |
+| H31 | P1 | Equidad entre inquilinos en la cola: un inquilino con mil trabajos deja esperando al resto. | Cola justa: 0. Dordal 23.5. Módulo `negocio-c11/cola-justa.mjs` (adelantado); enmienda a ENG-019. |
+| H32 | P1 | Detección de abuso desde la bitácora: reglas con umbral, ventana y dueño, paso de señal a incidente y magnitud de lo tocado. | Detección: 0. CSF DE.CM-03, DE.AE-02/04/08. Módulo `escala-c10/deteccion.mjs` (adelantado). |
+| H33 | P1 | Conflicto de edición sin salida: el 409 no dice qué campos chocan ni ofrece reaplicar; C8 pide la revisión a mano. | «Resolver conflicto»: 0. AIPO 13. Módulo `api-ux-c5/conflicto.mjs` (adelantado); pendiente conectarlo al servidor (ENG-028). |
+| H34 | P1 | Comparaciones exploratorias sin FDR: muchos segmentos o sucursales comparados sin Benjamini–Hochberg. | FDR: 0. ISLR 13.4. Módulo `analitica-c7/multiples.mjs` (adelantado). |
+| H35 | P1 | Ciclo de vida de identidades y autoridad delegada: baja de personal, cuentas de servicio con dueño y vencimiento, recertificación, acceso de emergencia, sesiones activas revocables y autoridad efectiva como intersección cuando un agente actúa en nombre de alguien. | Baja, recertificación y delegación: 0. CSF PR.AA-01/02, GV.RR-04; Anderson 6.4.3 y 10.4. Enmienda a ENG-029. |
+| H36 | P1 | Brecha y compromiso: notificar con plazo legal como dato por jurisdicción, página de estado, restaurar a un punto anterior al compromiso verificando la huella del respaldo, y salir de un proveedor (exportación, borrado certificado, revocación). | Notificar: 0. Página de estado: 0. CSF RS.CO, RC.RP-03, GV.SC-10. Runbook de la fase 7, manuales 43 y 45. |
+| H37 | P1 | Seguridad como ingeniería: dos controles independientes por amenaza P0, falla abierta o cerrada declarada, análisis de variantes al corregir un defecto y presupuesto de error. | Las cuatro: 0. Anderson 27.3–27.5. Validador de `security.json`, manual 23 y fase 9. |
+| H38 | P1 | Modelos: partición estable por hash, regla de un error estándar, campeón contra retador por subgrupo, versión del modelo en cada respuesta, matriz de confusión, macro y micro, PR frente a ROC, ficha del modelo y «predecir no es explicar». | Cada concepto: 0. ISLR 2, 4.3.4, 6.1.3, 13; Géron 2, 3 y 19. Enmiendas a ENG-026 y ENG-027. |
+| H39 | P1 | Redes en la aplicación: retención de la clave idempotente mayor que el horizonte de reintentos, revocación con plazo declarado, apagado ordenado y keep-alive, tiempos límite derivados de la latencia medida y AIMD ante 429. | Cada concepto: 0. Dordal 16; Bonaventure 3.4, 3.12 y 3.13; Boneh 13.8. Manuales 43, 44 y 45. |
+| H40 | P2 | Interfaz: resultados como tabla y no JSON crudo, fecha con `datetime-local` y zona IANA, selección en vez de texto libre, problema RFC 9457 con `type` propio y `code`, prueba de pseudolocalización y guía de estilo verificable. | `<table>` en talleres: 0. Pseudolocalización: 0. AIPO 2, 8, 9 y 11; Keith 2–3. Manual 15. |
+| H41 | P2 | Liberar desde git con procedencia (etiqueta firmada, `git describe`, `git archive`), deshacer lo publicado con `revert`, reglas configurables sin `eval`, códigos cortos dimensionados por colisión y tipos de métrica (contador frente a medidor). | Cada concepto: 0. Pro Git 5.3, 7.4 y 7.8; Eloquent 12; Lucena 13.2; Dordal 26.5. |
+
+### Segunda lectura
+
+Billy pidió revisar todo el material otra vez. Los 28 libros eran los mismos; siete
+lecturas en paralelo leyeron a fondo los capítulos que la primera pasada solo hojeó, y
+compararon el NIST CSF 2.0 subcategoría por subcategoría (106: 26 cubiertas, 10 previstas
+en este plan, 22 parciales, 24 sin control y 22 fuera de alcance). Resultaron H26 a H41,
+tres defectos nuevos y una corrección al plan de datos: el escaneo de estadística termina a
+mitad del capítulo 4.
+
+Se adelantaron ocho módulos de taller con sus pruebas, porque no dependen de ninguna
+decisión pendiente: `contabilidad`, `importacion`, `reposicion` y `cola-justa` en
+`negocio-c11`; `matriz-autorizacion` y `deteccion` en `escala-c10`; `conflicto` en
+`api-ux-c5`; y `multiples` en `analitica-c7`. Sus contratos, manuales y enmiendas siguen en
+las olas de abajo: H26, H28, H30 y H31 con la ola 9; H27, H32, H35 y H37 con la ola 6; H33
+con la ola 1; H29, H34 y H38 con la ola 8; H36 y H39 con la ola 4; H40 con la ola 5; H41
+con la ola 7.
 
 ## 2. Temas nuevos
 

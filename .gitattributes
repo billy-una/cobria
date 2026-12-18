@@ -1,0 +1,29 @@
+# Finales de línea estables. La evidencia sellada se verifica por huella: si Git convierte
+# LF en CRLF al clonar (core.autocrlf=true, lo habitual en Windows), las huellas dejan de
+# coincidir. Todo texto se guarda y se extrae con LF.
+* text=auto eol=lf
+
+# Binarios: nunca se convierten.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ttf binary
+*.woff2 binary
+*.zip binary
+*.tgz binary
+
+# Archivos que se versionaron con CRLF y forman parte de evidencia o resultados: se
+# conservan byte a byte. No los normalice; regénerelos con su comando declarado.
+LICENSE-CODE.txt -text
+archivo/artefactos/revision-core11/summary.csv -text
+editorial/generated/ecosistema-13-14/trazabilidad.csv -text
+replication/historical/sql-controls/results/phase2/processed/paired-effects.csv -text
+replication/historical/sql-controls/results/phase2/processed/summary-v2.csv -text
+replication/historical/sql-controls/results/phase3/processed/economic-break-even.csv -text
+replication/historical/sql-controls/results/phase3/processed/paired-effects-v3.csv -text
+replication/historical/sql-controls/results/phase3/processed/summary-v3.csv -text
+replication/results/core-1.1-statistics/summary.csv -text
+replication/results/core-1.2-distributed/statistics/summary.csv -text
+replication/results/core-1.3-statistics/summary.csv -text
+replication/results/core-r7-statistics/summary.csv -text
+replication/results/processed/summary.csv -text

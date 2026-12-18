@@ -24,15 +24,22 @@ function mostrarErrores(errores){
   const n=resumen.querySelectorAll('li').length;
   resumen.querySelector('h2').textContent=n===1?'Hay que corregir un campo':`Hay que corregir ${n} campos`;resumen.hidden=n===0;if(n)resumen.focus();
 }
+// Un campo vacío no es cero: si no es un entero, se envía tal cual y el servidor lo marca.
+const entero = texto => (/^-?\d{1,15}$/.test(texto.trim()) ? Number(texto) : texto);
+// Un proxy puede responder un error en HTML: se informa el código, no «sin conexión».
+async function leerRespuesta(r) {
+  if ((r.headers.get('content-type') ?? '').includes('json')) return r.json();
+  return {detail: `El servidor respondió un error inesperado (código ${r.status}). Reintente más tarde.`};
+}
 async function ejecutar(accion){
   botones.forEach(b=>{b.disabled=true;});form.setAttribute('aria-busy','true');limpiarErrores();estado.textContent='Procesando…';resultado.textContent='';
   try{
-    const cuerpo={id:valor('id'),ambito:valor('ambito'),especie:valor('especie'),cantidad:Number(valor('cantidad')),revision:Number(valor('revision')),observadaEn:valor('fecha')};
+    const cuerpo={id:valor('id'),ambito:valor('ambito'),especie:valor('especie'),cantidad:entero(valor('cantidad')),revision:entero(valor('revision')),observadaEn:valor('fecha')};
     const firma=JSON.stringify(cuerpo);if(!operacion || operacion.firma!==firma)operacion={firma,clave:crypto.randomUUID()};
     const headers={authorization:`Bearer ${valor('sesion')}`};let url,options={headers,signal:AbortSignal.timeout(10000)};
     if(accion==='guardar'){url='/api/observaciones';options={...options,method:'POST',headers:{...headers,'content-type':'application/json','idempotency-key':operacion.clave},body:firma};}
     else {const endpoint={listar:'observaciones',resumen:'resumen',evidencia:'evidencia',respaldo:'respaldo'}[accion];const query=new URLSearchParams({ambito:valor('ambito')});if(accion==='evidencia')query.set('consulta',valor('consulta'));url=`/api/${endpoint}?${query}`;}
-    const r=await fetch(url,options),data=await r.json();
+    const r=await fetch(url,options),data=await leerRespuesta(r);
     if(!r.ok){
       if(data.errors?.length){estado.textContent='Revise los campos marcados.';mostrarErrores(data.errors);return;}
       estado.textContent=data.detail ?? 'No se completó la operación.';estado.focus();return;

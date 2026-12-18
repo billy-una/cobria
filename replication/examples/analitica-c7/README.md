@@ -9,7 +9,7 @@ npm run evaluar --prefix replication/examples/analitica-c7
 ```
 
 Sin paquetes externos ni proveedor. Necesita la carpeta hermana `ecosistema-app`.
-Doce pruebas y diez consultas sintéticas. Conserva un falso positivo y un falso negativo.
+Veinte pruebas y diez consultas sintéticas. Conserva un falso positivo y un falso negativo.
 No ejecuta un LLM ni entrena un modelo; no es certificación de seguridad o calidad de IA.
 
 | Archivo | Responsabilidad |
@@ -19,7 +19,9 @@ No ejecuta un LLM ni entrena un modelo; no es certificación de seguridad o cali
 | `protocolo.json` | Cortes, umbral y versión anteriores a la evaluación |
 | `evaluar.mjs` | Métricas con denominadores explícitos y huellas de fuentes |
 | `demo.mjs` | Recorrido local sin escrituras autoritativas |
+| `multiples.mjs` | Comparar muchos segmentos sin fabricar descubrimientos: familia registrada antes de los datos, Benjamini–Hochberg, Bonferroni y Holm lado a lado, y simulación con semilla |
 | `test/taller.test.mjs` | Casos conformes, rechazo y límites observables |
+| `test/multiples.test.mjs` | Falsos descubrimientos con y sin corrección; familia incompleta o registrada tarde |
 
 La fuente editorial compartida es `editorial/c7/workshop.json`. Guía:
 `manuales/32-analitica-e-ia-con-procedencia.md`.

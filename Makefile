@@ -221,6 +221,7 @@ verificar-pc6:
 verificar: verificar-pc3 verificar-pc5 verificar-pc6
 verificar: verificar-pc2
 verificar-pc2:
+	node --test replication/tests/finales-de-linea.test.mjs
 	node --test replication/tests/pc2-contracts.test.mjs replication/tests/pc2-freeze.test.mjs replication/tests/pc2-analysis.test.mjs
 	node replication/scripts/freeze-pc2.mjs --check
 	node replication/scripts/check-pc2-analysis.mjs --check

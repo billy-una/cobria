@@ -47,6 +47,8 @@ node replication/examples/escala-c10/medir-sitio.mjs
 | `cabeceras.mjs` | `evaluarCabeceras`, `politicaEstricta` con nonce, `calcularIntegridad`, `verificarSri` y `crearCors` por ambiente | Revisa texto; no comprueba lo que sirve un servidor |
 | `subidas.mjs` | `crearCuarentena`: tipo por contenido, tamaño, análisis antes de liberar y descarga solo en el mismo ámbito | El analizador de ejemplo solo mira acciones en PDF; no reemplaza un antivirus |
 | `aislamiento.mjs` | `probarAislamiento`: un caso negativo por endpoint, fugas en la respuesta, recurso intacto y cobertura | Prueba dos inquilinos; no explora parámetros |
+| `matriz-autorizacion.mjs` | `declararMatriz`, `decidir` y `recorrerMatriz`: rol × operación × relación (propio, asignado, ajeno) dentro del inquilino; ignora rol, dueño o precio del cuerpo y las cabeceras que reescriben el método | Catálogo de roles y operaciones didáctico |
+| `deteccion.mjs` | `validarRegla`, `evaluar`, `declarar` y `magnitud`: reglas con umbral, ventana y dueño sobre la bitácora, paso de señal a incidente y qué tocó una identidad | Bitácora en memoria; las reglas no sustituyen la revisión humana |
 | `servicio-patrullas.mjs` | Servicio en memoria con cuatro endpoints y la opción de olvidar el ámbito en uno | Solo para el taller |
 | `politica-seguridad.mjs` | `evaluarPolitica` (MFA, rotación, puerta de dependencias, atestación, intrusión) y `evaluarAuditoria` sobre `npm audit --json` | Revisa lo declarado; no comprueba la configuración real |
 | `seguridad.json` | Declaración ficticia por ambiente, con nombres de secretos y fechas, sin valores | |
@@ -56,7 +58,7 @@ node replication/examples/escala-c10/medir-sitio.mjs
 | `medir-sitio.mjs` | Pide cada ruta del mapa del sitio al Worker construido y registra la medición | Necesita `sitio/dist`; no mide un navegador ni la red |
 | `mediciones/sitio-cliente.json` | Medición registrada; se regenera con su comando, nunca a mano | Vale para la construcción que indica |
 | `demo.mjs` | Recorrido completo con salida JSON | |
-| `test/` | 46 pruebas: un caso aceptado y uno rechazado por mecanismo | |
+| `test/` | 64 pruebas: un caso aceptado y uno rechazado por mecanismo | |
 
 ## Qué no demuestra
 

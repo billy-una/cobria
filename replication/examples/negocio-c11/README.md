@@ -37,6 +37,10 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `trabajos.mjs` | `crearCola` (leases con ficha, reintentos con espera, muertos y monitor de atraso), `crearCupos` (retenciones que vencen y pasada acotada), `ejecutarPasada`, `hoyEn`, `inicioDelDia` y `nochesEntre` | Reloj inyectado; cola en memoria |
 | `proveedor.mjs` | `declararProveedor`, `promover` y `crearCliente`: secreto por referencia y por ambiente, tiempo límite, reintentos acotados de lo transitorio, cortacircuito y estados con evidencia | Adaptador inyectado; ningún proveedor real |
 | `salida.mjs` | Puertas con evidencia, aceptación por persona y escenario, decisión de salida que no supera su evidencia, acompañamiento, bitácora de incidentes y casos de soporte | Revisa estructura y evidencia; no reemplaza a quienes deciden |
+| `contabilidad.mjs` | `crearLibroMayor` de partida doble: cada asiento cuadra en una moneda, se corrige con su espejo y `verificarIntegridad` encuentra una alteración directa; `asientosDePago` asienta captura y liquidación y concilia el corte | Plan de cuentas didáctico; no es asesoría contable ni fiscal |
+| `importacion.mjs` | `analizarCsv`, `validarFilas`, `importar` y `exportarCsv`: comillas y saltos dentro de campos, BOM, Latin-1 rechazado, errores por línea, todo-o-nada con clave de lote, fórmulas neutralizadas y huella contra el truncado | Almacén en memoria; montos solo con coma decimal |
+| `reposicion.mjs` | `registrarConteo` (el conteo genera un ajuste, nunca sobrescribe), `tasaDeMerma`, `puntoDePedido` con bootstrap y semilla, `sugerirPedido` y `tasaConPrevia` | Supone días independientes; intervalo por aproximación normal |
+| `cola-justa.mjs` | `crearColaJusta`: turno por déficit entre inquilinos con peso y tope de atraso; un inquilino con mil trabajos no deja esperando al resto | Solo ordena; los leases siguen en `trabajos.mjs` |
 | `demo.mjs` | Recorrido completo con una visita guiada | Cifras didácticas |
 | `test/` | Un caso aceptado y uno adverso por regla | Sin red |
 
@@ -82,4 +86,11 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `DECISION_RESTRICTIONS_REQUIRED` | Salir con restricciones sin escribirlas |
 | `INCIDENT_CLOSE_INCOMPLETE` | Cerrar un incidente sin causa, decisión o prueba |
 | `SUPPORT_SECRET_REQUESTED` | Un caso de soporte trae una contraseña, un código o una tarjeta |
+| `LEDGER_UNBALANCED`, `LEDGER_CURRENCY_MIXED`, `LEDGER_UNKNOWN_ACCOUNT` | El asiento no cuadra, mezcla monedas o usa una cuenta que no existe |
+| `LEDGER_OUT_OF_BALANCE` | Un asiento guardado dejó de cuadrar: alguien lo alteró fuera del dominio |
+| `IMPORT_FIELD_INVALID`, `IMPORT_BATCH_REJECTED`, `IMPORT_ENCODING_INVALID` | Una fila no pasa, el lote todo-o-nada se rechaza o el archivo no es UTF-8 |
+| `EXPORT_TRUNCATED` | El archivo recibido no coincide con la huella de lo exportado |
+| `COUNT_INVALID`, `ADJUSTMENT_REASON_REQUIRED` | Conteo físico inválido o ajuste sin motivo |
+| `INSUFFICIENT_HISTORY`, `HORIZON_SHORTER_THAN_LEAD_TIME` | Poco historial para el punto de pedido, o un horizonte menor que el plazo |
+| `QUEUE_SCOPE_REQUIRED`, `QUEUE_TENANT_BACKLOG_EXCEEDED` | Trabajo sin inquilino, o el inquilino superó su tope de atraso |
 | `RECON_*` | Diferencia al conciliar: con el corte del proveedor o con el plan de migración |

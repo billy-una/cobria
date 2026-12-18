@@ -14,14 +14,26 @@ const campos = ['id','ambito','especie','cantidad','revision','observadaEn'];
 const CAMPO_DE = Object.freeze({OBS_ID_REQUIRED:'id',OBS_SCOPE_REQUIRED:'ambito',OBS_SPECIES_REQUIRED:'especie',
   OBS_QUANTITY_INVALID:'cantidad',OBS_REVISION_INVALID:'revision',OBS_DATE_INVALID:'observadaEn',
   CAT_CODE_UNKNOWN:'especie',STALE_REVISION:'revision'});
-const mensajesCampo = Object.freeze({FIELD_TEXT_INVALID:'Escriba un texto de hasta 160 caracteres.',FIELD_INTEGER_INVALID:'Escriba un número entero.'});
+const mensajesCampo = Object.freeze({FIELD_TEXT_INVALID:'Escriba un texto de 1 a 160 caracteres.',FIELD_INTEGER_INVALID:'Escriba un número entero.'});
 const detalle = codigo => mensajesCampo[codigo] ?? traducirErrorEs(codigo);
 const errorCampo = (field, code) => ({field, code, detail: detalle(code)});
 
-/** Validación de frontera, campo por campo. Devuelve la lista de errores; vacía si pasa. */
+const TEXTOS = ['id','ambito','especie'];
+/** Normaliza los textos a NFC: «colibrí» escrito con tilde combinada y con tilde precompuesta
+ *  se ven iguales y deben guardarse iguales, o se duplican al agrupar. */
+export function normalizarTextos(cuerpo) {
+  const copia = {...cuerpo};
+  for (const key of TEXTOS) if (typeof copia[key] === 'string') copia[key] = copia[key].normalize('NFC');
+  return copia;
+}
+/** Validación de frontera, campo por campo. Devuelve la lista de errores; vacía si pasa.
+ *  La longitud se mide en puntos de código, no en unidades UTF-16 (`.length` cuenta 2 por emoji). */
 export function validarCampos(cuerpo) {
   const errores = [];
-  for (const key of ['id','ambito','especie']) if (typeof cuerpo[key] !== 'string' || cuerpo[key].length > 160) errores.push(errorCampo(key,'FIELD_TEXT_INVALID'));
+  for (const key of TEXTOS) {
+    const texto = cuerpo[key], largo = typeof texto === 'string' ? [...texto].length : 0;
+    if (typeof texto !== 'string' || !texto.trim() || largo > 160) errores.push(errorCampo(key,'FIELD_TEXT_INVALID'));
+  }
   for (const key of ['cantidad','revision']) if (!Number.isSafeInteger(cuerpo[key])) errores.push(errorCampo(key,'FIELD_INTEGER_INVALID'));
   const fecha = cuerpo.observadaEn;
   const fechaValida = typeof fecha === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(fecha) && Number.isFinite(Date.parse(fecha))
@@ -58,7 +70,8 @@ export async function abrirTaller({sesiones = new Map(), app = crearAplicacion()
       return Buffer.concat(chunks).toString('utf8');
     };
     // Registrar desde la API o desde el formulario: misma validación y mismo caso de uso.
-    const registrar = async (cuerpo, clave, contexto) => {
+    const registrar = async (entrada, clave, contexto) => {
+      const cuerpo = normalizarTextos(entrada);
       const errores = validarCampos(cuerpo);
       if (errores.length) return {estado:400, cuerpo:{type:'about:blank',title:mensajes[400],status:400,detail:mensajes[400],traceId,errors:errores}, contentType:'application/problem+json'};
       const r = await app.registrarController.ejecutar({cuerpo,contexto:{...contexto,claveIdempotencia:clave}});

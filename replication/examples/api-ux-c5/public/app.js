@@ -41,6 +41,13 @@ function mostrarErrores(errores) {
   if (n) resumen.focus();
 }
 
+// Un campo vacío no es cero: si no es un entero, se envía tal cual y el servidor lo marca.
+const entero = texto => (/^-?\d{1,15}$/.test(texto.trim()) ? Number(texto) : texto);
+// Un proxy puede responder un error en HTML: se informa el código, no «sin conexión».
+async function leerRespuesta(r) {
+  if ((r.headers.get('content-type') ?? '').includes('json')) return r.json();
+  return {detail: `El servidor respondió un error inesperado (código ${r.status}). Reintente más tarde.`};
+}
 async function ejecutar(escritura) {
   botones.forEach(b => { b.disabled = true; });
   form.setAttribute('aria-busy','true');
@@ -49,11 +56,11 @@ async function ejecutar(escritura) {
   resultado.textContent = '';
   const headers = {authorization:`Bearer ${campo('sesion')}`};
   try {
-    const cuerpo = {id:campo('id'),ambito:campo('ambito'),especie:campo('especie'),cantidad:Number(campo('cantidad')),revision:1,observadaEn:campo('fecha')};
+    const cuerpo = {id:campo('id'),ambito:campo('ambito'),especie:campo('especie'),cantidad:entero(campo('cantidad')),revision:1,observadaEn:campo('fecha')};
     const firma = JSON.stringify(cuerpo);
     if (!operacion || operacion.firma !== firma) operacion = {firma,clave:crypto.randomUUID()};
     const response = await fetch(escritura ? '/api/observaciones' : `/api/observaciones?${new URLSearchParams({ambito:campo('ambito'),limite:'20'})}`, {method:escritura?'POST':'GET',headers:escritura?{...headers,'content-type':'application/json','idempotency-key':operacion.clave}:headers,body:escritura?firma:undefined,signal:AbortSignal.timeout(6000)});
-    const data = await response.json();
+    const data = await leerRespuesta(response);
     if (!response.ok) {
       if (data.errors?.length) { estado.textContent = 'Revise los campos marcados.'; mostrarErrores(data.errors); return; }
       estado.textContent = data.detail ?? 'No se pudo completar la operación.'; estado.focus(); return;

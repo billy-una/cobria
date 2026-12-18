@@ -16,7 +16,7 @@ Este plan sigue el método de roadmap de ENG-014 (manual 40).
 |---|---|---|
 | Joel Grus, *Ciencia de datos desde cero* (2.ª ed. en español) | Índice y capítulos 5 a 17 y 26: estadística, probabilidad, inferencia, preparación de datos, aprendizaje automático con algoritmos escritos desde cero, y ética de los datos | PDF con texto, 478 páginas |
 | Aurélien Géron, *Aprende Machine Learning con Scikit-Learn, Keras y TensorFlow* (3.ª ed.) | Parte I (capítulos 1 a 9): proyecto de punta a punta, clasificación, entrenamiento, validación y ajuste. La parte II (redes profundas) se revisó solo por su índice | PDF de 1160 páginas con traducción automática; solo se tomó la estructura de temas, nunca su redacción |
-| Peter Bruce, Andrew Bruce y Peter Gedeck, *Estadística práctica para ciencia de datos con R y Python* (2.ª ed.) | Capítulos 1 a 4: análisis exploratorio, distribuciones y muestreo, experimentos y pruebas de significación, regresión y pronóstico | Escaneo de 180 páginas, sin texto; llega hasta el inicio del capítulo 5 |
+| Peter Bruce, Andrew Bruce y Peter Gedeck, *Estadística práctica para ciencia de datos con R y Python* (2.ª ed.) | Capítulos 1 a 4: análisis exploratorio, distribuciones y muestreo, experimentos y pruebas de significación, regresión y pronóstico | Escaneo de 180 páginas, sin texto; termina a mitad del capítulo 4, antes de interacciones, variables de confusión y diagnósticos |
 
 Los libros son fuentes de temas, no de texto ni de código. COBRIA no copia sus párrafos,
 ejemplos, conjuntos de datos ni figuras. Los talleres se escriben desde cero con datos

@@ -142,3 +142,15 @@ test('la API dice qué campo falla, en la frontera y en el dominio', async t => 
   assert.deepEqual((await dominio.json()).errors,[{field:'cantidad',code:'OBS_QUANTITY_INVALID',detail:'La cantidad debe ser positiva.'}]);
   assert.equal((await (await s.post('{')).json()).errors,undefined);
 });
+
+test('C5 mide el texto en puntos de código, rechaza vacíos y normaliza a NFC', async () => {
+  const { validarCampos, normalizarTextos } = await import('../server.mjs');
+  const base = {id:'obs-1',ambito:'reserva-sur',especie:'colibri',cantidad:1,revision:1,observadaEn:'2026-10-18T12:00:00Z'};
+  // 160 emojis: .length diría 320, pero son 160 caracteres.
+  assert.deepEqual(validarCampos({...base, id:'🐦'.repeat(160)}), []);
+  assert.equal(validarCampos({...base, id:'🐦'.repeat(161)})[0].field, 'id');
+  assert.equal(validarCampos({...base, especie:'   '})[0].code, 'FIELD_TEXT_INVALID');
+  const combinada = 'colibri\u0301', precompuesta = 'colibr\u00ed'.replace('í','i\u0301').normalize('NFC');
+  assert.equal(normalizarTextos({...base, especie: combinada}).especie, combinada.normalize('NFC'));
+  assert.equal(normalizarTextos({...base, especie: combinada}).especie, precompuesta.normalize('NFC'));
+});
