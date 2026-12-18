@@ -1,6 +1,6 @@
 # Fase 38 — Operación de negocio
 
-**Estado:** propuesta; ENG-015 a ENG-022 implementados en local
+**Estado:** implementada en local el 18 de diciembre de 2026, sin validación operativa; la evidencia externa sigue pendiente  
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-operacion/PLAN.md](../../editorial/ampliacion-operacion/PLAN.md)  
 **Procedencia:** [PROCEDENCIA.md](PROCEDENCIA.md), por dominio
@@ -45,6 +45,17 @@ y que la fase no se declare implementada ni validada antes de tiempo. También c
 que cada contrato implementado tenga manual, práctica OP en el currículo y módulo en el
 taller; que el trabajo con git tenga su manual y su práctica sin contrato; que los tres
 casos de dominio (decisión D7) estén en el libro, y que la procedencia nombre dominios.
+
+## Pendiente fuera del repositorio
+
+`status.json` lista lo que esta fase no puede demostrar por sí misma: pagos con un proveedor
+real en sandbox y su certificación, una migración sobre datos reales con respaldo, la
+aceptación con usuarios reales, el costo con tarifas reales del proveedor de nube y la
+revisión humana. Hasta tenerlas, la fase no se declara validada.
+
+Contrato orientativo, sin ejecución en el taller: en los casos de dominio del libro, la caja
+e impresión local, la lectura por rangos, no agrandar el video y la sincronización de
+reservas con canales externos.
 
 ## Límites
 
