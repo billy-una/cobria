@@ -167,7 +167,9 @@
         "replication/examples/ecosistema-app/data/diccionario-observaciones.json",
         "manuales/04-bases-de-datos.md",
         "specification/phase-3/data-dictionary.yaml",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/41-dinero-y-pagos.md",
+        "manuales/42-migrar-datos-en-produccion.md"
       ],
       "bookSection": "Parte 6: Bases de datos y diccionario de datos",
       "lessonCount": 5,
@@ -181,7 +183,9 @@
         "OP04",
         "OP05",
         "OP07",
-        "OP10"
+        "OP10",
+        "OP19",
+        "OP20"
       ]
     },
     {
@@ -252,7 +256,8 @@
       "checkpoint": "B08",
       "sources": [
         "manuales/15-api-ux.md",
-        "replication/examples/ecosistema-app/src/presentation/problema-http.mjs"
+        "replication/examples/ecosistema-app/src/presentation/problema-http.mjs",
+        "manuales/46-notificaciones.md"
       ],
       "bookSection": "Parte 9: API, experiencia e internacionalización",
       "lessonCount": 5,
@@ -263,7 +268,8 @@
       "practiceIds": [
         "OP03",
         "OP06",
-        "OP08"
+        "OP08",
+        "OP24"
       ]
     },
     {
@@ -293,7 +299,8 @@
       "practiceIds": [
         "OP01",
         "OP03",
-        "OP12"
+        "OP12",
+        "OP26"
       ]
     },
     {
@@ -313,7 +320,8 @@
         "manuales/16-security.md",
         "specification/phase-7/security.json",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
-        "manuales/38-seguridad-web-aplicada.md"
+        "manuales/38-seguridad-web-aplicada.md",
+        "manuales/43-proveedores-externos.md"
       ],
       "bookSection": "Parte 11: Seguridad y privacidad",
       "lessonCount": 5,
@@ -325,7 +333,8 @@
         "OP05",
         "OP07",
         "OP11",
-        "OP16"
+        "OP16",
+        "OP21"
       ]
     },
     {
@@ -361,7 +370,8 @@
         "OP11",
         "OP15",
         "OP16",
-        "OP17"
+        "OP17",
+        "OP22"
       ]
     },
     {
@@ -382,7 +392,10 @@
         "specification/phase-8/environments.json",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
         "manuales/36-capacidad-y-escala.md",
-        "manuales/37-usuarios-en-todo-el-mundo.md"
+        "manuales/37-usuarios-en-todo-el-mundo.md",
+        "manuales/44-trabajo-en-segundo-plano.md",
+        "manuales/45-salir-a-produccion.md",
+        "manuales/47-costo-por-cliente.md"
       ],
       "bookSection": "Parte 13: Nube, ambientes y operaciones",
       "lessonCount": 5,
@@ -398,7 +411,13 @@
         "OP13",
         "OP14",
         "OP15",
-        "OP18"
+        "OP18",
+        "OP20",
+        "OP21",
+        "OP22",
+        "OP23",
+        "OP24",
+        "OP25"
       ]
     },
     {
@@ -443,7 +462,8 @@
         "manuales/20-build-reference.md",
         "replication/examples/ecosistema-app/GUIA-PASO-A-PASO.md",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
-        "manuales/40-crear-un-roadmap.md"
+        "manuales/40-crear-un-roadmap.md",
+        "manuales/48-trabajo-en-equipo-con-git.md"
       ],
       "bookSection": "Parte 15: Aplicación completa",
       "lessonCount": 5,
@@ -457,7 +477,11 @@
         "OP13",
         "OP14",
         "OP17",
-        "OP18"
+        "OP18",
+        "OP19",
+        "OP23",
+        "OP25",
+        "OP26"
       ]
     },
     {

@@ -9,9 +9,9 @@
   "rutas": 144,
   "resumen": {
     "html": {
-      "minimo": 4512,
-      "mediana": 9506,
-      "maximo": 32952,
+      "minimo": 4528,
+      "mediana": 9528,
+      "maximo": 33965,
       "limite": 61440
     },
     "js": {
@@ -85,7 +85,7 @@
   "detalle": [
     {
       "ruta": "/",
-      "html": 8507,
+      "html": 8483,
       "js": 128882,
       "modulosJs": 8,
       "css": 11003,
@@ -95,7 +95,7 @@
     },
     {
       "ruta": "/comenzar",
-      "html": 16037,
+      "html": 16068,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -105,7 +105,7 @@
     },
     {
       "ruta": "/fundamentos",
-      "html": 12207,
+      "html": 12200,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -115,7 +115,7 @@
     },
     {
       "ruta": "/arquitectura",
-      "html": 17170,
+      "html": 17149,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -135,7 +135,7 @@
     },
     {
       "ruta": "/codigo",
-      "html": 11980,
+      "html": 11990,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -145,17 +145,17 @@
     },
     {
       "ruta": "/datos",
-      "html": 15632,
+      "html": 15968,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 24937
+      "caracteresSinJs": 25706
     },
     {
       "ruta": "/core",
-      "html": 11793,
+      "html": 11804,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -165,7 +165,7 @@
     },
     {
       "ruta": "/patrones-diseno",
-      "html": 15758,
+      "html": 15747,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -175,57 +175,57 @@
     },
     {
       "ruta": "/api-ux",
-      "html": 12945,
+      "html": 13090,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 16139
+      "caracteresSinJs": 16487
     },
     {
       "ruta": "/documentacion",
-      "html": 12511,
+      "html": 12657,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 15280
+      "caracteresSinJs": 15642
     },
     {
       "ruta": "/seguridad",
-      "html": 13547,
+      "html": 13680,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 17246
+      "caracteresSinJs": 17650
     },
     {
       "ruta": "/calidad",
-      "html": 14612,
+      "html": 14784,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 19901
+      "caracteresSinJs": 20220
     },
     {
       "ruta": "/operaciones",
-      "html": 13950,
+      "html": 14826,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 18647
+      "caracteresSinJs": 20775
     },
     {
       "ruta": "/ia",
-      "html": 13546,
+      "html": 13540,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -235,17 +235,17 @@
     },
     {
       "ruta": "/construir",
-      "html": 21344,
+      "html": 26132,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 35223
+      "caracteresSinJs": 47421
     },
     {
       "ruta": "/herramientas",
-      "html": 11526,
+      "html": 11519,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -255,7 +255,7 @@
     },
     {
       "ruta": "/evidencia",
-      "html": 10827,
+      "html": 10800,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -265,17 +265,17 @@
     },
     {
       "ruta": "/explorar",
-      "html": 32952,
+      "html": 33965,
       "js": 131467,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 48999
+      "caracteresSinJs": 51913
     },
     {
       "ruta": "/sintomas",
-      "html": 10311,
+      "html": 10297,
       "js": 127698,
       "modulosJs": 7,
       "css": 11003,
@@ -285,7 +285,7 @@
     },
     {
       "ruta": "/mapa",
-      "html": 7442,
+      "html": 7457,
       "js": 127698,
       "modulosJs": 7,
       "css": 11003,
@@ -295,7 +295,7 @@
     },
     {
       "ruta": "/laboratorio",
-      "html": 11249,
+      "html": 11232,
       "js": 132007,
       "modulosJs": 10,
       "css": 11003,
@@ -305,7 +305,7 @@
     },
     {
       "ruta": "/recursos",
-      "html": 5920,
+      "html": 5923,
       "js": 127698,
       "modulosJs": 7,
       "css": 11003,
@@ -315,7 +315,7 @@
     },
     {
       "ruta": "/historia",
-      "html": 4512,
+      "html": 4528,
       "js": 127698,
       "modulosJs": 7,
       "css": 11003,
@@ -325,7 +325,7 @@
     },
     {
       "ruta": "/privacidad",
-      "html": 5510,
+      "html": 5505,
       "js": 127698,
       "modulosJs": 7,
       "css": 11003,
@@ -335,7 +335,7 @@
     },
     {
       "ruta": "/comenzar/preparar",
-      "html": 6330,
+      "html": 6349,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -345,7 +345,7 @@
     },
     {
       "ruta": "/patrones",
-      "html": 7720,
+      "html": 7713,
       "js": 127698,
       "modulosJs": 7,
       "css": 11003,
@@ -355,7 +355,7 @@
     },
     {
       "ruta": "/comenzar/desde-cero",
-      "html": 14863,
+      "html": 14870,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -365,7 +365,7 @@
     },
     {
       "ruta": "/comenzar/proyecto-integral",
-      "html": 9757,
+      "html": 9767,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -375,7 +375,7 @@
     },
     {
       "ruta": "/aprender/inicio/1",
-      "html": 10791,
+      "html": 10785,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -385,7 +385,7 @@
     },
     {
       "ruta": "/aprender/inicio/2",
-      "html": 10502,
+      "html": 10477,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -395,7 +395,7 @@
     },
     {
       "ruta": "/aprender/inicio/3",
-      "html": 10571,
+      "html": 10523,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -405,7 +405,7 @@
     },
     {
       "ruta": "/aprender/inicio/4",
-      "html": 10564,
+      "html": 10577,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -425,7 +425,7 @@
     },
     {
       "ruta": "/aprender/fundamentos/1",
-      "html": 10695,
+      "html": 10692,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -435,7 +435,7 @@
     },
     {
       "ruta": "/aprender/fundamentos/2",
-      "html": 10502,
+      "html": 10522,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -445,7 +445,7 @@
     },
     {
       "ruta": "/aprender/fundamentos/3",
-      "html": 10529,
+      "html": 10511,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -455,7 +455,7 @@
     },
     {
       "ruta": "/aprender/fundamentos/4",
-      "html": 10556,
+      "html": 10560,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -465,7 +465,7 @@
     },
     {
       "ruta": "/aprender/fundamentos/5",
-      "html": 10595,
+      "html": 10553,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -475,7 +475,7 @@
     },
     {
       "ruta": "/aprender/arquitectura/1",
-      "html": 14790,
+      "html": 14731,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -485,7 +485,7 @@
     },
     {
       "ruta": "/aprender/arquitectura/2",
-      "html": 10927,
+      "html": 10904,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -495,7 +495,7 @@
     },
     {
       "ruta": "/aprender/arquitectura/3",
-      "html": 10864,
+      "html": 10874,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -505,7 +505,7 @@
     },
     {
       "ruta": "/aprender/arquitectura/4",
-      "html": 10883,
+      "html": 10875,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -515,7 +515,7 @@
     },
     {
       "ruta": "/aprender/arquitectura/5",
-      "html": 10918,
+      "html": 10865,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -525,7 +525,7 @@
     },
     {
       "ruta": "/aprender/capas/1",
-      "html": 14675,
+      "html": 14689,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -535,7 +535,7 @@
     },
     {
       "ruta": "/aprender/capas/2",
-      "html": 10872,
+      "html": 10847,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -545,7 +545,7 @@
     },
     {
       "ruta": "/aprender/capas/3",
-      "html": 10888,
+      "html": 10905,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -555,7 +555,7 @@
     },
     {
       "ruta": "/aprender/capas/4",
-      "html": 10873,
+      "html": 10850,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -565,7 +565,7 @@
     },
     {
       "ruta": "/aprender/capas/5",
-      "html": 10875,
+      "html": 10883,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -575,7 +575,7 @@
     },
     {
       "ruta": "/aprender/codigo/1",
-      "html": 9489,
+      "html": 9481,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -585,7 +585,7 @@
     },
     {
       "ruta": "/aprender/codigo/2",
-      "html": 9435,
+      "html": 9418,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -595,7 +595,7 @@
     },
     {
       "ruta": "/aprender/codigo/3",
-      "html": 9464,
+      "html": 9485,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -605,7 +605,7 @@
     },
     {
       "ruta": "/aprender/codigo/4",
-      "html": 9439,
+      "html": 9430,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -615,7 +615,7 @@
     },
     {
       "ruta": "/aprender/codigo/5",
-      "html": 9438,
+      "html": 9431,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -625,57 +625,57 @@
     },
     {
       "ruta": "/aprender/datos/1",
-      "html": 11969,
+      "html": 12153,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 7854
+      "caracteresSinJs": 8250
     },
     {
       "ruta": "/aprender/datos/2",
-      "html": 10937,
+      "html": 11113,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 6546
+      "caracteresSinJs": 6942
     },
     {
       "ruta": "/aprender/datos/3",
-      "html": 10958,
+      "html": 11135,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 6750
+      "caracteresSinJs": 7146
     },
     {
       "ruta": "/aprender/datos/4",
-      "html": 10926,
+      "html": 11088,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 6566
+      "caracteresSinJs": 6962
     },
     {
       "ruta": "/aprender/datos/5",
-      "html": 10990,
+      "html": 11183,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 6825
+      "caracteresSinJs": 7221
     },
     {
       "ruta": "/aprender/core/1",
-      "html": 9391,
+      "html": 9420,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -685,7 +685,7 @@
     },
     {
       "ruta": "/aprender/core/2",
-      "html": 9367,
+      "html": 9394,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -695,7 +695,7 @@
     },
     {
       "ruta": "/aprender/core/3",
-      "html": 9333,
+      "html": 9310,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -705,7 +705,7 @@
     },
     {
       "ruta": "/aprender/core/4",
-      "html": 9366,
+      "html": 9344,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -715,7 +715,7 @@
     },
     {
       "ruta": "/aprender/core/5",
-      "html": 9373,
+      "html": 9367,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -725,7 +725,7 @@
     },
     {
       "ruta": "/aprender/patrones/1",
-      "html": 9372,
+      "html": 9375,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -735,7 +735,7 @@
     },
     {
       "ruta": "/aprender/patrones/2",
-      "html": 9365,
+      "html": 9389,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -745,7 +745,7 @@
     },
     {
       "ruta": "/aprender/patrones/3",
-      "html": 9316,
+      "html": 9328,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -755,7 +755,7 @@
     },
     {
       "ruta": "/aprender/patrones/4",
-      "html": 9358,
+      "html": 9334,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -765,7 +765,7 @@
     },
     {
       "ruta": "/aprender/patrones/5",
-      "html": 9366,
+      "html": 9337,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -775,57 +775,57 @@
     },
     {
       "ruta": "/aprender/apiux/1",
-      "html": 9455,
+      "html": 9491,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4071
+      "caracteresSinJs": 4231
     },
     {
       "ruta": "/aprender/apiux/2",
-      "html": 9415,
+      "html": 9516,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4023
+      "caracteresSinJs": 4183
     },
     {
       "ruta": "/aprender/apiux/3",
-      "html": 9393,
+      "html": 9434,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 3936
+      "caracteresSinJs": 4096
     },
     {
       "ruta": "/aprender/apiux/4",
-      "html": 9360,
+      "html": 9433,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4049
+      "caracteresSinJs": 4209
     },
     {
       "ruta": "/aprender/apiux/5",
-      "html": 9420,
+      "html": 9478,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4021
+      "caracteresSinJs": 4181
     },
     {
       "ruta": "/aprender/documentacion/1",
-      "html": 9524,
+      "html": 9481,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -835,7 +835,7 @@
     },
     {
       "ruta": "/aprender/documentacion/2",
-      "html": 9440,
+      "html": 9422,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -845,7 +845,7 @@
     },
     {
       "ruta": "/aprender/documentacion/3",
-      "html": 9484,
+      "html": 9491,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -855,7 +855,7 @@
     },
     {
       "ruta": "/aprender/documentacion/4",
-      "html": 9442,
+      "html": 9465,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -865,7 +865,7 @@
     },
     {
       "ruta": "/aprender/documentacion/5",
-      "html": 9409,
+      "html": 9382,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -875,57 +875,57 @@
     },
     {
       "ruta": "/aprender/seguridad/1",
-      "html": 9529,
+      "html": 9626,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4272
+      "caracteresSinJs": 4483
     },
     {
       "ruta": "/aprender/seguridad/2",
-      "html": 9512,
+      "html": 9624,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4282
+      "caracteresSinJs": 4493
     },
     {
       "ruta": "/aprender/seguridad/3",
-      "html": 9534,
+      "html": 9628,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4238
+      "caracteresSinJs": 4449
     },
     {
       "ruta": "/aprender/seguridad/4",
-      "html": 9496,
+      "html": 9562,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4255
+      "caracteresSinJs": 4466
     },
     {
       "ruta": "/aprender/seguridad/5",
-      "html": 9507,
+      "html": 9571,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4238
+      "caracteresSinJs": 4449
     },
     {
       "ruta": "/aprender/calidad/1",
-      "html": 9536,
+      "html": 9540,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -935,7 +935,7 @@
     },
     {
       "ruta": "/aprender/calidad/2",
-      "html": 9570,
+      "html": 9547,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -945,7 +945,7 @@
     },
     {
       "ruta": "/aprender/calidad/3",
-      "html": 9896,
+      "html": 9883,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -955,7 +955,7 @@
     },
     {
       "ruta": "/aprender/calidad/4",
-      "html": 9514,
+      "html": 9528,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -965,7 +965,7 @@
     },
     {
       "ruta": "/aprender/calidad/5",
-      "html": 10129,
+      "html": 10104,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -975,57 +975,57 @@
     },
     {
       "ruta": "/aprender/operaciones/1",
-      "html": 9591,
+      "html": 9868,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4607
+      "caracteresSinJs": 5194
     },
     {
       "ruta": "/aprender/operaciones/2",
-      "html": 9616,
+      "html": 9889,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4506
+      "caracteresSinJs": 5093
     },
     {
       "ruta": "/aprender/operaciones/3",
-      "html": 9620,
+      "html": 9902,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4647
+      "caracteresSinJs": 5234
     },
     {
       "ruta": "/aprender/operaciones/4",
-      "html": 9688,
+      "html": 9961,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4777
+      "caracteresSinJs": 5364
     },
     {
       "ruta": "/aprender/operaciones/5",
-      "html": 9656,
+      "html": 9920,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4552
+      "caracteresSinJs": 5139
     },
     {
       "ruta": "/aprender/ia/1",
-      "html": 9405,
+      "html": 9386,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1035,7 +1035,7 @@
     },
     {
       "ruta": "/aprender/ia/2",
-      "html": 9420,
+      "html": 9434,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1045,7 +1045,7 @@
     },
     {
       "ruta": "/aprender/ia/3",
-      "html": 9369,
+      "html": 9386,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1055,7 +1055,7 @@
     },
     {
       "ruta": "/aprender/ia/4",
-      "html": 9340,
+      "html": 9328,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1065,7 +1065,7 @@
     },
     {
       "ruta": "/aprender/ia/5",
-      "html": 9371,
+      "html": 9367,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1075,57 +1075,57 @@
     },
     {
       "ruta": "/aprender/construir/1",
-      "html": 9587,
+      "html": 9645,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4485
+      "caracteresSinJs": 4698
     },
     {
       "ruta": "/aprender/construir/2",
-      "html": 9432,
+      "html": 9523,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4222
+      "caracteresSinJs": 4435
     },
     {
       "ruta": "/aprender/construir/3",
-      "html": 9533,
+      "html": 9628,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4506
+      "caracteresSinJs": 4719
     },
     {
       "ruta": "/aprender/construir/4",
-      "html": 9506,
+      "html": 9545,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4397
+      "caracteresSinJs": 4610
     },
     {
       "ruta": "/aprender/construir/5",
-      "html": 9443,
+      "html": 9516,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
       "fuentes": 95908,
       "diferidos": 0,
-      "caracteresSinJs": 4208
+      "caracteresSinJs": 4421
     },
     {
       "ruta": "/aprender/toolkit/1",
-      "html": 9266,
+      "html": 9283,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1135,7 +1135,7 @@
     },
     {
       "ruta": "/aprender/toolkit/2",
-      "html": 9201,
+      "html": 9215,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1145,7 +1145,7 @@
     },
     {
       "ruta": "/aprender/toolkit/3",
-      "html": 9165,
+      "html": 9169,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1155,7 +1155,7 @@
     },
     {
       "ruta": "/aprender/toolkit/4",
-      "html": 9195,
+      "html": 9216,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1165,7 +1165,7 @@
     },
     {
       "ruta": "/aprender/toolkit/5",
-      "html": 9172,
+      "html": 9155,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1175,7 +1175,7 @@
     },
     {
       "ruta": "/aprender/evidencia/1",
-      "html": 9365,
+      "html": 9359,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1185,7 +1185,7 @@
     },
     {
       "ruta": "/aprender/evidencia/2",
-      "html": 9376,
+      "html": 9378,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1195,7 +1195,7 @@
     },
     {
       "ruta": "/aprender/evidencia/3",
-      "html": 9344,
+      "html": 9349,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1205,7 +1205,7 @@
     },
     {
       "ruta": "/aprender/evidencia/4",
-      "html": 9321,
+      "html": 9330,
       "js": 129452,
       "modulosJs": 9,
       "css": 11003,
@@ -1225,7 +1225,7 @@
     },
     {
       "ruta": "/patrones/objeto-canonico",
-      "html": 9520,
+      "html": 9534,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1235,7 +1235,7 @@
     },
     {
       "ruta": "/patrones/dato-fechado",
-      "html": 9498,
+      "html": 9493,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1255,7 +1255,7 @@
     },
     {
       "ruta": "/patrones/catalogo-versionado",
-      "html": 9393,
+      "html": 9388,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1265,7 +1265,7 @@
     },
     {
       "ruta": "/patrones/proyeccion-de-lectura",
-      "html": 9666,
+      "html": 9673,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1275,7 +1275,7 @@
     },
     {
       "ruta": "/patrones/proyeccion-de-cobertura",
-      "html": 9107,
+      "html": 9106,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1285,7 +1285,7 @@
     },
     {
       "ruta": "/patrones/reconstruccion-total",
-      "html": 9411,
+      "html": 9405,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1295,7 +1295,7 @@
     },
     {
       "ruta": "/patrones/reconstruccion-incremental",
-      "html": 9398,
+      "html": 9392,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1305,7 +1305,7 @@
     },
     {
       "ruta": "/patrones/publicacion-por-version",
-      "html": 9571,
+      "html": 9554,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1315,7 +1315,7 @@
     },
     {
       "ruta": "/patrones/procesamiento-idempotente",
-      "html": 9778,
+      "html": 9742,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1325,7 +1325,7 @@
     },
     {
       "ruta": "/patrones/revision-obsoleta-rechazada",
-      "html": 9132,
+      "html": 9133,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1335,7 +1335,7 @@
     },
     {
       "ruta": "/patrones/cola-de-salida-transaccional",
-      "html": 9353,
+      "html": 9338,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1345,7 +1345,7 @@
     },
     {
       "ruta": "/patrones/reparacion-verificable",
-      "html": 9298,
+      "html": 9288,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1355,7 +1355,7 @@
     },
     {
       "ruta": "/patrones/conjunto-de-datos-reproducible",
-      "html": 9601,
+      "html": 9588,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1375,7 +1375,7 @@
     },
     {
       "ruta": "/patrones/recuperacion-limitada-por-ambito",
-      "html": 9419,
+      "html": 9430,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1385,7 +1385,7 @@
     },
     {
       "ruta": "/patrones/herramienta-de-agente-gobernada",
-      "html": 9106,
+      "html": 9144,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1395,7 +1395,7 @@
     },
     {
       "ruta": "/patrones/frontera-lectura-escritura",
-      "html": 9076,
+      "html": 9094,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1405,7 +1405,7 @@
     },
     {
       "ruta": "/patrones/indice-antes-que-proyeccion",
-      "html": 9178,
+      "html": 9161,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1415,7 +1415,7 @@
     },
     {
       "ruta": "/patrones/retiro-de-proyeccion",
-      "html": 9170,
+      "html": 9159,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1425,7 +1425,7 @@
     },
     {
       "ruta": "/patrones/identidad-documental-estable",
-      "html": 9310,
+      "html": 9312,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1435,7 +1435,7 @@
     },
     {
       "ruta": "/patrones/validacion-en-frontera",
-      "html": 9401,
+      "html": 9422,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1445,7 +1445,7 @@
     },
     {
       "ruta": "/patrones/contrato-documental-versionado",
-      "html": 9236,
+      "html": 9241,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1455,7 +1455,7 @@
     },
     {
       "ruta": "/patrones/lectura-coherente-por-revision",
-      "html": 9168,
+      "html": 9170,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1465,7 +1465,7 @@
     },
     {
       "ruta": "/patrones/ventana-de-frescura-declarada",
-      "html": 9238,
+      "html": 9251,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1475,7 +1475,7 @@
     },
     {
       "ruta": "/patrones/manifiesto-de-proyeccion",
-      "html": 9242,
+      "html": 9254,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1485,7 +1485,7 @@
     },
     {
       "ruta": "/patrones/particion-analitica-sin-fuga",
-      "html": 9206,
+      "html": 9207,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1495,7 +1495,7 @@
     },
     {
       "ruta": "/patrones/abstencion-con-evidencia",
-      "html": 9121,
+      "html": 9137,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1505,7 +1505,7 @@
     },
     {
       "ruta": "/patrones/presupuesto-de-derivados",
-      "html": 9338,
+      "html": 9369,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,
@@ -1515,7 +1515,7 @@
     },
     {
       "ruta": "/patrones/auditoria-narrativa-reconstruible",
-      "html": 9773,
+      "html": 9782,
       "js": 128172,
       "modulosJs": 8,
       "css": 11003,

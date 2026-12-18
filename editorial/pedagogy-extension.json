@@ -49,7 +49,9 @@
       "sources": [
         "manuales/04-bases-de-datos.md",
         "specification/phase-3/data-dictionary.yaml",
-        "manuales/24-organizacion-y-operacion-del-proyecto.md"
+        "manuales/24-organizacion-y-operacion-del-proyecto.md",
+        "manuales/41-dinero-y-pagos.md",
+        "manuales/42-migrar-datos-en-produccion.md"
       ],
       "estimatedMinutes": 210
     },
@@ -73,7 +75,8 @@
       "checkpoint": "B08",
       "sources": [
         "manuales/15-api-ux.md",
-        "replication/examples/ecosistema-app/src/presentation/problema-http.mjs"
+        "replication/examples/ecosistema-app/src/presentation/problema-http.mjs",
+        "manuales/46-notificaciones.md"
       ],
       "estimatedMinutes": 180
     },
@@ -92,7 +95,8 @@
         "manuales/16-security.md",
         "specification/phase-7/security.json",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
-        "manuales/38-seguridad-web-aplicada.md"
+        "manuales/38-seguridad-web-aplicada.md",
+        "manuales/43-proveedores-externos.md"
       ],
       "estimatedMinutes": 210
     },
@@ -114,7 +118,10 @@
         "specification/phase-8/environments.json",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
         "manuales/36-capacidad-y-escala.md",
-        "manuales/37-usuarios-en-todo-el-mundo.md"
+        "manuales/37-usuarios-en-todo-el-mundo.md",
+        "manuales/44-trabajo-en-segundo-plano.md",
+        "manuales/45-salir-a-produccion.md",
+        "manuales/47-costo-por-cliente.md"
       ],
       "estimatedMinutes": 210
     },
@@ -132,7 +139,8 @@
         "manuales/20-build-reference.md",
         "replication/examples/ecosistema-app/GUIA-PASO-A-PASO.md",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
-        "manuales/40-crear-un-roadmap.md"
+        "manuales/40-crear-un-roadmap.md",
+        "manuales/48-trabajo-en-equipo-con-git.md"
       ],
       "estimatedMinutes": 300
     },

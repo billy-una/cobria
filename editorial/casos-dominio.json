@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "orientacion-pedagogica",
+  "decision": "D7 de la fase 38: tres casos de dominio del libro, sin contrato",
+  "plan": "editorial/ampliacion-operacion/PLAN.md",
+  "finding": "H14",
+  "workshop": "replication/examples/negocio-c11",
+  "note": "Cada caso separa lo que una prueba del taller comprueba de lo que queda como contrato orientativo. Los dominios son generales; no describen ningún sistema estudiado.",
+  "cases": [
+    {
+      "id": "punto-de-venta",
+      "title": "Punto de venta",
+      "lead": "Una tienda cobra en el mostrador, abre y cierra caja por turno, imprime comprobantes en una impresora conectada a la caja y aparta productos con un abono.",
+      "practiceIds": ["OP19", "OP22", "OP23"],
+      "decisions": [
+        "La caja es un turno con apertura, movimientos y cierre. El fondo inicial, cada venta y cada retiro se anexan al libro en la unidad mínima; una corrección es un movimiento nuevo con motivo.",
+        "El arqueo registra lo que cuenta una persona. Cero significa «se contó y no había»; vacío significa «no se contó». Un campo vacío nunca se guarda como cero y el cierre no se acepta mientras quede algo sin contar.",
+        "La diferencia entre lo contado y lo esperado se anexa como ajuste con motivo, persona y fecha; el saldo esperado no se sobrescribe para que cuadre.",
+        "La impresión es un trabajo local en segundo plano con la clave de la venta: la venta queda registrada aunque la impresora no responda, el comprobante pendiente se ve y reimprimir no crea otra venta.",
+        "Un apartado retiene el producto con vencimiento y registra el abono como pago. Al vencer, una pasada libera el producto una sola vez y el abono sigue la regla de reembolso, que nunca excede lo cobrado."
+      ],
+      "failures": [
+        ["Al cerrar la caja falta un céntimo", "Los montos son enteros y el redondeo es uno solo; la diferencia se explica movimiento por movimiento", "Prueba del taller: dinero.mjs"],
+        ["Un conteo llega vacío, negativo o con decimales", "Se rechaza con COUNT_INVALID; cero sí es un conteo válido y produce su ajuste", "Regla de reposicion.mjs; la prueba cubre vacío, negativo, no entero y cero"],
+        ["Lo contado no coincide con el sistema", "Se anexa un ajuste por la diferencia con motivo; el saldo no se sobrescribe", "Prueba del taller: reposicion.mjs"],
+        ["La impresora no responde", "La venta queda registrada y el comprobante pendiente se reintenta con la misma clave", "Contrato orientativo; trabajos.mjs muestra el lease y la escritura única"],
+        ["Un apartado vence sin completar el pago", "La pasada libera la retención una vez; el reembolso del abono no excede lo capturado", "Prueba del taller: trabajos.mjs y pagos.mjs"]
+      ],
+      "notDemonstrated": "El taller no tiene un módulo de caja ni de impresora: el turno de caja, el arqueo por denominación y la impresión local son contratos orientativos. El caso no trata la facturación electrónica ni ningún requisito fiscal.",
+      "exercise": "Una cajera deja en blanco la fila de monedas de ₡5 en el arqueo. ¿Qué guarda el sistema y qué pasa con el cierre?",
+      "solution": "Guarda esa fila como pendiente, no como cero, y no acepta el cierre hasta que alguien la cuente. Si al contarla no hay monedas, se registra cero y la diferencia con lo esperado se anexa como ajuste con motivo."
+    },
+    {
+      "id": "multimedia",
+      "title": "Multimedia",
+      "lead": "Los guías suben fotos y videos de las salidas; un proceso en segundo plano produce miniaturas y versiones para la web, y los visitantes los ven con conexiones lentas.",
+      "practiceIds": ["OP22", "OP25"],
+      "decisions": [
+        "Cada derivado (miniatura, versión web) es un trabajo en la cola de render con un lease que vence; el resultado se escribe una sola vez y un trabajador lento que perdió el lease no sobrescribe.",
+        "La cola reparte turnos entre reservas: una reserva que sube mil archivos no deja esperando a las demás.",
+        "El original se conserva sin cambios; los derivados se pueden borrar y regenerar desde él.",
+        "La salida nunca agranda el video: si el original es más pequeño que el perfil, se conservan su resolución y su tasa. Agrandar solo suma bytes y costo sin agregar detalle.",
+        "El servidor responde por rangos de bytes: el reproductor pide el tramo que necesita, puede saltar adelante y no descarga el archivo entero. Un rango fuera del archivo se rechaza en lugar de devolver todo.",
+        "El modelo de costo por cliente incluye almacenamiento y transferencia de los derivados; un defecto que vuelve a procesar en cada cambio aparece en el modelo antes que en la factura."
+      ],
+      "failures": [
+        ["La cola entrega dos veces la misma miniatura", "Se escribe una vez; la segunda entrega se reconoce como repetida", "Prueba del taller: trabajos.mjs"],
+        ["Un trabajador tarda más que su lease", "Pierde el trabajo y no puede escribir (LEASE_LOST)", "Prueba del taller: trabajos.mjs"],
+        ["Una reserva encola mil trabajos", "Las demás reservas siguen recibiendo turno", "Prueba del taller: cola-justa.mjs"],
+        ["Un trabajo falla siempre", "Espera cada vez más, termina en muertos y el monitor de atraso avisa", "Prueba del taller: trabajos.mjs"],
+        ["Se pide un rango fuera del archivo", "Respuesta de rango no satisfacible, sin enviar el archivo completo", "Contrato orientativo"],
+        ["El original es más pequeño que el perfil", "Se conserva su tamaño; el trabajo registra que el perfil se limitó", "Contrato orientativo"]
+      ],
+      "notDemonstrated": "El taller no procesa imágenes ni video y no sirve archivos: la lectura por rangos y la regla de no agrandar son contratos orientativos. Las cifras de costo del taller son supuestos didácticos.",
+      "exercise": "Un video de 480 líneas llega a una cola cuyo perfil web es de 720. ¿Qué produce el trabajo y qué registra?",
+      "solution": "Produce la versión web a 480 líneas, la resolución del original, y registra que el perfil se limitó por el original. Agrandarlo a 720 aumentaría bytes y costo sin agregar detalle."
+    },
+    {
+      "id": "reservas",
+      "title": "Reservas con cupo",
+      "lead": "Las salidas guiadas tienen un cupo fijo y se venden a la vez en el sitio, en la tienda y por teléfono.",
+      "practiceIds": ["OP22", "OP19", "OP24"],
+      "decisions": [
+        "El cupo de cada salida vive en una sola autoridad; todos los canales retienen contra ella, nunca contra una copia.",
+        "Antes de pagar se crea una retención con vencimiento corto. Si no hay cupo, se rechaza en ese momento en lugar de vender y disculparse después.",
+        "Confirmar exige una retención vigente. Si venció, el pago no confirma una plaza que ya no existe y sigue la regla de reembolso.",
+        "Una pasada programada libera las retenciones vencidas por páginas acotadas, sin duplicar eventos.",
+        "Las fechas de la salida y las noches se calculan con la zona horaria del negocio y con fechas sin hora, no con el reloj del servidor.",
+        "La confirmación se avisa una sola vez por la bandeja de avisos."
+      ],
+      "failures": [
+        ["Dos personas piden las últimas plazas a la vez", "Una retiene y la otra recibe HOLD_NO_CAPACITY; nunca se vende más cupo del que hay", "Prueba del taller: trabajos.mjs"],
+        ["El pago llega después de que venció la retención", "HOLD_EXPIRED: no se confirma; se reembolsa o se vuelve a retener", "Prueba del taller: trabajos.mjs"],
+        ["La pasada programada falla", "Se informa JOB_PASS_FAILED; no se interpreta como «sin trabajo»", "Prueba del taller: trabajos.mjs"],
+        ["El servidor ya cambió de día y el negocio no", "«Hoy» se calcula con la zona horaria declarada del negocio", "Prueba del taller: trabajos.mjs"],
+        ["Un canal externo de venta sincroniza tarde", "Retiene contra la misma autoridad o no vende; no mantiene un cupo propio en paralelo", "Contrato orientativo"],
+        ["El aviso de confirmación se encola dos veces", "Sale una sola vez", "Prueba del taller: notificaciones.mjs"]
+      ],
+      "notDemonstrated": "El taller no conecta canales externos de venta ni calendarios; la sincronización con ellos es un contrato orientativo. El pago con un proveedor real queda pendiente.",
+      "exercise": "La salida de las 6 h tiene 10 plazas, hay una retención vigente de 6 y alguien pide 5. ¿Qué responde el sistema y qué cambia cuando la retención vence?",
+      "solution": "Rechaza las 5 con HOLD_NO_CAPACITY, porque solo quedan 4. Cuando la retención de 6 vence, la pasada la libera y las 10 plazas vuelven a estar disponibles; la persona puede retener de nuevo. Es lo que muestra el recorrido del taller."
+    }
+  ]
+}

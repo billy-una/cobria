@@ -2,7 +2,8 @@
 
 **Estado:** propuesta; ENG-015 a ENG-022 implementados en local
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
-**Plan:** [editorial/ampliacion-operacion/PLAN.md](../../editorial/ampliacion-operacion/PLAN.md)
+**Plan:** [editorial/ampliacion-operacion/PLAN.md](../../editorial/ampliacion-operacion/PLAN.md)  
+**Procedencia:** [PROCEDENCIA.md](PROCEDENCIA.md), por dominio
 
 ## Propósito
 
@@ -40,7 +41,10 @@ make verificar-fase-38
 ```
 
 Comprueba que los ocho contratos estén completos, que su estado coincida con sus pruebas
-y que la fase no se declare implementada ni validada antes de tiempo.
+y que la fase no se declare implementada ni validada antes de tiempo. También comprueba
+que cada contrato implementado tenga manual, práctica OP en el currículo y módulo en el
+taller; que el trabajo con git tenga su manual y su práctica sin contrato; que los tres
+casos de dominio (decisión D7) estén en el libro, y que la procedencia nombre dominios.
 
 ## Límites
 

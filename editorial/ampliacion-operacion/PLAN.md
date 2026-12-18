@@ -1,6 +1,6 @@
 # Plan de ampliación: dinero, migraciones, proveedores, trabajo en segundo plano y salida a producción
 
-**Estado:** aceptado el 8 de diciembre de 2026, con las decisiones D1 a D7 propuestas. Olas 0 a 6 cerradas: fase 38 abierta como propuesta, con ENG-015 a ENG-022 implementados en local.
+**Estado:** aceptado el 8 de diciembre de 2026, con las decisiones D1 a D7 propuestas. Olas 0 a 7 cerradas: fase 38 abierta como propuesta, con ENG-015 a ENG-022 implementados en local, prácticas OP19-OP26 y tres casos de dominio en el libro; sigue la ola 8.
 **Fecha:** 8 de diciembre de 2026.
 **Pidió el plan:** Billy, después de preguntar qué trabajan los tres sistemas estudiados que
 COBRIA todavía no enseña.
@@ -171,7 +171,7 @@ antes de la ola que la usa.
 | 4 | P1 | Tema C (H5): ENG-018, manual 43, módulo `proveedor` | Un secreto directo se rechaza; el cortacircuito abre y se recupera | Revertir el lote. Cerrada |
 | 5 | P1 | Tema E (H8, H9, H10): ENG-020, manual 45, módulo `salida` | Una puerta sin evidencia no pasa a producción; la decisión no supera su evidencia | Revertir el lote. Cerrada |
 | 6 | P2 | Temas F, G y H (H11, H12, H13): ENG-021, ENG-022, manuales 46 a 48, módulos `notificaciones` y `costo` | Pruebas del taller; el costo marca cada precio como supuesto | Revertir el lote. Cerrada |
-| 7 | P1 | Tema I (H14), libro y sitio según D3 y D7, currículo, prácticas, procedencia y validador de la fase 38 | `make verificar`; regeneración sin diferencias manuales | Regenerar libro y sitio desde el commit anterior |
+| 7 | P1 | Tema I (H14), libro y sitio según D3 y D7, currículo, prácticas, procedencia y validador de la fase 38. Cerrada: prácticas OP19-OP26 en datos, seguridad, operaciones, API, construir y documentación; casos de punto de venta, multimedia y reservas en el libro | `make verificar`; regeneración sin diferencias manuales | Regenerar libro y sitio desde el commit anterior |
 | 8 | P1 | Cierre: estado honesto de la fase y republicación sin etiqueta nueva (D6) | Árbol público idéntico; Actions deshabilitado | Republicar el árbol anterior en un commit nuevo, sin forzar |
 
 Cada lote termina con `make verificar`, un commit sin coautoría y la lista de lo que queda

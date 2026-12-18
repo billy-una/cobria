@@ -70,13 +70,13 @@ Medición registrada después de la corrección:
 
 | Tipo | Mínimo | Mediana | Máximo | Límite |
 |---|---:|---:|---:|---:|
-| HTML | 4 512 | 9 506 | 32 952 | 61 440 |
+| HTML | 4 528 | 9 528 | 33 965 | 61 440 |
 | JavaScript | 127 698 | 129 452 | 132 007 | 174 080 |
 | CSS | 11 003 | 11 003 | 11 003 | 51 200 |
 | Fuentes (cota superior) | 95 908 | 95 908 | 95 908 | 102 400 |
 
 Cifras en bytes comprimidos; no quedan hallazgos. El costo se ve en el HTML: `/explorar`
-trae ahora su índice dentro de la página (33 KB, antes 21 KB), a cambio de unos 97 KB
+trae ahora su índice dentro de la página (34 KB, antes 21 KB), a cambio de unos 97 KB
 menos de JavaScript. Las cifras cambian un poco con cada construcción; la fuente es el
 archivo registrado, no esta tabla.
 

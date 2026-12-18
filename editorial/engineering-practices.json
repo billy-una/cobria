@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "status": "orientacion-pedagogica",
   "title": "Del proyecto organizado a la operación verificable",
-  "intro": "Dieciocho prácticas para construir una reserva natural digital: carpetas comprensibles, datos documentados, consultas acotadas, capacidad y escala, seguridad web, rendimiento del cliente, un roadmap y una entrega que otra persona pueda comprobar.",
+  "intro": "Veintiséis prácticas para construir una reserva natural digital: carpetas comprensibles, datos documentados, consultas acotadas, capacidad y escala, seguridad web, rendimiento del cliente, un roadmap, dinero y pagos, migraciones, proveedores, trabajo en segundo plano, salida a producción, avisos, costo por cliente, trabajo en equipo con git y una entrega que otra persona pueda comprobar.",
   "source": "manuales/24-organizacion-y-operacion-del-proyecto.md",
   "example": "replication/examples/operacion-documental",
   "practices": [
@@ -185,6 +185,86 @@
       "code": "node replication/scripts/validar-roadmap.mjs editorial/ampliacion-ingenieria/PLAN.md\n# Roadmap completo: 10 hallazgos y 8 olas.",
       "verification": "El validador rechaza hallazgos sin evidencia o sin ola, olas sin puerta o sin reversión y riesgos sin mitigación.",
       "limit": "El validador revisa la forma del plan, no si sus prioridades son correctas; eso lo decide quien responde por el producto. Contrato ENG-014 y manual 40."
+    },
+    {
+      "id": "OP19", "modules": ["datos", "construir"],
+      "title": "Guardar dinero en enteros y conciliar los cobros",
+      "situation": "Al cerrar el día faltan ₡0,01, un reembolso supera lo cobrado y el proveedor de tarjetas reporta un cobro que el sistema no tiene.",
+      "rule": "Cada monto es un entero en la unidad mínima con su moneda; se redondea en una sola función, el formato no cambia el valor y los movimientos se anexan a un libro. Un pago sigue una máquina de estados idempotente y se concilia contra el corte del proveedor.",
+      "steps": ["Captura el monto desde texto sin adivinar separadores y guárdalo en la unidad mínima.", "Reparte y convierte con un único redondeo; el tipo de cambio declara fuente y fecha.", "Aplica cada aviso del proveedor una sola vez, sin retroceder el estado, y abre un caso por cada diferencia al conciliar."],
+      "code": "const visita = desdeTexto('45.00', 'USD'); // { unidades: 4500, moneda: 'USD' }\nconst guias = repartir(multiplicar(visita, '0.85'), [2, 1, 1]);\npagos.registrarEvento(aviso); // PAYMENT_EVENT_DUPLICATE si ya se aplicó\npagos.conciliar(corteDelProveedor); // un caso RECON_* por diferencia\nnpm test --prefix replication/examples/negocio-c11",
+      "verification": "Repartir no pierde ni inventa céntimos; un reembolso mayor que lo capturado abre PAYMENT_REFUND_EXCEEDS_CAPTURE y, en el recorrido del taller, un reembolso que el proveedor reporta por 900 céntimos frente a 1000 en el sistema abre RECON_AMOUNT_MISMATCH.",
+      "limit": "El proveedor es simulado y las cifras son didácticas; no certifica una pasarela ni es asesoría financiera, contable o fiscal. Contratos ENG-015 y ENG-016 y manual 41."
+    },
+    {
+      "id": "OP20", "modules": ["datos", "operaciones"],
+      "title": "Migrar datos sin cerrar el negocio",
+      "situation": "Un script nocturno cambia el formato del inventario, se detiene a la mitad, alguien lo vuelve a correr y duplica, y deshacerlo afecta a todas las reservas.",
+      "rule": "La migración parte de un plan determinista con huella, se ensaya con un simulacro, avanza en lotes confirmados y reanudables, se concilia antes de activar una reserva a la vez y se revierte por compensación; los datos maestros reales se exigen antes de operar.",
+      "steps": ["Planifica desde una exportación del origen y corrige en el origen lo que impide planificar.", "Ejecuta el simulacro y aplica los lotes en orden con la confirmación exacta del plan.", "Concilia, revisa los datos maestros y activa una sola reserva; si algo sale mal, compensa sin borrar."],
+      "code": "const plan = planificar({ runId, inquilino: 'reserva-sur', asOf, origen, tamanoLote: 2 });\nmigrador.simulacro(plan); // escribio: false\nmigrador.aplicarLote(plan, { lote: 1, confirmacion }); // reanuda sin duplicar\nmigrador.activar(plan, { datosMaestros });",
+      "verification": "Un lote interrumpido se repite sin duplicar; activar sin conciliar da MIGRATION_NOT_RECONCILED y datos maestros con relleno dan MASTER_DATA_INCOMPLETE; la otra reserva sigue en el formato anterior.",
+      "limit": "La tienda vive en memoria y no mide un motor real; la migración sobre datos reales con respaldo queda pendiente. Contrato ENG-017 y manual 42."
+    },
+    {
+      "id": "OP21", "modules": ["seguridad", "operaciones"],
+      "title": "Declarar cada proveedor externo con un contrato",
+      "situation": "La clave de la pasarela está escrita en la configuración, la de pruebas llega a producción, una llamada colgada bloquea el cobro y «ya está probado» significa que se probó un simulador.",
+      "rule": "Cada integración declara ambiente, referencia de secreto del mismo ambiente, tiempo límite, reintentos acotados de lo transitorio con la misma clave y un cortacircuito; su estado (sintético, sandbox, certificado, producción) es explícito y se promueve solo con evidencia.",
+      "steps": ["Escribe el contrato con la referencia del secreto, nunca su valor.", "Llama al proveedor con tiempo límite y reintenta solo lo transitorio con la misma clave idempotente.", "Promueve el estado con evidencia del tipo que corresponde; producción exige certificación y aprobación."],
+      "code": "const contrato = declararProveedor({ dominio: 'pagos', ambiente: 'staging', estado: 'sandbox',\n  secreto: { referencia: 'secretos/pagos/staging/clave-api' }, timeoutMs: 2_000,\n  reintentos: { max: 1, esperaBaseMs: 100 }, cortacircuito: { umbralFallos: 2, enfriamientoMs: 60_000 } });\n// apiKey escrita: PROVIDER_DIRECT_SECRET",
+      "verification": "Un secreto directo se rechaza; una prueba sintética presentada como certificación da PROVIDER_SYNTHETIC_NOT_EVIDENCE; el cortacircuito abre, no llama mientras enfría y se recupera.",
+      "limit": "El adaptador es inyectado y no hay red ni proveedor real; el sandbox y la certificación de una pasarela quedan pendientes. Contrato ENG-018 y manual 43."
+    },
+    {
+      "id": "OP22", "modules": ["operaciones", "calidad"],
+      "title": "Hacer trabajo en segundo plano que llega dos veces",
+      "situation": "La miniatura de una foto se genera dos veces, un cupo queda retenido para siempre, la pasada programada lee toda la base y «hoy» cambia a las seis de la tarde.",
+      "rule": "Un trabajo se reclama con un lease que vence y su resultado se escribe una sola vez; las retenciones vencen y una pasada acotada las libera sin duplicar eventos; «hoy» se calcula con la zona horaria declarada del negocio.",
+      "steps": ["Reclama con lease y completa con la ficha del lease; quien lo perdió no escribe.", "Retén cupos con vencimiento y libéralos por páginas; un error de la pasada no parece «sin trabajo».", "Calcula fechas del negocio con su zona horaria y fechas sin hora para noches y vencimientos."],
+      "code": "const t = cola.reclamar('trabajador-1');\ncola.completar(t.id, t.token, 'lista'); // el lento recibe repetido o LEASE_LOST\ncupos.retener({ id: 'r-1', salidaId: 'colibries-06h', personas: 6, minutos: 10 });\nhoyEn('America/Costa_Rica', ahora); // no la fecha UTC del servidor",
+      "verification": "Un trabajo entregado dos veces escribe una vez; nunca se vende más cupo del que hay (HOLD_NO_CAPACITY); un día con cambio de horario no dura 24 horas; mil trabajos de una reserva no tapan los de otra.",
+      "limit": "El reloj es inyectado y la cola vive en memoria; no mide un servicio de colas real. Contrato ENG-019 y manual 44."
+    },
+    {
+      "id": "OP23", "modules": ["operaciones", "construir"],
+      "title": "Decidir la salida a producción con evidencia",
+      "situation": "El despliegue funciona y alguien declara la tienda «lista», pero el respaldo nunca se restauró, ningún cajero probó la venta y nadie sabe qué hacer si un cobro queda sin pedido.",
+      "rule": "Antes de producción hay puertas con estado y evidencia, aceptación por persona y escenario y una decisión entre estados declarados que no supera su evidencia; después hay acompañamiento con puntos de control, incidentes por síntoma y soporte que nunca pide secretos.",
+      "steps": ["Avanza cada puerta en orden y adjunta la evidencia que su paso exige.", "Registra la aceptación de cada persona por rol y escenario.", "Propón la decisión, escribe las restricciones si sales con ellas y abre la bitácora por síntoma con prioridad P0 a P3."],
+      "code": "decidirSalida({ puertas, aceptacion, propuesta: 'listo', decide, fecha });\n// DECISION_EXCEEDS_EVIDENCE: la puerta manual-usuario sigue pendiente\ndecidirSalida({ ..., propuesta: 'salir-con-restricciones', restricciones: ['Soporte por teléfono'] });",
+      "verification": "Una puerta sin evidencia no avanza; «listo» con una puerta pendiente se rechaza; un incidente no se cierra sin causa, decisión y prueba; un caso de soporte con una contraseña da SUPPORT_SECRET_REQUESTED.",
+      "limit": "Revisa estructura y evidencia; no reemplaza a quienes deciden ni a la aceptación con usuarios reales, que queda pendiente. Contrato ENG-020 y manual 45."
+    },
+    {
+      "id": "OP24", "modules": ["apiux", "operaciones"],
+      "title": "Avisar una vez, por el canal correcto y con constancia",
+      "situation": "El aviso de pago llega dos veces, el de una salida nueva llega por SMS a quien lo apagó y el de cambio de contraseña no llega y nadie sabe si se intentó.",
+      "rule": "Cada aviso tiene un tipo declarado con sus canales y pasa por una bandeja que respeta las preferencias, no deja apagar lo transaccional, registra cada intento con su resultado y no entrega dos veces la misma clave.",
+      "steps": ["Declara los tipos de aviso, sus canales y cuáles son transaccionales.", "Encola con una clave idempotente y sin secretos en los datos.", "Procesa, reintenta lo transitorio con espera y consulta el registro por clave."],
+      "code": "bandeja.encolar({ clave: 'aviso-pago-1', usuario, tipo: 'pago-confirmado', datos });\nbandeja.encolar({ clave: 'aviso-pago-1', usuario, tipo: 'pago-confirmado', datos });\nawait bandeja.procesar(); // un solo correo\nbandeja.registro('aviso-pago-1'); // intentos por canal",
+      "verification": "La misma clave encolada dos veces produce un solo correo; apagar un aviso transaccional da NOTIFY_PREFERENCE_LOCKED y un aviso con una contraseña da NOTIFY_SECRET_IN_PAYLOAD.",
+      "limit": "Los canales son inyectados; no envía correos ni SMS ni mide la entrega real. Contrato ENG-021 y manual 46."
+    },
+    {
+      "id": "OP25", "modules": ["operaciones", "construir"],
+      "title": "Calcular el costo por cliente de cada plan",
+      "situation": "La factura de infraestructura llega un mes tarde en una sola cifra, y un listener que reescribe en cada cambio la multiplica sin que nadie lo relacione con un plan.",
+      "rule": "Cada plan tiene un modelo ejecutable de costo por cliente con precios que declaran fuente, fecha y si son supuestos, comparado con un tope; un cambio que altera el consumo vuelve a calcularlo y la medición corrige el modelo.",
+      "steps": ["Declara los precios con fuente y fecha, y marca los supuestos.", "Calcula el costo por cliente de cada plan frente a su tope.", "Simula el defecto que multiplica un recurso y compara el modelo con la medición."],
+      "code": "const r = costoPorPlan(precios, { basico: { precioCentimos: 1500, topeCentimosPorCliente: 300, consumoPorCliente } });\nconDefecto(consumoPorCliente, { recurso: 'escrituras', factor: 1000, causa: 'listener que reescribe' });\nalertas(r); // COST_OVER_CAP con supuestos marcados",
+      "verification": "En el recorrido del taller, con precios didácticos, el plan básico cuesta 3 céntimos por cliente y con el defecto sube a 722, sobre el tope de 300; las pruebas comprueban la alerta COST_OVER_CAP con supuestos marcados y un precio sin fuente da COST_PRICE_UNSOURCED.",
+      "limit": "Los precios son supuestos didácticos, no tarifas de un proveedor; el costo con tarifas reales queda pendiente. Contrato ENG-022 y manual 47."
+    },
+    {
+      "id": "OP26", "modules": ["construir", "documentacion"],
+      "title": "Trabajar en equipo con ramas, revisión y liberación",
+      "situation": "Alguien sube un cambio a medias a la rama principal, otra persona reescribe la historia con un push forzado y nadie sabe qué versión está en producción.",
+      "rule": "La rama principal solo recibe fusiones revisadas; cada cambio vive en una rama de trabajo corta, llega por una solicitud de cambio con su puerta local y una liberación tiene su rama y su procedencia; lo publicado se deshace con una reversión, nunca reescribiendo.",
+      "steps": ["Crea una rama por propósito y actualízala desde la principal con frecuencia.", "Abre la solicitud de cambio con la puerta local en verde y pide revisión.", "Si una fusión rompe algo, reviértela, libera la reversión y corrige la rama original con su prueba."],
+      "code": "git switch -c ventas-reembolso-parcial\nmake verificar\ngit revert -m 1 <fusion>  # nunca reset ni push --force sobre main\ngit bisect run npm test --prefix replication/examples/negocio-c11",
+      "verification": "El ejercicio del manual resuelve un conflicto leyendo los dos cambios y corriendo la puerta; la reversión de una fusión deja la historia publicada intacta.",
+      "limit": "Es una práctica sin contrato (decisión D2 de la fase 38) y no se comprueba con un taller; no elige servicio de alojamiento ni configura integración continua remota. Manual 48."
     }
   ]
 }

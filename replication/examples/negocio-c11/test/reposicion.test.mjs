@@ -92,3 +92,12 @@ test('sin intentos devuelve la previa marcada; datos o previa inválidos se rech
   assert.throws(() => tasaConPrevia({ exitos: 0, intentos: 5, previa: { alfa: 0, beta: 18 } }), codigo('PRIOR_INVALID'));
   assert.throws(() => tasaConPrevia({ exitos: 0, intentos: 5 }), codigo('PRIOR_INVALID'));
 });
+
+test('arqueo: vacío no es cero', () => {
+  const libro = [{ productoId: 'mapa', cantidad: 3, tipo: 'entrada', motivo: 'compra', fecha: '2026-12-01' }];
+  const base = { productoId: 'mapa', motivo: 'arqueo', quien: 'ana', fecha: '2026-12-02' };
+  // Vacío significa «no se contó»: se rechaza, nunca se guarda como cero.
+  for (const contado of [undefined, null, '']) assert.throws(() => registrarConteo(libro, { ...base, contado }), e => e.code === 'COUNT_INVALID');
+  // Cero significa «se contó y no había»: produce su ajuste.
+  assert.equal(registrarConteo(libro, { ...base, contado: 0 }).cantidad, -3);
+});
