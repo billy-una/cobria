@@ -53,6 +53,10 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Probar con personas](60-probar-con-personas.md): objetivos de usabilidad medibles, sesiones
+con cinco personas, evaluación heurística con gravedad, ningún resultado simulado y cuándo
+confirmar o deshacer.
+
 [Caché HTTP y red](59-cache-http-y-red.md): política de caché por ruta, ninguna respuesta
 con ámbito en una caché compartida, ETag y 304, plazo total propagado y `Retry-After`.
 

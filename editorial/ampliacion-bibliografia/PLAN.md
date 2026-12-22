@@ -1,6 +1,6 @@
 # Plan de ampliación: lo que la biblioteca de informática enseña y COBRIA todavía no
 
-**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; aceptó las decisiones D1 y D3 a D8 el 22 de diciembre de 2026. Olas 0 a 4 cerradas: fase 40 abierta como propuesta, con ENG-028 a ENG-030 y ENG-032 implementados en local. El mismo día, a pedido de Billy, una segunda lectura a fondo de los capítulos que la primera solo hojeó añadió H26 a H41 (sección «Segunda lectura») y adelantó ocho módulos de taller y cuatro correcciones.
+**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; aceptó las decisiones D1 y D3 a D8 el 22 de diciembre de 2026. Olas 0 a 5 cerradas: fase 40 abierta como propuesta, con ENG-028 a ENG-030, ENG-032 y ENG-033 implementados en local. El mismo día, a pedido de Billy, una segunda lectura a fondo de los capítulos que la primera solo hojeó añadió H26 a H41 (sección «Segunda lectura») y adelantó ocho módulos de taller y cuatro correcciones.
 **Fecha:** 18 de diciembre de 2026.
 **Pidió el plan:** Billy, después de reunir 28 libros de informática en `Documentos/libros`.
 **Alcance:** COBRIA Engineering, talleres y material pedagógico. No modifica COBRIA Core 1.0.
@@ -234,7 +234,7 @@ Billy aceptó las ocho propuestas (D2 el 18 y las demás el 22 de diciembre de 2
 | 2 | P0 | Tema B (H2, H3): ENG-029, manual 56, módulo `identidad`. Cerrada | Respuesta idéntica con o sin cuenta; sesión rotada al entrar; CSRF rechazado | Revertir el lote |
 | 3 | P0 | Tema C (H4, H11, H12): ENG-030, manual 57, módulos `webhook`, `cifrado-campos` y `claves`; `pagos.mjs` deja de recibir avisos sin verificar; T-05 corregido. Cerrada; claves y cifrado viven en `negocio-c11` | Una firma alterada se rechaza antes de leer el JSON; un cifrado copiado a otro ámbito no se descifra | Revertir el lote |
 | 4 | P0 | Tema E (H6, H16): ENG-032, manual 59, módulo `cache-http`. Cerrada | Una respuesta con ámbito marcada `public` falla; la revisión sin cambios responde 304 | Revertir el lote |
-| 5 | P0 | Tema F (H7, H8, H18, H19): ENG-033 y manual 60 | Una puerta de salida sin evaluación registrada no pasa; ningún resultado con personas se inventa | Revertir el lote |
+| 5 | P0 | Tema F (H7, H8, H18, H19): ENG-033 y manual 60. Cerrada; módulo `evaluacion` en `api-ux-c5` | Una puerta de salida sin evaluación registrada no pasa; ningún resultado con personas se inventa | Revertir el lote |
 | 6 | P1 | Tema D (H5, H13, H14, H15): ENG-031, manual 58, módulos `flujos`, `doble-control`, `auditoria` y `url-saliente` | Una transición sin caso negativo se señala; la misma persona no aprueba dos veces | Revertir el lote |
 | 7 | P1 | Tema G (H20, H21): manual 61, unidades nuevas del manual 35 y hooks locales | Cada unidad pasa su prueba; el hook ejecuta la puerta mínima | Revertir el lote |
 | 8 | P0 | Tema H (H9, H10, H22): ENG-034, ENG-035, manuales 62 y 63, módulos en `analitica-c7` | Los falsos positivo y negativo actuales se miden antes y después sin borrarlos | Revertir el lote |

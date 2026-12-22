@@ -42,7 +42,7 @@
       "owner": "experiencia",
       "acceptance": "Antes de salir a producción hay objetivos de usabilidad medibles y una evaluación con usuarios representativos o, como mínimo, una evaluación heurística registrada con gravedad; las acciones principales funcionan sin JavaScript; ningún resultado con personas se simula.",
       "test": "replication/examples/api-ux-c5/test/evaluacion.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-034",

@@ -145,8 +145,8 @@
     },
     {
       "path": "examples/api-ux-c5/README.md",
-      "bytes": 2862,
-      "sha256": "45df78b37a0633ff14a3cc6f5d1fcec7426ae630fecb10c337b838c44f2a2e9c"
+      "bytes": 3275,
+      "sha256": "08d2b46ae0dcb9744319f7025afdfa0e4e8d8b398ba67de1307dcc3c420def77"
     },
     {
       "path": "examples/api-ux-c5/conflicto.mjs",
@@ -157,6 +157,11 @@
       "path": "examples/api-ux-c5/demo.mjs",
       "bytes": 700,
       "sha256": "d695a15237a7a36cd5858d1a0f5e9cc109ef51a104361e1f943c5b64b16251fe"
+    },
+    {
+      "path": "examples/api-ux-c5/evaluacion.mjs",
+      "bytes": 8295,
+      "sha256": "161b9551fda4777f21750bd424d4fec88f8b3fe6a32b75769b059d88c3dd06c1"
     },
     {
       "path": "examples/api-ux-c5/formulario-html.mjs",
@@ -192,6 +197,11 @@
       "path": "examples/api-ux-c5/test/conflicto.test.mjs",
       "bytes": 4951,
       "sha256": "49c23b506c08f3a42a78ce0890d71dda49e15e5679c0178883d89a5ca1a98207"
+    },
+    {
+      "path": "examples/api-ux-c5/test/evaluacion.test.mjs",
+      "bytes": 5567,
+      "sha256": "37a7d2e2f78c06403de022736432b4bb3bc8a3527cde7a7cafbb7a681967301c"
     },
     {
       "path": "examples/api-ux-c5/test/http.test.mjs",

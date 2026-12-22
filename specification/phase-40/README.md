@@ -1,6 +1,6 @@
 # Fase 40 — Lo que enseña la biblioteca de informática
 
-**Estado:** propuesta; ENG-028 a ENG-030 y ENG-032 implementados en local
+**Estado:** propuesta; ENG-028 a ENG-030, ENG-032 y ENG-033 implementados en local
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-bibliografia/PLAN.md](../../editorial/ampliacion-bibliografia/PLAN.md)
 
@@ -25,7 +25,7 @@ y la defensa (D7).
 | ENG-030 | Criptografía aplicada: avisos firmados, cifrado de campos, claves y huella con clave | implementado |
 | ENG-031 | Abuso y controles internos | propuesto |
 | ENG-032 | Caché HTTP, ETag desde la revisión, plazo total y `Retry-After` | implementado |
-| ENG-033 | Probar con personas | propuesto |
+| ENG-033 | Probar con personas: objetivos medibles, evaluación registrada y puerta de salida | implementado |
 | ENG-034 | Búsqueda evaluada con juicios de relevancia | propuesto |
 | ENG-035 | Modelos de lenguaje en el producto | propuesto |
 | ENG-036 | Decidir y asignar bajo incertidumbre | propuesto |

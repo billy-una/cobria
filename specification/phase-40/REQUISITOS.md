@@ -12,12 +12,12 @@ correspondan a sus riesgos.
 | ENG-030 | seguridad | implementado | Ver abajo. |
 | ENG-031 | seguridad | propuesto | Abuso y controles internos. |
 | ENG-032 | operación | implementado | Ver abajo. |
-| ENG-033 | experiencia | propuesto | Probar con personas. |
+| ENG-033 | experiencia | implementado | Ver abajo. |
 | ENG-034 | analítica | propuesto | Búsqueda evaluada. |
 | ENG-035 | analítica | propuesto | Modelos de lenguaje en el producto. |
 | ENG-036 | decisión | propuesto | Decidir y asignar. |
 
-ENG-028 a ENG-030 y ENG-032 se desarrollan abajo; los demás, cuando se implementen.
+ENG-028 a ENG-030, ENG-032 y ENG-033 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-028 — Escrituras simultáneas
 
@@ -216,3 +216,50 @@ real ni mide la red. Las idas y vueltas por protocolo son el caso de una conexi�
 pérdidas.
 
 **Retiro.** No se retira mientras haya cachés compartidas o llamadas entre servicios.
+
+## ENG-033 — Probar con personas
+
+**Problema.** Las pruebas automáticas dicen que el formulario guarda, no que una guía logra
+usarlo en el sendero. Sin objetivos medibles, «es fácil de usar» no se puede refutar. Un
+informe de usabilidad inventado o generado parece evidencia y no lo es. Una acción
+irreversible sin confirmación, o una cara sin forma de deshacer, convierte un descuido en
+una pérdida.
+
+**Obligación.**
+
+1. Antes de salir a producción, el sistema **DEBE** tener objetivos de usabilidad medibles
+   por tarea: éxito, tiempo o errores, con su umbral.
+2. **DEBE** existir una evaluación registrada: sesiones con usuarios representativos (al
+   menos cinco por ronda) o, como mínimo, una evaluación heurística con gravedad de 0 a 4.
+   Un hallazgo mayor o catastrófico necesita una decisión antes de salir.
+3. Cada sesión **DEBE** registrar seudónimo, consentimiento, fecha, evaluador, perfil y
+   referencia a la evidencia. **Ningún resultado con personas se simula**: un registro de
+   origen sintético o generado se rechaza, y los ejemplos se marcan como ejercicio y nunca
+   cuentan para la puerta.
+4. Las acciones principales **DEBEN** funcionar sin JavaScript, y los errores se informan
+   por campo con `aria-invalid` (taller C5, ola 0).
+5. Una acción irreversible **DEBE** pedir confirmación, nombrando el objeto si el costo es
+   alto, y una acción cara y reversible **DEBE** ofrecer deshacer.
+
+**Aceptación observable.** Un objetivo de éxito de 80 (en lugar de 0,8) falla con
+`USABILITY_GOAL_INVALID`. Una sesión de origen simulado, sintético o de un modelo de
+lenguaje falla con `EVAL_SYNTHETIC_RESULT`; con nombre en lugar de seudónimo, con
+`EVAL_PARTICIPANT_NOT_PSEUDONYMOUS`; sin consentimiento, con `EVAL_CONSENT_REQUIRED`. Con 4
+de 5 éxitos, el contraste informa 0,8 con un intervalo de Wilson que va de menos de 0,4 a
+más de 0,95. La puerta sin evaluación no pasa, y con cinco sesiones marcadas como ejercicio
+tampoco, salvo en modo de prueba, que lo declara. Un hallazgo de gravedad 3 sin decisión
+bloquea la puerta, y con decisión la deja pasar en nivel mínimo.
+
+**Prueba.** `replication/examples/api-ux-c5/test/evaluacion.test.mjs` y, para la
+obligación 4, `replication/examples/api-ux-c5/test/http.test.mjs`.
+
+**Responsable.** Quien diseña la interacción y quien decide la salida a producción.
+
+**Costo.** Reclutar a cinco personas representativas por ronda, conducir y registrar las
+sesiones con consentimiento, y una inspección heurística con más de un evaluador.
+
+**Límite.** El taller valida y resume registros; no conduce sesiones ni sustituye a un
+especialista. COBRIA no tiene todavía sesiones reales con su propio taller: queda como
+evidencia externa pendiente.
+
+**Retiro.** No se retira mientras el sistema tenga usuarios.
