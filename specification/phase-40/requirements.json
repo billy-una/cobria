@@ -49,14 +49,14 @@
       "owner": "analítica",
       "acceptance": "Un buscador declara normalización, índice y fórmula de orden, y se evalúa con juicios de relevancia antes de cambiar; una mejora se declara solo si la comparación pareada la sostiene.",
       "test": "replication/examples/analitica-c7/test/buscador.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-035",
       "owner": "analítica",
       "acceptance": "Una función con modelo de lenguaje tiene conjunto de prueba propio, versión de modelo y tokenizador fijada, costo y latencia por solicitud con tope, y una prueba de conformidad que se repite al cambiar de proveedor o versión; un juez automático se valida antes contra personas.",
       "test": "replication/examples/analitica-c7/test/presupuesto-modelo.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-036",

@@ -1,0 +1,27 @@
+{
+  "nota": "Guías ficticias de la reserva escritas para el taller. Los juicios de relevancia (0 nada, 1 parcial, 2 responde) se fijaron antes de ejecutar ningún buscador; son didácticos, no anotación de expertos.",
+  "documentos": [
+    { "id": "g01", "titulo": "Colibríes del jardín de heliconias", "texto": "Los colibríes visitan las heliconias al amanecer. Se observan mejor desde el mirador del jardín, en silencio." },
+    { "id": "g02", "titulo": "Tucanes en el bosque alto", "texto": "El tucán se alimenta de frutos en las copas del bosque alto. Lleve binoculares para verlo." },
+    { "id": "g03", "titulo": "Horario de visitas guiadas", "texto": "Las visitas guiadas salen a las siete y a las nueve. La visita dura dos horas y se reserva en línea." },
+    { "id": "g04", "titulo": "Qué llevar a la visita", "texto": "Lleve agua, botas cerradas, capa para la lluvia y binoculares. No se permite llevar comida al sendero." },
+    { "id": "g05", "titulo": "Sendero del río", "texto": "El sendero del río tiene puentes colgantes. Con lluvia fuerte se cierra por seguridad." },
+    { "id": "g06", "titulo": "Ranas de vidrio", "texto": "Las ranas de vidrio se ven de noche junto al río. La visita nocturna sale a las seis de la tarde." },
+    { "id": "g07", "titulo": "Cancelar o cambiar una reserva", "texto": "Puede cancelar una reserva hasta veinticuatro horas antes y recibir el reembolso completo. Después, el depósito no se devuelve." },
+    { "id": "g08", "titulo": "Reembolsos por mal tiempo", "texto": "Si la reserva cierra un sendero por lluvia, la visita se reprograma o se reembolsa sin costo." },
+    { "id": "g09", "titulo": "Mariposario", "texto": "El mariposario abre de ocho a cuatro. Las mariposas son más activas con sol." },
+    { "id": "g10", "titulo": "Normas para observar aves", "texto": "No use flash, no alimente a las aves y mantenga la distancia de los nidos." },
+    { "id": "g11", "titulo": "Grupos escolares", "texto": "Los grupos escolares reservan con dos semanas de anticipación. Cada diez estudiantes necesitan un guía." },
+    { "id": "g12", "titulo": "Accesibilidad", "texto": "El sendero del jardín es accesible en silla de ruedas. El sendero del río no lo es por los puentes colgantes." }
+  ],
+  "consultas": [
+    { "id": "b1", "consulta": "colibríes", "juicios": { "g01": 2, "g10": 1 } },
+    { "id": "b2", "consulta": "tukan", "juicios": { "g02": 2 } },
+    { "id": "b3", "consulta": "cancelar reserva reembolso", "juicios": { "g07": 2, "g08": 1 } },
+    { "id": "b4", "consulta": "qué pasa si llueve", "juicios": { "g08": 2, "g05": 1, "g04": 1 } },
+    { "id": "b5", "consulta": "horario visita nocturna", "juicios": { "g06": 2, "g03": 1 } },
+    { "id": "b6", "consulta": "silla de ruedas", "juicios": { "g12": 2 } },
+    { "id": "b7", "consulta": "llevar binoculares", "juicios": { "g04": 2, "g02": 1 } },
+    { "id": "b8", "consulta": "sendero rio puentes", "juicios": { "g05": 2, "g12": 1 } }
+  ]
+}

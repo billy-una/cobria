@@ -544,7 +544,7 @@ verificar-fase-39:
 
 .PHONY: verificar-fase-40
 verificar-fase-40:
-	node --test replication/examples/negocio-c11/test/concurrencia.test.mjs replication/examples/ecosistema-app/test/concurrencia-adaptadores.test.mjs replication/examples/escala-c10/test/identidad.test.mjs replication/examples/negocio-c11/test/webhook.test.mjs replication/examples/negocio-c11/test/cifrado-campos.test.mjs replication/examples/escala-c10/test/cache-http.test.mjs replication/examples/api-ux-c5/test/evaluacion.test.mjs replication/examples/negocio-c11/test/doble-control.test.mjs replication/examples/negocio-c11/test/flujos.test.mjs replication/examples/negocio-c11/test/url-saliente.test.mjs replication/examples/ecosistema-app/taller-siguiente/siguiente.test.mjs replication/scripts/puerta-minima.test.mjs
+	node --test replication/examples/negocio-c11/test/concurrencia.test.mjs replication/examples/ecosistema-app/test/concurrencia-adaptadores.test.mjs replication/examples/escala-c10/test/identidad.test.mjs replication/examples/negocio-c11/test/webhook.test.mjs replication/examples/negocio-c11/test/cifrado-campos.test.mjs replication/examples/escala-c10/test/cache-http.test.mjs replication/examples/api-ux-c5/test/evaluacion.test.mjs replication/examples/negocio-c11/test/doble-control.test.mjs replication/examples/negocio-c11/test/flujos.test.mjs replication/examples/negocio-c11/test/url-saliente.test.mjs replication/examples/ecosistema-app/taller-siguiente/siguiente.test.mjs replication/scripts/puerta-minima.test.mjs replication/examples/analitica-c7/test/buscador.test.mjs replication/examples/analitica-c7/test/presupuesto-modelo.test.mjs
 	npm test --prefix replication/examples/engineering-lab
 	python3 replication/scripts/validate-phase40.py
 

@@ -95,8 +95,18 @@
     },
     {
       "path": "examples/analitica-c7/README.md",
-      "bytes": 1524,
-      "sha256": "fd155def9a6ba1e6252b3ab7042ddea56d62d0c3494cf2fd1eb834cffb2d942a"
+      "bytes": 2493,
+      "sha256": "4b2b9ffba31cb5474ab96408e65c410b290dce1ab02f337742a7b862ef395014"
+    },
+    {
+      "path": "examples/analitica-c7/buscador.mjs",
+      "bytes": 8589,
+      "sha256": "8df596e0f6c7aa3b9e05a55c05a9ce1ebf2bec3230cdd6b7746739c6978b5a7d"
+    },
+    {
+      "path": "examples/analitica-c7/corpus-busqueda.json",
+      "bytes": 2973,
+      "sha256": "6add85cf51d6dc070e35ef0141ede97f6ac7b54d15e22a5a139f96e8e3c55a29"
     },
     {
       "path": "examples/analitica-c7/demo.mjs",
@@ -124,6 +134,11 @@
       "sha256": "a3f7bdeac2cbae9586278a5d63b68096518b6df292cf2333897129e3589b9cc7"
     },
     {
+      "path": "examples/analitica-c7/presupuesto-modelo.mjs",
+      "bytes": 8917,
+      "sha256": "8f6c47a939dc85554f39534af8e6b1eb4d03c063768ca64640e7166fec0900e2"
+    },
+    {
       "path": "examples/analitica-c7/protocolo.json",
       "bytes": 495,
       "sha256": "646d3c904e7b685191e59541aed4c83424b780d82ee4f3eaef26ba5e0ef89982"
@@ -134,9 +149,19 @@
       "sha256": "c31e5f94d1f7de737a0d52d752f1d14e631a659c65086140ec727c6b8f9529b1"
     },
     {
+      "path": "examples/analitica-c7/test/buscador.test.mjs",
+      "bytes": 3896,
+      "sha256": "85af22b001ac5be5736390b6b4d5477f2f57e6af88afcc7119aa321d4d9ff795"
+    },
+    {
       "path": "examples/analitica-c7/test/multiples.test.mjs",
       "bytes": 6154,
       "sha256": "f67d2800262e61b344b86e2ac9c10ccaecd12bacaa3df938a7b9eadf4937cd82"
+    },
+    {
+      "path": "examples/analitica-c7/test/presupuesto-modelo.test.mjs",
+      "bytes": 5978,
+      "sha256": "96d12101e1ebd1d5ef2d62edf19bb3961148a6dc9e68148c2d1a67bb10b9542c"
     },
     {
       "path": "examples/analitica-c7/test/taller.test.mjs",

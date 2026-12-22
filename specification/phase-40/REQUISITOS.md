@@ -13,11 +13,11 @@ correspondan a sus riesgos.
 | ENG-031 | seguridad | implementado | Ver abajo. |
 | ENG-032 | operación | implementado | Ver abajo. |
 | ENG-033 | experiencia | implementado | Ver abajo. |
-| ENG-034 | analítica | propuesto | Búsqueda evaluada. |
-| ENG-035 | analítica | propuesto | Modelos de lenguaje en el producto. |
+| ENG-034 | analítica | implementado | Ver abajo. |
+| ENG-035 | analítica | implementado | Ver abajo. |
 | ENG-036 | decisión | propuesto | Decidir y asignar. |
 
-ENG-028 a ENG-033 se desarrollan abajo; los demás, cuando se implementen.
+ENG-028 a ENG-035 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-028 — Escrituras simultáneas
 
@@ -322,3 +322,91 @@ cortafuegos de salida. El registro de riesgos se revisa en estructura, no en con
 hay auditoría de seguridad externa.
 
 **Retiro.** No se retira mientras el sistema maneje dinero o datos de otras personas.
+
+## ENG-034 — Búsqueda evaluada
+
+**Problema.** Un buscador se cambia porque «BM25 es mejor» y nadie mide si lo es con las
+consultas del negocio. La tolerancia a errores de tecleo arregla «tukan» y, sin que nadie
+lo note, confunde «llueve» con «lleve». Un recuperador que cita evidencia acepta
+«colibrí enfermo» porque encontró «colibrí».
+
+**Obligación.**
+
+1. Un buscador **DEBE** declarar su normalización, su índice y su fórmula de orden.
+   Cambiar cualquiera es cambiar el buscador.
+2. **DEBE** evaluarse con juicios de relevancia fijados antes de ejecutarlo (precisión en
+   k y nDCG en k), y una mejora se declara solo si la comparación pareada por consulta la
+   sostiene.
+3. Cuando el buscador cita evidencia, un término de la consulta que el corpus no contiene
+   **DEBE** producir abstención, y coincidir solo en un término presente en todos los
+   documentos no cita nada.
+4. Los casos difíciles conocidos (falsos positivos y negativos) se conservan en los datos
+   y se miden antes y después del cambio.
+5. Esto se suma a `specification/analytics-ai/policy.json` sin contradecirla.
+
+**Aceptación observable.** Con 12 guías y 8 consultas juzgadas, el buscador ingenuo
+obtiene nDCG@3 de 0,786 y BM25 con normalización y tolerancia, 0,847. La comparación
+pareada da 2 consultas que mejoran, 1 que empeora (la tolerancia confunde «llueve» con
+«lleve») y 5 iguales, con p = 0,75: no se declara mejora. En las diez consultas del
+recuperador actual, antes hay 6 aciertos, 1 falso positivo (q9, «colibri enfermo») y 1
+falso negativo (q10, «ave pequeña que poliniza»). Con el modo evidencia, q9 se abstiene
+por «enfermo» y queda 0 falsos positivos; q10 sigue siendo un falso negativo, porque la
+relación es semántica y un buscador léxico no la conoce. Una consulta sin juicios falla
+con `SEARCH_JUDGMENTS_REQUIRED`.
+
+**Prueba.** `replication/examples/analitica-c7/test/buscador.test.mjs`.
+
+**Responsable.** Quien mantiene el buscador y quien fija los juicios de relevancia.
+
+**Costo.** Escribir juicios antes de cambiar, ampliar el conjunto de consultas y repetir la
+comparación en cada cambio.
+
+**Límite.** Corpus y juicios didácticos, ocho consultas, español solamente, índice en
+memoria. Con tan pocas consultas, solo una mejora casi unánime sería significativa.
+
+**Retiro.** No se retira mientras el producto tenga búsqueda.
+
+## ENG-035 — Modelos de lenguaje en el producto
+
+**Problema.** Una función usa «el último modelo» del proveedor y un día responde distinto
+sin que nadie haya cambiado nada. El costo se descubre en la factura. Se cambia de
+proveedor por precio y el nuevo inventa citas. Un juez automático puntúa las respuestas y
+nadie comprobó que coincida con lo que diría una persona.
+
+**Obligación.**
+
+1. Una función con modelo de lenguaje **DEBE** tener su propio conjunto de prueba, de al
+   menos cinco casos, y fijar la versión del modelo y del tokenizador.
+2. **DEBE** declarar precios con fuente, fecha y si son supuestos, y topes de costo por
+   solicitud y de latencia p95; el uso real se revisa contra esos topes, incluido el
+   tiempo al primer token y el descuento de la caché de prefijo.
+3. **DEBE** tener una prueba de conformidad determinista (formato, citas solo de la
+   evidencia entregada, abstención sin evidencia), repetida para ver la variación entre
+   ejecuciones, que se vuelve a pasar al cambiar de proveedor o de versión.
+4. Un juez automático **DEBE** validarse antes contra juicios de personas, con acuerdo y
+   kappa; por debajo del mínimo no se usa.
+5. Una búsqueda aproximada por embeddings **DEBE** medir su recall frente a la exacta.
+
+**Aceptación observable.** `proveedor-a@latest` falla con `LLM_VERSION_NOT_PINNED`; un
+conjunto de dos casos, con `LLM_TEST_SET_REQUIRED`; precios sin fuente, con
+`LLM_PRICE_UNSOURCED`. Una solicitud de 2000 tokens de entrada (1500 en caché) y 300 de
+salida cuesta 0,00645 con los precios supuestos, y 0,0105 sin caché. Veinte registros sin
+caché y con el doble de latencia disparan `costo-p95-sobre-tope` y
+`latencia-p95-sobre-tope`. Un proveedor simulado que inventa citas obtiene conformidad
+0,84 y el cambio falla con `LLM_CONFORMANCE_FAILED`. Un juez que coincide con 19 de 20
+juicios tiene kappa 0,9 y es usable; uno que siempre dice «buena» tiene kappa 0 y no lo es.
+Con 400 vectores, la búsqueda aproximada revisa unos 15 por consulta y su recall frente a
+la exacta se mide.
+
+**Prueba.** `replication/examples/analitica-c7/test/presupuesto-modelo.test.mjs`.
+
+**Responsable.** Quien integra el modelo en el producto y quien aprueba el presupuesto.
+
+**Costo.** Mantener el conjunto de prueba, registrar tokens y latencias por solicitud,
+juicios humanos para validar el juez y repetir la conformidad en cada cambio.
+
+**Límite.** El taller no llama a ningún modelo real: usa dobles de prueba deterministas.
+Los juicios humanos de la prueba son de ejercicio; validar un juez real exige personas.
+Precios y latencias son supuestos. No hay evaluación de un modelo de lenguaje real.
+
+**Retiro.** Cuando la función deja de usar un modelo de lenguaje.
