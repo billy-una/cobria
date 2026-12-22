@@ -68,6 +68,9 @@ con ámbito en una caché compartida, ETag y 304, plazo total propagado y `Retry
 cuerpo crudo, cifrado de campos atado a su contexto, claves con versión y propósito, y
 huellas con clave.
 
+[Algoritmos desde cero](54-algoritmos-desde-cero.md): regresión, vecinos más cercanos, Bayes
+ingenuo, k-medias y árbol de decisión en pocas líneas, para saber qué hace una biblioteca.
+
 [Modelo predictivo de punta a punta](52-modelo-predictivo-de-punta-a-punta.md): regla simple,
 prueba que se abre una vez, preparación solo con entrenamiento, validación cruzada, umbral
 por costo y calidad por grupo.

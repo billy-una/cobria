@@ -215,8 +215,8 @@
     },
     {
       "path": "examples/datos-c12/README.md",
-      "bytes": 5386,
-      "sha256": "d9696209465727f2cc0384b98f1c178f85240f4fa28718dca65ee64a2327bacf"
+      "bytes": 5738,
+      "sha256": "6a7f23bfeff8c86d60cdda867655ecac36e35269dfcd5f99367a13f3e46657ec"
     },
     {
       "path": "examples/datos-c12/azar.mjs",
@@ -237,6 +237,31 @@
       "path": "examples/datos-c12/describir.mjs",
       "bytes": 4893,
       "sha256": "b31caa15ad7faa0d1c8e6432d29c1686921ae96d5a8f55cfc9cb37c15155ac7a"
+    },
+    {
+      "path": "examples/datos-c12/desde-cero/arbol.mjs",
+      "bytes": 2033,
+      "sha256": "8816b434755bfd88afde340ec33eb7e47e01a7f264e4f4dc50fc32a757168a4d"
+    },
+    {
+      "path": "examples/datos-c12/desde-cero/bayes.mjs",
+      "bytes": 1625,
+      "sha256": "f7cfa95104664802872fee96bc2345021daa9c5445f3c856312badde71ddbaf8"
+    },
+    {
+      "path": "examples/datos-c12/desde-cero/kmedias.mjs",
+      "bytes": 1540,
+      "sha256": "c49d80aee310c11abce84283521d9d56ddb82f007917e1607411614e24983f34"
+    },
+    {
+      "path": "examples/datos-c12/desde-cero/regresion.mjs",
+      "bytes": 1652,
+      "sha256": "b6cfe8f3bc1a01641d1c157121f5660d85e77bb8bfd655ec805342766172b86b"
+    },
+    {
+      "path": "examples/datos-c12/desde-cero/vecinos.mjs",
+      "bytes": 1420,
+      "sha256": "4f03a7906dad21d52c9a23941a5015fbc9c2fd49e246864d0a67c11519f3f951"
     },
     {
       "path": "examples/datos-c12/experimento.mjs",
@@ -267,6 +292,11 @@
       "path": "examples/datos-c12/test/describir.test.mjs",
       "bytes": 2754,
       "sha256": "0c296b353bec60c7d585a18b12cb2a4be6e203156d6fa1347ebe836aaf20274f"
+    },
+    {
+      "path": "examples/datos-c12/test/desde-cero.test.mjs",
+      "bytes": 4079,
+      "sha256": "08f8386b7f88081042b54c3b674f5cbc64c3bbd8ec4b52d6362e1595faa95222"
     },
     {
       "path": "examples/datos-c12/test/experimento.test.mjs",

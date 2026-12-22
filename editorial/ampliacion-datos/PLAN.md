@@ -1,6 +1,6 @@
 # Plan de ampliación: medir, experimentar y predecir con datos del negocio
 
-**Estado:** aceptado el 22 de diciembre de 2026: Billy aceptó las decisiones D1 a D8 tal como se proponen. Olas 0 a 4 cerradas: fase 39 abierta como propuesta, con los cinco contratos implementados en local. Se alterna con las olas P0 de la fase 40 (D3 de ese plan).
+**Estado:** aceptado el 22 de diciembre de 2026: Billy aceptó las decisiones D1 a D8 tal como se proponen. Olas 0 a 5 cerradas: fase 39 abierta como propuesta, con los cinco contratos implementados en local y el manual 54 sin contrato (D5). Se alterna con las olas P0 de la fase 40 (D3 de ese plan).
 **Fecha:** 17 de diciembre de 2026.
 **Pidió el plan:** Billy, con tres libros de ciencia de datos como material de análisis.
 **Alcance:** COBRIA Engineering y material pedagógico. No modifica COBRIA Core 1.0 ni la
@@ -147,7 +147,7 @@ Billy aceptó las ocho propuestas el 22 de diciembre de 2026. Puede cambiar cual
 | 2 | P0 | Tema B (H3): ENG-024, manual 50, módulo `experimento`. Cerrada | Un experimento sin registro previo no se analiza; la misma unidad cae siempre en el mismo grupo; un desbalance de tamaños se detecta | Revertir el lote |
 | 3 | P1 | Tema C (H4): ENG-025, manual 51, módulo `pronostico`. Cerrada | Un modelo que no supera la línea base ingenua se rechaza; pedir fuera del rango falla | Revertir el lote |
 | 4 | P1 | Temas D y E (H5, H6, H7, H9): ENG-026 y ENG-027, manuales 52 y 53, módulos `modelo` y `vigilancia`. Cerrada | Usar la partición de prueba dos veces falla; el umbral cambia cuando cambian los costos; la deriva alerta sin reentrenar | Revertir el lote |
-| 5 | P2 | Tema F (H8): manual 54 y `desde-cero/` | Cada algoritmo pasa sus pruebas con datos conocidos | Revertir el lote |
+| 5 | P2 | Tema F (H8): manual 54 y `desde-cero/`. Cerrada; incluye también el árbol de decisión | Cada algoritmo pasa sus pruebas con datos conocidos | Revertir el lote |
 | 6 | P1 | Libro y sitio según D6, currículo, prácticas, referencias (D8) y validador de la fase 39 | `make verificar`; regeneración sin diferencias manuales | Regenerar desde el commit anterior |
 | 7 | P1 | Cierre: estado honesto de la fase y republicación sin etiqueta nueva | Árbol público idéntico; Actions deshabilitado | Republicar el árbol anterior en un commit nuevo, sin forzar |
 

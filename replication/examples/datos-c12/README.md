@@ -10,8 +10,9 @@ vigilancia.
 Guías paso a paso: [Medir el negocio](../../../manuales/49-medir-el-negocio.md) ,
 [Experimentos de producto](../../../manuales/50-experimentos-de-producto.md) ,
 [Pronosticar la demanda](../../../manuales/51-pronosticar-la-demanda.md),
-[Modelo predictivo de punta a punta](../../../manuales/52-modelo-predictivo-de-punta-a-punta.md) y
-[Vigilar un modelo](../../../manuales/53-vigilar-un-modelo.md).
+[Modelo predictivo de punta a punta](../../../manuales/52-modelo-predictivo-de-punta-a-punta.md),
+[Vigilar un modelo](../../../manuales/53-vigilar-un-modelo.md) y
+[Algoritmos desde cero](../../../manuales/54-algoritmos-desde-cero.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 
@@ -35,7 +36,8 @@ No usa red ni escribe archivos. Los datos se regeneran iguales con la misma semi
 | `modelo.mjs` | `particionar` (prueba sellada de un uso), `ajustarPreparacion`, `reglaSimple`, `logistica`, `perdidaLog`, `validacionCruzada`, `elegirModelo`, `elegirUmbral` por costos y `calidadPorGrupo` | Regresión logística escrita a mano; no compite con bibliotecas |
 | `vigilancia.mjs` | `psi`, `cortesDe` y `crearVigilancia`: deriva de entradas, error real, revisión humana y vuelta a la línea base | Sin datos de producción |
 | `demo.mjs` | Recorrido con salida JSON | |
-| `test/` | 33 pruebas: un caso aceptado y uno adverso por mecanismo | |
+| `desde-cero/` | `regresion` (fórmula y descenso de gradiente), `vecinos` (con estandarización), `bayes` (ingenuo, con suavizado y logaritmos), `kmedias` (con semilla) y `arbol` (entropía y profundidad) | Didácticos y sin optimizar; para trabajo real se usa una biblioteca |
+| `test/` | 38 pruebas: un caso aceptado y uno adverso por mecanismo | |
 
 ## Códigos de error
 
