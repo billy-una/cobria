@@ -41,13 +41,19 @@ test('preflight offline rechaza todo el lote crítico', () => {
   assert.throws(()=>policy.preflight([{type:'nota:crear'},{type:'saldo:ajustar'}]), {code:'ONLINE_REQUIRED'});
 });
 
-test('cola offline es acotada y mueve agotados a dead-letter', async () => {
+test('cola offline es acotada, mueve agotados a dead-letter y separa conflictos', async () => {
   const queue = new ColaOffline({capacity:1,maxAttempts:1}); queue.enqueue({id:'n-1',claveIdempotencia:'k-1',revisionBase:3});
   assert.equal(queue.enqueue({id:'n-1',claveIdempotencia:'k-1',revisionBase:3}), false);
   assert.throws(()=>queue.enqueue({id:'n-2',claveIdempotencia:'k-2',revisionBase:3}), {code:'QUEUE_FULL'});
   assert.throws(()=>queue.enqueue({id:'n-3'}), {code:'OFFLINE_ITEM_INVALID'});
   await queue.drain(async()=>{throw new Error('sin red');});
   assert.equal(queue.items.length,0); assert.equal(queue.dead[0].reason,'attempts-exhausted');
+  // Al reconectar, un cambio ajeno se detecta como conflicto y no se pisa (ENG-028).
+  const servidor = {revision: 4};
+  const otra = new ColaOffline(); otra.enqueue({id:'obs-1',claveIdempotencia:'k-9',revisionBase:3,cambios:{cantidad:5}});
+  await otra.drain(async item => { if (item.revisionBase !== servidor.revision) throw Object.assign(new Error('Revisión obsoleta'), {code:'STALE_REVISION', actual: servidor.revision}); });
+  assert.equal(otra.items.length, 0); assert.equal(otra.dead.length, 0);
+  assert.deepEqual([otra.conflicts[0].reason, otra.conflicts[0].actual], ['conflict', 4]);
 });
 
 test('release falla cerrado y exige el mismo artefacto', () => {
@@ -65,12 +71,4 @@ test('telemetría elimina identificadores y no bloquea por transporte', async ()
 test('legado no puede crecer y queda removible sin consumidores', () => {
   assert.deepEqual(verifyLegacyBudget({baselineBytes:100,currentBytes:90,previousConsumers:2,currentConsumers:0}), {ok:true,violations:[],removable:true});
   assert.equal(verifyLegacyBudget({baselineBytes:100,currentBytes:101,previousConsumers:2,currentConsumers:3,addedResponsibilities:1}).ok,false);
-});
-
-test('al reconectar, un cambio ajeno se detecta como conflicto y no se pisa', async () => {
-  const servidor = {revision: 4};
-  const queue = new ColaOffline(); queue.enqueue({id:'obs-1',claveIdempotencia:'k-9',revisionBase:3,cambios:{cantidad:5}});
-  await queue.drain(async item => { if (item.revisionBase !== servidor.revision) throw Object.assign(new Error('Revisión obsoleta'), {code:'STALE_REVISION', actual: servidor.revision}); });
-  assert.equal(queue.items.length, 0); assert.equal(queue.dead.length, 0);
-  assert.deepEqual([queue.conflicts[0].reason, queue.conflicts[0].actual], ['conflict', 4]);
 });
