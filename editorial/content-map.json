@@ -49,7 +49,8 @@
       "checkpoint": "B02",
       "sources": [
         "manuales/01-fundamentos.md",
-        "replication/examples/ecosistema-app/src/domain/observacion.mjs"
+        "replication/examples/ecosistema-app/src/domain/observacion.mjs",
+        "manuales/61-programar-sin-miedo.md"
       ],
       "bookSection": "Parte 2: Fundamentos de software",
       "lessonCount": 5,
@@ -57,7 +58,10 @@
         "LAB-03",
         "LAB-04"
       ],
-      "practiceIds": []
+      "practiceIds": [
+        "OP32",
+        "OP39"
+      ]
     },
     {
       "number": 3,
@@ -146,7 +150,8 @@
         "LAB-10"
       ],
       "practiceIds": [
-        "OP02"
+        "OP02",
+        "OP39"
       ]
     },
     {
@@ -169,7 +174,8 @@
         "specification/phase-3/data-dictionary.yaml",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
         "manuales/41-dinero-y-pagos.md",
-        "manuales/42-migrar-datos-en-produccion.md"
+        "manuales/42-migrar-datos-en-produccion.md",
+        "manuales/55-escrituras-simultaneas.md"
       ],
       "bookSection": "Parte 6: Bases de datos y diccionario de datos",
       "lessonCount": 5,
@@ -185,7 +191,11 @@
         "OP07",
         "OP10",
         "OP19",
-        "OP20"
+        "OP20",
+        "OP27",
+        "OP30",
+        "OP33",
+        "OP35"
       ]
     },
     {
@@ -257,7 +267,8 @@
       "sources": [
         "manuales/15-api-ux.md",
         "replication/examples/ecosistema-app/src/presentation/problema-http.mjs",
-        "manuales/46-notificaciones.md"
+        "manuales/46-notificaciones.md",
+        "manuales/60-probar-con-personas.md"
       ],
       "bookSection": "Parte 9: API, experiencia e internacionalización",
       "lessonCount": 5,
@@ -269,7 +280,10 @@
         "OP03",
         "OP06",
         "OP08",
-        "OP24"
+        "OP24",
+        "OP37",
+        "OP38",
+        "OP40"
       ]
     },
     {
@@ -321,7 +335,10 @@
         "specification/phase-7/security.json",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
         "manuales/38-seguridad-web-aplicada.md",
-        "manuales/43-proveedores-externos.md"
+        "manuales/43-proveedores-externos.md",
+        "manuales/56-identidad-y-sesiones.md",
+        "manuales/57-criptografia-aplicada.md",
+        "manuales/58-abuso-y-controles-internos.md"
       ],
       "bookSection": "Parte 11: Seguridad y privacidad",
       "lessonCount": 5,
@@ -334,7 +351,10 @@
         "OP07",
         "OP11",
         "OP16",
-        "OP21"
+        "OP21",
+        "OP34",
+        "OP35",
+        "OP36"
       ]
     },
     {
@@ -355,7 +375,8 @@
         "specification/phase-9/quality.json",
         "manuales/23-metodologia-de-correccion-verificable.md",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
-        "manuales/39-rendimiento-del-cliente.md"
+        "manuales/39-rendimiento-del-cliente.md",
+        "manuales/59-cache-http-y-red.md"
       ],
       "bookSection": "Parte 12: Calidad, pruebas y rendimiento",
       "lessonCount": 5,
@@ -371,7 +392,10 @@
         "OP15",
         "OP16",
         "OP17",
-        "OP22"
+        "OP22",
+        "OP28",
+        "OP37",
+        "OP38"
       ]
     },
     {
@@ -417,7 +441,12 @@
         "OP22",
         "OP23",
         "OP24",
-        "OP25"
+        "OP25",
+        "OP29",
+        "OP31",
+        "OP36",
+        "OP41",
+        "OP42"
       ]
     },
     {
@@ -435,7 +464,16 @@
       "checkpoint": "B10-B11",
       "sources": [
         "manuales/19-analytics-ai.md",
-        "replication/examples/ecosistema-app/src/application/ai/recuperar-evidencia.mjs"
+        "replication/examples/ecosistema-app/src/application/ai/recuperar-evidencia.mjs",
+        "manuales/49-medir-el-negocio.md",
+        "manuales/50-experimentos-de-producto.md",
+        "manuales/51-pronosticar-la-demanda.md",
+        "manuales/52-modelo-predictivo-de-punta-a-punta.md",
+        "manuales/53-vigilar-un-modelo.md",
+        "manuales/54-algoritmos-desde-cero.md",
+        "manuales/62-buscador-y-evaluacion.md",
+        "manuales/63-presupuesto-de-un-modelo.md",
+        "manuales/64-decidir-y-asignar.md"
       ],
       "bookSection": "Parte 14: Analítica e inteligencia artificial",
       "lessonCount": 5,
@@ -443,7 +481,17 @@
         "LAB-27",
         "LAB-28"
       ],
-      "practiceIds": []
+      "practiceIds": [
+        "OP27",
+        "OP28",
+        "OP29",
+        "OP30",
+        "OP31",
+        "OP32",
+        "OP40",
+        "OP41",
+        "OP42"
+      ]
     },
     {
       "number": 15,
@@ -481,7 +529,9 @@
         "OP19",
         "OP23",
         "OP25",
-        "OP26"
+        "OP26",
+        "OP33",
+        "OP34"
       ]
     },
     {

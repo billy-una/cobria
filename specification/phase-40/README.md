@@ -1,8 +1,9 @@
 # Fase 40 — Lo que enseña la biblioteca de informática
 
-**Estado:** propuesta; los nueve contratos implementados en local; faltan libro, sitio, referencias y cierre
+**Estado:** propuesta; los nueve contratos implementados en local, en libro y sitio; falta el cierre
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
-**Plan:** [editorial/ampliacion-bibliografia/PLAN.md](../../editorial/ampliacion-bibliografia/PLAN.md)
+**Plan:** [editorial/ampliacion-bibliografia/PLAN.md](../../editorial/ampliacion-bibliografia/PLAN.md)  
+**Procedencia:** [PROCEDENCIA.md](PROCEDENCIA.md), por libro
 
 ## Propósito
 
@@ -42,8 +43,9 @@ make verificar-fase-40
 ```
 
 Comprueba que los nueve contratos estén completos, que su estado coincida con sus pruebas,
-que cada contrato implementado tenga su manual y que la fase no se declare implementada ni
-validada antes de tiempo.
+que cada contrato implementado tenga su manual y su práctica en el currículo, que la
+procedencia declare los libros y que la fase no se declare implementada ni validada antes
+de tiempo.
 
 ## Límites
 

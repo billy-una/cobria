@@ -106,8 +106,9 @@ if not (ROOT / manual).is_file():
     errors.append(f"falta {manual}")
 if not practice or "sin contrato" not in practice["limit"] or "Manual 48" not in practice["limit"]:
     errors.append(f"{practice_id}: debe existir, declararse sin contrato y citar el manual 48")
-if curriculum["practiceCount"] != 26:
-    errors.append(f"el currículo debe tener 26 prácticas, tiene {curriculum['practiceCount']}")
+# Las fases posteriores añaden prácticas; OP19-OP26 deben seguir presentes.
+if curriculum["practiceCount"] < 26 or not all(f"OP{n}" in practices for n in range(19, 27)):
+    errors.append(f"el currículo debe conservar OP19-OP26, tiene {curriculum['practiceCount']} prácticas")
 
 # Los casos de dominio: fuente editorial, prácticas existentes, límite escrito y libro.
 cases = json.loads((ROOT / "editorial/casos-dominio.json").read_text(encoding="utf-8"))

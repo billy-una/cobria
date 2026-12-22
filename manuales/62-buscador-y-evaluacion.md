@@ -94,6 +94,22 @@ q10, «ave pequeña que poliniza», sigue fallando: la relación entre «ave que
 «colibrí» es de significado, y un buscador léxico no la conoce. Se deja a la vista, con su
 motivo, en lugar de quitarla de los datos.
 
+## 8. Recomendaciones
+
+«Quienes reservaron la caminata nocturna también reservaron el sendero de ranas.» Una
+recomendación se evalúa como un buscador:
+
+- la línea base es lo más popular;
+- se mide con las reservas posteriores a una fecha, que el modelo no vio (partición en el
+  tiempo, [manual 52](52-modelo-predictivo-de-punta-a-punta.md)), con precisión en las
+  primeras posiciones;
+- se declara mejora solo si supera a la popularidad.
+
+Hay que vigilar el círculo: lo recomendado se reserva más y parece mejor. También hay que
+decir por qué se recomienda algo y no usar atributos sensibles.
+
+Esta sección viene de la fase 40 (H25): no tiene contrato ni taller.
+
 ## Caso adverso y recuperación
 
 Tras activar la tolerancia, el equipo celebra un nDCG más alto. Una semana después, los

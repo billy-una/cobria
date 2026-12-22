@@ -8,7 +8,7 @@
     "editorial/ep4/recorrido.json"
   ],
   "sourcesSha256": {
-    "curriculum": "2f640bf1e012979bc368cb22435446a5b6e9cd4f9fac73587a0deba939490fd7",
+    "curriculum": "27cc526ebe46c87213dc9f93cea54fa32ae20c210fb8d818d2269c354164ec1b",
     "areas": "df41aafebc09ed5ba691d3b5a20d1322cb9cd33fd990f86e8f9824ea7c761ab3",
     "project": "217fbf85d8f3ec42b2069328d9c5ca89950303de6661b220e53a60a5db721b0f"
   },
@@ -201,7 +201,7 @@
         {
           "title": "Dato, objeto y regla",
           "route": "/aprender/fundamentos/1",
-          "sharedContentSha256": "79650dd234502eed6f40598c8082cfd63c4ea1016fa52fd62151c1d00b70d111",
+          "sharedContentSha256": "356431982d5db4ef7fbf156ec1b8e3f8c90f1590cc92943cd6958a63354886b3",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -233,7 +233,7 @@
         {
           "title": "Contrato y evidencia",
           "route": "/aprender/fundamentos/2",
-          "sharedContentSha256": "2796231734d6fab8693c1e8d353466eda04caa262889efef08e13c0e3397fcd2",
+          "sharedContentSha256": "0d495a490af42d1fefd9c797bc1753a8f4ea914d0860f97ce4a49ca6538eafbd",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -265,7 +265,7 @@
         {
           "title": "Identidad, valor y referencia",
           "route": "/aprender/fundamentos/3",
-          "sharedContentSha256": "4bb55eff93db5a0cb18034b47060193678ea47e54a4781753e30d226af32eb8d",
+          "sharedContentSha256": "673285d7dde75bdfe98a2b04087380e2f252bf242df94455e5b718709afdc28f",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -297,7 +297,7 @@
         {
           "title": "Invariantes antes que formularios",
           "route": "/aprender/fundamentos/4",
-          "sharedContentSha256": "aa5281bcad51c39d9d8fcfee54a0c80af9e94c3a3f7cc09e739d4a1e6f0420d0",
+          "sharedContentSha256": "53b2985ac5783e18fe81b70bf122546b37ca68507b7029b98e246b3fc4c23452",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -329,7 +329,7 @@
         {
           "title": "Comandos, consultas y eventos",
           "route": "/aprender/fundamentos/5",
-          "sharedContentSha256": "431ea1c0edc7eff14f9e6ce50df357bf8077249f26bf1745ab78d48282bd64df",
+          "sharedContentSha256": "b593dc5a418699eebe21a7120c206e26455ecbf9162c359489be01ddaa789f39",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -761,7 +761,7 @@
         {
           "title": "Diccionario de datos desde cero",
           "route": "/aprender/datos/1",
-          "sharedContentSha256": "799cc6ef33869c267f54e0c2d62369f6291f062059217752dc40de23a67fdf96",
+          "sharedContentSha256": "37a03f8ef1e667c886a2c2daa831671df43950b74fa8748534a8d2754de72253",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -792,7 +792,7 @@
         {
           "title": "Incrustar, referenciar e indexar",
           "route": "/aprender/datos/2",
-          "sharedContentSha256": "a36d1dcf527cbb4d52f1af276395da50674dca98783893e71b2ada44d3ab21fa",
+          "sharedContentSha256": "975b0e0021c82b6344b097d4df2bafdabfbae30f29baea3c377d804533f66cba",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -823,7 +823,7 @@
         {
           "title": "Diseñar agregados y separar nodos",
           "route": "/aprender/datos/3",
-          "sharedContentSha256": "29eaf789ba955ecf4ce3c3e4faa9969602dccac19d8d9d39e5eb6c64556f1e0a",
+          "sharedContentSha256": "5ecf2ad33301546dd6f0df415de58bb3942eeeda8f804e339801d84f39c2a44a",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -854,7 +854,7 @@
         {
           "title": "Traducir claves físicas en el Dater",
           "route": "/aprender/datos/4",
-          "sharedContentSha256": "6205f14834248dfac1bd02e8a4c8cff5d8b99f8f32b4deeed4cb8411b7c7635a",
+          "sharedContentSha256": "96b294f4316bc69bada29a2f499f40afbae9cc45a2d0ca71a61b61cfd00c296b",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -885,7 +885,7 @@
         {
           "title": "Migrar documentos sin detener el mundo",
           "route": "/aprender/datos/5",
-          "sharedContentSha256": "573d4611e6e2b64cc7d421450a2d0dbcb3daf172cee743bb67a956cf67fa0744",
+          "sharedContentSha256": "0e97ee8fecbba8d86a07922dd057c5f74e8de8d7bd120cc835459e830f2c0f52",
           "execution": {
             "cwd": ".",
             "binary": "node",
@@ -1021,31 +1021,31 @@
         {
           "title": "Una API expresa intención",
           "route": "/aprender/apiux/1",
-          "sharedContentSha256": "b7ca6c1c4dcfc232efa45d8935a93129fa426149cfe8a1e13b45f22c4895210b",
+          "sharedContentSha256": "14e042f7dbcdc2120f1b062f3b7e20236b6bd523bfb4f1fa92590f767a697948",
           "execution": null
         },
         {
           "title": "Estados visibles, idioma y accesibilidad",
           "route": "/aprender/apiux/2",
-          "sharedContentSha256": "375194187d15bcf1874450eb61ec9304137ce1fbc863591e153dd5348a26a2ee",
+          "sharedContentSha256": "1402df62e4689552b39a69635af6e5a8ab06a95b7efc6d65a4c92cb276fe5683",
           "execution": null
         },
         {
           "title": "Paginar con cursores opacos",
           "route": "/aprender/apiux/3",
-          "sharedContentSha256": "2c3743ed0d895c2a0c804909c90fbb71a68b5ef24c3e7a4b3719ff6cf8fb9d03",
+          "sharedContentSha256": "89bf71878f3d553e7ff974e4d65aef7eadf03ed76c19020a9d6a596f13ecfe32",
           "execution": null
         },
         {
           "title": "Diseñar acciones idempotentes",
           "route": "/aprender/apiux/4",
-          "sharedContentSha256": "098d657ff77f595fe722ef9f87b8f1e7c416e43080a92f79cf0b7c5a9cf068f8",
+          "sharedContentSha256": "4f51f7b06d1175f4ba70d8d5fd0e70b1844e58efdaf414443ec4224e21f39160",
           "execution": null
         },
         {
           "title": "Probar experiencia adaptable y accesible",
           "route": "/aprender/apiux/5",
-          "sharedContentSha256": "6e6d55fd2e88475fa795ddcdf153a6423d4ae22cece84ebb12eb9b2a603cfb94",
+          "sharedContentSha256": "13f782d929055281c5d4679c6da07bfff05e9e781b95cdb359229eacf48fbae0",
           "execution": null
         }
       ],
@@ -1111,31 +1111,31 @@
         {
           "title": "Amenazas desde el flujo",
           "route": "/aprender/seguridad/1",
-          "sharedContentSha256": "73b7212ebb3fd532cdd3352493c907d11be989f23a125f8fea55985f98902fbd",
+          "sharedContentSha256": "01c656df72f3383c79b91a4925ff8f8cb4475dd947128afef6e2fa249e28c339",
           "execution": null
         },
         {
           "title": "Secretos, suministro y respuesta",
           "route": "/aprender/seguridad/2",
-          "sharedContentSha256": "662814c80c13c13455be0ab5f9724e73448cbe137acac4a74730f8780c66dd84",
+          "sharedContentSha256": "7f8b6b93ad8740d7a2ed914cd9713637bacc3c5ef651c87dc67b4098ee42d564",
           "execution": null
         },
         {
           "title": "Modelar amenazas desde el flujo",
           "route": "/aprender/seguridad/3",
-          "sharedContentSha256": "a4495b50669985232865727e7a979b348b1e8d45de0125793084b9d587f990df",
+          "sharedContentSha256": "d32b52d5721de245af2e5366faa24abe0b9e86ce2322fb80c9c4c8c3787bd7eb",
           "execution": null
         },
         {
           "title": "Autenticar actor y autorizar capacidad",
           "route": "/aprender/seguridad/4",
-          "sharedContentSha256": "5866d8e17bbbb2ebdc91178561a7bd8d3f1d59e7740a6c2b5411c8bee2481ce3",
+          "sharedContentSha256": "dd22c3b6603f6aa706244fa4d5eb6b8a881f6b4c6895495a3dbb565ba63d6d52",
           "execution": null
         },
         {
           "title": "Proteger secretos y cadena de suministro",
           "route": "/aprender/seguridad/5",
-          "sharedContentSha256": "614575fdf2afb08e1311c2543aff3b1ca1ee8938883133ed92797664f90912de",
+          "sharedContentSha256": "693641de4e1ba88e3f0f1f4778efde903afbc5ce47bd835b5a8a7f01c4fb4ee7",
           "execution": null
         }
       ],
@@ -1156,31 +1156,31 @@
         {
           "title": "Pruebas que cubren decisiones",
           "route": "/aprender/calidad/1",
-          "sharedContentSha256": "f851de9ba3b9e69ca002915acef4865f7c77c84fe94d78efa6bff458a4f3b26f",
+          "sharedContentSha256": "ec5c531c3d842517a8c7127503da6bd308128b7fc8b23e787112c325ee4274c9",
           "execution": null
         },
         {
           "title": "Optimizar sin engañarse",
           "route": "/aprender/calidad/2",
-          "sharedContentSha256": "61b77f9fd3a8f877ebdfc0c2a10530ae170a41dd1c16b565ae0bf2395a341aeb",
+          "sharedContentSha256": "a7c35288498589da03d0010bbc1e5c7d66fe489ad5442f72348f53f5e50e9f2d",
           "execution": null
         },
         {
           "title": "Del reporte al cierre verificable",
           "route": "/aprender/calidad/3",
-          "sharedContentSha256": "b783aac3bc40d0c152f4ee5ee21078cc90dcc7ca1c3f682ba2132e43f7243dda",
+          "sharedContentSha256": "2bb64ae644dbc5f4ea79941def17cdd7d146fe574cce3a6e99dbb7ed7015c69d",
           "execution": null
         },
         {
           "title": "Probar propiedades y casos adversos",
           "route": "/aprender/calidad/4",
-          "sharedContentSha256": "b705170a7779033dfc7567aba46082e649be2eb16033ab6cb914fb609cf69774",
+          "sharedContentSha256": "0fd44206d06f8a0dd7cdbbee554606dfc494a08757bd5d8819d50121692939bf",
           "execution": null
         },
         {
           "title": "Evaluar calidad con SQuaRE y medir sin engañarse",
           "route": "/aprender/calidad/5",
-          "sharedContentSha256": "50a3e4d89989cd064ea252669cd6cd4638b73a4f0b26b3d4b8ce09038de074e6",
+          "sharedContentSha256": "f42309611926c596f1a27dab7ce392aca2e81aba8422be24a5ae321d6e123868",
           "execution": null
         }
       ],
@@ -1246,31 +1246,31 @@
         {
           "title": "Conjuntos reproducibles y sin fuga",
           "route": "/aprender/ia/1",
-          "sharedContentSha256": "2b5f215f00bb2fbcceaea486bddb1345d8f8c8fc1bcc5afdc63b0550380c7e4b",
+          "sharedContentSha256": "3978125a74bdb7c591cd1bfc7a4bbccba9feacfa6a8c5d94c9d65ff79fbbc2c6",
           "execution": null
         },
         {
           "title": "IA con procedencia y capacidad mínima",
           "route": "/aprender/ia/2",
-          "sharedContentSha256": "dc01f28d8ab75d0772dc971a543da0d88866b03cc26f093cc27de568c86a3887",
+          "sharedContentSha256": "7bebc6e7390749e3fbb812c7869f21f5e0cafeb260b8d0fe3a1a1d6a38817697",
           "execution": null
         },
         {
           "title": "Evitar fuga temporal y por entidad",
           "route": "/aprender/ia/3",
-          "sharedContentSha256": "3ec4969e1d436fafb887b7e41dcfed96fa325ed41640eceb04ca7dc1d125f4dc",
+          "sharedContentSha256": "8f536be58f190ffa8ab4e7ebbb2ae43ce889fbef57ffc9b45bfa9e43fdc63f8e",
           "execution": null
         },
         {
           "title": "Construir RAG con recuperación autorizada",
           "route": "/aprender/ia/4",
-          "sharedContentSha256": "a17345aefc14f555d1791de293b28e9031b049b4b05c89ffe82a098d41244d4c",
+          "sharedContentSha256": "73855ab3c726fdb3e675ed8b9d87335958201a4a04a79f856022dbdb9f8f383a",
           "execution": null
         },
         {
           "title": "Gobernar herramientas y abstención",
           "route": "/aprender/ia/5",
-          "sharedContentSha256": "e38c901dabde9b43a8af8f226a64a43b7119cb13f88ab69940d1ab9bca5f64ae",
+          "sharedContentSha256": "af34bc399a9c2068ef4cb7036f7bc99486aec759f08d66f5644d1360ab178fce",
           "execution": null
         }
       ],

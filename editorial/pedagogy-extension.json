@@ -14,7 +14,8 @@
       "checkpoint": "B02",
       "sources": [
         "manuales/01-fundamentos.md",
-        "replication/examples/ecosistema-app/src/domain/observacion.mjs"
+        "replication/examples/ecosistema-app/src/domain/observacion.mjs",
+        "manuales/61-programar-sin-miedo.md"
       ],
       "estimatedMinutes": 120
     },
@@ -51,7 +52,8 @@
         "specification/phase-3/data-dictionary.yaml",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
         "manuales/41-dinero-y-pagos.md",
-        "manuales/42-migrar-datos-en-produccion.md"
+        "manuales/42-migrar-datos-en-produccion.md",
+        "manuales/55-escrituras-simultaneas.md"
       ],
       "estimatedMinutes": 210
     },
@@ -76,7 +78,8 @@
       "sources": [
         "manuales/15-api-ux.md",
         "replication/examples/ecosistema-app/src/presentation/problema-http.mjs",
-        "manuales/46-notificaciones.md"
+        "manuales/46-notificaciones.md",
+        "manuales/60-probar-con-personas.md"
       ],
       "estimatedMinutes": 180
     },
@@ -96,7 +99,10 @@
         "specification/phase-7/security.json",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
         "manuales/38-seguridad-web-aplicada.md",
-        "manuales/43-proveedores-externos.md"
+        "manuales/43-proveedores-externos.md",
+        "manuales/56-identidad-y-sesiones.md",
+        "manuales/57-criptografia-aplicada.md",
+        "manuales/58-abuso-y-controles-internos.md"
       ],
       "estimatedMinutes": 210
     },
@@ -107,7 +113,8 @@
         "specification/phase-9/quality.json",
         "manuales/23-metodologia-de-correccion-verificable.md",
         "manuales/24-organizacion-y-operacion-del-proyecto.md",
-        "manuales/39-rendimiento-del-cliente.md"
+        "manuales/39-rendimiento-del-cliente.md",
+        "manuales/59-cache-http-y-red.md"
       ],
       "estimatedMinutes": 240
     },
@@ -129,7 +136,16 @@
       "checkpoint": "B10-B11",
       "sources": [
         "manuales/19-analytics-ai.md",
-        "replication/examples/ecosistema-app/src/application/ai/recuperar-evidencia.mjs"
+        "replication/examples/ecosistema-app/src/application/ai/recuperar-evidencia.mjs",
+        "manuales/49-medir-el-negocio.md",
+        "manuales/50-experimentos-de-producto.md",
+        "manuales/51-pronosticar-la-demanda.md",
+        "manuales/52-modelo-predictivo-de-punta-a-punta.md",
+        "manuales/53-vigilar-un-modelo.md",
+        "manuales/54-algoritmos-desde-cero.md",
+        "manuales/62-buscador-y-evaluacion.md",
+        "manuales/63-presupuesto-de-un-modelo.md",
+        "manuales/64-decidir-y-asignar.md"
       ],
       "estimatedMinutes": 210
     },

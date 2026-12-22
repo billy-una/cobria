@@ -124,6 +124,16 @@ Tres defectos vecinos:
 Además ordena las brechas entre el perfil actual y el objetivo, para saber qué mejorar
 primero.
 
+## 9. Un límite de tasa que admite ráfagas
+
+El limitador de `escala-c10` cuenta por ventanas fijas. Al borde entre dos ventanas deja
+pasar casi el doble del máximo en poco tiempo. El **cubo de fichas** lo evita: cada actor
+tiene un cubo con capacidad C que se rellena a r fichas por segundo, y cada petición gasta
+una. Admite ráfagas de hasta C y un promedio de r. Igual que la ventana fija, la cuenta es
+por actor y ámbito, en un almacén compartido con operación atómica, nunca por instancia.
+
+Esta sección viene de la fase 40 (H25): no tiene contrato ni taller.
+
 ## Caso adverso y recuperación
 
 Un viernes, el depósito de los guías llega a una cuenta desconocida. La auditoría

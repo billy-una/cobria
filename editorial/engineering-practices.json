@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "status": "orientacion-pedagogica",
   "title": "Del proyecto organizado a la operación verificable",
-  "intro": "Veintiséis prácticas para construir una reserva natural digital: carpetas comprensibles, datos documentados, consultas acotadas, capacidad y escala, seguridad web, rendimiento del cliente, un roadmap, dinero y pagos, migraciones, proveedores, trabajo en segundo plano, salida a producción, avisos, costo por cliente, trabajo en equipo con git y una entrega que otra persona pueda comprobar.",
+  "intro": "Cuarenta y dos prácticas para construir una reserva natural digital: carpetas comprensibles, datos documentados, consultas acotadas, capacidad y escala, seguridad web, rendimiento del cliente, un roadmap, dinero y pagos, migraciones, proveedores, trabajo en segundo plano, salida a producción, avisos, costo por cliente, trabajo en equipo con git, métricas, experimentos, pronósticos, modelos predictivos vigilados, escrituras simultáneas, identidad, criptografía aplicada, abuso, caché HTTP, pruebas con personas, búsqueda evaluada, modelos de lenguaje con presupuesto, decisiones con simulación y una entrega que otra persona pueda comprobar.",
   "source": "manuales/24-organizacion-y-operacion-del-proyecto.md",
   "example": "replication/examples/operacion-documental",
   "practices": [
@@ -265,6 +265,166 @@
       "code": "git switch -c ventas-reembolso-parcial\nmake verificar\ngit revert -m 1 <fusion>  # nunca reset ni push --force sobre main\ngit bisect run npm test --prefix replication/examples/negocio-c11",
       "verification": "El ejercicio del manual resuelve un conflicto leyendo los dos cambios y corriendo la puerta; la reversión de una fusión deja la historia publicada intacta.",
       "limit": "Es una práctica sin contrato (decisión D2 de la fase 38) y no se comprueba con un taller; no elige servicio de alojamiento ni configura integración continua remota. Manual 48."
+    },
+    {
+      "id": "OP27", "modules": ["ia", "datos"],
+      "title": "Publicar una métrica con su ruido y sin esconder faltantes",
+      "situation": "El tablero dice que la venta promedio de la tienda es 6080 colones, aunque la mayoría vende mucho menos; un día sin dato cuenta como cero y una subida de 525 colones se celebra.",
+      "rule": "Cada métrica se declara con definición, unidad y responsable; con cola larga, la cifra principal es la mediana; un faltante se informa como faltante, y un cambio solo se anuncia si su intervalo no lo explica el azar.",
+      "steps": ["Declara la métrica antes de calcularla: qué cuenta, en qué unidad y quién responde por ella.", "Describe la distribución completa y separa los faltantes antes de sumar.", "Compara dos periodos con un intervalo por bootstrap con semilla y anuncia el cambio solo si el intervalo excluye el cero."],
+      "code": "publicarMetrica(declaracion, ventas, { intervalo }); // con cola larga usa la mediana\ntotal([10, null, 20]); // completo: false, un faltante\nanunciarCambio(compararPeriodos(semana1, semana2, { semilla: 7 }));\n// METRIC_CHANGE_WITHIN_NOISE\nnpm test --prefix replication/examples/datos-c12",
+      "verification": "Publicar solo el promedio de las 400 ventas falla con METRIC_TAIL_WITHOUT_MEDIAN; una métrica sin unidad, con METRIC_DECLARATION_INCOMPLETE; anunciar una diferencia de 525 con intervalo de −175 a 1425 falla con METRIC_CHANGE_WITHIN_NOISE.",
+      "limit": "Datos sintéticos; los intervalos suponen observaciones independientes. Contrato ENG-023 y manual 49."
+    },
+    {
+      "id": "OP28", "modules": ["ia", "calidad"],
+      "title": "Decidir un cambio de producto con un experimento registrado",
+      "situation": "El botón nuevo de reservas «funciona mejor» porque alguien miró el tablero el tercer día, vio una diferencia y detuvo la prueba.",
+      "rule": "Antes de empezar se registran hipótesis, métrica principal, métricas de protección, tamaño y duración; la asignación es estable; los tamaños de los grupos se revisan, y el análisis espera al final declarado.",
+      "steps": ["Calcula el tamaño por grupo para el efecto mínimo que te importa.", "Registra el experimento y asigna a cada persona por una huella estable.", "Revisa el desbalance de tamaños y analiza solo al cierre, con corrección si hay varias métricas."],
+      "code": "tamanoMuestra({ tasaBase: 0.10, efectoMinimo: 0.02 }); // 3839 por grupo\nconst reg = registrarExperimento(declaracion);\nasignar(reg, 'visitante-17'); // siempre el mismo grupo\nanalizar(reg, { control, tratamiento, diaActual: 6 }); // EXP_EARLY_LOOK",
+      "verification": "Repartir 5000 y 4600 da EXP_SAMPLE_RATIO_MISMATCH; mirar cada día y parar al primer p < 0,05 eleva los falsos positivos simulados de 3,5 % a 17,25 %; Holm sobre cuatro valores rechaza solo el primero.",
+      "limit": "No sustituye a una persona experta en estadística para decisiones de alto impacto; los datos son simulados. Contrato ENG-024 y manual 50."
+    },
+    {
+      "id": "OP29", "modules": ["ia", "operaciones"],
+      "title": "Pronosticar la demanda contra una línea base honesta",
+      "situation": "La reserva compra capas y programa guías con una media de todo el año que ignora los fines de semana, y nadie sabe cuánto se equivoca.",
+      "rule": "Un pronóstico se valida en el tiempo, entrenando solo con el pasado de cada origen; se adopta solo si supera a la línea base estacional; entrega un intervalo y se niega a extrapolar más allá del horizonte validado.",
+      "steps": ["Construye las líneas base ingenua y estacional antes del modelo.", "Valida cada modelo con orígenes que avanzan en el tiempo.", "Publica el pronóstico con intervalo y registra el error real cuando llega la semana."],
+      "code": "compararConBase(serie, mediaGlobal); // FORECAST_NOT_BETTER_THAN_BASELINE\npronosticar(serie, regresion, { dias: 7, validacion });\nbitacora.registrar(pronosticos); // después, el error real y la cobertura",
+      "verification": "En 84 días sintéticos, la media global (8,73) no supera a la estacional (6,82) y se rechaza; la regresión (5,41) se adopta; pedir el día 92 falla con FORECAST_OUT_OF_RANGE.",
+      "limit": "Series cortas y sintéticas; no trata días festivos ni cambios de régimen. Contrato ENG-025 y manual 51."
+    },
+    {
+      "id": "OP30", "modules": ["ia", "datos"],
+      "title": "Entrenar un modelo predictivo que se pueda defender",
+      "situation": "Un modelo de cancelaciones se prueba sobre los mismos datos con que se ajustó, el umbral es 0,5 por costumbre y nadie mira si falla más con un canal de venta.",
+      "rule": "Se aparta una prueba que se usa una vez y con motivo; la preparación se ajusta solo con entrenamiento; el modelo se elige por validación cruzada contra una regla simple; el umbral sale de los costos; la calidad se mide por grupo, con calibración y prueba contrafactual.",
+      "steps": ["Parte los datos por fecha y sella la prueba.", "Compara candidatos con validación cruzada y exige superar a la regla del depósito.", "Elige el umbral con los costos de cada error, mide por canal y publica la calibración."],
+      "code": "const { entrenamiento, prueba } = particionar(reservas); // prueba.abrir(motivo), una vez\nelegirModelo(entrenamiento, [logistica({ l2: 0.01 }), logistica({ l2: 1 })]);\nelegirUmbral(probs, etiquetas, { costoFalsoPositivo: 1, costoFalsoNegativo: 5 });\npruebaContrafactual(modelo, filas, { atributo: 'canal', valores, umbral });",
+      "verification": "Abrir la prueba una segunda vez falla con MODEL_TEST_REUSED; si perder una cancelación cuesta cinco veces más, el umbral baja a 0,13 y se detectan 54 de 59; el canal teléfono queda señalado; cambiar solo el canal cambia 127 de 480 decisiones.",
+      "limit": "Regresión logística escrita a mano y datos sintéticos; no compite con bibliotecas. Contrato ENG-026, con la enmienda de la fase 40, y manual 52."
+    },
+    {
+      "id": "OP31", "modules": ["ia", "operaciones"],
+      "title": "Vigilar un modelo en uso sin dejar que se cambie solo",
+      "situation": "El modelo de cancelaciones sigue decidiendo después de que la reserva abrió un canal de agencias nuevo, y una alerta automática lo reentrena con datos sin revisar.",
+      "rule": "Se compara la distribución de cada entrada con la del entrenamiento, se mide el error cuando llega la verdad y cada alerta abre una revisión humana; volver a la línea base exige motivo y queda registrado.",
+      "steps": ["Guarda la distribución de referencia al entrenar.", "Calcula el índice de estabilidad por variable en cada lote y señala categorías nunca vistas.", "Abre una revisión por deriva o por error y decide con motivo: mantener, volver a la base o reentrenar."],
+      "code": "const v = crearVigilancia({ modelo, lineaBase: reglaSimple, referencia, umbralPsi: 0.2 });\nv.revisarEntradas(lote); // abre revisión; el modelo activo no cambia\nv.registrarVerdad(filas); // error real cuando llega la verdad\nv.volverALineaBase({ persona }); // MONITOR_DECISION_REQUIRED sin motivo",
+      "verification": "Un lote parecido tiene PSI de 0,0003 y no abre revisión; tras el cambio, 0,61 abre una revisión humana y el modelo activo sigue igual; volver a la base sin motivo falla con MONITOR_DECISION_REQUIRED.",
+      "limit": "Sin datos de producción; los umbrales son convenciones didácticas. Contrato ENG-027 y manual 53."
+    },
+    {
+      "id": "OP32", "modules": ["ia", "fundamentos"],
+      "title": "Escribir un algoritmo desde cero para entenderlo",
+      "situation": "Alguien usa una biblioteca de aprendizaje automático sin saber qué calcula y no puede explicar por qué un modelo de vecinos cambia al cambiar la escala de una columna.",
+      "rule": "Cada algoritmo básico se escribe en pocas líneas, con una prueba que muestra su caso aceptado y uno adverso; después se usa la biblioteca sabiendo qué hace.",
+      "steps": ["Escribe la regresión con mínimos cuadrados y compárala con el descenso de gradiente.", "Clasifica con vecinos sin estandarizar y estandarizando, y explica la diferencia.", "Agrupa con k-medias con semilla y construye un árbol pequeño con entropía."],
+      "code": "ajustarRecta(xs, ys); // misma recta que descensoDeGradiente\nclasificar(estandarizar(conocidos), punto, 3);\nkmedias(puntos, 3, { semilla: 5 });\nnpm test --prefix replication/examples/datos-c12",
+      "verification": "Las pruebas de desde-cero comprueban que la fórmula y el descenso de gradiente encuentran la misma recta, que la escala cambia la respuesta de vecinos, que la inercia de k-medias nunca sube y que la profundidad limita al árbol.",
+      "limit": "Es una práctica sin contrato (decisión D5 de la fase 39); los algoritmos son didácticos y sin optimizar. Manual 54."
+    },
+    {
+      "id": "OP33", "modules": ["datos", "construir"],
+      "title": "Evitar la sobreventa cuando dos escrituras llegan a la vez",
+      "situation": "Dos instancias del servicio leen que queda un cupo, las dos lo retienen y la salida de las seis tiene una familia de más.",
+      "rule": "Una retención se escribe con una operación condicional sobre la revisión o el saldo, nunca leyendo y escribiendo por separado; un reintento con la misma clave no descuenta dos veces, y un cambio sin conexión sobre una revisión vieja queda como conflicto.",
+      "steps": ["Reproduce la carrera con dos instancias que leen y después escriben.", "Cambia a la operación condicional y comprueba que una gana y la otra recibe el rechazo.", "Envía la misma retención dos veces a la vez y un cambio sin conexión con revisión vieja."],
+      "code": "await retenerLeyendoYEscribiendo(almacen, { salidaId, personas: 1 }); // las dos ganan\nawait retenerCupo(almacen, { id: 'r-1', salidaId, personas: 1 }); // HOLD_NO_CAPACITY para la otra\n// STALE_REVISION: el cambio sin conexión queda en conflicts",
+      "verification": "Diez retenciones sobre cinco cupos dejan exactamente cinco; la misma retención repetida descuenta una; en los adaptadores de MongoDB y CouchDB, dos escrituras simultáneas dan una aceptada y un STALE_REVISION.",
+      "limit": "El almacén compartido es simulado con pausas; no mide un motor real bajo carga. Contrato ENG-028 y manual 55."
+    },
+    {
+      "id": "OP34", "modules": ["seguridad", "construir"],
+      "title": "Guardar contraseñas y sesiones sin regalar pistas",
+      "situation": "La tabla de usuarios guarda contraseñas con un resumen rápido, el error de ingreso dice si el correo existe y una sesión robada sirve para siempre.",
+      "rule": "La contraseña se guarda con una derivación lenta, sal propia y versión de parámetros; el ingreso fallido responde igual con o sin cuenta; las sesiones rotan al entrar, vencen por inactividad y se cierran al restablecer, y cada POST exige token y origen.",
+      "steps": ["Guarda la huella con sal y versión, y súbela de versión cuando la persona entra.", "Limita los intentos por correo con el mismo bloqueo tenga cuenta o no.", "Rota la sesión al entrar, véncela por inactividad y exige token CSRF y origen en cada POST."],
+      "code": "const id = crearIdentidad({ reloj });\nid.entrar({ correo, contrasena, sesionAnterior }); // revoca la anterior\nid.comprobarCsrf({ sesionId, metodo: 'POST', token, origen, origenPropio });\n// ID_CSRF_REJECTED sin token o desde otro origen; ID_SESSION_EXPIRED tras 30 minutos sin uso",
+      "verification": "La misma contraseña con otra sal da otra huella; tras cinco fallos el correo queda bloqueado 15 minutos tenga cuenta o no; un token de restablecimiento falla al segundo uso y cierra las sesiones abiertas.",
+      "limit": "Sin segundo factor ni proveedor de identidad externo; no reemplaza una auditoría de seguridad. Contrato ENG-029 y manual 56."
+    },
+    {
+      "id": "OP35", "modules": ["seguridad", "datos"],
+      "title": "Usar criptografía aplicada sin inventarla",
+      "situation": "Un aviso de pago se interpreta antes de verificar la firma, la clave del webhook no se puede rotar y el teléfono cifrado de una reserva se descifra con el contexto de otra.",
+      "rule": "Se verifica la firma sobre los bytes recibidos antes de interpretar, con ventana de tiempo y claves identificadas que rotan; los campos se cifran con cifrado autenticado ligado a ámbito, registro, campo y revisión, y una proyección se verifica con una huella con clave.",
+      "steps": ["Firma y verifica avisos sobre el cuerpo exacto, con ventana de 300 segundos y kid.", "Cifra un campo con su contexto completo y comprueba que otro contexto no lo abre.", "Rota la clave, recifra lo vigente y retira la vieja."],
+      "code": "const v = crearVerificador({ secretos: { 'k-1': s1, 'k-2': s2 } });\nv.verificar(cuerpoCrudo, cabecera); // WEBHOOK_SIGNATURE_INVALID antes de JSON.parse\ncifrarCampo(anillo, telefono, { ambito: 'reserva-sur', id, revision: 3, campo: 'telefono' });\nverificarHuella(anillo, proyeccion, huella);",
+      "verification": "Una firma alterada se rechaza aunque el cuerpo no sea JSON; al retirar k-1 falla con WEBHOOK_KEY_UNKNOWN; un pago sin verificar falla con PAYMENT_EVENT_UNVERIFIED; el campo no se descifra con otro ámbito, registro, campo o revisión.",
+      "limit": "Usa solo node:crypto y claves en memoria; no gestiona claves en un servicio real ni certifica cumplimiento. Contrato ENG-030 y manual 57."
+    },
+    {
+      "id": "OP36", "modules": ["seguridad", "operaciones"],
+      "title": "Cerrar los caminos de abuso y los controles internos",
+      "situation": "Alguien confirma una reserva sin pagar saltando un paso, canjea diez veces el mismo cupón a la vez, aprueba su propio pago a proveedor y el servicio de vista previa descarga una dirección interna.",
+      "rule": "Cada flujo de negocio es una máquina de estados con transiciones condicionales; el precio lo calcula el servidor; las operaciones sensibles exigen doble control con otra persona y datos congelados; la suplantación tiene motivo, plazo y acciones prohibidas; la auditoría es una cadena con clave y ancla, y las URL salientes se resuelven y se rechazan si son internas.",
+      "steps": ["Declara el flujo y revisa que cada transición tenga prueba de salto y de repetición.", "Pon doble control y suplantación con motivo y auditoría encadenada.", "Pasa cada URL saliente por el guardián, también en cada redirección."],
+      "code": "await crearMaquina(flujo).aplicar(id, 'confirmar'); // FLOW_STEP_SKIPPED\ncontrol.aprobar(solicitud, { aprobador: solicitante }); // DUAL_SAME_PERSON\nverificarAuditoria(entradas, clave, ancla); // delata cambio, borrado o corte\nawait guardian.validar('https://169.254.169.254/'); // URL_INTERNAL_ADDRESS",
+      "verification": "De diez canjes simultáneos del mismo cupón pasa uno; ejecutar con otra cuenta bancaria falla con DUAL_DATA_CHANGED; cambiar la cuenta bancaria suplantando falla con IMPERSONATION_ACTION_FORBIDDEN; 2130706433 y [::1] se rechazan también por redirección.",
+      "limit": "Mecanismos en memoria con resolutor inyectado; no reemplaza una revisión de fraude ni una prueba de penetración. Contrato ENG-031 y manual 58."
+    },
+    {
+      "id": "OP37", "modules": ["calidad", "apiux"],
+      "title": "Declarar la caché HTTP y respetar los plazos de cada petición",
+      "situation": "Un proxy guarda la lista de reservas de una persona y se la muestra a otra; un servicio lento hace esperar al cliente más de lo que tolera, y los reintentos ignoran Retry-After.",
+      "rule": "Cada ruta declara su política de caché; lo que tiene ámbito nunca es público; la ETag sale de ámbito, registro y revisión; el plazo total se propaga y se descuenta en cada paso, y los reintentos respetan Retry-After dentro del plazo.",
+      "steps": ["Declara la política de cada ruta y rechaza las que no la tienen.", "Responde 304 con la ETag de la revisión y nunca compartas ETag entre registros.", "Crea el plazo al recibir la petición, propágalo y decide cada reintento con él."],
+      "code": "declararPoliticas(rutas); // CACHE_SCOPED_PUBLIC, CACHE_POLICY_MISSING\nresponderGet(politicas, { ruta, recurso, ifNoneMatch }); // 304 sin cuerpo\nconst plazo = crearPlazo({ totalMs: 3000 });\ndecidirReintento({ estado: 503, retryAfter: '2', intento: 1, plazo, ahora });",
+      "verification": "La ruta de cuenta responde no-store sin ETag; dos reservas con la misma revisión no comparten ETag; a los 2200 ms el plazo propaga 800; un 429 con Retry-After de 10 s no se reintenta en un plazo de 4 s.",
+      "limit": "Sin red ni proxy reales; las cifras de idas y vueltas son modelos. Contrato ENG-032 y manual 59."
+    },
+    {
+      "id": "OP38", "modules": ["apiux", "calidad"],
+      "title": "Probar con personas antes de decir que algo es fácil",
+      "situation": "El equipo dice que el formulario de reserva «es intuitivo» porque lo probó quien lo hizo, y un modelo de lenguaje «evaluó» la usabilidad.",
+      "rule": "Los objetivos de usabilidad se declaran antes de probar; cada sesión es de una persona real, con seudónimo y consentimiento; los resultados se informan con intervalo; los hallazgos tienen gravedad y decisión, y la puerta no deja pasar resultados sintéticos.",
+      "steps": ["Declara tareas y objetivos de éxito como proporciones.", "Registra cada sesión con seudónimo, consentimiento y origen humano.", "Contrasta con el intervalo de Wilson y decide cada hallazgo de gravedad 3 o 4."],
+      "code": "const objetivos = declararObjetivos([{ tarea: 'reservar', metrica: 'exito', umbral: 0.8 }]);\nregistrarSesion(objetivos, sesionDeUnModelo); // EVAL_SYNTHETIC_RESULT\ncontrastar(objetivos, sesiones); // 4 de 5: 0,8 con intervalo amplio\npuertaUsabilidad({ objetivos, sesiones, hallazgos });",
+      "verification": "Un objetivo de 80 en lugar de 0,8 falla con USABILITY_GOAL_INVALID; una sesión sin consentimiento, con EVAL_CONSENT_REQUIRED; con cinco sesiones de ejercicio la puerta no pasa salvo en modo de prueba, que lo declara.",
+      "limit": "El taller no hace la evaluación: las sesiones con personas reales quedan pendientes. Contrato ENG-033 y manual 60."
+    },
+    {
+      "id": "OP39", "modules": ["fundamentos", "codigo"],
+      "title": "Seguir programando sin miedo después de la primera prueba",
+      "situation": "Quien terminó su primera prueba se traba con una lista anidada, una espera que bloquea, un patrón de texto o un error en rojo, y no se atreve a hacer commit.",
+      "rule": "Cada concepto nuevo se aprende con el mismo ciclo: leer, predecir, ejecutar, cambiar, provocar un fallo y recuperarse; antes de cada commit corre una puerta local pequeña.",
+      "steps": ["Recorre listas, espera sin bloquear y valida textos con patrones en las unidades 12 a 14.", "Recorre una jerarquía y provoca un ciclo en la unidad 15.", "Lee un error de punta a punta en la unidad 16 y activa la puerta local si quieres usarla."],
+      "code": "node taller-siguiente/12-recorrer.mjs\nnode --test taller-siguiente/siguiente.test.mjs\nnode replication/scripts/puerta-minima.mjs\n# activación opcional: git config core.hooksPath .githooks",
+      "verification": "Las seis pruebas del taller siguiente pasan; la prueba de la puerta mínima detecta, entre los archivos preparados, un .env, una clave con forma conocida, un archivo que no compila y una prueba que falla.",
+      "limit": "Es una práctica sin contrato (decisión D5 de la fase 40); la puerta local no reemplaza la verificación completa. Manual 61."
+    },
+    {
+      "id": "OP40", "modules": ["ia", "apiux"],
+      "title": "Medir un buscador antes de cambiarlo",
+      "situation": "El buscador de guías de la reserva «mejoró» porque alguien probó tres búsquedas y le gustaron, y el asistente responde con una guía que no dice lo que cita.",
+      "rule": "Un buscador se mide con consultas juzgadas por personas y métricas por posición; un cambio se declara mejor solo con una comparación pareada; el modo evidencia exige términos que discriminen y se abstiene cuando no los hay.",
+      "steps": ["Escribe consultas con juicios de relevancia antes de cambiar nada.", "Mide el buscador ingenuo y el nuevo con nDCG y precisión en las primeras posiciones.", "Compara consulta por consulta y cuenta falsos positivos de cita en modo evidencia."],
+      "code": "const bm25 = crearBuscador(guias, { tolerancia: true });\nevaluarBuscador(bm25, consultas, 3); // nDCG@3 0,847 frente a 0,786\ncompararPareado(antes, despues); // p = 0,75: no se declara mejora\nconst evidencia = crearBuscador(guias, { exigirCadaTermino: true });\ncontarCitas(q => evidencia.buscar(q), consultas);",
+      "verification": "La comparación pareada da 2 mejoras, 1 empeora y 5 iguales, sin mejora declarada; el modo evidencia elimina el falso positivo de «colibri enfermo»; una consulta sin juicios falla con SEARCH_JUDGMENTS_REQUIRED.",
+      "limit": "Buscador léxico; no encuentra relaciones semánticas, como muestra la consulta q10. Contrato ENG-034 y manual 62."
+    },
+    {
+      "id": "OP41", "modules": ["ia", "operaciones"],
+      "title": "Ponerle presupuesto y pruebas a un modelo de lenguaje",
+      "situation": "La función de resumen de reseñas usa la «última versión» de un proveedor, nadie sabe cuánto cuesta por mes y un cambio de modelo empieza a inventar citas.",
+      "rule": "Cada función con modelo de lenguaje fija versión, precios con fuente, topes de costo y latencia y un conjunto de casos; cambiar de proveedor o versión exige pasar la prueba de conformidad, y un juez automático se valida contra personas.",
+      "steps": ["Declara la función con versión fija, precios con fuente y un conjunto de casos.", "Calcula el costo por solicitud y revisa el percentil 95 de costo y latencia.", "Pasa la conformidad antes de cambiar de modelo y valida al juez con kappa."],
+      "code": "declararFuncion({ ...funcion, modelo: 'proveedor-a@latest' }); // LLM_VERSION_NOT_PINNED\ncostoSolicitud({ tokensEntrada: 2000, tokensEnCache: 1500, tokensSalida: 300 }, precios);\nawait cambiarModelo(funcion, candidato, { version }); // LLM_CONFORMANCE_FAILED\nvalidarJuez(automatico, humanos); // kappa 0,9",
+      "verification": "Con los precios supuestos, la solicitud cuesta 0,00645 con caché y 0,0105 sin ella; un proveedor simulado que inventa citas tiene conformidad 0,84 y no se adopta; un juez que siempre dice «buena» tiene kappa 0.",
+      "limit": "Proveedor simulado y precios supuestos, sin red; no mide un proveedor real. Contrato ENG-035 y manual 63."
+    },
+    {
+      "id": "OP42", "modules": ["ia", "operaciones"],
+      "title": "Decidir y asignar con cuentas, no con corazonadas",
+      "situation": "La reserva acepta 14 reservas para 12 cupos porque «siempre falta alguien», pide las mismas capas que la semana pasada y los turnos de guías no cierran sin que nadie sepa por qué.",
+      "rule": "Una política bajo incertidumbre declara el costo de cada error y la distribución supuesta, y se adopta solo si gana a la regla actual en una simulación con semilla e intervalo; una asignación declara restricciones y objetivo, pasa por un verificador independiente y explica por qué no hay solución cuando no la hay; cada consulta frecuente usa un índice.",
+      "steps": ["Calcula el costo esperado de cada política y simúlala contra la regla actual con escenarios comunes.", "Asigna con búsqueda exacta, verifica con código aparte y calcula el precio sombra de cada restricción.", "Revisa que cada consulta frecuente tenga su índice antes de salir."],
+      "code": "costoEsperadoSobreventa({ cupos: 12, limite: 13, precio: 15000, compensacion: 60000, probabilidadLlegar: 0.88 });\nadoptar(compararConRegla(nueva, actual, escenario, { semilla: 21 })); // POLICY_NOT_BETTER_THAN_CURRENT\nasignar(dia); // costo 6; ASSIGNMENT_INFEASIBLE explica el motivo\nexigirIndices(coleccion, consultasFrecuentes); // QUERY_FULL_SCAN\nnpm test --prefix replication/examples/decisiones-c13",
+      "verification": "Aceptar 13 sale entre 489 y 2097 más caro por visita y se rechaza; con 80 % de llegada y un vale de 20 000, aceptar 14 se adopta; una salida en francés explica «s2 necesita 1 guía con fr y solo hay 0»; una consulta sin índice recorre 1000 reservas.",
+      "limit": "Un periodo, llegadas independientes y búsqueda exacta solo para problemas pequeños; las cifras son supuestos didácticos. Contrato ENG-036 y manual 64."
     }
   ]
 }

@@ -82,6 +82,20 @@ revisión enviada quedó atrás, el 409 lleva `revisionActual`, un error por cad
 choque con los tres valores y, si nada choca, el aviso de que la propuesta combinada solo
 espera confirmación. Nada se guarda sin que la persona vuelva a enviar.
 
+## 6. Fusionar clientes duplicados
+
+La misma persona se registró dos veces, con un correo en mayúsculas y otro sin ellas. Para
+fusionar sus registros:
+
+- los candidatos salen de datos normalizados, como el correo o el teléfono, nunca del
+  nombre solo, y una persona decide;
+- la fusión conserva una identidad y registra la otra como alias, para que las reservas y
+  los eventos antiguos sigan resolviendo;
+- se puede deshacer, porque la historia se conserva;
+- las proyecciones se reconstruyen después.
+
+Esta sección viene de la fase 40 (H25): no tiene contrato ni taller.
+
 ## Caso adverso y recuperación
 
 Dos instancias venden el último cupo de la salida de las 06:00. Primero se detiene la venta

@@ -875,8 +875,8 @@
     },
     {
       "path": "examples/escala-c10/mediciones/sitio-cliente.json",
-      "bytes": 31981,
-      "sha256": "c69b1c43e3abb7048b11ad8d9bb32950fc6dc182da5caa8bc46a1e385d29bf81"
+      "bytes": 31986,
+      "sha256": "7f6f34825376d11ce99dc87079589d6212d550dad775457567f48314ec899ed4"
     },
     {
       "path": "examples/escala-c10/medir-sitio.mjs",
@@ -2776,7 +2776,7 @@
     {
       "path": "scripts/validate-curriculum.py",
       "bytes": 2481,
-      "sha256": "55ee2bc00edf40fb6978af8c1f337f39af0357fb136212910b5db6033541c654"
+      "sha256": "152e9b2374dd726756231cffd8d0b26b0b57f42d94fe0982bfd130486eabc065"
     },
     {
       "path": "scripts/validate-operational-phase89.py",
@@ -2935,13 +2935,13 @@
     },
     {
       "path": "scripts/validate-phase38.py",
-      "bytes": 8636,
-      "sha256": "40f1171594ed5dd8de7d88997aef0c68edd6b6bf23a259c84b2a6289594d3d3c"
+      "bytes": 8781,
+      "sha256": "e798a2e4e038aa777757d1949472bcba625f04f4f9dccb733a0e5fe1dfad4ccd"
     },
     {
       "path": "scripts/validate-phase39.py",
-      "bytes": 3374,
-      "sha256": "117fe736225422cfcb42f37f57cf086ad5b6320a9cebf4ef65d1e8a0ec1943c0"
+      "bytes": 5073,
+      "sha256": "543382429ba0d0c5e3bff8faef1dd8fa3cfa1eaec218a6b39a4730460903e236"
     },
     {
       "path": "scripts/validate-phase4.py",
@@ -2950,8 +2950,8 @@
     },
     {
       "path": "scripts/validate-phase40.py",
-      "bytes": 3540,
-      "sha256": "fdeed50919458fb82dd90ec18b2872a1609945e4862f1c07bb0c59bfe76e3f86"
+      "bytes": 5802,
+      "sha256": "f0cb27734c3c671005aa47f849d482ad7c4b4919dd641d0c52da0d0b90519073"
     },
     {
       "path": "scripts/validate-phase5.py",
@@ -3260,8 +3260,8 @@
     },
     {
       "path": "tests/c10-reader.test.mjs",
-      "bytes": 3158,
-      "sha256": "8390efb762726a81b0dc0ccd41fdb325d6a0cae45f8dde3ade3e3c46487a7fd1"
+      "bytes": 3191,
+      "sha256": "3cf6bb70f87d9b63faef1c18daa16c2d9db8cdfd2ec452e4c11b4130ac06d745"
     },
     {
       "path": "tests/c12-portability.test.mjs",

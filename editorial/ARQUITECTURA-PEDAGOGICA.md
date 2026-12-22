@@ -22,19 +22,25 @@ educativa. El maestro y la especificación no se copian completos dentro de cada
 se traducen según la necesidad del lector y se enlazan cuando una precisión normativa o
 metodológica resulta necesaria.
 
-Veintiséis prácticas OP01-OP26 conectan los módulos con organización, diccionario,
+Cuarenta y dos prácticas OP01-OP42 conectan los módulos con organización, diccionario,
 catálogos, consultas, cachés, listeners, offline, UX, Functions, cobertura, telemetría,
 entrega; desde la fase 37, capacidad, partición, alcance mundial, seguridad web,
 rendimiento del cliente y roadmap, y desde la fase 38, dinero y pagos, migración en
 producción, proveedores externos, trabajo en segundo plano, salida a producción, avisos,
-costo por cliente y trabajo en equipo con git.
+costo por cliente y trabajo en equipo con git; desde la fase 39, métricas, experimentos,
+pronósticos y modelos predictivos vigilados, y desde la fase 40, escrituras simultáneas,
+identidad, criptografía aplicada, abuso, caché HTTP, pruebas con personas, búsqueda
+evaluada, modelos de lenguaje con presupuesto y decisiones con simulación.
 Son profundización transversal y no incrementan el número de lecciones ni laboratorios
 de la ruta. Se publican íntegramente en el libro y `/construir`, con vínculos desde los
 módulos y el buscador. Cinco mecanismos de OP01-OP12 tienen código y pruebas en
 `replication/examples/operacion-documental/`; OP13-OP17 se ejecutan en
 `replication/examples/escala-c10/` y OP18 en `replication/scripts/validar-roadmap.mjs`;
-OP19-OP25 se ejecutan en `replication/examples/negocio-c11/`. OP26 es una práctica sin
-contrato (decisión D2 de la fase 38) y los otros fragmentos son contratos orientativos.
+OP19-OP25 se ejecutan en `replication/examples/negocio-c11/`; OP27-OP31 en
+`replication/examples/datos-c12/`, y OP33-OP42 en los módulos de `negocio-c11`,
+`escala-c10`, `api-ux-c5`, `analitica-c7` y `decisiones-c13` que citan sus contratos.
+OP26, OP32 y OP39 son prácticas sin contrato (decisiones D2 de la fase 38 y D5 de las
+fases 39 y 40) y los otros fragmentos son contratos orientativos.
 
 Tres casos guiados de dominio del libro (decisión D7 de la fase 38) aplican esas prácticas
 a un punto de venta, a un servicio multimedia y a reservas con cupo. Viven en

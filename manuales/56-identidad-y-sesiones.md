@@ -98,6 +98,20 @@ terceros, verificación en dos pasos (MFA) o requisitos de auditoría delega en 
 permitidos y qué pasa si el proveedor cae. Delegar no quita trabajo: la sesión propia, el
 CSRF y la revocación siguen siendo de la aplicación.
 
+## 7. Segundo factor con códigos de un solo uso
+
+Los códigos de seis dígitos de una aplicación de autenticación (TOTP, RFC 6238) salen de un
+secreto compartido y de la hora, en pasos de 30 segundos. Si se implementan:
+
+- el secreto se guarda cifrado con su contexto ([manual 57](57-criptografia-aplicada.md));
+- se acepta como mucho un paso de desfase y nunca el mismo código dos veces;
+- los intentos tienen límite, como la contraseña;
+- los códigos de recuperación se guardan como huellas y sirven una vez.
+
+La sección anterior aplica también aquí: una biblioteca probada es mejor que una propia.
+
+Esta sección viene de la fase 40 (H25): no tiene contrato ni taller.
+
 ## Caso adverso y recuperación
 
 La tabla de cuentas se filtra. Con scrypt y sal por usuario, cada contraseña hay que

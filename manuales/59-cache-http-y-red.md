@@ -86,6 +86,36 @@ bytes (manual 37).
 **0-RTT** envía la petición con el primer paquete, pero un atacante puede repetirla.
 `permitir0RTT` solo la admite en GET, HEAD y OPTIONS, que no cambian nada.
 
+## 6. Tiempo real: avisos del servidor y WebSocket
+
+Para que el tablero de guías muestre una reserva nueva sin recargar hay dos caminos. Los
+**avisos del servidor** (SSE) van en un solo sentido, sobre HTTP, y el navegador se
+reconecta solo indicando el último evento que recibió. **WebSocket** va en los dos sentidos y
+sirve cuando el cliente también envía mucho, como en un chat. Para avisos, SSE suele
+bastar.
+
+En los dos casos rigen las mismas reglas:
+
+- cada conexión se autoriza con ámbito, igual que una petición, y se cierra cuando la sesión
+  vence;
+- hay un máximo de conexiones por persona y un latido periódico, porque los intermediarios
+  cortan las conexiones calladas;
+- al reconectar, el cliente pide los cambios desde su última revisión. El canal en vivo es
+  una pista: la fuente sigue siendo el documento.
+
+Esta sección viene de la fase 40 (H25): no tiene contrato ni taller.
+
+## 7. Subidas que se pueden reanudar
+
+Subir un video de 300 MB desde una estación de campo con mala señal falla a la mitad. Una
+subida reanudable parte el archivo en trozos con su posición. El servidor guarda cuántos
+bytes recibió, y el cliente, al volver, pregunta y continúa desde ahí. Al final se compara la
+huella del archivo completo y pasa a cuarentena como cualquier subida
+([manual 38](38-seguridad-web-aplicada.md)). Las subidas incompletas vencen y se borran.
+Existen protocolos abiertos para esto, como tus; conviene usar uno antes que inventarlo.
+
+Esta sección viene de la fase 40 (H25): no tiene contrato ni taller.
+
 ## Caso adverso y recuperación
 
 Un visitante de la reserva Norte ve observaciones de la Sur. La causa: la ruta se agregó

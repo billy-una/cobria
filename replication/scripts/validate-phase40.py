@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Validador. Fase 40 (lo que enseña la biblioteca de informática): los nueve contratos
 # ENG-028 a ENG-036 están completos y su estado coincide con sus pruebas; cada contrato
-# implementado tiene manual; la fase no sale de propuesta antes de tiempo ni se declara
+# implementado tiene manual y práctica; el tema K está en sus manuales y la procedencia
+# declara las áreas de libros; la fase no sale de propuesta antes de tiempo ni se declara
 # validada. Orden: make verificar-fase-40.
 import json
 import sys
@@ -67,9 +68,40 @@ if not status.get("externalPending"):
 if not (ROOT / status.get("plan", "")).is_file():
     errors.append("falta el plan de la fase")
 
+# Libro y sitio (decisión D6): una práctica por contrato en áreas existentes, el manual 61
+# como práctica sin contrato, el tema K (H25) en manuales existentes y la procedencia.
+PRACTICES = {"ENG-028": "OP33", "ENG-029": "OP34", "ENG-030": "OP35", "ENG-031": "OP36", "ENG-032": "OP37",
+             "ENG-033": "OP38", "ENG-034": "OP40", "ENG-035": "OP41", "ENG-036": "OP42"}
+curriculum = json.loads((ROOT / "editorial/curriculum.json").read_text(encoding="utf-8"))
+practices = {item["id"]: item for item in curriculum["practices"]}
+module_keys = {module["key"] for module in curriculum["modules"]}
+if len(module_keys) != 17:
+    errors.append("el currículo debe conservar 17 áreas")
+for item in requirements["requirements"]:
+    if item.get("state") != "implementado":
+        continue
+    practice = practices.get(PRACTICES[item["id"]])
+    if not practice or not set(practice["modules"]) <= module_keys or item["id"] not in practice["limit"]:
+        errors.append(f"{item['id']}: falta su práctica {PRACTICES[item['id']]} en un área existente citando el contrato")
+    elif MANUALS[item["id"]] not in json.dumps(curriculum, ensure_ascii=False):
+        errors.append(f"{item['id']}: {MANUALS[item['id']]} no está entre las fuentes del currículo")
+learning = practices.get("OP39")
+if not learning or "sin contrato" not in learning["limit"] or "Manual 61" not in learning["limit"]:
+    errors.append("OP39: debe existir, declararse sin contrato y citar el manual 61")
+for manual in ("49", "55", "56", "58", "59", "60", "62"):
+    path = next((ROOT / "manuales").glob(f"{manual}-*.md"), None)
+    if not path or "fase 40 (H25)" not in path.read_text(encoding="utf-8"):
+        errors.append(f"manual {manual}: falta su sección del tema K (H25)")
+provenance = BASE / "PROCEDENCIA.md"
+text = provenance.read_text(encoding="utf-8") if provenance.is_file() else ""
+for area in ("Seguridad", "Criptografía", "Redes", "Programación", "Experiencia de usuario", "optimización", "Aprendizaje automático"):
+    if area not in text:
+        errors.append(f"PROCEDENCIA.md no declara el área {area}")
+
 if errors:
     print("Fase 40 inválida:")
     for error in errors:
         print(f"- {error}")
     sys.exit(1)
-print(f"Fase 40 válida: {len(EXPECTED)} contratos, {implemented} implementados, sin impacto en Core.")
+print(f"Fase 40 válida: {len(EXPECTED)} contratos, {implemented} implementados, prácticas OP33-OP42, "
+      "tema K y procedencia por área; sin impacto en Core.")

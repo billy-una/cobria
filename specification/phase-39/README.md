@@ -1,8 +1,9 @@
 # Fase 39 — Medir, experimentar y predecir con datos del negocio
 
-**Estado:** propuesta; los cinco contratos implementados en local; faltan libro, sitio y cierre
+**Estado:** propuesta; los cinco contratos implementados en local, en libro y sitio; falta el cierre
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0 ni `specification/analytics-ai/`
-**Plan:** [editorial/ampliacion-datos/PLAN.md](../../editorial/ampliacion-datos/PLAN.md)
+**Plan:** [editorial/ampliacion-datos/PLAN.md](../../editorial/ampliacion-datos/PLAN.md)  
+**Procedencia:** [PROCEDENCIA.md](PROCEDENCIA.md), por libro
 
 ## Propósito
 
@@ -31,8 +32,9 @@ contrato (D5).
 [REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato implementado.
 `requirements.json` guarda cada contrato con su responsable, aceptación y prueba prevista,
 y `status.json` declara el estado de la fase. Un contrato pasa a `implementado` solo cuando
-su prueba existe y `make verificar-fase-39` la encuentra. La fase 40 enmendará ENG-023,
-ENG-025 y ENG-026 dentro de esta fase (hallazgo H24 de su plan).
+su prueba existe y `make verificar-fase-39` la encuentra. La fase 40 enmendó ENG-023
+(censura) y ENG-026 (calibración, contrafactual y explicación local) dentro de esta fase
+(hallazgo H24 de su plan).
 
 ## Gate
 
@@ -41,8 +43,9 @@ make verificar-fase-39
 ```
 
 Comprueba que los cinco contratos estén completos, que su estado coincida con sus pruebas,
-que cada contrato implementado tenga su manual y que la fase no se declare implementada ni
-validada antes de tiempo.
+que cada contrato implementado tenga su manual y su práctica en el currículo, que la
+procedencia declare los libros y que la fase no se declare implementada ni validada antes
+de tiempo.
 
 ## Límites
 

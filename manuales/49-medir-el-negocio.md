@@ -102,6 +102,19 @@ En la prueba, 3000 reservas hechas en los últimos 60 días se cancelan con 1 % 
 proporción real que cancela antes de 50 días es 0,395. La tasa ingenua da 0,252, y
 Kaplan-Meier, 0,402. Esta enmienda viene de la fase 40 (H24).
 
+## 8. Exportar sin delatar a nadie
+
+Una tabla de visitas por comunidad y mes parece anónima. Pero si una celda dice «1», esa
+persona queda identificada. Antes de exportar un agregado:
+
+- se fija un tamaño mínimo de celda y se suprimen las menores;
+- se suprime también alguna otra celda, porque con el total se despeja la que falta;
+- no se permiten filtros libres que, restando dos consultas, aíslen a una persona.
+
+El umbral es una decisión con quien responde por los datos, no una cifra universal.
+
+Esta sección viene de la fase 40 (H25): no tiene contrato ni taller.
+
 ## Caso adverso y recuperación
 
 Un tablero publicó durante un mes «gasto promedio» con los faltantes como cero. Primero se

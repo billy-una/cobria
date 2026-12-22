@@ -108,6 +108,15 @@ tarea se logra.
 Preguntar «¿Está seguro?» en todo enseña a decir que sí sin leer. Deshacer protege más y
 molesta menos.
 
+## 8. Ayuda para quien usa el sistema
+
+La ayuda se escribe para la tarea y en las palabras de quien la hace, no para la pantalla.
+Aparece donde está la duda: una nota junto al campo difícil, un mensaje de error que dice
+qué hacer. La página de ayuda se prueba en las mismas sesiones con personas. Si alguien la
+abre y aun así no completa la tarea, es un hallazgo de la interfaz, no de la ayuda.
+
+Esta sección viene de la fase 40 (H25): no tiene contrato ni taller.
+
 ## Caso adverso y recuperación
 
 Tras la salida, varias guías borran observaciones por error porque el botón «Borrar» está
