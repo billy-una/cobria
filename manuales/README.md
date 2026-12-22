@@ -53,6 +53,10 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Identidad y sesiones](56-identidad-y-sesiones.md): contraseñas con derivación lenta,
+ingreso que no revela cuentas, restablecimiento de un uso, cookie segura, CSRF y salida que
+revoca en el servidor.
+
 [Escrituras simultáneas](55-escrituras-simultaneas.md): comprobar y escribir en una sola
 operación condicional, conflictos con nombre, retenciones idempotentes y reconexión que
 detecta lo que otro cambió.

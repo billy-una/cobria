@@ -1,6 +1,6 @@
 # Fase 40 — Lo que enseña la biblioteca de informática
 
-**Estado:** propuesta; ENG-028 implementado en local
+**Estado:** propuesta; ENG-028 y ENG-029 implementados en local
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-bibliografia/PLAN.md](../../editorial/ampliacion-bibliografia/PLAN.md)
 
@@ -21,7 +21,7 @@ y la defensa (D7).
 | Id | Tema | Estado |
 |---|---|---|
 | ENG-028 | Escrituras simultáneas: operación condicional, conformidad de adaptadores y reconexión | implementado |
-| ENG-029 | Identidad y sesiones | propuesto |
+| ENG-029 | Identidad y sesiones: contraseñas, ingreso, restablecimiento, cookie, CSRF y revocación | implementado |
 | ENG-030 | Criptografía aplicada: avisos firmados, cifrado de campos y claves | propuesto |
 | ENG-031 | Abuso y controles internos | propuesto |
 | ENG-032 | Caché HTTP y plazos | propuesto |

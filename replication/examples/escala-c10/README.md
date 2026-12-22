@@ -13,7 +13,8 @@ en cada ruta del sitio de COBRIA.
 Guías paso a paso: [Capacidad y escala](../../../manuales/36-capacidad-y-escala.md),
 [Usuarios en todo el mundo](../../../manuales/37-usuarios-en-todo-el-mundo.md),
 [Seguridad web aplicada](../../../manuales/38-seguridad-web-aplicada.md) y
-[Rendimiento del cliente](../../../manuales/39-rendimiento-del-cliente.md).
+[Rendimiento del cliente](../../../manuales/39-rendimiento-del-cliente.md) e
+[Identidad y sesiones](../../../manuales/56-identidad-y-sesiones.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 
@@ -48,6 +49,7 @@ node replication/examples/escala-c10/medir-sitio.mjs
 | `subidas.mjs` | `crearCuarentena`: tipo por contenido, tamaño, análisis antes de liberar y descarga solo en el mismo ámbito | El analizador de ejemplo solo mira acciones en PDF; no reemplaza un antivirus |
 | `aislamiento.mjs` | `probarAislamiento`: un caso negativo por endpoint, fugas en la respuesta, recurso intacto y cobertura | Prueba dos inquilinos; no explora parámetros |
 | `matriz-autorizacion.mjs` | `declararMatriz`, `decidir` y `recorrerMatriz`: rol × operación × relación (propio, asignado, ajeno) dentro del inquilino; ignora rol, dueño o precio del cuerpo y las cabeceras que reescriben el método | Catálogo de roles y operaciones didáctico |
+| `identidad.mjs` | `crearIdentidad` y `guardarContrasena`: scrypt con sal y versión, ingreso que no revela cuentas, límite por correo, restablecimiento de un uso, cookie `__Host-`, rotación, CSRF, vencimiento y salida que revoca | En memoria y en un proceso; sin MFA, OIDC ni correo real |
 | `deteccion.mjs` | `validarRegla`, `evaluar`, `declarar` y `magnitud`: reglas con umbral, ventana y dueño sobre la bitácora, paso de señal a incidente y qué tocó una identidad | Bitácora en memoria; las reglas no sustituyen la revisión humana |
 | `servicio-patrullas.mjs` | Servicio en memoria con cuatro endpoints y la opción de olvidar el ámbito en uno | Solo para el taller |
 | `politica-seguridad.mjs` | `evaluarPolitica` (MFA, rotación, puerta de dependencias, atestación, intrusión) y `evaluarAuditoria` sobre `npm audit --json` | Revisa lo declarado; no comprueba la configuración real |
@@ -58,7 +60,7 @@ node replication/examples/escala-c10/medir-sitio.mjs
 | `medir-sitio.mjs` | Pide cada ruta del mapa del sitio al Worker construido y registra la medición | Necesita `sitio/dist`; no mide un navegador ni la red |
 | `mediciones/sitio-cliente.json` | Medición registrada; se regenera con su comando, nunca a mano | Vale para la construcción que indica |
 | `demo.mjs` | Recorrido completo con salida JSON | |
-| `test/` | 64 pruebas: un caso aceptado y uno rechazado por mecanismo | |
+| `test/` | 71 pruebas: un caso aceptado y uno rechazado por mecanismo | |
 
 ## Qué no demuestra
 

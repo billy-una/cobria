@@ -543,7 +543,7 @@ verificar-fase-39:
 
 .PHONY: verificar-fase-40
 verificar-fase-40:
-	node --test replication/examples/negocio-c11/test/concurrencia.test.mjs replication/examples/ecosistema-app/test/concurrencia-adaptadores.test.mjs
+	node --test replication/examples/negocio-c11/test/concurrencia.test.mjs replication/examples/ecosistema-app/test/concurrencia-adaptadores.test.mjs replication/examples/escala-c10/test/identidad.test.mjs
 	npm test --prefix replication/examples/engineering-lab
 	python3 replication/scripts/validate-phase40.py
 

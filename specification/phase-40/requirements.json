@@ -14,7 +14,7 @@
       "owner": "seguridad",
       "acceptance": "La contraseña se guarda con derivación lenta, sal por usuario y parámetros versionados; el login responde igual exista o no la cuenta y limita intentos por cuenta; el restablecimiento usa un token de un uso con vencimiento; la sesión usa cookie HttpOnly, Secure y SameSite, rota al entrar, se protege contra CSRF y se revoca en el servidor.",
       "test": "replication/examples/escala-c10/test/identidad.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-030",

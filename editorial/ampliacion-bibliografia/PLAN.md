@@ -1,6 +1,6 @@
 # Plan de ampliación: lo que la biblioteca de informática enseña y COBRIA todavía no
 
-**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; aceptó las decisiones D1 y D3 a D8 el 22 de diciembre de 2026. Olas 0 y 1 cerradas: fase 40 abierta como propuesta, con ENG-028 implementado en local. El mismo día, a pedido de Billy, una segunda lectura a fondo de los capítulos que la primera solo hojeó añadió H26 a H41 (sección «Segunda lectura») y adelantó ocho módulos de taller y cuatro correcciones.
+**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; aceptó las decisiones D1 y D3 a D8 el 22 de diciembre de 2026. Olas 0 a 2 cerradas: fase 40 abierta como propuesta, con ENG-028 y ENG-029 implementados en local. El mismo día, a pedido de Billy, una segunda lectura a fondo de los capítulos que la primera solo hojeó añadió H26 a H41 (sección «Segunda lectura») y adelantó ocho módulos de taller y cuatro correcciones.
 **Fecha:** 18 de diciembre de 2026.
 **Pidió el plan:** Billy, después de reunir 28 libros de informática en `Documentos/libros`.
 **Alcance:** COBRIA Engineering, talleres y material pedagógico. No modifica COBRIA Core 1.0.
@@ -231,7 +231,7 @@ Billy aceptó las ocho propuestas (D2 el 18 y las demás el 22 de diciembre de 2
 |---|---|---|---|---|
 | 0 | P0 | Corregir los defectos (D2): escritura condicional en MongoDB, 409 de CouchDB como `STALE_REVISION`, prueba de dos escrituras simultáneas, errores por campo y formularios sin JavaScript en C5 y C8. Cerrada | La prueba de concurrencia falla antes de la corrección y pasa después; `make verificar` | Revertir el commit |
 | 1 | P0 | Esqueleto de la fase 40 y tema A (H1, H17): ENG-028 y manual 55. Cerrada; el 409 de la API de C5 ya explica el conflicto (H33); falta la tabla en la página sin JavaScript | Dos retenciones simultáneas no sobrevenden; la reconexión detecta el conflicto | Revertir el lote |
-| 2 | P0 | Tema B (H2, H3): ENG-029, manual 56, módulo `identidad` | Respuesta idéntica con o sin cuenta; sesión rotada al entrar; CSRF rechazado | Revertir el lote |
+| 2 | P0 | Tema B (H2, H3): ENG-029, manual 56, módulo `identidad`. Cerrada | Respuesta idéntica con o sin cuenta; sesión rotada al entrar; CSRF rechazado | Revertir el lote |
 | 3 | P0 | Tema C (H4, H11, H12): ENG-030, manual 57, módulos `webhook`, `cifrado-campos` y `claves`; `pagos.mjs` deja de recibir avisos sin verificar; T-05 corregido | Una firma alterada se rechaza antes de leer el JSON; un cifrado copiado a otro ámbito no se descifra | Revertir el lote |
 | 4 | P0 | Tema E (H6, H16): ENG-032, manual 59, módulo `cache-http` | Una respuesta con ámbito marcada `public` falla; la revisión sin cambios responde 304 | Revertir el lote |
 | 5 | P0 | Tema F (H7, H8, H18, H19): ENG-033 y manual 60 | Una puerta de salida sin evaluación registrada no pasa; ningún resultado con personas se inventa | Revertir el lote |
