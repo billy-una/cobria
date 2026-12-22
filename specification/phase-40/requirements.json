@@ -35,7 +35,7 @@
       "owner": "operación",
       "acceptance": "Cada recurso declara su política de caché; una respuesta con ámbito nunca es public; la ETag deriva de la revisión y una petición condicional responde 304; un plazo total se propaga del cliente al proveedor y se respeta Retry-After.",
       "test": "replication/examples/escala-c10/test/cache-http.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-033",

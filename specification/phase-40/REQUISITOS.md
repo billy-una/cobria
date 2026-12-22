@@ -11,13 +11,13 @@ correspondan a sus riesgos.
 | ENG-029 | seguridad | implementado | Ver abajo. |
 | ENG-030 | seguridad | implementado | Ver abajo. |
 | ENG-031 | seguridad | propuesto | Abuso y controles internos. |
-| ENG-032 | operación | propuesto | Caché HTTP y plazos. |
+| ENG-032 | operación | implementado | Ver abajo. |
 | ENG-033 | experiencia | propuesto | Probar con personas. |
 | ENG-034 | analítica | propuesto | Búsqueda evaluada. |
 | ENG-035 | analítica | propuesto | Modelos de lenguaje en el producto. |
 | ENG-036 | decisión | propuesto | Decidir y asignar. |
 
-ENG-028 a ENG-030 se desarrollan abajo; los demás, cuando se implementen.
+ENG-028 a ENG-030 y ENG-032 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-028 — Escrituras simultáneas
 
@@ -172,3 +172,47 @@ externa.
 
 **Retiro.** No se retira mientras haya avisos externos, datos sensibles o derivados que se
 puedan manipular.
+
+## ENG-032 — Caché HTTP y plazos
+
+**Problema.** Sin política declarada, cada ruta hereda lo que decida el servidor, la CDN o
+el navegador. Una respuesta con ámbito que una caché compartida guarda se entrega al
+siguiente visitante: es una fuga entre reservas. Sin ETag, cada consulta reenvía datos que
+no cambiaron. Sin plazo total, un servicio sigue trabajando para un cliente que ya se
+rindió, y un reintento que obedece un `Retry-After` largo excede lo que el cliente esperaba.
+
+**Obligación.**
+
+1. Cada ruta **DEBE** declarar su política de caché con un tipo conocido (pública
+   inmutable, pública breve, privada con revalidación o sensible). Una ruta sin política
+   falla cerrada.
+2. Una respuesta con ámbito **NUNCA DEBE** ser `public` y declara `Vary` por las
+   credenciales. Los datos sensibles usan `no-store`.
+3. La ETag **DEBE** derivarse del ámbito, el identificador y la revisión, y una petición
+   condicional con la ETag vigente **DEBE** responder 304 sin cuerpo.
+4. Una petición **DEBE** llevar un plazo total que se propaga a los servicios que llama.
+   Un paso sin tiempo suficiente falla con `DEADLINE_EXCEEDED` en lugar de empezar.
+5. Un reintento solo ocurre ante errores transitorios, respeta `Retry-After` y no se hace
+   si la espera excede el plazo. 0-RTT solo se permite en métodos que no cambian nada.
+
+**Aceptación observable.** Declarar `/api/reservas` con ámbito y tipo pública falla con
+`CACHE_SCOPED_PUBLIC`, y una ruta sin política, con `CACHE_POLICY_MISSING`. La ruta de
+observaciones responde `private, no-cache` con `Vary: Cookie, Authorization`, y la de
+cuenta, `no-store` sin ETag. Con la ETag de la revisión 4, la misma revisión responde 304
+sin cuerpo y la revisión 5, 200. Dos reservas con la misma revisión no comparten ETag. Con
+un plazo de 3000 ms, a los 2200 ms la cabecera propaga 800 y a los 2700 ms un paso de
+500 ms falla. Un 503 con `Retry-After: 2` dentro de un plazo de 4 s se reintenta a los
+2000 ms; un 429 con `Retry-After: 10` no.
+
+**Prueba.** `replication/examples/escala-c10/test/cache-http.test.mjs`.
+
+**Responsable.** Quien define las rutas del servicio y quien configura la CDN.
+
+**Costo.** Declarar cada ruta, calcular la ETag y atender las peticiones condicionales, y
+pasar el plazo por cada llamada interna.
+
+**Límite.** El taller calcula cabeceras y decisiones; no comprueba lo que guarda una CDN
+real ni mide la red. Las idas y vueltas por protocolo son el caso de una conexión nueva sin
+pérdidas.
+
+**Retiro.** No se retira mientras haya cachés compartidas o llamadas entre servicios.

@@ -53,6 +53,9 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Caché HTTP y red](59-cache-http-y-red.md): política de caché por ruta, ninguna respuesta
+con ámbito en una caché compartida, ETag y 304, plazo total propagado y `Retry-After`.
+
 [Criptografía aplicada](57-criptografia-aplicada.md): avisos firmados verificados sobre el
 cuerpo crudo, cifrado de campos atado a su contexto, claves con versión y propósito, y
 huellas con clave.
