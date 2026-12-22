@@ -7,7 +7,8 @@ cuándo el promedio miente, qué hacer con los faltantes y cuándo un cambio es 
 Las olas siguientes del plan agregan experimentos, pronóstico, un modelo predictivo y su
 vigilancia.
 
-Guía paso a paso: [Medir el negocio](../../../manuales/49-medir-el-negocio.md).
+Guías paso a paso: [Medir el negocio](../../../manuales/49-medir-el-negocio.md) y
+[Experimentos de producto](../../../manuales/50-experimentos-de-producto.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 
@@ -26,8 +27,9 @@ No usa red ni escribe archivos. Los datos se regeneran iguales con la misma semi
 | `datos.mjs` | `ventasTienda` (montos con cola larga y faltantes como `null`) y `visitasDiarias` (personas por día con fin de semana) | Datos sintéticos; no describen a nadie |
 | `describir.mjs` | `describir`, `percentil`, `total`, `publicarMetrica` y `soloPromedio`: mediana, percentiles, DAM, atípicos, faltantes aparte y métrica declarada | La regla de cola larga (media mayor que 1,2 veces la mediana) es didáctica |
 | `incertidumbre.mjs` | `errorEstandar`, `bootstrap`, `compararPeriodos`, `anunciarCambio` y `simularRegresionALaMedia` | Supone observaciones independientes |
+| `experimento.mjs` | `registrarExperimento`, `tamanoMuestra`, `asignar` (hash estable), `revisarTamanos`, `permutacion`, `analizar`, `holm` y `simularMirarAntes` | Regla de parada fija y dos grupos parejos; no sustituye a un estadístico |
 | `demo.mjs` | Recorrido con salida JSON | |
-| `test/` | 10 pruebas: un caso aceptado y uno adverso por mecanismo | |
+| `test/` | 17 pruebas: un caso aceptado y uno adverso por mecanismo | |
 
 ## Códigos de error
 
@@ -41,6 +43,12 @@ No usa red ni escribe archivos. Los datos se regeneran iguales con la misma semi
 | `METRIC_TAIL_WITHOUT_MEDIAN` | Solo el promedio de una métrica con cola larga |
 | `METRIC_SAMPLE_TOO_SMALL` | Muy pocos valores para el error estándar o el bootstrap |
 | `METRIC_CHANGE_WITHIN_NOISE` | El intervalo de la diferencia incluye el cero |
+| `EXP_REGISTRATION_INCOMPLETE` | Falta hipótesis, métrica, protección, unidad, duración o regla de parada |
+| `EXP_STOPPING_RULE_UNSUPPORTED`, `EXP_EFFECT_INVALID`, `EXP_PROBABILITY_INVALID` | Regla de parada, efecto o probabilidad no admitidos |
+| `EXP_NOT_REGISTERED` | Se intentó analizar sin registro previo |
+| `EXP_EARLY_LOOK` | Se miró antes de cumplir la duración |
+| `EXP_SAMPLE_INCOMPLETE` | Un grupo no alcanzó el tamaño calculado |
+| `EXP_SAMPLE_RATIO_MISMATCH` | Los grupos no tienen el tamaño esperado |
 
 ## Qué no demuestra
 

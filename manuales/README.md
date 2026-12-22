@@ -57,6 +57,10 @@ estados (sintético, sandbox, certificado, producción) que avanzan con evidenci
 cuerpo crudo, cifrado de campos atado a su contexto, claves con versión y propósito, y
 huellas con clave.
 
+[Experimentos de producto](50-experimentos-de-producto.md): prueba A/B registrada antes de
+empezar, tamaño por potencia, asignación estable, desbalance de grupos, por qué no se mira
+cada día y corrección de Holm.
+
 [Medir el negocio](49-medir-el-negocio.md): mediana y percentiles cuando hay cola larga,
 faltantes que no son cero, intervalos por bootstrap y cambios que no se anuncian porque son
 ruido.

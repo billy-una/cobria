@@ -9,12 +9,12 @@ política vigente.
 | ID | Área | Estado | Obligación |
 |---|---|---|---|
 | ENG-023 | analítica | implementado | Ver abajo. |
-| ENG-024 | analítica | propuesto | Experimentos de producto. |
+| ENG-024 | analítica | implementado | Ver abajo. |
 | ENG-025 | analítica | propuesto | Pronóstico de demanda. |
 | ENG-026 | analítica | propuesto | Modelo predictivo de punta a punta. |
 | ENG-027 | analítica | propuesto | Vigilancia de un modelo. |
 
-ENG-023 se desarrolla abajo; los demás, cuando se implementen.
+ENG-023 y ENG-024 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-023 — Métricas del negocio
 
@@ -56,3 +56,50 @@ percentiles e intervalos en lugar de una sola cifra.
 taller es didáctica. Los datos son sintéticos.
 
 **Retiro.** No se retira mientras alguien tome decisiones con las métricas publicadas.
+
+## ENG-024 — Experimentos de producto
+
+**Problema.** «Cambiamos el botón y las reservas subieron» no separa el cambio de la
+temporada, del azar ni de otro cambio simultáneo. Un experimento sin registro previo se
+analiza hasta que algo «da significativo»: se elige la métrica a posteriori, se mira cada
+día y se para cuando conviene. Una asignación inestable mezcla a las personas entre grupos,
+y un registro de exposición que pierde eventos de un grupo produce un resultado falso.
+
+**Obligación.**
+
+1. Un experimento **DEBE** registrarse antes de empezar con hipótesis, métrica principal,
+   métricas de protección, unidad de asignación, tasa base, efecto mínimo de interés,
+   tamaño de muestra por potencia, duración de al menos una semana completa y regla de
+   parada.
+2. La asignación **DEBE** ser determinista y estable por unidad: la misma unidad cae
+   siempre en el mismo grupo, en cualquier instancia.
+3. El análisis **DEBE** seguir lo registrado. No se analiza antes de cumplir la duración
+   ni con menos del tamaño calculado.
+4. Antes de leer el resultado se **DEBE** revisar que los grupos tengan el tamaño esperado;
+   un desajuste detiene el análisis.
+5. Con varias métricas o variantes, los valores p se **DEBEN** corregir por comparaciones
+   múltiples (Holm u otra corrección declarada).
+
+**Aceptación observable.** Pasar de una tasa del 10 % al 12 % con alfa 0,05 y potencia 0,8
+exige 3839 personas por grupo. Un registro sin métricas de protección o con menos de siete
+días falla con `EXP_REGISTRATION_INCOMPLETE`, y una copia no registrada falla con
+`EXP_NOT_REGISTERED`. La misma unidad recibe el mismo grupo en dos registros iguales.
+Repartir 5000 y 4600 se marca como desbalance, y perder exposiciones del tratamiento falla
+con `EXP_SAMPLE_RATIO_MISMATCH`. Analizar el día 6 de 14 falla con `EXP_EARLY_LOOK`. En
+400 experimentos A/A simulados, mirar solo al final da un 3,5 % de falsos positivos, y
+mirar cada día y parar al primer p < 0,05 da un 17,25 %. Sin efecto, el análisis no es
+significativo; con 13 % frente a 10 %, sí. Holm sobre `[0,01; 0,04; 0,03; 0,2]` rechaza
+solo la primera.
+
+**Prueba.** `replication/examples/datos-c12/test/experimento.test.mjs`.
+
+**Responsable.** Quien propone el cambio de producto y quien analiza el experimento.
+
+**Costo.** Registrar antes, esperar la duración completa aunque el resultado «ya se vea»,
+y tráfico suficiente para el tamaño calculado.
+
+**Límite.** El taller solo admite la regla de parada fija y dos grupos con reparto parejo;
+no implementa diseños secuenciales ni métricas de razón con varianza agrupada. Los datos
+son sintéticos. Un experimento con impacto alto se revisa con un estadístico.
+
+**Retiro.** No se retira mientras se tomen decisiones de producto con experimentos.

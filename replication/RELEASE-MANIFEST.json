@@ -205,8 +205,8 @@
     },
     {
       "path": "examples/datos-c12/README.md",
-      "bytes": 2632,
-      "sha256": "721c5a79fd20e509215eee25c6d2e50079e54adbd9f347781d4aa90ddbe3639f"
+      "bytes": 3482,
+      "sha256": "9d6bb4015b5e9158d3d3d3db1747044bf3014cbcb18d5ffbce134d26fcba6ee0"
     },
     {
       "path": "examples/datos-c12/azar.mjs",
@@ -220,13 +220,18 @@
     },
     {
       "path": "examples/datos-c12/demo.mjs",
-      "bytes": 1855,
-      "sha256": "6eeda84b2d36a803ca7202acdabbdb746aa08c096e0c94930623ad4cbf7f0b8a"
+      "bytes": 3086,
+      "sha256": "2d9ed51367e2764aec9c2e1b4cf52da6da5af5082be183c5ef2ea160cb53dc8d"
     },
     {
       "path": "examples/datos-c12/describir.mjs",
       "bytes": 4893,
       "sha256": "b31caa15ad7faa0d1c8e6432d29c1686921ae96d5a8f55cfc9cb37c15155ac7a"
+    },
+    {
+      "path": "examples/datos-c12/experimento.mjs",
+      "bytes": 9302,
+      "sha256": "30eb5d34927d4e26a38775d111ed868b1cf80ecb19c835c844a807a7c450b63c"
     },
     {
       "path": "examples/datos-c12/incertidumbre.mjs",
@@ -242,6 +247,11 @@
       "path": "examples/datos-c12/test/describir.test.mjs",
       "bytes": 2754,
       "sha256": "0c296b353bec60c7d585a18b12cb2a4be6e203156d6fa1347ebe836aaf20274f"
+    },
+    {
+      "path": "examples/datos-c12/test/experimento.test.mjs",
+      "bytes": 4463,
+      "sha256": "8857ff7f3cbec93740cf6b917bdf2110f8cb7565bc37a1c67772c1726ad1086a"
     },
     {
       "path": "examples/datos-c12/test/incertidumbre.test.mjs",

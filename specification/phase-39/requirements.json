@@ -14,7 +14,7 @@
       "owner": "analítica",
       "acceptance": "Un experimento se registra antes de empezar con hipótesis, métrica principal, métricas de protección, unidad de asignación, efecto mínimo, tamaño por potencia, duración y regla de parada; la asignación es determinista y estable por unidad; el análisis no se detiene antes por mirar, corrige comparaciones múltiples y revisa los tamaños de los grupos.",
       "test": "replication/examples/datos-c12/test/experimento.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-025",
