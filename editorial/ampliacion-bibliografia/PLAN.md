@@ -230,7 +230,7 @@ Billy aceptó las ocho propuestas (D2 el 18 y las demás el 22 de diciembre de 2
 | Ola | Prioridad | Contenido | Puerta | Reversión |
 |---|---|---|---|---|
 | 0 | P0 | Corregir los defectos (D2): escritura condicional en MongoDB, 409 de CouchDB como `STALE_REVISION`, prueba de dos escrituras simultáneas, errores por campo y formularios sin JavaScript en C5 y C8. Cerrada | La prueba de concurrencia falla antes de la corrección y pasa después; `make verificar` | Revertir el commit |
-| 1 | P0 | Esqueleto de la fase 40 y tema A (H1, H17): ENG-028 y manual 55. Cerrada; la pantalla de conflictos (H33) sigue sin conectarse a C5 | Dos retenciones simultáneas no sobrevenden; la reconexión detecta el conflicto | Revertir el lote |
+| 1 | P0 | Esqueleto de la fase 40 y tema A (H1, H17): ENG-028 y manual 55. Cerrada; el 409 de la API de C5 ya explica el conflicto (H33); falta la tabla en la página sin JavaScript | Dos retenciones simultáneas no sobrevenden; la reconexión detecta el conflicto | Revertir el lote |
 | 2 | P0 | Tema B (H2, H3): ENG-029, manual 56, módulo `identidad` | Respuesta idéntica con o sin cuenta; sesión rotada al entrar; CSRF rechazado | Revertir el lote |
 | 3 | P0 | Tema C (H4, H11, H12): ENG-030, manual 57, módulos `webhook`, `cifrado-campos` y `claves`; `pagos.mjs` deja de recibir avisos sin verificar; T-05 corregido | Una firma alterada se rechaza antes de leer el JSON; un cifrado copiado a otro ámbito no se descifra | Revertir el lote |
 | 4 | P0 | Tema E (H6, H16): ENG-032, manual 59, módulo `cache-http` | Una respuesta con ámbito marcada `public` falla; la revisión sin cambios responde 304 | Revertir el lote |

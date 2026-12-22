@@ -154,3 +154,20 @@ test('C5 mide el texto en puntos de código, rechaza vacíos y normaliza a NFC',
   assert.equal(normalizarTextos({...base, especie: combinada}).especie, combinada.normalize('NFC'));
   assert.equal(normalizarTextos({...base, especie: combinada}).especie, precompuesta.normalize('NFC'));
 });
+test('HTTP: el 409 de edición dice qué campo choca y propone reaplicar (ENG-028)', async t => {
+  const s = await abrir(t);
+  assert.equal((await s.post(entrada,{'idempotency-key':'k-r1'})).status,201);
+  // Otra persona guarda la revisión 2 cambiando la cantidad.
+  assert.equal((await s.post({...entrada,revision:2,cantidad:4},{'idempotency-key':'k-otra'})).status,201);
+  // Quien cargó la revisión 1 cambia la cantidad a 9 y la especie: choca la cantidad.
+  const r = await s.post({...entrada,revision:2,cantidad:9,especie:'tangara'},{'idempotency-key':'k-mia'});
+  assert.equal(r.status,409);
+  const p = await r.json();
+  assert.equal(p.code,'STALE_REVISION'); assert.equal(p.revisionActual,2);
+  assert.deepEqual(p.errors.map(e => e.field),['cantidad']);
+  assert.match(p.errors[0].detail,/«3».*«9».*«4»/);
+  // Sin choque: solo cambia la especie; el 409 lo dice y no guarda nada por su cuenta.
+  const q = await (await s.post({...entrada,revision:2,especie:'tangara'},{'idempotency-key':'k-mia-2'})).json();
+  assert.deepEqual(q.errors,[]); assert.match(q.detail,/no chocan/);
+  assert.equal((await s.app.repositorio.listar('reserva-sur'))[0].cantidad,4);
+});

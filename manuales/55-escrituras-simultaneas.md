@@ -77,7 +77,10 @@ reconoce un reenvío, incluso si llega a la vez que el original.
 
 Qué ve la persona ante un conflicto lo resuelve el módulo `api-ux-c5/conflicto.mjs`.
 Compara la versión que cargó, la suya y la actual; reaplica lo que no choca y, si hay
-campos en choque, los muestra en una tabla. Todavía no está conectado al servidor de C5.
+campos en choque, los muestra en una tabla. El servidor de C5 ya lo usa en su API: cuando la
+revisión enviada quedó atrás, el 409 lleva `revisionActual`, un error por cada campo en
+choque con los tres valores y, si nada choca, el aviso de que la propuesta combinada solo
+espera confirmación. Nada se guarda sin que la persona vuelva a enviar.
 
 ## Caso adverso y recuperación
 
@@ -106,4 +109,6 @@ lleva la clave idempotente de su pedido para que un reenvío no cuente dos veces
 
 El almacén del taller simula la carrera con pausas; no prueba el aislamiento de un motor
 real. La conformidad de los adaptadores usa dobles fieles, no un MongoDB ni un CouchDB en
-ejecución. La pantalla de conflictos todavía no está conectada al taller C5.
+ejecución. El servidor de C5 explica el conflicto con las versiones que guardó en memoria
+desde que arrancó; un servidor real las leería del historial del almacén. La tabla
+comparativa todavía no se muestra en la página sin JavaScript.

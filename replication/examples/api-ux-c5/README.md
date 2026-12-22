@@ -20,7 +20,7 @@ también necesita la aplicación hermana. La guía completa está en
 | `demo.mjs` | Crear sesión aleatoria de 30 minutos y abrir loopback | Autenticar personas reales |
 | `server.mjs` | Traducir HTTP, validar frontera campo por campo y obtener contexto de sesión | Reescribir reglas del dominio |
 | `pagina.mjs` y `formulario-html.mjs` | Armar la página en el servidor: el formulario se envía a `/formulario` y funciona sin JavaScript; los errores vuelven junto a cada campo y en un resumen enlazado | Guardar la sesión: nunca se vuelve a escribir en la página |
-| `conflicto.mjs` | Conflicto de edición: compara base, su versión y la actual, reaplica lo que no choca (sin guardar), arma el 409 con `errors[]` por campo y la tabla accesible | Todavía no está conectado al servidor |
+| `conflicto.mjs` | Conflicto de edición: compara base, su versión y la actual, reaplica lo que no choca (sin guardar), arma el 409 con `errors[]` por campo y la tabla accesible | El servidor lo usa en el 409 de la API con las versiones que guardó en memoria; la tabla aún no se muestra en la página |
 | `public/app.js` | Mejora progresiva: estados, consulta, reintento, errores por campo sin recargar y presentación como texto | Persistir sesión o documento |
 | `public/style.css` | Contraste, foco y adaptación móvil | Crear controles de autorización |
 | `test/http.test.mjs` | Aceptación y rechazo sobre sockets locales | Demostrar producción o concurrencia atómica |

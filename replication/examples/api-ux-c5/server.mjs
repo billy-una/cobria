@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { crearAplicacion } from '../ecosistema-app/src/composition.mjs';
 import { traducirErrorEs } from '../ecosistema-app/src/presentation/i18n/mensajes-es.mjs';
 import { pagina as paginaC5 } from './pagina.mjs';
+import { problemaDeConflicto } from './conflicto.mjs';
 
 const archivos = {'/app.js':['app.js','text/javascript; charset=utf-8'], '/style.css':['style.css','text/css; charset=utf-8']};
 const mensajes = {401:'Sesión de demostración ausente o vencida.',403:'No tiene permiso para realizar esta acción.',400:'Revise los campos y el formato de la solicitud.',404:'Ruta no disponible.',405:'Método no permitido.',413:'La solicitud supera 4096 bytes.',415:'Envíe contenido JSON.',500:'No fue posible completar la operación.'};
@@ -41,6 +42,8 @@ export function validarCampos(cuerpo) {
   if (!fechaValida) errores.push(errorCampo('observadaEn','OBS_DATE_INVALID'));
   return errores;
 }
+// Campos que una persona edita; identidad, ámbito y revisión no se fusionan (conflicto.mjs).
+const EDITABLES = Object.freeze(['especie','cantidad','observadaEn']);
 const entero = texto => (/^-?\d{1,15}$/.test(texto ?? '') ? Number(texto) : texto);
 
 // Solo loopback. Las sesiones se inyectan desde el servidor, nunca desde el cuerpo.
@@ -48,6 +51,12 @@ const entero = texto => (/^-?\d{1,15}$/.test(texto ?? '') ? Number(texto) : text
 export async function abrirTaller({sesiones = new Map(), app = crearAplicacion(), puerto = 0,
   directorioPublico = new URL('./public/', import.meta.url), rutasLectura = {}, finalidad = 'aprendizaje-c5', pagina = paginaC5, mensajeGuardado = 'Observación guardada.'} = {}) {
   const sesionesLocales = new Map([...sesiones].map(([token, session]) => [token, structuredClone(session)]));
+  // Versiones guardadas por este servidor, para explicar un conflicto (ENG-028, H33): con la
+  // versión que la persona cargó y la actual, el 409 dice qué campos chocan y qué se puede
+  // reaplicar. Vive en memoria del taller; un servidor real la leería del historial del almacén.
+  const versiones = new Map();
+  const claveVersion = (ambito, id, revision) => `${ambito}\u0000${id}\u0000${revision}`;
+  const ultimas = new Map();
   const server = http.createServer(async (req, res) => {
     const traceId = randomUUID();
     res.setHeader('cache-control','no-store');
@@ -75,6 +84,20 @@ export async function abrirTaller({sesiones = new Map(), app = crearAplicacion()
       const errores = validarCampos(cuerpo);
       if (errores.length) return {estado:400, cuerpo:{type:'about:blank',title:mensajes[400],status:400,detail:mensajes[400],traceId,errors:errores}, contentType:'application/problem+json'};
       const r = await app.registrarController.ejecutar({cuerpo,contexto:{...contexto,claveIdempotencia:clave}});
+      if (r.estado < 300) {
+        versiones.set(claveVersion(cuerpo.ambito, cuerpo.id, cuerpo.revision), structuredClone(cuerpo));
+        const previa = ultimas.get(`${cuerpo.ambito}\u0000${cuerpo.id}`);
+        if (!previa || previa.revision < cuerpo.revision) ultimas.set(`${cuerpo.ambito}\u0000${cuerpo.id}`, structuredClone(cuerpo));
+      }
+      if (r.estado === 409 && r.cuerpo?.code === 'STALE_REVISION') {
+        const base = versiones.get(claveVersion(cuerpo.ambito, cuerpo.id, cuerpo.revision - 1));
+        const actual = ultimas.get(`${cuerpo.ambito}\u0000${cuerpo.id}`);
+        if (base && actual) {
+          // Si el ámbito no está autorizado, problemaDeConflicto lanza y se responde el 409 simple.
+          try { return {estado:409, cuerpo:{...problemaDeConflicto({base, mia:cuerpo, actual, campos:EDITABLES, principal:contexto}), traceId}, contentType:'application/problem+json', conflicto:{base, mia:cuerpo, actual}}; }
+          catch { /* sin detalle */ }
+        }
+      }
       const field = r.estado >= 400 && CAMPO_DE[r.cuerpo?.code];
       if (field) r.cuerpo = {...r.cuerpo, errors:[{field, code:r.cuerpo.code, detail:r.cuerpo.detail}]};
       return r;
