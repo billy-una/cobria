@@ -53,6 +53,10 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Abuso y controles internos](58-abuso-y-controles-internos.md): casos negativos por
+transición, doble control, suplantación auditada, auditoría encadenada, peticiones
+salientes y registro de riesgos.
+
 [Probar con personas](60-probar-con-personas.md): objetivos de usabilidad medibles, sesiones
 con cinco personas, evaluación heurística con gravedad, ningún resultado simulado y cuándo
 confirmar o deshacer.

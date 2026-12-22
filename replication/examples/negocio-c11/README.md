@@ -15,8 +15,9 @@ Guías paso a paso: [Dinero y pagos](../../../manuales/41-dinero-y-pagos.md),
 [Proveedores externos](../../../manuales/43-proveedores-externos.md),
 [Salir a producción](../../../manuales/45-salir-a-produccion.md),
 [Notificaciones](../../../manuales/46-notificaciones.md),
-[Costo por cliente](../../../manuales/47-costo-por-cliente.md) y
-[Trabajo en segundo plano](../../../manuales/44-trabajo-en-segundo-plano.md).
+[Costo por cliente](../../../manuales/47-costo-por-cliente.md),
+[Trabajo en segundo plano](../../../manuales/44-trabajo-en-segundo-plano.md) y
+[Abuso y controles internos](../../../manuales/58-abuso-y-controles-internos.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 
@@ -49,6 +50,11 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `importacion.mjs` | `analizarCsv`, `validarFilas`, `importar` y `exportarCsv`: comillas y saltos dentro de campos, BOM, Latin-1 rechazado, errores por línea, todo-o-nada con clave de lote, fórmulas neutralizadas y huella contra el truncado | Almacén en memoria; montos solo con coma decimal |
 | `reposicion.mjs` | `registrarConteo` (el conteo genera un ajuste, nunca sobrescribe), `tasaDeMerma`, `puntoDePedido` con bootstrap y semilla, `sugerirPedido` y `tasaConPrevia` | Supone días independientes; intervalo por aproximación normal |
 | `cola-justa.mjs` | `crearColaJusta`: turno por déficit entre inquilinos con peso y tope de atraso; un inquilino con mil trabajos no deja esperando al resto | Solo ordena; los leases siguen en `trabajos.mjs` |
+| `flujos.mjs` | `declararFlujo`, `revisarCobertura` (saltar, repetir, concurrencia), `crearMaquina` con escritura condicional, `cotizar` con precio del servidor y `crearCupones` de un uso | Almacén en memoria |
+| `doble-control.mjs` | `crearDobleControl` (dos personas distintas, rol, datos aprobados y vencimiento) y `crearSuplantacion` (motivo, caso, plazo, aviso y acciones negadas) | Roles en memoria; no es un proveedor de identidad |
+| `auditoria.mjs` | `crearAuditoria` y `verificarAuditoria`: cadena con HMAC, numeración y ancla contra el corte de la cola | La clave vive aparte en producción |
+| `url-saliente.mjs` | `crearGuardian` (https, puerto, sin credenciales, direcciones internas, IP fija y redirecciones revalidadas), `destinoDeRegreso`, `origenParaEnlaces` y `escaparPara` por contexto | Resolutor inyectado; no reemplaza un cortafuegos de salida |
+| `riesgos.mjs` | `revisarGobierno`: riesgos con dueño y apetito, aceptación firmada, revisión vencida, proveedores críticos con plan de salida, canal de divulgación y brechas del perfil | Revisa estructura, no evalúa el riesgo |
 | `demo.mjs` | Recorrido completo con una visita guiada | Cifras didácticas |
 | `test/` | Un caso aceptado y uno adverso por regla | Sin red |
 
@@ -116,4 +122,14 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `NOTIFY_KEY_CONFLICT` | La misma clave de aviso llegó con otro contenido |
 | `COST_PRICE_UNSOURCED` | Un precio sin fuente, fecha o sin decir si es supuesto |
 | `COST_OVER_CAP` | El costo por cliente de un plan supera su tope |
+| `FLOW_STEP_SKIPPED`, `FLOW_STEP_REPEATED`, `FLOW_KEY_REQUIRED` | Paso fuera de orden, paso ya hecho con otra clave o sin clave de idempotencia |
+| `FLOW_QUANTITY_INVALID`, `FLOW_PRODUCT_UNKNOWN` | Cantidad inválida o producto inexistente al cotizar |
+| `COUPON_ALREADY_USED`, `COUPON_EXHAUSTED` | La persona ya usó el cupón o no quedan usos |
+| `DUAL_SAME_PERSON`, `DUAL_ALREADY_APPROVED`, `DUAL_ROLE_REQUIRED` | Aprobación propia, repetida o sin rol |
+| `DUAL_NOT_APPROVED`, `DUAL_DATA_CHANGED`, `DUAL_EXPIRED`, `DUAL_REASON_REQUIRED` | Faltan aprobaciones, los datos no son los aprobados, venció o no tiene motivo |
+| `IMPERSONATION_REASON_REQUIRED`, `IMPERSONATION_TOO_LONG`, `IMPERSONATION_EXPIRED`, `IMPERSONATION_ACTION_FORBIDDEN` | Suplantación sin motivo, demasiado larga, vencida o con una acción sensible |
+| `AUDIT_KEY_WEAK`, `AUDIT_ENTRY_INCOMPLETE` | Clave de auditoría corta o entrada sin quién, qué o sobre qué |
+| `URL_SCHEME_FORBIDDEN`, `URL_PORT_FORBIDDEN`, `URL_CREDENTIALS_FORBIDDEN`, `URL_INTERNAL_ADDRESS`, `URL_TOO_MANY_REDIRECTS` | La URL saliente no pasa el guardián |
+| `HOST_NOT_ALLOWED`, `ESCAPE_CONTEXT_UNKNOWN` | Host no permitido o contexto de escape no previsto |
+| `RISK_INCOMPLETE` | Riesgo sin dueño, apetito, tratamiento o revisión |
 | `RECON_*` | Diferencia al conciliar: con el corte del proveedor o con el plan de migración |

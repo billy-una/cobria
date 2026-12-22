@@ -10,14 +10,14 @@ correspondan a sus riesgos.
 | ENG-028 | datos | implementado | Ver abajo. |
 | ENG-029 | seguridad | implementado | Ver abajo. |
 | ENG-030 | seguridad | implementado | Ver abajo. |
-| ENG-031 | seguridad | propuesto | Abuso y controles internos. |
+| ENG-031 | seguridad | implementado | Ver abajo. |
 | ENG-032 | operación | implementado | Ver abajo. |
 | ENG-033 | experiencia | implementado | Ver abajo. |
 | ENG-034 | analítica | propuesto | Búsqueda evaluada. |
 | ENG-035 | analítica | propuesto | Modelos de lenguaje en el producto. |
 | ENG-036 | decisión | propuesto | Decidir y asignar. |
 
-ENG-028 a ENG-030, ENG-032 y ENG-033 se desarrollan abajo; los demás, cuando se implementen.
+ENG-028 a ENG-033 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-028 — Escrituras simultáneas
 
@@ -263,3 +263,62 @@ especialista. COBRIA no tiene todavía sesiones reales con su propio taller: que
 evidencia externa pendiente.
 
 **Retiro.** No se retira mientras el sistema tenga usuarios.
+
+## ENG-031 — Abuso y controles internos
+
+**Problema.** Las pruebas recorren el camino feliz; quien abusa confirma sin pagar, paga
+dos veces, canjea el mismo cupón en diez pestañas o manda su propio precio. Dentro de la
+organización, una sola persona puede reembolsar o cambiar la cuenta donde se deposita el
+dinero, soporte entra a cualquier cuenta sin dejar rastro y el registro de auditoría se
+edita como cualquier tabla. Una URL que configura el cliente lleva al servidor a consultar
+su propia red interna.
+
+**Obligación.**
+
+1. Cada transición de un flujo de negocio **DEBE** tener casos negativos de saltar,
+   repetir y concurrencia, y la cobertura se revisa: una transición sin ellos se señala.
+   El precio lo calcula el servidor y un cupón se canjea con una operación condicional.
+2. Una operación de dinero sensible (reembolso, cambio de cuenta bancaria) **DEBE** exigir
+   dos personas distintas con el rol declarado, sobre exactamente los datos aprobados y
+   antes de que venza la solicitud.
+3. La suplantación de soporte **DEBE** declarar motivo, caso y plazo, avisar a la persona,
+   negar las acciones sensibles y auditar cada acción con el agente y la cuenta.
+4. El registro de auditoría **DEBE** ser encadenado con una clave que no tiene quien opera
+   la base, verificable y anclado periódicamente.
+5. Una URL saliente configurada por el cliente **DEBE** pasar un guardián: https, puerto
+   permitido, sin credenciales, ninguna dirección interna tras resolver, conexión a la IP
+   validada y cada redirección validada otra vez. El destino de regreso solo acepta rutas
+   propias, los enlaces absolutos no usan el Host del cliente y cada dato se escapa según
+   su contexto.
+6. El registro de riesgos **DEBE** tener dueño, apetito, tratamiento y fecha de revisión
+   por riesgo; los proveedores críticos tienen plan de salida y existe un canal de
+   divulgación (`SECURITY.md`).
+
+**Aceptación observable.** Confirmar sin pagar falla con `FLOW_STEP_SKIPPED`; pagar otra
+vez con otra clave, con `FLOW_STEP_REPEATED`, y con la misma clave devuelve el mismo
+resultado sin cobrar dos veces. Dos peticiones simultáneas sobre cada transición: una gana
+y la otra recibe `STALE_REVISION`. Un precio enviado por el cliente se ignora y se informa.
+Diez canjes simultáneos del mismo cupón por la misma persona: uno pasa. Aprobar la propia
+solicitud falla con `DUAL_SAME_PERSON`; aprobar dos veces, con `DUAL_ALREADY_APPROVED`;
+ejecutar con otra cuenta bancaria, con `DUAL_DATA_CHANGED`. Suplantar sin motivo falla con
+`IMPERSONATION_REASON_REQUIRED` y cambiar la cuenta bancaria suplantando, con
+`IMPERSONATION_ACTION_FORBIDDEN`. La verificación de la auditoría delata un cambio, un
+borrado, un reordenamiento y, con ancla, un corte de la cola. `https://169.254.169.254/`,
+`https://2130706433/`, `[::1]` y un nombre que resuelve a 10.0.0.5 fallan con
+`URL_INTERNAL_ADDRESS`, también cuando llegan por redirección.
+
+**Prueba.** `replication/examples/negocio-c11/test/doble-control.test.mjs`, con
+`test/flujos.test.mjs` y `test/url-saliente.test.mjs`.
+
+**Responsable.** Quien diseña cada flujo de negocio y quien administra roles, soporte y
+auditoría.
+
+**Costo.** Escribir tres casos negativos por transición, una segunda persona disponible
+para aprobar, una clave de auditoría custodiada aparte y resolver nombres antes de cada
+llamada saliente.
+
+**Límite.** Almacenes y resolutor de nombres simulados; el guardián no reemplaza un
+cortafuegos de salida. El registro de riesgos se revisa en estructura, no en contenido. No
+hay auditoría de seguridad externa.
+
+**Retiro.** No se retira mientras el sistema maneje dinero o datos de otras personas.

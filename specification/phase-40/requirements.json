@@ -28,7 +28,7 @@
       "owner": "seguridad",
       "acceptance": "Cada transición de un flujo de negocio tiene casos negativos de saltar, repetir y concurrencia; las operaciones de dinero sensibles exigen dos personas distintas; la suplantación de soporte declara motivo, plazo y auditoría; la auditoría es encadenada y verificable; una URL saliente pasa un guardián contra direcciones internas.",
       "test": "replication/examples/negocio-c11/test/doble-control.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-032",

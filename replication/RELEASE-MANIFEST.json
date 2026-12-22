@@ -915,8 +915,13 @@
     },
     {
       "path": "examples/negocio-c11/README.md",
-      "bytes": 11510,
-      "sha256": "58e9b639ecad657c0712fbdf071a56cc771d474360fd2d48878a2ba74c53a3e4"
+      "bytes": 13986,
+      "sha256": "bc8368489fa3b85a5db967d645792c84e068003e663385c6bc9e59df109b3bfc"
+    },
+    {
+      "path": "examples/negocio-c11/auditoria.mjs",
+      "bytes": 2523,
+      "sha256": "9a9214d23a4777a624e0fc661b51c7184310f26063efcb4cd27547b778e64c84"
     },
     {
       "path": "examples/negocio-c11/cifrado-campos.mjs",
@@ -959,6 +964,16 @@
       "sha256": "88088701ab99b35da23b389e8d8c5a7bdafb7a0aba2b73b929c34501bcda17e2"
     },
     {
+      "path": "examples/negocio-c11/doble-control.mjs",
+      "bytes": 5248,
+      "sha256": "a6fda4bef5853bb8b60cf0289ee4abe1c08c5bd16bf40ea6aec9cc56600d6b2d"
+    },
+    {
+      "path": "examples/negocio-c11/flujos.mjs",
+      "bytes": 5265,
+      "sha256": "6c8b8fa32808f845ff01c4fa5e3cb318745d1e3e48db31e7abd4b38d24a9eb64"
+    },
+    {
       "path": "examples/negocio-c11/importacion.mjs",
       "bytes": 13127,
       "sha256": "5956be0b2e9f33607fdedf12498e0e218da6560973aba7cc964fb6792b883d30"
@@ -994,6 +1009,11 @@
       "sha256": "fe5f88da428541b9f8d932cd6cf72361a93a3143bcd3766c33b8ce3d86419823"
     },
     {
+      "path": "examples/negocio-c11/riesgos.mjs",
+      "bytes": 2187,
+      "sha256": "703b38778a9b9cfc7f94c2cfbd7f133d85352508825dde43b6f6fd60a0527a5a"
+    },
+    {
       "path": "examples/negocio-c11/salida.mjs",
       "bytes": 11592,
       "sha256": "0ada643a73e53ae25fdfbd51156746ef5ba2a32f7a9a5ec3fb3b50adcefde271"
@@ -1027,6 +1047,16 @@
       "path": "examples/negocio-c11/test/dinero.test.mjs",
       "bytes": 4046,
       "sha256": "7c0b407bc70a7aebb866f93db333899210d2f63beff354e22164340965de19ae"
+    },
+    {
+      "path": "examples/negocio-c11/test/doble-control.test.mjs",
+      "bytes": 5266,
+      "sha256": "799ba291c7d306a0ccdd4ca7f7cbb085b2a931af488b6f2774bac05c0199d46c"
+    },
+    {
+      "path": "examples/negocio-c11/test/flujos.test.mjs",
+      "bytes": 3977,
+      "sha256": "575361add81cf98e74df17e9802c23abeb844871bdc594cd7d0835f43c2e4140"
     },
     {
       "path": "examples/negocio-c11/test/importacion.test.mjs",
@@ -1069,6 +1099,11 @@
       "sha256": "360a253c9f4e57c4d22ea7c4ca48d6008dbe1ab855eee7ff688ab473f6e5dbff"
     },
     {
+      "path": "examples/negocio-c11/test/url-saliente.test.mjs",
+      "bytes": 4704,
+      "sha256": "82e59f71b05cebf71b5b26f5fa1083c02ae9242d17255f0477446db5aa4b2e16"
+    },
+    {
       "path": "examples/negocio-c11/test/webhook.test.mjs",
       "bytes": 3975,
       "sha256": "dbe0abe276a01eb9937eff104bf00bc433f29d4e3a0190c4c19d4715496b1088"
@@ -1077,6 +1112,11 @@
       "path": "examples/negocio-c11/trabajos.mjs",
       "bytes": 10147,
       "sha256": "237cc11680b989de1319fe96cd0f2151546e2c36ae7db3c1c8fe40e215e6c89e"
+    },
+    {
+      "path": "examples/negocio-c11/url-saliente.mjs",
+      "bytes": 5005,
+      "sha256": "9b93b280200b80fb7531bd5d6ca10e9f2a212ba7dbea0c7d62d65c6732ddeb37"
     },
     {
       "path": "examples/negocio-c11/webhook.mjs",
