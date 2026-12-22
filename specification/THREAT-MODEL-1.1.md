@@ -20,7 +20,7 @@ Documentos canónicos, identidades, revisiones, catálogos, proyecciones, manifi
 | T-02 | Edición directa de un derivado | Autoridades paralelas | AUT-001 | Escritura fuera de frontera |
 | T-03 | Repetición de eventos | Duplicados y conteos falsos | IDM-001 | Reentrega de la misma revisión |
 | T-04 | Revisión fuera de orden | Regresión del estado visible | REV-001 | Secuencia 3, 1, 2 |
-| T-05 | Proyección manipulada | Decisiones sobre datos falsos | PRV-001, EQV-001 | Huella y equivalencia |
+| T-05 | Proyección manipulada | Decisiones sobre datos falsos | PRV-001, EQV-001 | Huella con clave (HMAC) o firma sobre forma canónica, y equivalencia; un SHA-256 sin clave no basta, porque quien reescribe el dato lo recalcula (ENG-030) |
 | T-06 | Fallo durante publicación | Ventana vacía o mezcla de versiones | PUB-001 | Interrupción controlada |
 | T-07 | Envenenamiento analítico | Modelo o informe no reproducible | ANA-001 | Manifiesto y partición temporal |
 | T-08 | Recuperación vectorial no autorizada | Fuga semántica entre ámbitos | SEC-001, AI-001 | Corpus cruzado adversarial |

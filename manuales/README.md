@@ -53,6 +53,10 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Criptografía aplicada](57-criptografia-aplicada.md): avisos firmados verificados sobre el
+cuerpo crudo, cifrado de campos atado a su contexto, claves con versión y propósito, y
+huellas con clave.
+
 [Medir el negocio](49-medir-el-negocio.md): mediana y percentiles cuando hay cola larga,
 faltantes que no son cero, intervalos por bootstrap y cambios que no se anuncian porque son
 ruido.

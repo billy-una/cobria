@@ -9,6 +9,7 @@
 // No usa red ni escribe archivos. Uso: npm start --prefix replication/examples/negocio-c11
 import { crearMonto, desdeTexto, multiplicar, convertir, repartir, formatear, crearLibro } from './dinero.mjs';
 import { crearPagos } from './pagos.mjs';
+import { crearVerificador, firmarAviso } from './webhook.mjs';
 import { crearTienda, planificar, crearMigrador, revisarDatosMaestros } from './migracion.mjs';
 import { crearCola, crearCupos, hoyEn } from './trabajos.mjs';
 import { declararProveedor, promover, crearCliente } from './proveedor.mjs';
@@ -24,7 +25,10 @@ const guias = repartir(descuentoEstudiante, [2, 1, 1]);
 const enColones = convertir(descuentoEstudiante, { a: 'CRC', tasa: '512.35', fuente: 'tasa didáctica del taller', fecha: '2026-12-08' });
 
 const libro = crearLibro();
-const pagos = crearPagos({ libro });
+// El proveedor simulado firma cada aviso; los pagos solo aceptan avisos verificados.
+const SECRETO_DEMO = 'secreto-de-demostracion', T_DEMO = 1_766_400_000;
+const pagos = crearPagos({ libro, verificador: crearVerificador({ secretos: { 'k-1': SECRETO_DEMO }, reloj: () => T_DEMO * 1000 }) });
+const firmado = evento => { const cuerpo = JSON.stringify(evento); return [Buffer.from(cuerpo), firmarAviso({ cuerpo, secreto: SECRETO_DEMO, kid: 'k-1', t: T_DEMO })]; };
 pagos.crearIntencion({ id: 'p-1', referencia: 'VIS-0042', monto: descuentoEstudiante });
 const avisos = [
   { eventoId: 'ev-2', pagoId: 'p-1', tipo: 'capturado', monto: descuentoEstudiante }, // llega antes que la autorización
@@ -33,7 +37,11 @@ const avisos = [
   { eventoId: 'ev-3', pagoId: 'p-1', tipo: 'reembolsado', monto: desdeTexto('10.00', 'USD') },
   { eventoId: 'ev-4', pagoId: 'p-1', tipo: 'reembolsado', monto: desdeTexto('40.00', 'USD') }, // excede lo capturado
 ];
-const resultados = avisos.map(a => ({ eventoId: a.eventoId, ...pagos.registrarEvento(a) }));
+const resultados = avisos.map(a => ({ eventoId: a.eventoId, ...pagos.recibirAviso(...firmado(a)) }));
+// Un aviso falsificado: cuerpo cambiado después de firmar. Se rechaza antes de leerlo.
+const [, cabeceraFalsa] = firmado({ eventoId: 'ev-9', pagoId: 'p-1', tipo: 'cancelado' });
+let avisoFalsificado;
+try { pagos.recibirAviso(Buffer.from('{"eventoId":"ev-9","pagoId":"p-1","tipo":"capturado"}'), cabeceraFalsa); } catch (e) { avisoFalsificado = e.code; }
 const conciliacion = pagos.conciliar([
   { referencia: 'VIS-0042', tipo: 'captura', monto: descuentoEstudiante },
   { referencia: 'VIS-0042', tipo: 'reembolso', monto: crearMonto(900, 'USD') },
@@ -128,7 +136,7 @@ console.log(JSON.stringify({
     visita: ver(visita), conDescuento: ver(descuentoEstudiante),
     porGuia: guias.map(ver), enColones: { ...ver(enColones.monto), tasa: enColones.tasa },
   },
-  pagos: { resultados, estado: pagos.estado('p-1').estado, incidentes: pagos.incidentes(), saldo: ver(libro.saldo('cobros-con-tarjeta').USD) },
+  pagos: { resultados, avisoFalsificado, estado: pagos.estado('p-1').estado, incidentes: pagos.incidentes(), saldo: ver(libro.saldo('cobros-con-tarjeta').USD) },
   conciliacion,
   migracion: { huellaPlan: plan.huellaPlan.slice(0, 12), simulacro, pasos, conciliacion: migrador.conciliar(plan), activacion,
     mapaSur: tienda.existencias('reserva-sur', 'mapa'), norteSigueEnLegado: !tienda.activada('reserva-norte') },

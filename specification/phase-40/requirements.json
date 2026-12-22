@@ -21,7 +21,7 @@
       "owner": "seguridad",
       "acceptance": "Un aviso firmado se verifica con HMAC sobre el cuerpo crudo y comparación en tiempo constante antes de interpretarlo; un campo cifrado usa cifrado autenticado con ámbito, identificador y revisión como datos asociados; cada clave tiene versión y propósito único; todo valor que no debe adivinarse viene de un generador criptográfico.",
       "test": "replication/examples/negocio-c11/test/webhook.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-031",

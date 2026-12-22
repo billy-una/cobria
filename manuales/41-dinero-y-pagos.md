@@ -127,9 +127,11 @@ misma intención en lugar de crear otra.
 
 ## 9. Avisos repetidos, tempranos y viejos
 
-El proveedor avisa cada cambio por un webhook. Esos avisos se verifican con firma y
-antirrepetición, como explica el [manual 16](16-security.md); después, `registrarEvento`
-decide qué hacer con cada uno:
+El proveedor avisa cada cambio por un webhook. `recibirAviso` verifica primero la firma
+sobre el cuerpo crudo con `webhook.mjs` ([manual 57](57-criptografia-aplicada.md)); un aviso
+sin firma válida no llega a interpretarse. Después, `registrarEvento` decide qué hacer con
+cada uno y rechaza con `PAYMENT_EVENT_UNVERIFIED` cualquier objeto que no venga del
+verificador:
 
 | Situación | Resultado |
 |---|---|

@@ -8023,7 +8023,7 @@
         "Reparte y convierte con un único redondeo; el tipo de cambio declara fuente y fecha.",
         "Aplica cada aviso del proveedor una sola vez, sin retroceder el estado, y abre un caso por cada diferencia al conciliar."
       ],
-      "code": "const visita = desdeTexto('45.00', 'USD'); // { unidades: 4500, moneda: 'USD' }\nconst guias = repartir(multiplicar(visita, '0.85'), [2, 1, 1]);\npagos.registrarEvento(aviso); // PAYMENT_EVENT_DUPLICATE si ya se aplicó\npagos.conciliar(corteDelProveedor); // un caso RECON_* por diferencia\nnpm test --prefix replication/examples/negocio-c11",
+      "code": "const visita = desdeTexto('45.00', 'USD'); // { unidades: 4500, moneda: 'USD' }\nconst guias = repartir(multiplicar(visita, '0.85'), [2, 1, 1]);\npagos.recibirAviso(cuerpoCrudo, firma); // verifica y PAYMENT_EVENT_DUPLICATE si ya se aplicó\npagos.conciliar(corteDelProveedor); // un caso RECON_* por diferencia\nnpm test --prefix replication/examples/negocio-c11",
       "verification": "Repartir no pierde ni inventa céntimos; un reembolso mayor que lo capturado abre PAYMENT_REFUND_EXCEEDS_CAPTURE y, en el recorrido del taller, un reembolso que el proveedor reporta por 900 céntimos frente a 1000 en el sistema abre RECON_AMOUNT_MISMATCH.",
       "limit": "El proveedor es simulado y las cifras son didácticas; no certifica una pasarela ni es asesoría financiera, contable o fiscal. Contratos ENG-015 y ENG-016 y manual 41."
     },

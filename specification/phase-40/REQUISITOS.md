@@ -9,7 +9,7 @@ correspondan a sus riesgos.
 |---|---|---|---|
 | ENG-028 | datos | implementado | Ver abajo. |
 | ENG-029 | seguridad | implementado | Ver abajo. |
-| ENG-030 | seguridad | propuesto | Criptografía aplicada. |
+| ENG-030 | seguridad | implementado | Ver abajo. |
 | ENG-031 | seguridad | propuesto | Abuso y controles internos. |
 | ENG-032 | operación | propuesto | Caché HTTP y plazos. |
 | ENG-033 | experiencia | propuesto | Probar con personas. |
@@ -17,7 +17,7 @@ correspondan a sus riesgos.
 | ENG-035 | analítica | propuesto | Modelos de lenguaje en el producto. |
 | ENG-036 | decisión | propuesto | Decidir y asignar. |
 
-ENG-028 y ENG-029 se desarrollan abajo; los demás, cuando se implementen.
+ENG-028 a ENG-030 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-028 — Escrituras simultáneas
 
@@ -117,3 +117,58 @@ de correo ni recuperación sin acceso al correo, y sus parámetros de scrypt son
 
 **Retiro.** Las obligaciones 1 a 3 se trasladan al proveedor cuando la aplicación delega
 la identidad en OIDC. Las 4 y 5 siguen siendo de la aplicación.
+
+## ENG-030 — Criptografía aplicada
+
+**Problema.** Un webhook es una petición que cualquiera puede enviar; si se cree sin
+comprobarla, alguien marca como pagado lo que no se pagó. Verificar la firma después de
+interpretar y volver a serializar el JSON hace fallar avisos legítimos o, peor, lleva a
+saltarse la verificación. Un campo sensible cifrado sin contexto se puede copiar a otro
+registro y se descifra igual. Una sola clave para todo no se puede rotar, y una huella
+SHA-256 sin clave no protege contra quien reescribe el dato, porque la recalcula.
+
+**Obligación.**
+
+1. Se usan primitivas de biblioteca (`node:crypto`), nunca propias.
+2. Un aviso firmado **DEBE** verificarse con HMAC sobre el cuerpo crudo, con comparación en
+   tiempo constante y marca de tiempo dentro de una ventana, **antes** de interpretarlo.
+   Cada secreto lleva un `kid`; durante la rotación se aceptan dos y después se retira el
+   viejo. Un sistema de pagos no acepta un aviso que no pasó por el verificador.
+3. Un campo cifrado **DEBE** usar cifrado autenticado (AES-256-GCM o equivalente) con IV
+   aleatorio y con el ámbito, el identificador, la revisión y el campo como datos
+   asociados. Un fallo al descifrar se informa con un solo código, sin decir la causa.
+4. Cada clave **DEBE** tener versión y un propósito único; las subclaves se derivan con
+   HKDF. Rotar deja descifrar lo viejo; retirar una clave borra su material y deja
+   ilegible lo que no se recifró (borrado criptográfico).
+5. Una huella que protege contra manipulación **DEBE** llevar clave (HMAC) o firma, sobre
+   una forma canónica del dato.
+6. Todo valor que no debe adivinarse (tokens, IV, claves) **DEBE** venir de un generador
+   criptográfico.
+
+**Aceptación observable.** Una firma alterada se rechaza con `WEBHOOK_SIGNATURE_INVALID`
+aunque el cuerpo ni siquiera sea JSON, lo que muestra que se verifica antes de interpretar.
+El mismo cuerpo vuelto a serializar no verifica. Un aviso con 301 segundos de diferencia
+cae fuera de la ventana. Con `k-1` y `k-2` vigentes verifican los dos; al retirar `k-1`,
+falla con `WEBHOOK_KEY_UNKNOWN`. `crearPagos` sin verificador falla, y un objeto sin
+verificar falla con `PAYMENT_EVENT_UNVERIFIED` sin cambiar el pago. Un teléfono cifrado en
+`reserva-sur` no se descifra con otro ámbito, otro registro, otro campo u otra revisión,
+ni con un byte cambiado. Tras rotar y retirar la clave vieja, lo recifrado se lee y lo
+olvidado no. Una proyección alterada no verifica contra su huella con clave, aunque el
+atacante recalcule su SHA-256.
+
+**Prueba.** `replication/examples/negocio-c11/test/webhook.test.mjs` y
+`replication/examples/negocio-c11/test/cifrado-campos.test.mjs`.
+
+**Responsable.** Quien integra un proveedor y quien diseña el almacenamiento de datos
+sensibles.
+
+**Costo.** Guardar el cuerpo crudo antes de interpretarlo, un servicio de claves, un
+proceso de rotación con recifrado y una huella con clave en cada proyección protegida.
+
+**Límite.** Las claves viven en memoria. El taller no cifra la base entera, no gestiona
+respaldos ni usa un servicio de claves real. Corrige el control de T-05 del
+[modelo de amenazas](../THREAT-MODEL-1.1.md), pero no reemplaza una revisión criptográfica
+externa.
+
+**Retiro.** No se retira mientras haya avisos externos, datos sensibles o derivados que se
+puedan manipular.

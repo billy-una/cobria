@@ -34,12 +34,15 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | Archivo | Responsabilidad | Límite |
 |---|---|---|
 | `dinero.mjs` | `crearMonto`, `desdeTexto`, `sumar`, `multiplicar`, `convertir`, `repartir`, `formatear`, `redondear` y `crearLibro`: montos enteros en la unidad mínima, un único redondeo (mitad al par), formato aparte y libro que solo se anexa | Tabla de monedas reducida; no calcula impuestos |
-| `pagos.mjs` | `crearPagos`: intención, autorización, captura, cancelación y reembolso; avisos repetidos, tempranos y viejos; incidentes y conciliación por referencia y tipo | Proveedor simulado; supone avisos ya verificados (firma y antirrepetición, manual 16) |
+| `pagos.mjs` | `crearPagos`: intención, autorización, captura, cancelación y reembolso; avisos repetidos, tempranos y viejos; incidentes y conciliación por referencia y tipo | Proveedor simulado; solo acepta avisos que pasaron por `webhook.mjs` |
 | `migracion.mjs` | `planificar`, `crearMigrador` (simulacro, lotes, conciliación, activación y compensación), `crearTienda` y `revisarDatosMaestros` | Tienda en memoria; no mide un motor real |
 | `trabajos.mjs` | `crearCola` (leases con ficha, reintentos con espera, muertos y monitor de atraso), `crearCupos` (retenciones que vencen y pasada acotada), `ejecutarPasada`, `hoyEn`, `inicioDelDia` y `nochesEntre` | Reloj inyectado; cola en memoria |
 | `proveedor.mjs` | `declararProveedor`, `promover` y `crearCliente`: secreto por referencia y por ambiente, tiempo límite, reintentos acotados de lo transitorio, cortacircuito y estados con evidencia | Adaptador inyectado; ningún proveedor real |
 | `salida.mjs` | Puertas con evidencia, aceptación por persona y escenario, decisión de salida que no supera su evidencia, acompañamiento, bitácora de incidentes y casos de soporte | Revisa estructura y evidencia; no reemplaza a quienes deciden |
 | `concurrencia.mjs` | `crearAlmacenCompartido`, `retenerCupo` y `crearServidorDocumentos`: retención y escritura con una sola operación condicional, idempotentes por id o clave; `retenerLeyendoYEscribiendo` conserva el defecto para mostrarlo | Almacén simulado con pausas; no es un motor real |
+| `webhook.mjs` | `crearVerificador` y `firmarAviso`: HMAC-SHA256 sobre el cuerpo crudo, comparación en tiempo constante, ventana de tiempo, `kid` y dos secretos durante la rotación | Secretos en memoria; la antirrepetición fina la hace pagos por `eventoId` |
+| `claves.mjs` | `crearAnillo` (clave con versión, subclave por propósito con HKDF, rotación y retiro), `formaCanonica` y `huellaConClave` | Material en memoria; en producción vive en un servicio de claves |
+| `cifrado-campos.mjs` | `cifrarCampo` y `descifrarCampo` con AES-256-GCM y ámbito, id, revisión y campo como datos asociados; `recifrar` tras rotar | No cifra la base entera ni gestiona respaldos |
 | `notificaciones.mjs` | `declararTipos`, `crearPreferencias` y `crearBandeja`: canales según tipo y preferencias, lo transaccional no se apaga, reintento de lo transitorio, registro por intento y ninguna entrega doble | Canales inyectados; no envía correos ni SMS |
 | `costo.mjs` | `declararPrecios`, `costoPorPlan`, `alertas`, `compararConMedicion` y `conDefecto`: costo por cliente frente a un tope, con cada precio marcado como supuesto o no | Precios didácticos; no lee la factura del proveedor |
 | `contabilidad.mjs` | `crearLibroMayor` de partida doble: cada asiento cuadra en una moneda, se corrige con su espejo y `verificarIntegridad` encuentra una alteración directa; `asientosDePago` asienta captura y liquidación y concilia el corte | Plan de cuentas didáctico; no es asesoría contable ni fiscal |
@@ -61,6 +64,14 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `MONEY_RATE_SOURCE_REQUIRED` | El tipo de cambio no dice de dónde salió ni de qué fecha es |
 | `LEDGER_ID_CONFLICT` | Un movimiento repite id con otro contenido |
 | `LEDGER_ALREADY_REVERSED` | Se intentó revertir dos veces el mismo movimiento |
+| `PAYMENT_VERIFIER_REQUIRED` | Los pagos se crearon sin verificador de avisos |
+| `PAYMENT_EVENT_UNVERIFIED` | Un aviso no pasó por el verificador |
+| `WEBHOOK_HEADER_INVALID`, `WEBHOOK_KEY_UNKNOWN` | Cabecera sin kid, t o v1, o kid retirado |
+| `WEBHOOK_TIMESTAMP_OUT_OF_WINDOW` | El aviso es más viejo o más nuevo que la ventana |
+| `WEBHOOK_SIGNATURE_INVALID` | La firma no corresponde al cuerpo crudo |
+| `WEBHOOK_BODY_INVALID` | El cuerpo firmado no es un objeto JSON |
+| `CRYPTO_DECRYPT_FAILED` | Clave, contexto o integridad no coinciden |
+| `CRYPTO_CONTEXT_REQUIRED`, `CRYPTO_KEY_PURPOSE`, `CRYPTO_KEY_WEAK`, `CRYPTO_KEY_IN_USE` | Falta contexto, propósito no declarado, clave corta o retiro de la vigente |
 | `PAYMENT_EVENT_DUPLICATE` | El aviso ya se había aplicado |
 | `PAYMENT_EVENT_EARLY` | El aviso llegó antes de tiempo y espera su turno |
 | `PAYMENT_EVENT_STALE` | El aviso es viejo y no hace retroceder el pago |

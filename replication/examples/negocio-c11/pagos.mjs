@@ -4,6 +4,7 @@
 // es idempotente, ningún aviso hace retroceder un pago y uno que llega antes de tiempo
 // espera su turno. El proveedor aquí es simulado: el taller no certifica ninguna pasarela.
 import { crearMonto, sumar, negar } from './dinero.mjs';
+import { esVerificado } from './webhook.mjs';
 
 const error = (code, message) => Object.assign(new Error(message), { code });
 
@@ -14,7 +15,11 @@ const mismaMoneda = (a, b) => a.moneda === b.moneda;
 const mismoEvento = (a, b) => a.pagoId === b.pagoId && a.tipo === b.tipo
   && a.monto?.unidades === b.monto?.unidades && a.monto?.moneda === b.monto?.moneda;
 
-export function crearPagos({ libro, cuenta = 'cobros-con-tarjeta' } = {}) {
+// Un aviso solo entra por el verificador de webhook.mjs (ENG-030): sin firma válida sobre el
+// cuerpo crudo no hay transición. `recibirAviso` verifica e interpreta; `registrarEvento`
+// acepta únicamente un evento que un verificador devolvió.
+export function crearPagos({ libro, cuenta = 'cobros-con-tarjeta', verificador } = {}) {
+  if (typeof verificador?.verificar !== 'function') throw error('PAYMENT_VERIFIER_REQUIRED', 'Los pagos necesitan un verificador de avisos firmados');
   const pagos = new Map(), eventos = new Map(), pendientes = [], incidentes = [];
 
   const incidente = (code, datos) => { incidentes.push(Object.freeze({ code, ...datos })); return code; };
@@ -89,8 +94,13 @@ export function crearPagos({ libro, cuenta = 'cobros-con-tarjeta' } = {}) {
       return foto(p);
     },
 
-    /** Aplica un aviso del proveedor ya verificado (firma y antirrepetición, manual 16). */
-    registrarEvento({ eventoId, pagoId, tipo, monto }) {
+    /** Recibe un aviso tal como llegó: verifica la firma sobre el cuerpo crudo y lo aplica. */
+    recibirAviso(cuerpoCrudo, cabecera) { return this.registrarEvento(verificador.verificar(cuerpoCrudo, cabecera)); },
+
+    /** Aplica un aviso que un verificador ya comprobó; cualquier otro objeto se rechaza. */
+    registrarEvento(verificado) {
+      if (!esVerificado(verificado)) throw error('PAYMENT_EVENT_UNVERIFIED', 'El aviso no pasó por el verificador de firmas');
+      const { eventoId, pagoId, tipo, monto } = verificado;
       if (!eventoId || !TIPOS.has(tipo)) throw error('PAYMENT_EVENT_INVALID', 'El aviso necesita eventoId y un tipo conocido');
       if (!pagos.has(pagoId)) throw error('PAYMENT_UNKNOWN', `No hay intención ${pagoId}`);
       const e = { eventoId, pagoId, tipo, monto: monto ? crearMonto(monto.unidades, monto.moneda) : undefined };
