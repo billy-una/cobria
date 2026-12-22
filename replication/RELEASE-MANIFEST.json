@@ -355,8 +355,8 @@
     },
     {
       "path": "examples/ecosistema-app/README.md",
-      "bytes": 4551,
-      "sha256": "0ccf84a7f0b182a046ba1ae10ae925505a0bb82e0d3b0cb36b6073363ce197e8"
+      "bytes": 4826,
+      "sha256": "50fa06f0e6a231b986cf26beae7b932e24a4bd9314566c8037229d160abf7932"
     },
     {
       "path": "examples/ecosistema-app/data/arquitectura.json",
@@ -597,6 +597,36 @@
       "path": "examples/ecosistema-app/taller-inicial/reglas.mjs",
       "bytes": 176,
       "sha256": "3df76ed12818d4145a7e0bc5929bc7b11eb1a46ffc8560fd148b2ecdc1eb334c"
+    },
+    {
+      "path": "examples/ecosistema-app/taller-siguiente/12-recorrer.mjs",
+      "bytes": 820,
+      "sha256": "9cd533a8a4bf843ebcff84fa54af4ec70123e8634d0160d209d10c52c3ac5b06"
+    },
+    {
+      "path": "examples/ecosistema-app/taller-siguiente/13-esperar.mjs",
+      "bytes": 622,
+      "sha256": "9c5652f287d2ec6df57eef490c8b997134cbba09ea962f77868df004cc3b2d6b"
+    },
+    {
+      "path": "examples/ecosistema-app/taller-siguiente/14-patron.mjs",
+      "bytes": 752,
+      "sha256": "6661d9db3301da5c67c2ce0e9054d7fc8c803938a611b6678250f36242ec9cd0"
+    },
+    {
+      "path": "examples/ecosistema-app/taller-siguiente/15-recursion.mjs",
+      "bytes": 816,
+      "sha256": "3db88c2dc3deb00f18924f95a3a1e8db4e0d0a8eea7fc4c1824c76f895bd55e4"
+    },
+    {
+      "path": "examples/ecosistema-app/taller-siguiente/16-depurar.mjs",
+      "bytes": 659,
+      "sha256": "d1f2a5015f9386a0d8e1dd5386480117599531161b16d9509ec31c71ac0f5f79"
+    },
+    {
+      "path": "examples/ecosistema-app/taller-siguiente/siguiente.test.mjs",
+      "bytes": 3195,
+      "sha256": "e1cfe7c2d6464405c58dbf7300b4dee9cc614920384ad6efabf51fca1120a441"
     },
     {
       "path": "examples/ecosistema-app/test/app.test.mjs",
@@ -2447,6 +2477,16 @@
       "path": "scripts/public_release_gate.py",
       "bytes": 5900,
       "sha256": "b6972f8295b45e1a6073f65244eae74963003f03d550e197d8387531171dff7c"
+    },
+    {
+      "path": "scripts/puerta-minima.mjs",
+      "bytes": 2867,
+      "sha256": "a19ef77ba045ce1e3790ac4cea760b22dbdebf734f7d406dc15bcff989324645"
+    },
+    {
+      "path": "scripts/puerta-minima.test.mjs",
+      "bytes": 2215,
+      "sha256": "6efed9a9422dd6f728a6f4a3e8779f918740bd52dfecf31ccdbab8234535adf9"
     },
     {
       "path": "scripts/record-rc2-verification.py",

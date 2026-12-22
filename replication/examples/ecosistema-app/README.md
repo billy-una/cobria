@@ -58,6 +58,7 @@ aplicación y el dominio; el dominio no importa nada de las otras capas. Solo
 | `src/primer-recorrido.mjs`, `recorrido-build.mjs` | Recorridos deterministas con identidad sintética |
 | `data/` | Mapa de capas C3, catálogo de especies y diccionario de datos C2 |
 | `taller-inicial/` | Once pasos numerados para empezar desde cero, de problema a prueba |
+| `taller-siguiente/` | Unidades 12 a 16 para después del taller inicial: recorrer colecciones, esperar sin bloquear, expresiones regulares ancladas, recursión y depurar con captura selectiva; `siguiente.test.mjs` comprueba cada salida y cada fallo provocado (manual 61) |
 | `taller-areas/` | `casos.mjs` con un caso por área y `ejecutar.mjs AREA [CANTIDAD]` para correrlo |
 | `scripts/leccion.mjs` | Ejecuta la práctica de una lección por su número |
 | `test/` | Pruebas de la aplicación, del taller C2, de las capas C3, del primer recorrido y del recorrido build |

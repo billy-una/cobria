@@ -1,0 +1,5 @@
+#!/bin/sh
+# Hook versionado de COBRIA (manual 61). Se activa una vez por copia con:
+#   git config core.hooksPath .githooks
+# Ejecuta la puerta mínima sobre lo preparado. No reemplaza `make verificar`.
+exec node replication/scripts/puerta-minima.mjs

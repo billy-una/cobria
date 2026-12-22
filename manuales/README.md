@@ -53,6 +53,9 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Programar sin miedo](61-programar-sin-miedo.md): las unidades 12 a 16 después del taller
+inicial y Git individual con una puerta local versionada.
+
 [Abuso y controles internos](58-abuso-y-controles-internos.md): casos negativos por
 transición, doble control, suplantación auditada, auditoría encadenada, peticiones
 salientes y registro de riesgos.

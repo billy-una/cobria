@@ -34,3 +34,8 @@ replication/examples/patterns-r4/dist/
 *.out
 *.run.xml
 *.toc
+# Secretos locales: nunca se versionan (manual 61).
+.env
+.env.*
+*.pem
+*.key
