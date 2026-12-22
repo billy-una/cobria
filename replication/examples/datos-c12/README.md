@@ -8,8 +8,10 @@ Las olas siguientes del plan agregan experimentos, pronóstico, un modelo predic
 vigilancia.
 
 Guías paso a paso: [Medir el negocio](../../../manuales/49-medir-el-negocio.md) ,
-[Experimentos de producto](../../../manuales/50-experimentos-de-producto.md) y
-[Pronosticar la demanda](../../../manuales/51-pronosticar-la-demanda.md).
+[Experimentos de producto](../../../manuales/50-experimentos-de-producto.md) ,
+[Pronosticar la demanda](../../../manuales/51-pronosticar-la-demanda.md),
+[Modelo predictivo de punta a punta](../../../manuales/52-modelo-predictivo-de-punta-a-punta.md) y
+[Vigilar un modelo](../../../manuales/53-vigilar-un-modelo.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 
@@ -25,13 +27,15 @@ No usa red ni escribe archivos. Los datos se regeneran iguales con la misma semi
 | Archivo | Qué hace | Límite |
 |---|---|---|
 | `azar.mjs` | `crearAzar(semilla)`: uniforme, entero, normal, lognormal, Poisson y remuestreo | No es criptográfico |
-| `datos.mjs` | `ventasTienda` (montos con cola larga y faltantes como `null`) y `visitasDiarias` (personas por día con fin de semana y tendencia opcional) | Datos sintéticos; no describen a nadie |
+| `datos.mjs` | `ventasTienda` (montos con cola larga y faltantes como `null`) y `visitasDiarias` (personas por día con fin de semana y tendencia opcional) y `reservasSinteticas` (reservas con cancelación, faltantes y un cambio opcional del mundo) | Datos sintéticos; no describen a nadie |
 | `describir.mjs` | `describir`, `percentil`, `total`, `publicarMetrica` y `soloPromedio`: mediana, percentiles, DAM, atípicos, faltantes aparte y métrica declarada | La regla de cola larga (media mayor que 1,2 veces la mediana) es didáctica |
 | `incertidumbre.mjs` | `errorEstandar`, `bootstrap`, `compararPeriodos`, `anunciarCambio` y `simularRegresionALaMedia` | Supone observaciones independientes |
 | `experimento.mjs` | `registrarExperimento`, `tamanoMuestra`, `asignar` (hash estable), `revisarTamanos`, `permutacion`, `analizar`, `holm` y `simularMirarAntes` | Regla de parada fija y dos grupos parejos; no sustituye a un estadístico |
 | `pronostico.mjs` | Líneas base (`ingenuo`, `estacional`, `mediaGlobal`), `regresion` con tendencia y fin de semana, `validarEnElTiempo`, `compararConBase`, `pronosticar` con intervalo y `crearBitacoraPronostico` | Series cortas y sintéticas; sin feriados ni clima |
+| `modelo.mjs` | `particionar` (prueba sellada de un uso), `ajustarPreparacion`, `reglaSimple`, `logistica`, `perdidaLog`, `validacionCruzada`, `elegirModelo`, `elegirUmbral` por costos y `calidadPorGrupo` | Regresión logística escrita a mano; no compite con bibliotecas |
+| `vigilancia.mjs` | `psi`, `cortesDe` y `crearVigilancia`: deriva de entradas, error real, revisión humana y vuelta a la línea base | Sin datos de producción |
 | `demo.mjs` | Recorrido con salida JSON | |
-| `test/` | 22 pruebas: un caso aceptado y uno adverso por mecanismo | |
+| `test/` | 33 pruebas: un caso aceptado y uno adverso por mecanismo | |
 
 ## Códigos de error
 
@@ -53,6 +57,12 @@ No usa red ni escribe archivos. Los datos se regeneran iguales con la misma semi
 | `EXP_SAMPLE_RATIO_MISMATCH` | Los grupos no tienen el tamaño esperado |
 | `FORECAST_NOT_BETTER_THAN_BASELINE` | El modelo no supera a la línea base en la validación en el tiempo |
 | `FORECAST_OUT_OF_RANGE` | Se pidió un día fuera del horizonte validado |
+| `MODEL_TEST_REUSED`, `MODEL_TEST_REASON_REQUIRED` | La prueba se abre una vez y con motivo |
+| `MODEL_NOT_BETTER_THAN_BASELINE` | El modelo no supera a la regla simple |
+| `MODEL_COSTS_REQUIRED` | Falta el costo de algún tipo de error |
+| `MONITOR_BASELINE_REQUIRED`, `MONITOR_THRESHOLD_REQUIRED` | Vigilancia sin línea base o sin umbral |
+| `MONITOR_NO_PREDICTIONS` | Llegó la verdad de filas sin predicción registrada |
+| `MONITOR_DECISION_REQUIRED` | Volver a la línea base sin persona o sin motivo |
 | `FORECAST_SERIES_TOO_SHORT`, `FORECAST_SINGULAR`, `FORECAST_NOT_REGISTERED` | Serie corta, variables redundantes o dato real sin pronóstico |
 
 ## Qué no demuestra

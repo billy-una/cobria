@@ -1,6 +1,6 @@
 # Fase 39 — Medir, experimentar y predecir con datos del negocio
 
-**Estado:** propuesta; ENG-023 a ENG-025 implementados en local
+**Estado:** propuesta; los cinco contratos implementados en local; faltan libro, sitio y cierre
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0 ni `specification/analytics-ai/`
 **Plan:** [editorial/ampliacion-datos/PLAN.md](../../editorial/ampliacion-datos/PLAN.md)
 
@@ -25,8 +25,8 @@ contrato (D5).
 | ENG-023 | Métricas del negocio con faltantes, atípicos e intervalo | implementado |
 | ENG-024 | Experimentos de producto registrados antes de empezar | implementado |
 | ENG-025 | Pronóstico contra una línea base y sin extrapolar | implementado |
-| ENG-026 | Modelo predictivo de punta a punta | propuesto |
-| ENG-027 | Vigilancia de un modelo en operación | propuesto |
+| ENG-026 | Modelo predictivo de punta a punta | implementado |
+| ENG-027 | Vigilancia de un modelo en operación | implementado |
 
 [REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato implementado.
 `requirements.json` guarda cada contrato con su responsable, aceptación y prueba prevista,

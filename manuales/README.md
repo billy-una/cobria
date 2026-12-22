@@ -64,6 +64,13 @@ con ámbito en una caché compartida, ETag y 304, plazo total propagado y `Retry
 cuerpo crudo, cifrado de campos atado a su contexto, claves con versión y propósito, y
 huellas con clave.
 
+[Modelo predictivo de punta a punta](52-modelo-predictivo-de-punta-a-punta.md): regla simple,
+prueba que se abre una vez, preparación solo con entrenamiento, validación cruzada, umbral
+por costo y calidad por grupo.
+
+[Vigilar un modelo](53-vigilar-un-modelo.md): deriva de entradas, error real, alertas que
+abren una revisión humana y vuelta a la línea base.
+
 [Pronosticar la demanda](51-pronosticar-la-demanda.md): superar a la regla ingenua,
 validar en el tiempo, publicar el intervalo, no extrapolar y registrar el error real.
 

@@ -215,8 +215,8 @@
     },
     {
       "path": "examples/datos-c12/README.md",
-      "bytes": 4180,
-      "sha256": "1ddf6e7b5a0ad5ab91fee2e3764c72791d2e01103d6ec911557364672c42ca7d"
+      "bytes": 5386,
+      "sha256": "d9696209465727f2cc0384b98f1c178f85240f4fa28718dca65ee64a2327bacf"
     },
     {
       "path": "examples/datos-c12/azar.mjs",
@@ -225,13 +225,13 @@
     },
     {
       "path": "examples/datos-c12/datos.mjs",
-      "bytes": 1269,
-      "sha256": "8978929bd82d530cf39de63512d6a0991e56c6bdd77a654702cdac25859982c0"
+      "bytes": 2525,
+      "sha256": "89f513f985d06bd0f4a346ecbe45bb851ccfffd0c7872f5c78d13f9c8d1b4c4a"
     },
     {
       "path": "examples/datos-c12/demo.mjs",
-      "bytes": 4243,
-      "sha256": "6b3ade37608e942973c069392bf343bbb3fc7c52166168fe7318f6615ac58791"
+      "bytes": 6472,
+      "sha256": "65b91302bded84cb72ba487f86b242233c4535bc4cbbf77cc8af79270ef8d211"
     },
     {
       "path": "examples/datos-c12/describir.mjs",
@@ -247,6 +247,11 @@
       "path": "examples/datos-c12/incertidumbre.mjs",
       "bytes": 4142,
       "sha256": "e84d508979e24ae61a6e270f9efdc14b8256ad88f0ba6433072c0999d9e760c7"
+    },
+    {
+      "path": "examples/datos-c12/modelo.mjs",
+      "bytes": 8843,
+      "sha256": "6c00fb3306c64a0137f3ba963d5a040753a512a49ebf1100b7cebb64b14b067a"
     },
     {
       "path": "examples/datos-c12/package.json",
@@ -274,9 +279,24 @@
       "sha256": "137f33177b950b773733853686068551ebbfb9e5d81413d93d00526b629b92f6"
     },
     {
+      "path": "examples/datos-c12/test/modelo.test.mjs",
+      "bytes": 4475,
+      "sha256": "39b448b76aabf072c10c921df0ffcd6089d7f3be5f1e2b3167ec096fe7b41142"
+    },
+    {
       "path": "examples/datos-c12/test/pronostico.test.mjs",
       "bytes": 3133,
       "sha256": "13105021f4d73f1a6d29e2adb858b18aab14d9c0df63a725d70581c64feee07e"
+    },
+    {
+      "path": "examples/datos-c12/test/vigilancia.test.mjs",
+      "bytes": 3157,
+      "sha256": "bebdfc5ce558f6e399a68a08f9a31f28119e902c481b17dc977a09495092bc9c"
+    },
+    {
+      "path": "examples/datos-c12/vigilancia.mjs",
+      "bytes": 4879,
+      "sha256": "8971bd302c96d7652a3336e0a039a463e2945b0d3ee26417b2af12c9201b0266"
     },
     {
       "path": "examples/documentacion-c9/README.md",

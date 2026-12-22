@@ -28,14 +28,14 @@
       "owner": "analítica",
       "acceptance": "Antes de entrenar existe una regla simple como línea base y una partición de prueba apartada que se usa una sola vez; la preparación se ajusta solo con entrenamiento; el modelo se elige con validación cruzada y se adopta solo si supera la línea base; el umbral sigue el costo declarado de cada error y la calidad se publica por grupo.",
       "test": "replication/examples/datos-c12/test/modelo.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-027",
       "owner": "analítica",
       "acceptance": "Un modelo en operación compara sus entradas con las del entrenamiento, mide su error cuando llega la verdad y tiene umbrales de alerta; una alerta abre una revisión humana y no reentrena sola; siempre existe la vuelta a la línea base.",
       "test": "replication/examples/datos-c12/test/vigilancia.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     }
   ]
 }
