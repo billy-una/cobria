@@ -1,6 +1,6 @@
 # Fase 39 — Medir, experimentar y predecir con datos del negocio
 
-**Estado:** propuesta; ningún contrato implementado
+**Estado:** propuesta; ENG-023 implementado en local
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0 ni `specification/analytics-ai/`
 **Plan:** [editorial/ampliacion-datos/PLAN.md](../../editorial/ampliacion-datos/PLAN.md)
 
@@ -22,12 +22,13 @@ contrato (D5).
 
 | Id | Tema | Estado |
 |---|---|---|
-| ENG-023 | Métricas del negocio con faltantes, atípicos e intervalo | propuesto |
+| ENG-023 | Métricas del negocio con faltantes, atípicos e intervalo | implementado |
 | ENG-024 | Experimentos de producto registrados antes de empezar | propuesto |
 | ENG-025 | Pronóstico contra una línea base y sin extrapolar | propuesto |
 | ENG-026 | Modelo predictivo de punta a punta | propuesto |
 | ENG-027 | Vigilancia de un modelo en operación | propuesto |
 
+[REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato implementado.
 `requirements.json` guarda cada contrato con su responsable, aceptación y prueba prevista,
 y `status.json` declara el estado de la fase. Un contrato pasa a `implementado` solo cuando
 su prueba existe y `make verificar-fase-39` la encuentra. La fase 40 enmendará ENG-023,
@@ -45,6 +46,6 @@ validada antes de tiempo.
 
 ## Límites
 
-Nada de esta fase está demostrado todavía. Cuando lo esté, lo estará con datos sintéticos:
+Lo implementado se demuestra con datos sintéticos:
 experimentos con usuarios reales, pronósticos con datos reales, modelos en producción y la
 revisión de un estadístico externo quedan en `status.json` como evidencia pendiente.

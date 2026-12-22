@@ -53,6 +53,10 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Medir el negocio](49-medir-el-negocio.md): mediana y percentiles cuando hay cola larga,
+faltantes que no son cero, intervalos por bootstrap y cambios que no se anuncian porque son
+ruido.
+
 [Identidad y sesiones](56-identidad-y-sesiones.md): contraseñas con derivación lenta,
 ingreso que no revela cuentas, restablecimiento de un uso, cookie segura, CSRF y salida que
 revoca en el servidor.

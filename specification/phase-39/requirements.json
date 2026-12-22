@@ -7,7 +7,7 @@
       "owner": "analítica",
       "acceptance": "Toda métrica publicada declara unidad, población, período, tamaño y cómo trata faltantes y atípicos; un faltante no cuenta como cero; una métrica de cola larga se publica con mediana y percentiles; una cifra de una muestra lleva su intervalo y un cambio que el intervalo explica no se anuncia.",
       "test": "replication/examples/datos-c12/test/describir.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-024",

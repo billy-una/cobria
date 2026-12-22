@@ -539,6 +539,7 @@ verificar-fase-38:
 
 .PHONY: verificar-fase-39
 verificar-fase-39:
+	npm test --prefix replication/examples/datos-c12
 	python3 replication/scripts/validate-phase39.py
 
 .PHONY: verificar-fase-40

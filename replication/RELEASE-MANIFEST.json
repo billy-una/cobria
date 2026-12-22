@@ -204,6 +204,51 @@
       "sha256": "e9dcc9bd8258f5fc1f3fd4b70aba02c674bd0f53394d22a55487d66440f10e34"
     },
     {
+      "path": "examples/datos-c12/README.md",
+      "bytes": 2632,
+      "sha256": "721c5a79fd20e509215eee25c6d2e50079e54adbd9f347781d4aa90ddbe3639f"
+    },
+    {
+      "path": "examples/datos-c12/azar.mjs",
+      "bytes": 1624,
+      "sha256": "531c2deac8564b7a530af5a92df80fe426d85ccf8b7e09860c11362183ac55b1"
+    },
+    {
+      "path": "examples/datos-c12/datos.mjs",
+      "bytes": 1188,
+      "sha256": "a02aedaef997b068789840bb69aeff2b44c3c37c64275f6b43692f23dad50919"
+    },
+    {
+      "path": "examples/datos-c12/demo.mjs",
+      "bytes": 1855,
+      "sha256": "6eeda84b2d36a803ca7202acdabbdb746aa08c096e0c94930623ad4cbf7f0b8a"
+    },
+    {
+      "path": "examples/datos-c12/describir.mjs",
+      "bytes": 4893,
+      "sha256": "b31caa15ad7faa0d1c8e6432d29c1686921ae96d5a8f55cfc9cb37c15155ac7a"
+    },
+    {
+      "path": "examples/datos-c12/incertidumbre.mjs",
+      "bytes": 4142,
+      "sha256": "e84d508979e24ae61a6e270f9efdc14b8256ad88f0ba6433072c0999d9e760c7"
+    },
+    {
+      "path": "examples/datos-c12/package.json",
+      "bytes": 186,
+      "sha256": "ae6cba5fece3171a5fa60a2944ceeefac403f831142e3601648474f06f835cfd"
+    },
+    {
+      "path": "examples/datos-c12/test/describir.test.mjs",
+      "bytes": 2754,
+      "sha256": "0c296b353bec60c7d585a18b12cb2a4be6e203156d6fa1347ebe836aaf20274f"
+    },
+    {
+      "path": "examples/datos-c12/test/incertidumbre.test.mjs",
+      "bytes": 2591,
+      "sha256": "137f33177b950b773733853686068551ebbfb9e5d81413d93d00526b629b92f6"
+    },
+    {
       "path": "examples/documentacion-c9/README.md",
       "bytes": 985,
       "sha256": "b33bc1e4feb73e293def6df13c6bf2b49100dc8f1f305d68dce31d9582e4d5c8"
