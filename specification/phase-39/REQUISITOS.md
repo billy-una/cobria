@@ -10,11 +10,11 @@ política vigente.
 |---|---|---|---|
 | ENG-023 | analítica | implementado | Ver abajo. |
 | ENG-024 | analítica | implementado | Ver abajo. |
-| ENG-025 | analítica | propuesto | Pronóstico de demanda. |
+| ENG-025 | analítica | implementado | Ver abajo. |
 | ENG-026 | analítica | propuesto | Modelo predictivo de punta a punta. |
 | ENG-027 | analítica | propuesto | Vigilancia de un modelo. |
 
-ENG-023 y ENG-024 se desarrollan abajo; los demás, cuando se implementen.
+ENG-023 a ENG-025 se desarrollan abajo; los demás, cuando se implementen.
 
 ## ENG-023 — Métricas del negocio
 
@@ -103,3 +103,42 @@ no implementa diseños secuenciales ni métricas de razón con varianza agrupada
 son sintéticos. Un experimento con impacto alto se revisa con un estadístico.
 
 **Retiro.** No se retira mientras se tomen decisiones de producto con experimentos.
+
+## ENG-025 — Pronóstico
+
+**Problema.** Un pronóstico de visitantes sin comparación no dice si sirve: puede ser peor
+que copiar la semana pasada. Validarlo mezclando días al azar deja que el modelo «vea el
+futuro» y promete un error que nunca se alcanza. Una cifra sin intervalo se toma como
+segura, y un modelo que se usa a tres meses cuando se validó a una semana inventa.
+
+**Obligación.**
+
+1. Un pronóstico **DEBE** compararse con una línea base ingenua (el mismo día de la semana
+   anterior, si hay estacionalidad semanal) y adoptarse solo si la supera.
+2. La validación **DEBE** hacerse en el tiempo: entrenar con el pasado y medir con los días
+   siguientes, con origen móvil. Nunca con una partición al azar.
+3. Cada pronóstico **DEBE** publicar su intervalo, con su nivel.
+4. Un pronóstico **DEBE** negarse a ir más allá del horizonte validado.
+5. Cuando llega el dato real, se **DEBE** registrar el error y si cayó dentro del intervalo.
+
+**Aceptación observable.** Sobre 84 días sintéticos con tendencia y fin de semana, el
+error absoluto medio en el tiempo es de 15,88 para el ingenuo, 6,82 para el estacional,
+8,73 para la media global y 5,41 para la regresión con tendencia y fin de semana. Adoptar
+la media global falla con `FORECAST_NOT_BETTER_THAN_BASELINE`, y la regresión se adopta.
+Cada origen de la validación entrena solo con los días anteriores. Pedir el día 92 con un
+horizonte validado de 7 días desde el 84 falla con `FORECAST_OUT_OF_RANGE`. Con la semana
+siguiente, la bitácora registra un error medio de 6,18 y una cobertura de 5 de 7 días
+dentro del intervalo del 90 %.
+
+**Prueba.** `replication/examples/datos-c12/test/pronostico.test.mjs`.
+
+**Responsable.** Quien publica el pronóstico para planificar personal o compras.
+
+**Costo.** Mantener la línea base, repetir la validación en el tiempo al cambiar el modelo
+y registrar el dato real.
+
+**Límite.** Series cortas y sintéticas, una regresión lineal con dos variables y un
+intervalo empírico calculado con pocos errores. La cobertura de una sola semana no prueba
+que el intervalo esté bien calibrado. Feriados, clima y eventos no se modelan.
+
+**Retiro.** No se retira mientras alguien planifique con el pronóstico.

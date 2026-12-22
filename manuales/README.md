@@ -60,6 +60,9 @@ con ámbito en una caché compartida, ETag y 304, plazo total propagado y `Retry
 cuerpo crudo, cifrado de campos atado a su contexto, claves con versión y propósito, y
 huellas con clave.
 
+[Pronosticar la demanda](51-pronosticar-la-demanda.md): superar a la regla ingenua,
+validar en el tiempo, publicar el intervalo, no extrapolar y registrar el error real.
+
 [Experimentos de producto](50-experimentos-de-producto.md): prueba A/B registrada antes de
 empezar, tamaño por potencia, asignación estable, desbalance de grupos, por qué no se mira
 cada día y corrección de Holm.

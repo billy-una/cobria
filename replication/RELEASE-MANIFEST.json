@@ -205,8 +205,8 @@
     },
     {
       "path": "examples/datos-c12/README.md",
-      "bytes": 3482,
-      "sha256": "9d6bb4015b5e9158d3d3d3db1747044bf3014cbcb18d5ffbce134d26fcba6ee0"
+      "bytes": 4180,
+      "sha256": "1ddf6e7b5a0ad5ab91fee2e3764c72791d2e01103d6ec911557364672c42ca7d"
     },
     {
       "path": "examples/datos-c12/azar.mjs",
@@ -215,13 +215,13 @@
     },
     {
       "path": "examples/datos-c12/datos.mjs",
-      "bytes": 1188,
-      "sha256": "a02aedaef997b068789840bb69aeff2b44c3c37c64275f6b43692f23dad50919"
+      "bytes": 1269,
+      "sha256": "8978929bd82d530cf39de63512d6a0991e56c6bdd77a654702cdac25859982c0"
     },
     {
       "path": "examples/datos-c12/demo.mjs",
-      "bytes": 3086,
-      "sha256": "2d9ed51367e2764aec9c2e1b4cf52da6da5af5082be183c5ef2ea160cb53dc8d"
+      "bytes": 4243,
+      "sha256": "6b3ade37608e942973c069392bf343bbb3fc7c52166168fe7318f6615ac58791"
     },
     {
       "path": "examples/datos-c12/describir.mjs",
@@ -244,6 +244,11 @@
       "sha256": "ae6cba5fece3171a5fa60a2944ceeefac403f831142e3601648474f06f835cfd"
     },
     {
+      "path": "examples/datos-c12/pronostico.mjs",
+      "bytes": 6146,
+      "sha256": "1a7ab7fe2a280baaff4c008d5bc36cd33834367a9df1a47d9ae5549e1e77d4ec"
+    },
+    {
       "path": "examples/datos-c12/test/describir.test.mjs",
       "bytes": 2754,
       "sha256": "0c296b353bec60c7d585a18b12cb2a4be6e203156d6fa1347ebe836aaf20274f"
@@ -257,6 +262,11 @@
       "path": "examples/datos-c12/test/incertidumbre.test.mjs",
       "bytes": 2591,
       "sha256": "137f33177b950b773733853686068551ebbfb9e5d81413d93d00526b629b92f6"
+    },
+    {
+      "path": "examples/datos-c12/test/pronostico.test.mjs",
+      "bytes": 3133,
+      "sha256": "13105021f4d73f1a6d29e2adb858b18aab14d9c0df63a725d70581c64feee07e"
     },
     {
       "path": "examples/documentacion-c9/README.md",

@@ -7,8 +7,9 @@ cuándo el promedio miente, qué hacer con los faltantes y cuándo un cambio es 
 Las olas siguientes del plan agregan experimentos, pronóstico, un modelo predictivo y su
 vigilancia.
 
-Guías paso a paso: [Medir el negocio](../../../manuales/49-medir-el-negocio.md) y
-[Experimentos de producto](../../../manuales/50-experimentos-de-producto.md).
+Guías paso a paso: [Medir el negocio](../../../manuales/49-medir-el-negocio.md) ,
+[Experimentos de producto](../../../manuales/50-experimentos-de-producto.md) y
+[Pronosticar la demanda](../../../manuales/51-pronosticar-la-demanda.md).
 
 Desde la raíz de COBRIA, con Node.js 22.13 o superior y sin paquetes externos:
 
@@ -24,12 +25,13 @@ No usa red ni escribe archivos. Los datos se regeneran iguales con la misma semi
 | Archivo | Qué hace | Límite |
 |---|---|---|
 | `azar.mjs` | `crearAzar(semilla)`: uniforme, entero, normal, lognormal, Poisson y remuestreo | No es criptográfico |
-| `datos.mjs` | `ventasTienda` (montos con cola larga y faltantes como `null`) y `visitasDiarias` (personas por día con fin de semana) | Datos sintéticos; no describen a nadie |
+| `datos.mjs` | `ventasTienda` (montos con cola larga y faltantes como `null`) y `visitasDiarias` (personas por día con fin de semana y tendencia opcional) | Datos sintéticos; no describen a nadie |
 | `describir.mjs` | `describir`, `percentil`, `total`, `publicarMetrica` y `soloPromedio`: mediana, percentiles, DAM, atípicos, faltantes aparte y métrica declarada | La regla de cola larga (media mayor que 1,2 veces la mediana) es didáctica |
 | `incertidumbre.mjs` | `errorEstandar`, `bootstrap`, `compararPeriodos`, `anunciarCambio` y `simularRegresionALaMedia` | Supone observaciones independientes |
 | `experimento.mjs` | `registrarExperimento`, `tamanoMuestra`, `asignar` (hash estable), `revisarTamanos`, `permutacion`, `analizar`, `holm` y `simularMirarAntes` | Regla de parada fija y dos grupos parejos; no sustituye a un estadístico |
+| `pronostico.mjs` | Líneas base (`ingenuo`, `estacional`, `mediaGlobal`), `regresion` con tendencia y fin de semana, `validarEnElTiempo`, `compararConBase`, `pronosticar` con intervalo y `crearBitacoraPronostico` | Series cortas y sintéticas; sin feriados ni clima |
 | `demo.mjs` | Recorrido con salida JSON | |
-| `test/` | 17 pruebas: un caso aceptado y uno adverso por mecanismo | |
+| `test/` | 22 pruebas: un caso aceptado y uno adverso por mecanismo | |
 
 ## Códigos de error
 
@@ -49,6 +51,9 @@ No usa red ni escribe archivos. Los datos se regeneran iguales con la misma semi
 | `EXP_EARLY_LOOK` | Se miró antes de cumplir la duración |
 | `EXP_SAMPLE_INCOMPLETE` | Un grupo no alcanzó el tamaño calculado |
 | `EXP_SAMPLE_RATIO_MISMATCH` | Los grupos no tienen el tamaño esperado |
+| `FORECAST_NOT_BETTER_THAN_BASELINE` | El modelo no supera a la línea base en la validación en el tiempo |
+| `FORECAST_OUT_OF_RANGE` | Se pidió un día fuera del horizonte validado |
+| `FORECAST_SERIES_TOO_SHORT`, `FORECAST_SINGULAR`, `FORECAST_NOT_REGISTERED` | Serie corta, variables redundantes o dato real sin pronóstico |
 
 ## Qué no demuestra
 

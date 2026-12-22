@@ -21,7 +21,7 @@
       "owner": "analítica",
       "acceptance": "Un pronóstico se compara con una línea base ingenua, se valida con cortes en el tiempo, publica su intervalo y se niega a extrapolar fuera del rango observado; el error real se registra cuando llega el dato.",
       "test": "replication/examples/datos-c12/test/pronostico.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     },
     {
       "id": "ENG-026",

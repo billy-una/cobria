@@ -14,11 +14,12 @@ export function ventasTienda({ semilla = 2026, cantidad = 400, faltantes = 0.03 
 }
 
 /** Visitas guiadas por día: personas por día con estacionalidad semanal (más el fin de
- *  semana) y duración de cada visita en minutos. */
-export function visitasDiarias({ semilla = 7, dias = 56, base = 30 } = {}) {
+ *  semana) y una tendencia opcional de crecimiento por día. */
+export function visitasDiarias({ semilla = 7, dias = 56, base = 30, tendencia = 0 } = {}) {
   const azar = crearAzar(semilla);
   return Array.from({ length: dias }, (_, d) => {
     const finDeSemana = d % 7 >= 5;
-    return { dia: d + 1, personas: azar.poisson(finDeSemana ? base * 1.6 : base) };
+    const nivel = base + tendencia * d;
+    return { dia: d + 1, finDeSemana, personas: azar.poisson(finDeSemana ? nivel * 1.6 : nivel) };
   });
 }

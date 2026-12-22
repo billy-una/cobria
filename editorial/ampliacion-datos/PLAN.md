@@ -1,6 +1,6 @@
 # Plan de ampliación: medir, experimentar y predecir con datos del negocio
 
-**Estado:** aceptado el 22 de diciembre de 2026: Billy aceptó las decisiones D1 a D8 tal como se proponen. Olas 0 a 2 cerradas: fase 39 abierta como propuesta, con ENG-023 y ENG-024 implementados en local. Se alterna con las olas P0 de la fase 40 (D3 de ese plan).
+**Estado:** aceptado el 22 de diciembre de 2026: Billy aceptó las decisiones D1 a D8 tal como se proponen. Olas 0 a 3 cerradas: fase 39 abierta como propuesta, con ENG-023 a ENG-025 implementados en local. Se alterna con las olas P0 de la fase 40 (D3 de ese plan).
 **Fecha:** 17 de diciembre de 2026.
 **Pidió el plan:** Billy, con tres libros de ciencia de datos como material de análisis.
 **Alcance:** COBRIA Engineering y material pedagógico. No modifica COBRIA Core 1.0 ni la
@@ -145,7 +145,7 @@ Billy aceptó las ocho propuestas el 22 de diciembre de 2026. Puede cambiar cual
 | 0 | P0 | Decisiones D1 a D8 y esqueleto de la fase 39 con `status.json` en `proposal` | `make verificar`; ningún producto existente cambia | Revertir el commit |
 | 1 | P0 | Tema A (H1, H2): ENG-023, manual 49, módulos `azar`, `describir` e `incertidumbre`. Cerrada | Un promedio de cola larga sin mediana se rechaza; un faltante no suma cero; un cambio dentro del intervalo no se anuncia | Revertir el lote |
 | 2 | P0 | Tema B (H3): ENG-024, manual 50, módulo `experimento`. Cerrada | Un experimento sin registro previo no se analiza; la misma unidad cae siempre en el mismo grupo; un desbalance de tamaños se detecta | Revertir el lote |
-| 3 | P1 | Tema C (H4): ENG-025, manual 51, módulo `pronostico` | Un modelo que no supera la línea base ingenua se rechaza; pedir fuera del rango falla | Revertir el lote |
+| 3 | P1 | Tema C (H4): ENG-025, manual 51, módulo `pronostico`. Cerrada | Un modelo que no supera la línea base ingenua se rechaza; pedir fuera del rango falla | Revertir el lote |
 | 4 | P1 | Temas D y E (H5, H6, H7, H9): ENG-026 y ENG-027, manuales 52 y 53, módulos `modelo` y `vigilancia` | Usar la partición de prueba dos veces falla; el umbral cambia cuando cambian los costos; la deriva alerta sin reentrenar | Revertir el lote |
 | 5 | P2 | Tema F (H8): manual 54 y `desde-cero/` | Cada algoritmo pasa sus pruebas con datos conocidos | Revertir el lote |
 | 6 | P1 | Libro y sitio según D6, currículo, prácticas, referencias (D8) y validador de la fase 39 | `make verificar`; regeneración sin diferencias manuales | Regenerar desde el commit anterior |

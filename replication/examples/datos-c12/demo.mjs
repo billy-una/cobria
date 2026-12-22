@@ -5,6 +5,8 @@ import { describir, publicarMetrica, total } from './describir.mjs';
 import { bootstrap, compararPeriodos, mediana, simularRegresionALaMedia } from './incertidumbre.mjs';
 import { registrarExperimento, asignar, analizar, simularMirarAntes } from './experimento.mjs';
 import { crearAzar } from './azar.mjs';
+import { visitasDiarias } from './datos.mjs';
+import { ingenuo, estacional, mediaGlobal, regresion, validarEnElTiempo, pronosticar, crearBitacoraPronostico } from './pronostico.mjs';
 
 const redondear = x => (typeof x === 'number' ? Math.round(x) : x);
 const montos = ventasTienda().map(v => v.monto);
@@ -27,6 +29,13 @@ for (let i = 1; i <= 9000; i++) { const g = asignar(exp, `visitante-${i}`); grup
 const resultadoExp = analizar(exp, { ...grupos, diaActual: 14 }, { semilla: 2 });
 const mirar = simularMirarAntes();
 
+// Pronóstico de visitantes: 12 semanas sintéticas con tendencia y fin de semana.
+const serieVisitas = visitasDiarias({ dias: 84, tendencia: 0.15 });
+const errores = Object.fromEntries([ingenuo, estacional, mediaGlobal, regresion].map(m => [m.nombre, +validarEnElTiempo(serieVisitas, m).mae.toFixed(2)]));
+const semana = pronosticar(serieVisitas, regresion, { dias: [85, 86, 87, 88, 89, 90, 91] });
+const bitacora = crearBitacoraPronostico(); bitacora.registrar(semana);
+for (const o of visitasDiarias({ dias: 91, tendencia: 0.15 }).slice(84)) bitacora.llegaDato(o.dia, o.personas);
+
 console.log(JSON.stringify({
   describir: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, redondear(v)])),
   total: total(montos),
@@ -36,5 +45,8 @@ console.log(JSON.stringify({
   experimento: { tamanoPorGrupo: exp.tamanoPorGrupo, control: grupos.control.length, tratamiento: grupos.tratamiento.length,
     diferencia: +resultadoExp.diferencia.toFixed(4), p: +resultadoExp.p.toFixed(4), significativo: resultadoExp.significativo },
   mirarAntes: mirar,
+  pronostico: { errorAbsolutoMedio: errores, lunes: semana.slice(0, 1).map(p => ({ dia: p.dia, valor: +p.valor.toFixed(1), inferior: +p.inferior.toFixed(1), superior: +p.superior.toFixed(1) }))[0],
+    sabado: semana.slice(5, 6).map(p => ({ dia: p.dia, valor: +p.valor.toFixed(1), inferior: +p.inferior.toFixed(1), superior: +p.superior.toFixed(1) }))[0],
+    real: bitacora.resumen() },
   regresionALaMedia: { antes: +r.antes.toFixed(1), despues: +r.despues.toFixed(1), poblacion: +r.poblacion.toFixed(1) },
 }, null, 2));
