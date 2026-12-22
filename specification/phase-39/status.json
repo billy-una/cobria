@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "phase": 39,
+  "name": "Medir, experimentar y predecir con datos del negocio",
+  "state": "proposal",
+  "coreImpact": "none",
+  "contracts": 5,
+  "implemented": 0,
+  "plan": "editorial/ampliacion-datos/PLAN.md",
+  "excluded": [
+    "redes profundas, visión, modelos generativos y aprendizaje por refuerzo (D7)"
+  ],
+  "externalPending": [
+    "experimentos con usuarios reales",
+    "pronósticos con datos reales",
+    "modelos en producción",
+    "revisión de un estadístico externo"
+  ]
+}

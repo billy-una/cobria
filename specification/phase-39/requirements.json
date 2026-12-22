@@ -1,0 +1,41 @@
+{
+  "phase": 39,
+  "status": "proposal",
+  "requirements": [
+    {
+      "id": "ENG-023",
+      "owner": "analítica",
+      "acceptance": "Toda métrica publicada declara unidad, población, período, tamaño y cómo trata faltantes y atípicos; un faltante no cuenta como cero; una métrica de cola larga se publica con mediana y percentiles; una cifra de una muestra lleva su intervalo y un cambio que el intervalo explica no se anuncia.",
+      "test": "replication/examples/datos-c12/test/describir.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-024",
+      "owner": "analítica",
+      "acceptance": "Un experimento se registra antes de empezar con hipótesis, métrica principal, métricas de protección, unidad de asignación, efecto mínimo, tamaño por potencia, duración y regla de parada; la asignación es determinista y estable por unidad; el análisis no se detiene antes por mirar, corrige comparaciones múltiples y revisa los tamaños de los grupos.",
+      "test": "replication/examples/datos-c12/test/experimento.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-025",
+      "owner": "analítica",
+      "acceptance": "Un pronóstico se compara con una línea base ingenua, se valida con cortes en el tiempo, publica su intervalo y se niega a extrapolar fuera del rango observado; el error real se registra cuando llega el dato.",
+      "test": "replication/examples/datos-c12/test/pronostico.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-026",
+      "owner": "analítica",
+      "acceptance": "Antes de entrenar existe una regla simple como línea base y una partición de prueba apartada que se usa una sola vez; la preparación se ajusta solo con entrenamiento; el modelo se elige con validación cruzada y se adopta solo si supera la línea base; el umbral sigue el costo declarado de cada error y la calidad se publica por grupo.",
+      "test": "replication/examples/datos-c12/test/modelo.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-027",
+      "owner": "analítica",
+      "acceptance": "Un modelo en operación compara sus entradas con las del entrenamiento, mide su error cuando llega la verdad y tiene umbrales de alerta; una alerta abre una revisión humana y no reentrena sola; siempre existe la vuelta a la línea base.",
+      "test": "replication/examples/datos-c12/test/vigilancia.test.mjs",
+      "state": "propuesto"
+    }
+  ]
+}

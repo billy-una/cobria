@@ -1,6 +1,6 @@
 # Plan de ampliación: medir, experimentar y predecir con datos del negocio
 
-**Estado:** aceptado el 22 de diciembre de 2026: Billy aceptó las decisiones D1 a D8 tal como se proponen. Ninguna ola empezó; se alterna con las olas P0 de la fase 40 (D3 de ese plan).
+**Estado:** aceptado el 22 de diciembre de 2026: Billy aceptó las decisiones D1 a D8 tal como se proponen. Ola 0 cerrada el mismo día: fase 39 abierta como propuesta, sin contratos implementados. Se alterna con las olas P0 de la fase 40 (D3 de ese plan).
 **Fecha:** 17 de diciembre de 2026.
 **Pidió el plan:** Billy, con tres libros de ciencia de datos como material de análisis.
 **Alcance:** COBRIA Engineering y material pedagógico. No modifica COBRIA Core 1.0 ni la
