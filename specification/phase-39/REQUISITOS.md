@@ -47,6 +47,12 @@ intervalo de −175 a 1425, y anunciarlo falla con `METRIC_CHANGE_WITHIN_NOISE`.
 **Prueba.** `replication/examples/datos-c12/test/describir.test.mjs` y
 `replication/examples/datos-c12/test/incertidumbre.test.mjs`.
 
+**Enmienda de la fase 40 (H24): cancelaciones con censura.** Una tasa de cancelación sobre
+reservas que todavía no tuvieron tiempo de cancelarse **DEBE** estimarse con censura
+(Kaplan-Meier) y no como canceladas sobre todas. Con 3000 reservas hechas en los últimos 60
+días y 1 % diario, la tasa ingenua da 0,252 y Kaplan-Meier, 0,402 a 50 días, frente a 0,395
+real. Prueba: `replication/examples/datos-c12/test/supervivencia.test.mjs`.
+
 **Responsable.** Quien publica la métrica en un tablero o un reporte.
 
 **Costo.** Declarar cada métrica, guardar los faltantes como faltantes, y calcular
@@ -176,6 +182,15 @@ se detectan 54 de 59 cancelaciones en lugar de 3. Con tolerancia 0,05, el canal 
 (recuperación 0,16 frente a 0,25 global) queda señalado.
 
 **Prueba.** `replication/examples/datos-c12/test/modelo.test.mjs`.
+
+**Enmienda de la fase 40 (H24): calibración, contrafactual y explicación.** El modelo
+**DEBE** publicar además su curva de calibración y su puntuación de Brier, corregir sus
+probabilidades si cambia la proporción de cancelaciones, pasar una prueba contrafactual
+sobre el atributo de grupo y explicar cada decisión con el aporte de cada variable. En la
+prueba, el error de calibración es menor que 0,1; cambiar solo el canal cambia 127 de 480
+decisiones, y un modelo entrenado sin canal, ninguna; la explicación local suma
+exactamente la diferencia con la fila promedio. Prueba:
+`replication/examples/datos-c12/test/calibracion.test.mjs`.
 
 **Responsable.** Quien entrena el modelo y quien declara los costos de error.
 

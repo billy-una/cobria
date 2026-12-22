@@ -63,7 +63,7 @@
       "owner": "decisión",
       "acceptance": "Una política bajo incertidumbre declara el costo de cada error, la distribución supuesta y una simulación con semilla contra la regla actual; una asignación declara restricciones, objetivo y un verificador independiente de factibilidad, y explica por qué no hay solución cuando no la hay.",
       "test": "replication/examples/decisiones-c13/test/politica.test.mjs",
-      "state": "propuesto"
+      "state": "implementado"
     }
   ]
 }

@@ -71,11 +71,14 @@ export const reglaSimple = {
 };
 
 /** Regresión logística con descenso de gradiente y regularización L2. Determinista. */
-export function logistica({ iteraciones = 400, paso = 0.3, l2 = 0.01 } = {}) {
+export function logistica({ iteraciones = 400, paso = 0.3, l2 = 0.01, excluir = [] } = {}) {
   return {
-    nombre: `logistica(l2=${l2})`,
+    nombre: `logistica(l2=${l2}${excluir.length ? `, sin ${excluir.join(',')}` : ''})`,
     ajustar(entrenamiento) {
-      const prep = ajustarPreparacion(entrenamiento);
+      const base = ajustarPreparacion(entrenamiento);
+      // Excluir una variable: sus columnas quedan en cero y el modelo no puede usarla.
+      const fuera = base.nombres.map(n => excluir.some(e => n === e || n.startsWith(`${e}=`)));
+      const prep = { ...base, transformar: f => base.transformar(f).map((x, j) => (fuera[j] ? 0 : x)) };
       const X = entrenamiento.map(prep.transformar), y = entrenamiento.map(f => (f.cancela ? 1 : 0));
       const k = X[0].length; let w = Array(k).fill(0), b = 0;
       for (let it = 0; it < iteraciones; it++) {

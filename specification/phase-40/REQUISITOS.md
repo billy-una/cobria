@@ -15,9 +15,9 @@ correspondan a sus riesgos.
 | ENG-033 | experiencia | implementado | Ver abajo. |
 | ENG-034 | analítica | implementado | Ver abajo. |
 | ENG-035 | analítica | implementado | Ver abajo. |
-| ENG-036 | decisión | propuesto | Decidir y asignar. |
+| ENG-036 | decisión | implementado | Ver abajo. |
 
-ENG-028 a ENG-035 se desarrollan abajo; los demás, cuando se implementen.
+Los nueve contratos se desarrollan abajo.
 
 ## ENG-028 — Escrituras simultáneas
 
@@ -410,3 +410,49 @@ Los juicios humanos de la prueba son de ejercicio; validar un juez real exige pe
 Precios y latencias son supuestos. No hay evaluación de un modelo de lenguaje real.
 
 **Retiro.** Cuando la función deja de usar un modelo de lenguaje.
+
+## ENG-036 — Decidir y asignar
+
+**Problema.** La reserva decide sobrevender porque «siempre falta alguien», sin saber cuánto
+cuesta dejar a una familia sin cupo. Pide a la tienda lo mismo que la semana pasada. Arma
+los turnos de guías a mano y, cuando no cierran, nadie sabe si es imposible o si faltó
+buscar. Una consulta frecuente recorre toda la colección y nadie lo nota hasta que crece.
+
+**Obligación.**
+
+1. Una política de negocio bajo incertidumbre (sobreventa, reposición) **DEBE** declarar
+   el costo de cada error y la distribución que supone, con su fuente y si es un supuesto.
+2. **DEBE** compararse con la regla actual en una simulación con semilla y escenarios
+   comunes, y adoptarse solo si el intervalo al 95 % de la diferencia de costo queda
+   entero a su favor. Una política que no supera a la regla actual se rechaza.
+3. Una asignación **DEBE** declarar restricciones y objetivo, y su resultado pasa por un
+   verificador de factibilidad independiente del buscador.
+4. Cuando no hay solución, **DEBE** explicar por qué con condiciones que se puedan
+   comprobar a mano, y el valor de relajar una restricción (precio sombra) se puede
+   calcular.
+5. Cada consulta frecuente **DEBE** usar un índice; la revisión antes de salir lo comprueba.
+
+**Aceptación observable.** Con 12 cupos, precio 15 000, compensación 60 000 y 88 % de
+llegada, el costo esperado exacto es 21 600 si se aceptan 12, 22 634 con 13 y 44 166 con
+14. La simulación con semilla 21 coincide con el valor exacto a menos de 3 %, y aceptar 13,
+14 o 16 falla con `POLICY_NOT_BETTER_THAN_CURRENT`. Con 80 % de llegada y un vale de
+20 000, el óptimo es aceptar 14 y se adopta. Para las capas, con demanda Poisson de media
+20, sobrante 2000 y faltante 6000, la cantidad crítica es 23 (fracción 0,75), y supera a
+pedir 20. El día de cinco salidas se asigna con costo 6 y el verificador no encuentra
+violaciones. Si una salida pide francés, `ASSIGNMENT_INFEASIBLE` explica «s2 necesita 1
+guía con fr y solo hay 0». Una salida más para un guía de planta vale 3; para uno de fuera,
+0. Una consulta del día sin índice recorre 1000 reservas y falla con `QUERY_FULL_SCAN`.
+
+**Prueba.** `replication/examples/decisiones-c13/test/politica.test.mjs`, con
+`test/asignacion.test.mjs` y `test/indices.test.mjs`.
+
+**Responsable.** Quien decide la política y quien arma la asignación.
+
+**Costo.** Declarar costos y distribuciones con el negocio, mantener la simulación y
+volver a correrla cuando cambian los supuestos.
+
+**Límite.** Un periodo, demanda alta y llegadas independientes; búsqueda exacta solo para
+problemas pequeños; almacén en memoria. Las cifras son supuestos didácticos.
+
+**Retiro.** No se retira mientras la política o la asignación decidan sobre clientes o
+personal.

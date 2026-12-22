@@ -1,6 +1,6 @@
 # Fase 40 — Lo que enseña la biblioteca de informática
 
-**Estado:** propuesta; ENG-028 a ENG-035 implementados en local
+**Estado:** propuesta; los nueve contratos implementados en local; faltan libro, sitio, referencias y cierre
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-bibliografia/PLAN.md](../../editorial/ampliacion-bibliografia/PLAN.md)
 
@@ -28,7 +28,7 @@ y la defensa (D7).
 | ENG-033 | Probar con personas: objetivos medibles, evaluación registrada y puerta de salida | implementado |
 | ENG-034 | Búsqueda evaluada con juicios de relevancia | implementado |
 | ENG-035 | Modelos de lenguaje en el producto: versión fijada, presupuesto, conformidad y juez validado | implementado |
-| ENG-036 | Decidir y asignar bajo incertidumbre | propuesto |
+| ENG-036 | Decidir y asignar bajo incertidumbre | implementado |
 
 [REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato implementado. `requirements.json`
 guarda cada contrato con su responsable, aceptación y prueba prevista, y `status.json`

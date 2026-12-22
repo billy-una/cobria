@@ -90,6 +90,18 @@ mérito que no tiene. Para atribuir una mejora hace falta un grupo de control (m
 describe a todos los visitantes, sino a quienes dejan su correo. Se declara la población real
 de la muestra, no la que se quisiera tener.
 
+## 7. Lo que todavía no pasó: censura
+
+¿Qué proporción de reservas se cancela? Contar canceladas sobre todas engaña cuando muchas
+reservas son recientes: todavía no tuvieron tiempo de cancelarse y cuentan como «no
+canceladas». `kaplanMeier` (en `supervivencia.mjs`) usa a cada reserva solo mientras se la
+observó. La que llega al corte sin cancelar sale del grupo en riesgo sin contar como éxito
+ni como fracaso: está **censurada**.
+
+En la prueba, 3000 reservas hechas en los últimos 60 días se cancelan con 1 % diario. La
+proporción real que cancela antes de 50 días es 0,395. La tasa ingenua da 0,252, y
+Kaplan-Meier, 0,402. Esta enmienda viene de la fase 40 (H24).
+
 ## Caso adverso y recuperación
 
 Un tablero publicó durante un mes «gasto promedio» con los faltantes como cero. Primero se

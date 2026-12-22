@@ -240,13 +240,18 @@
     },
     {
       "path": "examples/datos-c12/README.md",
-      "bytes": 5738,
-      "sha256": "6a7f23bfeff8c86d60cdda867655ecac36e35269dfcd5f99367a13f3e46657ec"
+      "bytes": 6031,
+      "sha256": "c2b5104b43914cba658836f4c4ddec505130bcb6dd7b789a2c3e04b81456b744"
     },
     {
       "path": "examples/datos-c12/azar.mjs",
       "bytes": 1624,
       "sha256": "531c2deac8564b7a530af5a92df80fe426d85ccf8b7e09860c11362183ac55b1"
+    },
+    {
+      "path": "examples/datos-c12/calibracion.mjs",
+      "bytes": 3469,
+      "sha256": "ab018c1935872537ed4bfa03ed00ae079bc79deb9f67f8a075dac1564d01b1aa"
     },
     {
       "path": "examples/datos-c12/datos.mjs",
@@ -300,8 +305,8 @@
     },
     {
       "path": "examples/datos-c12/modelo.mjs",
-      "bytes": 8843,
-      "sha256": "6c00fb3306c64a0137f3ba963d5a040753a512a49ebf1100b7cebb64b14b067a"
+      "bytes": 9199,
+      "sha256": "49a8159d8a8eb06194303ed93baf71079d9c5757ec5aff4f6351a1b6c97bb207"
     },
     {
       "path": "examples/datos-c12/package.json",
@@ -312,6 +317,16 @@
       "path": "examples/datos-c12/pronostico.mjs",
       "bytes": 6146,
       "sha256": "1a7ab7fe2a280baaff4c008d5bc36cd33834367a9df1a47d9ae5549e1e77d4ec"
+    },
+    {
+      "path": "examples/datos-c12/supervivencia.mjs",
+      "bytes": 1506,
+      "sha256": "147604cd0de266026fe3aff6d17c6c15c391877a12b71643bd3bdd26c11feb90"
+    },
+    {
+      "path": "examples/datos-c12/test/calibracion.test.mjs",
+      "bytes": 2608,
+      "sha256": "fb9816a3d6aa6bf9190ec6c8839592606327ceab9e8a6c27e9d1924d0c347d9a"
     },
     {
       "path": "examples/datos-c12/test/describir.test.mjs",
@@ -344,6 +359,11 @@
       "sha256": "13105021f4d73f1a6d29e2adb858b18aab14d9c0df63a725d70581c64feee07e"
     },
     {
+      "path": "examples/datos-c12/test/supervivencia.test.mjs",
+      "bytes": 1706,
+      "sha256": "04b70efa81c152f8101906f60c04fb3ce2685551f4ad2db32cd1da81afe2aa4a"
+    },
+    {
       "path": "examples/datos-c12/test/vigilancia.test.mjs",
       "bytes": 3157,
       "sha256": "bebdfc5ce558f6e399a68a08f9a31f28119e902c481b17dc977a09495092bc9c"
@@ -352,6 +372,61 @@
       "path": "examples/datos-c12/vigilancia.mjs",
       "bytes": 4879,
       "sha256": "8971bd302c96d7652a3336e0a039a463e2945b0d3ee26417b2af12c9201b0266"
+    },
+    {
+      "path": "examples/decisiones-c13/README.md",
+      "bytes": 2491,
+      "sha256": "336a6a46c8302f379a08ae4fb6944d24187d3c56f9783130471dae61eab27133"
+    },
+    {
+      "path": "examples/decisiones-c13/asignacion.mjs",
+      "bytes": 5505,
+      "sha256": "3301ed4458676ba31b2c4290f7d3d36f782289d315eaaa73809aa653c4fe6f25"
+    },
+    {
+      "path": "examples/decisiones-c13/azar.mjs",
+      "bytes": 697,
+      "sha256": "62f2a2aae9689d989c5d175c9842953d667d8c6554a1c11e1d62227fa739d9c7"
+    },
+    {
+      "path": "examples/decisiones-c13/demo.mjs",
+      "bytes": 1728,
+      "sha256": "bd9be1a01d304222f5771f9aa480d1ac16561abfb18fc22290a4afff68bd4b40"
+    },
+    {
+      "path": "examples/decisiones-c13/indices.mjs",
+      "bytes": 2097,
+      "sha256": "6288c0111e601a77d65e450c103047dc0ae33e79e7bd35a2d646dad6d031ab63"
+    },
+    {
+      "path": "examples/decisiones-c13/package.json",
+      "bytes": 191,
+      "sha256": "7a37cd417591be0e052ce4be46d2d02ec765888393276163731706b135ba1217"
+    },
+    {
+      "path": "examples/decisiones-c13/politica.mjs",
+      "bytes": 5309,
+      "sha256": "1f47e1503009248089bd236df7c61ea50c81d16d57de32fd27378f8ec3da36d4"
+    },
+    {
+      "path": "examples/decisiones-c13/problema.mjs",
+      "bytes": 812,
+      "sha256": "89e0be8f4f9689d1e7048f8e44aa7aed56f910c4d97964617cfacaa845e191da"
+    },
+    {
+      "path": "examples/decisiones-c13/test/asignacion.test.mjs",
+      "bytes": 2026,
+      "sha256": "a6a951fbb0fa3591a2c80e743a2c1f8b289995b30fdcbe176db9f75d038ab8d8"
+    },
+    {
+      "path": "examples/decisiones-c13/test/indices.test.mjs",
+      "bytes": 1608,
+      "sha256": "302726d64d9502670c9fecc16406a4ce419e5014f26da3ac37d4317045a5b6fa"
+    },
+    {
+      "path": "examples/decisiones-c13/test/politica.test.mjs",
+      "bytes": 3503,
+      "sha256": "cb0210ebbcee4104d56ddf11f30d7dd30b6278ab9f0c325e7b2f42859c3dcdfe"
     },
     {
       "path": "examples/documentacion-c9/README.md",

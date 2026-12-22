@@ -36,8 +36,10 @@ No usa red ni escribe archivos. Los datos se regeneran iguales con la misma semi
 | `modelo.mjs` | `particionar` (prueba sellada de un uso), `ajustarPreparacion`, `reglaSimple`, `logistica`, `perdidaLog`, `validacionCruzada`, `elegirModelo`, `elegirUmbral` por costos y `calidadPorGrupo` | Regresión logística escrita a mano; no compite con bibliotecas |
 | `vigilancia.mjs` | `psi`, `cortesDe` y `crearVigilancia`: deriva de entradas, error real, revisión humana y vuelta a la línea base | Sin datos de producción |
 | `demo.mjs` | Recorrido con salida JSON | |
+| `calibracion.mjs` | `curvaDeCalibracion`, `errorDeCalibracion`, `brier`, `ajustarPrevalencia`, `pruebaContrafactual` y `explicar` (aporte por variable) | Solo para la logística del taller |
+| `supervivencia.mjs` | `kaplanMeier` con censura y `tasaIngenua` para comparar | Sin covariables |
 | `desde-cero/` | `regresion` (fórmula y descenso de gradiente), `vecinos` (con estandarización), `bayes` (ingenuo, con suavizado y logaritmos), `kmedias` (con semilla) y `arbol` (entropía y profundidad) | Didácticos y sin optimizar; para trabajo real se usa una biblioteca |
-| `test/` | 38 pruebas: un caso aceptado y uno adverso por mecanismo | |
+| `test/` | 44 pruebas: un caso aceptado y uno adverso por mecanismo | |
 
 ## Códigos de error
 

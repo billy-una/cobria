@@ -93,6 +93,26 @@ teléfono, frente al 25 % global. Con una tolerancia de 0,05, teléfono queda se
 no se arregla escondiéndolo: se investiga si faltan señales para ese canal y se decide, con
 el negocio, si el modelo se usa igual para todos.
 
+## 6. Calibración, contrafactual y explicación
+
+Esta sección viene de la fase 40 (H24). Usa `calibracion.mjs`.
+
+- **Calibración.** Si el modelo dice 30 %, ¿se cancelan 3 de cada 10? La curva de
+  calibración compara, por tramos, lo predicho con lo observado; el error de calibración
+  del modelo es menor que 0,1. Un modelo que siempre dice 90 % puede ordenar bien y estar
+  mal calibrado: su error pasa de 0,5 y su puntuación de Brier empeora.
+- **Prevalencia.** Si en temporada alta la proporción de cancelaciones sube de 23 % a 40 %
+  y la relación con las variables no cambia, `ajustarPrevalencia` corrige las chances sin
+  reentrenar.
+- **Prueba contrafactual.** Se cambia solo el canal de cada reserva y se cuentan las
+  decisiones que cambian: 127 de 480. El canal decide por sí solo. Un modelo entrenado sin
+  canal no cambia ninguna, aunque podría seguir tratando distinto a un grupo por otras
+  variables que lo representen.
+- **Explicación local.** `explicar` dice cuánto aporta cada variable a una decisión,
+  respecto de la reserva promedio. Para una reserva por agencia con depósito y 120 días de
+  anticipación, la anticipación es lo que más pesa y el depósito resta. Los aportes suman
+  exactamente la diferencia con la fila promedio.
+
 ## Caso adverso y recuperación
 
 Un modelo se anunció con «90 % de acierto». Al revisar, la cifra salía de la misma partición

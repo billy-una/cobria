@@ -53,6 +53,9 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Decidir y asignar](64-decidir-y-asignar.md): sobreventa y reposición por valor esperado con
+simulación, asignación de guías con verificador, precio sombra e índices.
+
 [Buscador y evaluación](62-buscador-y-evaluacion.md): normalizar, índice invertido, BM25,
 juicios de relevancia, nDCG y comparación pareada.
 
