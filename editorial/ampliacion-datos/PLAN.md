@@ -1,6 +1,6 @@
 # Plan de ampliación: medir, experimentar y predecir con datos del negocio
 
-**Estado:** propuesto el 17 de diciembre de 2026. Las decisiones D1 a D8 esperan a Billy.
+**Estado:** aceptado el 22 de diciembre de 2026: Billy aceptó las decisiones D1 a D8 tal como se proponen. Ninguna ola empezó; se alterna con las olas P0 de la fase 40 (D3 de ese plan).
 **Fecha:** 17 de diciembre de 2026.
 **Pidió el plan:** Billy, con tres libros de ciencia de datos como material de análisis.
 **Alcance:** COBRIA Engineering y material pedagógico. No modifica COBRIA Core 1.0 ni la
@@ -125,7 +125,7 @@ cancelaciones, generados con semilla fija. Cada módulo trae un caso aceptado y 
 
 ## 4. Decisiones de Billy
 
-Nada se implementa hasta que Billy decida. Cada fila trae la opción recomendada.
+Billy aceptó las ocho propuestas el 22 de diciembre de 2026. Puede cambiar cualquiera antes de la ola que la usa.
 
 | Id | Decisión | Propuesta | Usada en |
 |---|---|---|---|

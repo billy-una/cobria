@@ -1,6 +1,6 @@
 # Plan de ampliación: lo que la biblioteca de informática enseña y COBRIA todavía no
 
-**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; las decisiones D1 y D3 a D8 esperan. El mismo día, a pedido de Billy, una segunda lectura a fondo de los capítulos que la primera solo hojeó añadió H26 a H41 (sección «Segunda lectura») y adelantó ocho módulos de taller y cuatro correcciones.
+**Estado:** propuesto el 18 de diciembre de 2026. Billy aprobó la ola 0 (D2) ese día y está cerrada; aceptó las decisiones D1 y D3 a D8 el 22 de diciembre de 2026. El mismo día, a pedido de Billy, una segunda lectura a fondo de los capítulos que la primera solo hojeó añadió H26 a H41 (sección «Segunda lectura») y adelantó ocho módulos de taller y cuatro correcciones.
 **Fecha:** 18 de diciembre de 2026.
 **Pidió el plan:** Billy, después de reunir 28 libros de informática en `Documentos/libros`.
 **Alcance:** COBRIA Engineering, talleres y material pedagógico. No modifica COBRIA Core 1.0.
@@ -212,7 +212,7 @@ con la ola 7.
 
 ## 4. Decisiones de Billy
 
-Nada se implementa hasta que Billy decida. Cada fila trae la opción recomendada.
+Billy aceptó las ocho propuestas (D2 el 18 y las demás el 22 de diciembre de 2026). Puede cambiar cualquiera antes de la ola que la usa.
 
 | Id | Decisión | Propuesta | Usada en |
 |---|---|---|---|
