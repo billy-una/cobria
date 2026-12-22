@@ -53,6 +53,10 @@ maestros reales y reversión por compensación.
 ambiente, secreto por referencia, tiempo límite, reintentos acotados, cortacircuito y
 estados (sintético, sandbox, certificado, producción) que avanzan con evidencia.
 
+[Escrituras simultáneas](55-escrituras-simultaneas.md): comprobar y escribir en una sola
+operación condicional, conflictos con nombre, retenciones idempotentes y reconexión que
+detecta lo que otro cambió.
+
 [Notificaciones](46-notificaciones.md): tipos y canales, preferencias que no apagan lo
 transaccional, bandeja con clave de idempotencia, intentos registrados y avisos sin secretos.
 

@@ -39,6 +39,7 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `trabajos.mjs` | `crearCola` (leases con ficha, reintentos con espera, muertos y monitor de atraso), `crearCupos` (retenciones que vencen y pasada acotada), `ejecutarPasada`, `hoyEn`, `inicioDelDia` y `nochesEntre` | Reloj inyectado; cola en memoria |
 | `proveedor.mjs` | `declararProveedor`, `promover` y `crearCliente`: secreto por referencia y por ambiente, tiempo límite, reintentos acotados de lo transitorio, cortacircuito y estados con evidencia | Adaptador inyectado; ningún proveedor real |
 | `salida.mjs` | Puertas con evidencia, aceptación por persona y escenario, decisión de salida que no supera su evidencia, acompañamiento, bitácora de incidentes y casos de soporte | Revisa estructura y evidencia; no reemplaza a quienes deciden |
+| `concurrencia.mjs` | `crearAlmacenCompartido`, `retenerCupo` y `crearServidorDocumentos`: retención y escritura con una sola operación condicional, idempotentes por id o clave; `retenerLeyendoYEscribiendo` conserva el defecto para mostrarlo | Almacén simulado con pausas; no es un motor real |
 | `notificaciones.mjs` | `declararTipos`, `crearPreferencias` y `crearBandeja`: canales según tipo y preferencias, lo transaccional no se apaga, reintento de lo transitorio, registro por intento y ninguna entrega doble | Canales inyectados; no envía correos ni SMS |
 | `costo.mjs` | `declararPrecios`, `costoPorPlan`, `alertas`, `compararConMedicion` y `conDefecto`: costo por cliente frente a un tope, con cada precio marcado como supuesto o no | Precios didácticos; no lee la factura del proveedor |
 | `contabilidad.mjs` | `crearLibroMayor` de partida doble: cada asiento cuadra en una moneda, se corrige con su espejo y `verificarIntegridad` encuentra una alteración directa; `asientosDePago` asienta captura y liquidación y concilia el corte | Plan de cuentas didáctico; no es asesoría contable ni fiscal |
@@ -97,6 +98,8 @@ taller no es asesoría financiera, contable ni fiscal, y no trata impuestos de n
 | `COUNT_INVALID`, `ADJUSTMENT_REASON_REQUIRED` | Conteo físico inválido o ajuste sin motivo |
 | `INSUFFICIENT_HISTORY`, `HORIZON_SHORTER_THAN_LEAD_TIME` | Poco historial para el punto de pedido, o un horizonte menor que el plazo |
 | `QUEUE_SCOPE_REQUIRED`, `QUEUE_TENANT_BACKLOG_EXCEEDED` | Trabajo sin inquilino, o el inquilino superó su tope de atraso |
+| `HOLD_ID_CONFLICT` | La misma retención llegó con otro contenido |
+| `STALE_REVISION` | Otra persona cambió el registro: la escritura no se aplica |
 | `NOTIFY_PREFERENCE_LOCKED` | Se intentó apagar un aviso transaccional |
 | `NOTIFY_SECRET_IN_PAYLOAD` | El aviso traía una contraseña, un token o una tarjeta |
 | `NOTIFY_KEY_CONFLICT` | La misma clave de aviso llegó con otro contenido |

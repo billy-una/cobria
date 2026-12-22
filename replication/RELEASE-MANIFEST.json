@@ -510,8 +510,8 @@
     },
     {
       "path": "examples/engineering-lab/README.md",
-      "bytes": 2571,
-      "sha256": "f19ce5f173cad7ab53f013bae6b9a566def43d84622c82a18bf0ee6cf5d14cb2"
+      "bytes": 2660,
+      "sha256": "b7f654ecb44a4913f890f8b64c86224801d2e4ee24ab90d5a8cd48ab0cdb1917"
     },
     {
       "path": "examples/engineering-lab/package.json",
@@ -535,8 +535,8 @@
     },
     {
       "path": "examples/engineering-lab/src/offline-governado.mjs",
-      "bytes": 1327,
-      "sha256": "25933b2c41cef5837d8f1629f1351b49354ea6ce3a2c1da0b7221a3977dce28c"
+      "bytes": 2222,
+      "sha256": "53b7126ec5ec4934a52a07d384c389bf14dd3edb413951b9ea33f0eadfc568bb"
     },
     {
       "path": "examples/engineering-lab/src/release-gate.mjs",
@@ -550,8 +550,8 @@
     },
     {
       "path": "examples/engineering-lab/test/engineering.test.mjs",
-      "bytes": 4410,
-      "sha256": "af6484903637b2abd3955cfe8ba2f03e7acf9eac71f2ac58bc1f769f45324eba"
+      "bytes": 5270,
+      "sha256": "5a386e96fc289299319a1e078a5f034617dd28f3b204d4732df59eb2a518240f"
     },
     {
       "path": "examples/escala-c10/README.md",
@@ -800,13 +800,18 @@
     },
     {
       "path": "examples/negocio-c11/README.md",
-      "bytes": 9678,
-      "sha256": "b33e8f96a02cced81d470bf713935ab6544fa3a74120e34084384b948606527b"
+      "bytes": 10131,
+      "sha256": "b4896e1f8581e80229e6eb7b9fd01429f140f02d0d133b60a34833be3646e571"
     },
     {
       "path": "examples/negocio-c11/cola-justa.mjs",
       "bytes": 5158,
       "sha256": "5d6c1c6acc23f4ebaaab4bf6eeeec01e4336005ec098b9caa8e5a665400b0087"
+    },
+    {
+      "path": "examples/negocio-c11/concurrencia.mjs",
+      "bytes": 5445,
+      "sha256": "6298058537160b404d62b1ea70e6653173bccd36fa4ef6eed94b5857dd082466"
     },
     {
       "path": "examples/negocio-c11/contabilidad.mjs",
@@ -872,6 +877,11 @@
       "path": "examples/negocio-c11/test/cola-justa.test.mjs",
       "bytes": 5052,
       "sha256": "54424e03bb8a8fe2a133b771f3010622d72311db524a9e479306a69c70b00013"
+    },
+    {
+      "path": "examples/negocio-c11/test/concurrencia.test.mjs",
+      "bytes": 3860,
+      "sha256": "2afabe724af0309136dab597d68e1df302f837e09f89d8a210a36e3715eb6a15"
     },
     {
       "path": "examples/negocio-c11/test/contabilidad.test.mjs",
@@ -2582,6 +2592,11 @@
       "path": "scripts/validate-phase4.py",
       "bytes": 3133,
       "sha256": "1be65b8226fe668e1c335f83cf14f865b0d3ce12a4ddf8a47047b9ba5c22a1c5"
+    },
+    {
+      "path": "scripts/validate-phase40.py",
+      "bytes": 3540,
+      "sha256": "fdeed50919458fb82dd90ec18b2872a1609945e4862f1c07bb0c59bfe76e3f86"
     },
     {
       "path": "scripts/validate-phase5.py",

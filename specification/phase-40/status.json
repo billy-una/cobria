@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "phase": 40,
+  "name": "Lo que enseña la biblioteca de informática",
+  "state": "proposal",
+  "coreImpact": "none",
+  "contracts": 9,
+  "implemented": 1,
+  "plan": "editorial/ampliacion-bibliografia/PLAN.md",
+  "excluded": [
+    "infraestructura de red, primitivas y teoría criptográfica, entrenar redes profundas, aprendizaje por refuerzo, habla, hardware y defensa (D7)"
+  ],
+  "externalPending": [
+    "prueba de conformidad de cada adaptador contra un motor real",
+    "evaluación con usuarios reales",
+    "juicios de relevancia de personas",
+    "costo y latencia de un modelo de lenguaje real",
+    "revisión humana"
+  ]
+}

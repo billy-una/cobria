@@ -1,0 +1,52 @@
+# Fase 40 — Lo que enseña la biblioteca de informática
+
+**Estado:** propuesta; ENG-028 implementado en local
+**Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
+**Plan:** [editorial/ampliacion-bibliografia/PLAN.md](../../editorial/ampliacion-bibliografia/PLAN.md)
+
+## Propósito
+
+Amplía los contratos de [COBRIA Engineering](../phase-19/README.md) con lo que los libros
+de informática enseñan y COBRIA todavía no practicaba: escrituras simultáneas, identidad y
+sesiones, criptografía aplicada, abuso y controles internos, caché HTTP, evaluación con
+personas, búsqueda, modelos de lenguaje en el producto y decisiones bajo incertidumbre.
+
+Los libros son fuente de temas, no de texto: no se copian párrafos, código ni figuras
+(decisión D8). Quedan fuera la infraestructura de red, las primitivas y la teoría
+criptográfica, entrenar redes profundas, el aprendizaje por refuerzo, el habla, el hardware
+y la defensa (D7).
+
+## Contratos
+
+| Id | Tema | Estado |
+|---|---|---|
+| ENG-028 | Escrituras simultáneas: operación condicional, conformidad de adaptadores y reconexión | implementado |
+| ENG-029 | Identidad y sesiones | propuesto |
+| ENG-030 | Criptografía aplicada: avisos firmados, cifrado de campos y claves | propuesto |
+| ENG-031 | Abuso y controles internos | propuesto |
+| ENG-032 | Caché HTTP y plazos | propuesto |
+| ENG-033 | Probar con personas | propuesto |
+| ENG-034 | Búsqueda evaluada con juicios de relevancia | propuesto |
+| ENG-035 | Modelos de lenguaje en el producto | propuesto |
+| ENG-036 | Decidir y asignar bajo incertidumbre | propuesto |
+
+[REQUISITOS.md](REQUISITOS.md) desarrolla cada contrato implementado. `requirements.json`
+guarda cada contrato con su responsable, aceptación y prueba prevista, y `status.json`
+declara el estado de la fase. Un contrato pasa a `implementado` solo cuando su prueba
+existe y `make verificar-fase-40` la encuentra.
+
+## Gate
+
+```sh
+make verificar-fase-40
+```
+
+Comprueba que los nueve contratos estén completos, que su estado coincida con sus pruebas,
+que cada contrato implementado tenga su manual y que la fase no se declare implementada ni
+validada antes de tiempo.
+
+## Límites
+
+Esta fase describe prácticas y las demuestra en local con datos sintéticos y almacenes
+simulados. No prueba un motor de base de datos real, una evaluación con personas ni un
+modelo de lenguaje real; eso queda en `status.json` como evidencia externa pendiente.

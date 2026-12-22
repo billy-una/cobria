@@ -1,0 +1,69 @@
+{
+  "phase": 40,
+  "status": "proposal",
+  "requirements": [
+    {
+      "id": "ENG-028",
+      "owner": "datos",
+      "acceptance": "Una regla de revisión o de capacidad se comprueba y escribe en una sola operación condicional del almacén; cada adaptador pasa una prueba con dos escrituras simultáneas y un conflicto se informa como STALE_REVISION; una operación sin conexión se reenvía con su revisión base y su clave idempotente.",
+      "test": "replication/examples/negocio-c11/test/concurrencia.test.mjs",
+      "state": "implementado"
+    },
+    {
+      "id": "ENG-029",
+      "owner": "seguridad",
+      "acceptance": "La contraseña se guarda con derivación lenta, sal por usuario y parámetros versionados; el login responde igual exista o no la cuenta y limita intentos por cuenta; el restablecimiento usa un token de un uso con vencimiento; la sesión usa cookie HttpOnly, Secure y SameSite, rota al entrar, se protege contra CSRF y se revoca en el servidor.",
+      "test": "replication/examples/escala-c10/test/identidad.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-030",
+      "owner": "seguridad",
+      "acceptance": "Un aviso firmado se verifica con HMAC sobre el cuerpo crudo y comparación en tiempo constante antes de interpretarlo; un campo cifrado usa cifrado autenticado con ámbito, identificador y revisión como datos asociados; cada clave tiene versión y propósito único; todo valor que no debe adivinarse viene de un generador criptográfico.",
+      "test": "replication/examples/negocio-c11/test/webhook.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-031",
+      "owner": "seguridad",
+      "acceptance": "Cada transición de un flujo de negocio tiene casos negativos de saltar, repetir y concurrencia; las operaciones de dinero sensibles exigen dos personas distintas; la suplantación de soporte declara motivo, plazo y auditoría; la auditoría es encadenada y verificable; una URL saliente pasa un guardián contra direcciones internas.",
+      "test": "replication/examples/negocio-c11/test/doble-control.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-032",
+      "owner": "operación",
+      "acceptance": "Cada recurso declara su política de caché; una respuesta con ámbito nunca es public; la ETag deriva de la revisión y una petición condicional responde 304; un plazo total se propaga del cliente al proveedor y se respeta Retry-After.",
+      "test": "replication/examples/escala-c10/test/cache-http.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-033",
+      "owner": "experiencia",
+      "acceptance": "Antes de salir a producción hay objetivos de usabilidad medibles y una evaluación con usuarios representativos o, como mínimo, una evaluación heurística registrada con gravedad; las acciones principales funcionan sin JavaScript; ningún resultado con personas se simula.",
+      "test": "replication/examples/api-ux-c5/test/evaluacion.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-034",
+      "owner": "analítica",
+      "acceptance": "Un buscador declara normalización, índice y fórmula de orden, y se evalúa con juicios de relevancia antes de cambiar; una mejora se declara solo si la comparación pareada la sostiene.",
+      "test": "replication/examples/analitica-c7/test/buscador.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-035",
+      "owner": "analítica",
+      "acceptance": "Una función con modelo de lenguaje tiene conjunto de prueba propio, versión de modelo y tokenizador fijada, costo y latencia por solicitud con tope, y una prueba de conformidad que se repite al cambiar de proveedor o versión; un juez automático se valida antes contra personas.",
+      "test": "replication/examples/analitica-c7/test/presupuesto-modelo.test.mjs",
+      "state": "propuesto"
+    },
+    {
+      "id": "ENG-036",
+      "owner": "decisión",
+      "acceptance": "Una política bajo incertidumbre declara el costo de cada error, la distribución supuesta y una simulación con semilla contra la regla actual; una asignación declara restricciones, objetivo y un verificador independiente de factibilidad, y explica por qué no hay solución cuando no la hay.",
+      "test": "replication/examples/decisiones-c13/test/politica.test.mjs",
+      "state": "propuesto"
+    }
+  ]
+}
