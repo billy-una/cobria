@@ -171,3 +171,33 @@ test('HTTP: el 409 de edición dice qué campo choca y propone reaplicar (ENG-02
   assert.deepEqual(q.errors,[]); assert.match(q.detail,/no chocan/);
   assert.equal((await s.app.repositorio.listar('reserva-sur'))[0].cantidad,4);
 });
+test('sin JavaScript, un conflicto de edición muestra la tabla y deja decidir (ENG-028)', async t => {
+  const s = await abrir(t);
+  const v = {...valido, id:'obs-conflicto'};
+  assert.equal((await formulario(s, {...v, clave:'f-r1'})).status, 303);
+  // Otra persona guarda la revisión 2 con cantidad 4.
+  assert.equal((await formulario(s, {...v, clave:'f-otra', revision:'2', cantidad:'4'})).status, 303);
+  // Quien cargó la revisión 1 envía la 2 con cantidad 9 y otra especie: choca la cantidad.
+  const r = await formulario(s, {...v, clave:'f-mia', revision:'2', cantidad:'9', especie:'<tangara>'});
+  assert.equal(r.status, 409);
+  const html = await r.text();
+  assert.match(html, /<title>Error: /);
+  assert.match(html, /<section id="conflicto" aria-labelledby="conflicto-titulo"/);
+  assert.match(html, /<caption>Cambios desde que cargó la revisión 1; la revisión actual es 2<\/caption>/);
+  assert.match(html, /<tr class="choque"><th scope="row">Cantidad observada<\/th><td>3<\/td><td>9<\/td><td>4<\/td><td><strong>Choque<\/strong><\/td><\/tr>/);
+  assert.match(html, /<th scope="row">Especie<\/th><td>colibri<\/td><td>&lt;tangara&gt;<\/td><td>colibri<\/td><td>Solo usted<\/td>/);
+  assert.match(html, /id="cantidad" name="cantidad"[^>]*aria-invalid="true"/);
+  assert.match(html, /id="revision" name="revision"[^>]*value="3"/);
+  assert.doesNotMatch(html, new RegExp(token));
+  assert.equal((await s.app.repositorio.listar('reserva-sur')).find(o => o.id === 'obs-conflicto').cantidad, 4);
+  // Sin choque: el formulario trae la propuesta combinada y nada se guarda hasta reenviar.
+  const q = await (await formulario(s, {...v, clave:'f-mia-2', revision:'2', especie:'tangara'})).text();
+  assert.match(q, /no chocan/);
+  assert.match(q, /id="especie" name="especie"[^>]*value="tangara"/);
+  assert.match(q, /id="cantidad" name="cantidad"[^>]*value="4"/);
+  assert.equal((await s.app.repositorio.listar('reserva-sur')).find(o => o.id === 'obs-conflicto').especie, 'colibri');
+  // Confirmar la propuesta guarda la revisión 3 con ambos cambios.
+  assert.equal((await formulario(s, {...v, clave:'f-confirma', revision:'3', especie:'tangara', cantidad:'4'})).status, 303);
+  const guardada = (await s.app.repositorio.listar('reserva-sur')).find(o => o.id === 'obs-conflicto');
+  assert.deepEqual([guardada.revision, guardada.especie, guardada.cantidad], [3, 'tangara', 4]);
+});

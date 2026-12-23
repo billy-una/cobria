@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { crearAplicacion } from '../ecosistema-app/src/composition.mjs';
 import { traducirErrorEs } from '../ecosistema-app/src/presentation/i18n/mensajes-es.mjs';
 import { pagina as paginaC5 } from './pagina.mjs';
-import { problemaDeConflicto } from './conflicto.mjs';
+import { problemaDeConflicto, reaplicar, tablaConflictoHtml } from './conflicto.mjs';
+import { CAMPOS as CAMPOS_PAGINA } from './pagina.mjs';
 
 const archivos = {'/app.js':['app.js','text/javascript; charset=utf-8'], '/style.css':['style.css','text/css; charset=utf-8']};
 const mensajes = {401:'Sesión de demostración ausente o vencida.',403:'No tiene permiso para realizar esta acción.',400:'Revise los campos y el formato de la solicitud.',404:'Ruta no disponible.',405:'Método no permitido.',413:'La solicitud supera 4096 bytes.',415:'Envíe contenido JSON.',500:'No fue posible completar la operación.'};
@@ -128,6 +129,17 @@ export async function abrirTaller({sesiones = new Map(), app = crearAplicacion()
           revision:entero(datos.get('revision') ?? '1'),observadaEn:datos.get('observadaEn')};
         const r = await registrar(cuerpo, clave, {...session, finalidad, traceId});
         if (r.estado < 300) { res.writeHead(303, {location:'/?guardada=1'}); return res.end(); }
+        if (r.conflicto) {
+          // Sin JavaScript (ENG-028, H33): la tabla dice qué cambió cada quien. Si nada choca, el
+          // formulario trae la propuesta combinada; si hay choque, conserva lo que la persona escribió.
+          // En ambos casos apunta a la revisión actual más uno y nada se guarda hasta que reenvíe.
+          const {propuesta, revisionEsperada} = reaplicar({...r.conflicto, campos:EDITABLES});
+          const etiquetas = Object.fromEntries(CAMPOS_PAGINA.map(c => [c.nombre, c.etiqueta]));
+          const conflicto = tablaConflictoHtml({...r.conflicto, campos:EDITABLES, etiquetas});
+          const base = propuesta ? Object.fromEntries(EDITABLES.map(c => [c, String(propuesta[c])])) : {};
+          return html(409, {valores:{...valores, ...base, revision:String(revisionEsperada + 1)}, errores:r.cuerpo.errors ?? [],
+            clave:randomUUID(), estado:r.cuerpo.detail, conflicto});
+        }
         return html(r.estado, {valores, errores:r.cuerpo.errors ?? [], clave:randomUUID(), estado:r.cuerpo.errors?.length ? 'Revise los campos marcados.' : r.cuerpo.detail});
       }
       if (archivos[url.pathname] && req.method === 'GET') {

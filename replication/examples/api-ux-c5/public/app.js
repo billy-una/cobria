@@ -56,7 +56,7 @@ async function ejecutar(escritura) {
   resultado.textContent = '';
   const headers = {authorization:`Bearer ${campo('sesion')}`};
   try {
-    const cuerpo = {id:campo('id'),ambito:campo('ambito'),especie:campo('especie'),cantidad:entero(campo('cantidad')),revision:1,observadaEn:campo('fecha')};
+    const cuerpo = {id:campo('id'),ambito:campo('ambito'),especie:campo('especie'),cantidad:entero(campo('cantidad')),revision:entero(campo('revision')),observadaEn:campo('fecha')};
     const firma = JSON.stringify(cuerpo);
     if (!operacion || operacion.firma !== firma) operacion = {firma,clave:crypto.randomUUID()};
     const response = await fetch(escritura ? '/api/observaciones' : `/api/observaciones?${new URLSearchParams({ambito:campo('ambito'),limite:'20'})}`, {method:escritura?'POST':'GET',headers:escritura?{...headers,'content-type':'application/json','idempotency-key':operacion.clave}:headers,body:escritura?firma:undefined,signal:AbortSignal.timeout(6000)});

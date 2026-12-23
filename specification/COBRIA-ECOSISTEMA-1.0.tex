@@ -7,6 +7,7 @@
 \usepackage{xcolor,booktabs,longtable,tabularx,array,enumitem,hyperref,microtype,amssymb}
 \usepackage{fancyhdr,lastpage,titlesec,tcolorbox,tikz}
 \usepackage{xurl}
+\usepackage{needspace}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \tcbuselibrary{breakable,skins}
 
@@ -343,6 +344,7 @@ una prueba depende de servicios no ejecutados, el resultado correcto es \emph{no
 \section{Protocolos obligatorios y evidencia}
 Los protocolos P1, P2, R1, S1 y A1 comprueban propiedades distintas. No deben combinarse
 en una puntuación que oculte fallos.
+\needspace{8\baselineskip}
 \begin{longtable}{p{.09\linewidth}p{.29\linewidth}p{.25\linewidth}p{.23\linewidth}}
 \toprule Prueba & Pregunta & Métricas mínimas & Límite \\ \midrule
 P1 & ¿La lectura derivada conserva significado y aporta un beneficio medible? & latencia, lecturas, bytes, p50/p95/p99 & una microprueba no demuestra arquitectura distribuida \\

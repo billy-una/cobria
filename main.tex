@@ -65,6 +65,12 @@
   {1ex}
   {\titlerule[0.6pt]\vspace{1.5ex}\huge}
 
+% Maquetación (inspección EP9): un párrafo no deja una línea suelta al inicio ni al final
+% de una página; \needspace evita que un título quede solo al pie antes de una tabla larga.
+\usepackage{needspace}
+\clubpenalty=10000
+\widowpenalty=10000
+
 \newcommand{\COBRIA}{\textsf{COBRIA}}
 \newcommand{\pendiente}[1]{\textit{[Pendiente: #1]}}
 

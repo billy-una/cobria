@@ -124,5 +124,6 @@ lleva la clave idempotente de su pedido para que un reenvío no cuente dos veces
 El almacén del taller simula la carrera con pausas; no prueba el aislamiento de un motor
 real. La conformidad de los adaptadores usa dobles fieles, no un MongoDB ni un CouchDB en
 ejecución. El servidor de C5 explica el conflicto con las versiones que guardó en memoria
-desde que arrancó; un servidor real las leería del historial del almacén. La tabla
-comparativa todavía no se muestra en la página sin JavaScript.
+desde que arrancó; un servidor real las leería del historial del almacén. La página sin
+JavaScript muestra la tabla comparativa y apunta el formulario a la revisión actual; con
+JavaScript, la página aún muestra el 409 como errores por campo, sin la tabla.
