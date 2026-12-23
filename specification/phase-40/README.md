@@ -1,6 +1,6 @@
 # Fase 40 — Lo que enseña la biblioteca de informática
 
-**Estado:** propuesta; los nueve contratos implementados en local, en libro y sitio; falta el cierre
+**Estado:** implementada en local el 22 de diciembre de 2026, sin validación operativa; la evidencia externa sigue pendiente  
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0
 **Plan:** [editorial/ampliacion-bibliografia/PLAN.md](../../editorial/ampliacion-bibliografia/PLAN.md)  
 **Procedencia:** [PROCEDENCIA.md](PROCEDENCIA.md), por libro
@@ -46,6 +46,16 @@ Comprueba que los nueve contratos estén completos, que su estado coincida con s
 que cada contrato implementado tenga su manual y su práctica en el currículo, que la
 procedencia declare los libros y que la fase no se declare implementada ni validada antes
 de tiempo.
+
+## Pendiente fuera del repositorio
+
+`status.json` lista lo que esta fase no puede demostrar por sí misma: la prueba de
+conformidad de cada adaptador contra un motor real, la evaluación con usuarios reales, los
+juicios de relevancia de personas, el costo y la latencia de un modelo de lenguaje real y la
+revisión humana. Hasta tenerlos, la fase no se declara validada.
+
+Sin contrato ni taller: las secciones del tema K (H25) en los manuales 49, 55, 56, 58, 59,
+60 y 62.
 
 ## Límites
 

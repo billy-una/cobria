@@ -1,6 +1,6 @@
 # Fase 39 — Medir, experimentar y predecir con datos del negocio
 
-**Estado:** propuesta; los cinco contratos implementados en local, en libro y sitio; falta el cierre
+**Estado:** implementada en local el 22 de diciembre de 2026, sin validación operativa; la evidencia externa sigue pendiente  
 **Alcance:** ecosistema pedagógico y operativo; no modifica COBRIA Core 1.0 ni `specification/analytics-ai/`
 **Plan:** [editorial/ampliacion-datos/PLAN.md](../../editorial/ampliacion-datos/PLAN.md)  
 **Procedencia:** [PROCEDENCIA.md](PROCEDENCIA.md), por libro
@@ -46,6 +46,13 @@ Comprueba que los cinco contratos estén completos, que su estado coincida con s
 que cada contrato implementado tenga su manual y su práctica en el currículo, que la
 procedencia declare los libros y que la fase no se declare implementada ni validada antes
 de tiempo.
+
+## Pendiente fuera del repositorio
+
+`status.json` lista lo que esta fase no puede demostrar por sí misma: experimentos con
+usuarios reales, pronósticos con datos reales, un modelo en producción vigilado con datos
+reales y la revisión de una persona experta en estadística externa al proyecto. Hasta
+tenerlos, la fase no se declara validada.
 
 ## Límites
 
