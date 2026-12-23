@@ -1,6 +1,6 @@
 # Revisión bibliográfica dirigida y procedencia EP7
 
-Corpus de 46 referencias compartidas. Revisión exploratoria asistida; no revisión sistemática concluida.
+Corpus de 72 referencias compartidas. Revisión exploratoria asistida; no revisión sistemática concluida.
 
 ## Comparación de mecanismos
 

@@ -14,6 +14,10 @@ libros se citan como lectura complementaria (decisión D8), no como norma.
 | Bases de datos, optimización y decisión | Seguin, *The Little Redis Book* y *The Little MongoDB Book*; Kochenderfer y Wheeler, *Algorithms for Optimization*; Kochenderfer, Wheeler y Wray, *Algorithms for Decision Making*; Boyd y Vandenberghe, *Convex Optimization* | ENG-028, ENG-036, manuales 55 y 64 |
 | Aprendizaje automático y lenguaje | James y otros, *An Introduction to Statistical Learning with Applications in Python*; Deisenroth, Faisal y Ong, *Mathematics for Machine Learning*; Prince, *Understanding Deep Learning*; Zhang y otros, *Dive into Deep Learning*; Jurafsky y Martin, *Speech and Language Processing* | ENG-034, ENG-035, enmiendas H24 a ENG-023 y ENG-026, manuales 62 y 63 |
 
+Los libros están en `referencias.bib` como lectura complementaria, salvo el de Lucena y
+*Python para todos*: la consulta de enlaces del 22 de diciembre de 2026 no encontró una
+página del autor que respondiera, y no se citan sin una fuente verificable.
+
 El tema K (H25) dejó secciones sin contrato ni taller en los manuales 49, 55, 56, 58, 59,
 60 y 62.
 

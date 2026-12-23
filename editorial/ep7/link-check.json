@@ -1,8 +1,36 @@
 {
   "schemaVersion": "1.0.0",
-  "checkedAt": "2026-10-23T20:35:13.454Z",
+  "checkedAt": "2026-12-22T23:57:47.860Z",
   "method": "GET público con límite; SHA de respuesta observada. HTTP no prueba exactitud ni lectura íntegra. Sin credenciales ni texto de terceros redistribuido.",
   "records": [
+    {
+      "id": "abelson1996sicp",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://mitpress.mit.edu/9780262510875/structure-and-interpretation-of-computer-programs/",
+        "finalUrl": "https://mitpress.mit.edu/9780262510875/structure-and-interpretation-of-computer-programs/",
+        "status": 200,
+        "ok": true,
+        "bytes": 99268,
+        "sha256": "a4e9ee906e8ed681d39fe930ea00906e8951c6b1f4b2d0cc63944d92dcdb80d3",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "anderson2020security",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://www.cl.cam.ac.uk/archive/rja14/book.html",
+        "finalUrl": "https://www.cl.cam.ac.uk/archive/rja14/book.html",
+        "status": 200,
+        "ok": true,
+        "bytes": 16536,
+        "sha256": "eb4eea4b7270b8ac49c5004c9ee63d378aa8397d6fb17c5b27f24f72d89a81ab",
+        "metadata": null
+      },
+      "doi": null
+    },
     {
       "id": "apa2020manual",
       "link": {
@@ -105,6 +133,62 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "bonaventure2021networking",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://www.computer-networking.info/",
+        "finalUrl": "https://www.computer-networking.info/",
+        "status": 200,
+        "ok": true,
+        "bytes": 11435,
+        "sha256": "1a04cd829f20a3a64d0adbfcb6f0b836307af1983b926932f5a8d41f68442165",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "boneh2023cryptography",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://toc.cryptobook.us/",
+        "finalUrl": "https://toc.cryptobook.us/",
+        "status": 200,
+        "ok": true,
+        "bytes": 4968,
+        "sha256": "889e2dcc25388558eee9a343b353ce8f9e1e933d02d5290932ad79dd70d97168",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "boyd2004convex",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://web.stanford.edu/~boyd/cvxbook/",
+        "finalUrl": "https://web.stanford.edu/~boyd/cvxbook/",
+        "status": 200,
+        "ok": true,
+        "bytes": 4498,
+        "sha256": "03b951d999b85133725f47d4fe5b96d8a226bb3561ad7ef4fb22f18a01440b9f",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "bruce2022estadistica",
+      "checkedAt": "2026-12-22T23:57:47.860Z",
+      "link": {
+        "requestedUrl": "https://catalogobiblio.unach.cl/vufind/Record/ELB281858",
+        "finalUrl": "https://catalogobiblio.unach.cl/vufind/Record/ELB281858",
+        "status": 403,
+        "ok": false,
+        "bytes": 5557,
+        "sha256": "b14191dfbf6d788923d50be34b093c1853d074d6d713a4dd3e4e05ba48183b42",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
       "id": "buneman2001provenance",
       "link": {
         "requestedUrl": "https://doi.org/10.1007/3-540-44503-X_20",
@@ -159,6 +243,20 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "chacon2014progit",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://git-scm.com/book/es/v2",
+        "finalUrl": "https://git-scm.com/book/es/v2",
+        "status": 200,
+        "ok": true,
+        "bytes": 123511,
+        "sha256": "262e489dfd9f64323b70a987daefd2bcd76bc2e452db6ca7b36b2f377895077e",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
       "id": "chang2006bigtable",
       "link": {
         "requestedUrl": "https://www.usenix.org/conference/osdi-06/bigtable-distributed-storage-system-structured-data",
@@ -171,6 +269,20 @@
       },
       "doi": null,
       "checkedAt": "2026-10-23T20:32:53.178Z"
+    },
+    {
+      "id": "chimero2012shape",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://shapeofdesignbook.com/",
+        "finalUrl": "https://shapeofdesignbook.com/",
+        "status": 200,
+        "ok": true,
+        "bytes": 5188,
+        "sha256": "f354394ef9ca88dbfbaf59e342f5e2aaa4559f90e5af888a07a0d6fa694cd9af",
+        "metadata": null
+      },
+      "doi": null
     },
     {
       "id": "cooper2010ycsb",
@@ -345,6 +457,34 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "deisenroth2020mml",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://mml-book.github.io/",
+        "finalUrl": "https://mml-book.github.io/",
+        "status": 200,
+        "ok": true,
+        "bytes": 10077,
+        "sha256": "7e5eaca3abc2a79a446a7b9205f36af778f284b759a61aa685f7eac419b26c09",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "dordal2023networks",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://intronetworks.cs.luc.edu/",
+        "finalUrl": "https://intronetworks.cs.luc.edu/",
+        "status": 200,
+        "ok": true,
+        "bytes": 8258,
+        "sha256": "c486d66c44d0f604e17df87a6bc3cb6e2924d9f30c5121b1d82e6812d667582d",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
       "id": "evans2003ddd",
       "link": {
         "requestedUrl": "https://www.informit.com/store/domain-driven-design-tackling-complexity-in-the-heart-9780321125217",
@@ -488,6 +628,34 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "geron2023aprende",
+      "checkedAt": "2026-12-22T23:57:47.860Z",
+      "link": {
+        "requestedUrl": "https://www.anayamultimedia.es/primer_capitulo/aprende-machine-learning-con-scikit-learn-keras-y-tensorflow-tercera-edicion.pdf",
+        "finalUrl": "https://www.anayamultimedia.es/primer_capitulo/aprende-machine-learning-con-scikit-learn-keras-y-tensorflow-tercera-edicion.pdf",
+        "status": 200,
+        "ok": true,
+        "bytes": 2238116,
+        "sha256": "95ac4a4a345c9cc054d59f83aab099b530d09589cc5e3d022817265cbccc0773",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "grus2019cienciadatos",
+      "checkedAt": "2026-12-22T23:57:47.860Z",
+      "link": {
+        "requestedUrl": "https://www.oreilly.com/library/view/ciencia-de-datos/9781098182625/",
+        "finalUrl": "https://www.oreilly.com/library/view/ciencia-de-datos/9781098182625/",
+        "status": 403,
+        "ok": false,
+        "bytes": 597,
+        "sha256": "7cba5e32d48b83915fb086e3062ccb7b32c8fa991b1535604102ddb95b16eacc",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
       "id": "gupta1993incremental",
       "checkedAt": "2026-10-23T20:35:13.454Z",
       "link": {
@@ -589,6 +757,20 @@
           "doi": null
         }
       ]
+    },
+    {
+      "id": "haverbeke2024eloquent",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://eloquentjavascript.net/",
+        "finalUrl": "https://eloquentjavascript.net/",
+        "status": 200,
+        "ok": true,
+        "bytes": 6133,
+        "sha256": "a89c13c8a0aaecbe1113dec921f11de0d0258580bee1b40682d4ed8045fa3666",
+        "metadata": null
+      },
+      "doi": null
     },
     {
       "id": "helland2015immutability",
@@ -731,6 +913,34 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "james2023islp",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://www.statlearning.com/",
+        "finalUrl": "https://www.statlearning.com/",
+        "status": 200,
+        "ok": true,
+        "bytes": 880908,
+        "sha256": "288dfef3ad1f695d4157ee3dfb83f0fe76c9af31c95655e46583bfcbc23d3ed8",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "jurafsky2026slp",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://web.stanford.edu/~jurafsky/slp3/",
+        "finalUrl": "https://web.stanford.edu/~jurafsky/slp3/",
+        "status": 200,
+        "ok": true,
+        "bytes": 9910,
+        "sha256": "9a4a0d64cf9ddb647c91fd6fc81b1cb2cb87b572c269ded52fbcb04388f8567d",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
       "id": "kapoor2023leakage",
       "link": {
         "requestedUrl": "https://www.sciencedirect.com/science/article/pii/S2666389923001599",
@@ -783,6 +993,20 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "keith2016resilient",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://resilientwebdesign.com/",
+        "finalUrl": "https://resilientwebdesign.com/",
+        "status": 200,
+        "ok": true,
+        "bytes": 11729,
+        "sha256": "df8fdb2c8f273659b23c536cd15b870a505e97c7e39fc1d89fcbf236534dc1dc",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
       "id": "kleppmann2017data",
       "link": {
         "requestedUrl": "https://dataintensive.net/",
@@ -795,6 +1019,34 @@
       },
       "doi": null,
       "checkedAt": "2026-10-23T20:32:53.178Z"
+    },
+    {
+      "id": "kochenderfer2022decision",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://algorithmsbook.com/",
+        "finalUrl": "https://algorithmsbook.com/",
+        "status": 200,
+        "ok": true,
+        "bytes": 7674,
+        "sha256": "4176f5cd334a9805aa2a70798ef009c42b923e7459637bda09e5e6f2f7bc8e35",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "kochenderfer2026optimization",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://algorithmsbook.com/optimization/",
+        "finalUrl": "https://algorithmsbook.com/optimization/",
+        "status": 200,
+        "ok": true,
+        "bytes": 11886,
+        "sha256": "992aa4f924d86b5abdac12239147bf77369f91919fde5f2c740dc86ae909ec87",
+        "metadata": null
+      },
+      "doi": null
     },
     {
       "id": "lewis2020rag",
@@ -931,6 +1183,17 @@
         }
       },
       "checkedAt": "2026-10-23T20:32:53.178Z"
+    },
+    {
+      "id": "lores2001aipo",
+      "checkedAt": "2026-12-22T23:57:47.860Z",
+      "link": {
+        "requestedUrl": "https://aipo.es/wp-content/uploads/2022/02/LibroAIPO.pdf",
+        "ok": false,
+        "status": null,
+        "error": "respuesta mayor al límite de 6 MiB"
+      },
+      "doi": null
     },
     {
       "id": "microsoft2025cqrs",
@@ -1180,6 +1443,49 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "nist2024csf",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://doi.org/10.6028/NIST.CSWP.29",
+        "finalUrl": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+        "status": 200,
+        "ok": true,
+        "bytes": 1518858,
+        "sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+        "metadata": null
+      },
+      "doi": {
+        "requestedUrl": "https://api.crossref.org/works/10.6028%2FNIST.CSWP.29",
+        "finalUrl": "https://api.crossref.org/works/10.6028%2FNIST.CSWP.29",
+        "status": 200,
+        "ok": true,
+        "bytes": 3265,
+        "sha256": "b6073439518b66209b62de73287a8a08fc4b1c27d147a047f3123ad771b31fa1",
+        "metadata": {
+          "title": [
+            "The NIST Cybersecurity Framework (CSF) 2.0"
+          ],
+          "subtitle": [],
+          "author": [
+            {
+              "name": "National Institute of Standards and Technology"
+            }
+          ],
+          "published": {
+            "date-parts": [
+              [
+                2024,
+                2,
+                26
+              ]
+            ]
+          },
+          "publisher": "National Institute of Standards and Technology",
+          "container": []
+        }
+      }
+    },
+    {
       "id": "nist2024genai",
       "link": {
         "requestedUrl": "https://doi.org/10.6028/NIST.AI.600-1",
@@ -1311,6 +1617,20 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "owasp2020wstg",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://owasp.org/www-project-web-security-testing-guide/v42/",
+        "finalUrl": "https://wstg.owasp.org/v4.2/",
+        "status": 200,
+        "ok": true,
+        "bytes": 86226,
+        "sha256": "20d9604c63c8234c4aa5bcb292e8df5f8f1c19a394829f7be56dfb8a3b7b1018",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
       "id": "pavlo2017selfdriving",
       "link": {
         "requestedUrl": "https://www.cidrdb.org/cidr2017/papers/p42-pavlo-cidr17.pdf",
@@ -1383,6 +1703,20 @@
         }
       },
       "checkedAt": "2026-10-23T20:32:53.178Z"
+    },
+    {
+      "id": "prince2023udl",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://udlbook.github.io/udlbook/",
+        "finalUrl": "https://udlbook.github.io/udlbook/",
+        "status": 200,
+        "ok": true,
+        "bytes": 851,
+        "sha256": "902d5eea8a2384abbbeb8cbc90241f32ba6b3950305087d9ae59d10ca7acd210",
+        "metadata": null
+      },
+      "doi": null
     },
     {
       "id": "rico2016multitarget",
@@ -1548,6 +1882,48 @@
       "checkedAt": "2026-10-23T20:32:53.178Z"
     },
     {
+      "id": "seguin2011mongodb",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://www.openmymind.net/2011/3/28/The-Little-MongoDB-Book/",
+        "finalUrl": "https://www.openmymind.net/2011/3/28/The-Little-MongoDB-Book/",
+        "status": 200,
+        "ok": true,
+        "bytes": 8639,
+        "sha256": "71c1b5f6b401aff17af3e73371b95242804abce944910dfc242a636c5e89c204",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "seguin2012redis",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://www.openmymind.net/2012/1/23/The-Little-Redis-Book/",
+        "finalUrl": "https://www.openmymind.net/2012/1/23/The-Little-Redis-Book/",
+        "status": 200,
+        "ok": true,
+        "bytes": 8962,
+        "sha256": "5d6a3774bf4b4c61c9cb4b79608888d063c6c3d219c86dd3f5f6c53b66b13097",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
+      "id": "vanhoutven2017crypto101",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://www.crypto101.io/",
+        "finalUrl": "https://www.crypto101.io/",
+        "status": 200,
+        "ok": true,
+        "bytes": 5246,
+        "sha256": "791a95ecb50080e94ba1a1146ed83ce03aa864eb6a04dc62527bfe0966fb1536",
+        "metadata": null
+      },
+      "doi": null
+    },
+    {
       "id": "vaswani2017attention",
       "link": {
         "requestedUrl": "https://papers.nips.cc/paper/7181-attention-is-all-you-need",
@@ -1574,6 +1950,20 @@
       },
       "doi": null,
       "checkedAt": "2026-10-23T20:32:53.178Z"
+    },
+    {
+      "id": "zhang2026d2l",
+      "checkedAt": "2026-12-22T23:56:51.158Z",
+      "link": {
+        "requestedUrl": "https://d2l.ai/",
+        "finalUrl": "https://d2l.ai/",
+        "status": 200,
+        "ok": true,
+        "bytes": 907410,
+        "sha256": "16196fb392449a4aaf586760c86eaaec95049cae9323c36775da7a0f94f0f363",
+        "metadata": null
+      },
+      "doi": null
     }
   ]
 }

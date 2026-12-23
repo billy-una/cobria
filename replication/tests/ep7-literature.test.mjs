@@ -8,7 +8,7 @@ import {buildEp7,validateSelection,checkIdentity,bibliographyHtml} from '../../e
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const selection=JSON.parse(read('editorial/ep7/selection.json'));
 test('EP7 verifica derivados sin red ni modificación de fuentes',()=>{
-  const r=buildEp7({check:true});assert.equal(r.references.length,46);assert.equal(r.systematicReviewComplete,false);assert.equal(Object.keys(r.moduleSources).length,17);assert.equal(r.comparisons.length,6);
+  const r=buildEp7({check:true});assert.equal(r.references.length,72);assert.equal(r.systematicReviewComplete,false);assert.equal(Object.keys(r.moduleSources).length,17);assert.equal(r.comparisons.length,6);
 });
 test('EP7 conserva la identidad bibliográfica corregida',()=>{
   const b=readBib();const find=id=>b.find(x=>x.id===id);
@@ -30,7 +30,7 @@ test('EP7 no inventa doble cribado ni confunde documentos técnicos con normas',
 });
 test('EP7 libro y web consumen el mismo corpus sin bibliografía copiada',()=>{
   assert.match(read('libro-cobria/build-book.mjs'),/bibliographyHtml\(literature\)/);assert.match(read('sitio/app/topic-references.tsx'),/editorial\/ep7\/references.json/);assert.match(read('sitio/app/manual.tsx'),/<TopicReferences kind=\{kind\}/);
-  const html=bibliographyHtml(buildEp7({check:true}));assert.equal((html.match(/id="ref-/g)||[]).length,46);assert.match(html,/no se ha completado una revisión sistemática/);
+  const html=bibliographyHtml(buildEp7({check:true}));assert.equal((html.match(/id="ref-/g)||[]).length,72);assert.match(html,/no se ha completado una revisión sistemática/);
 });
 test('EP7 analizador de BibTeX conserva llaves internas y autores corporativos',()=>{
   const r=parseBib('@book{a, author={{W3C}}, title={T{é}cnica}, year={2020}, url={https://example.test}}');assert.equal(r[0].author,'{W3C}');assert.equal(r[0].title,'T{é}cnica');

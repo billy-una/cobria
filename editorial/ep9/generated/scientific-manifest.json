@@ -11,14 +11,14 @@
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
         "editorial/ep6/synthesis.tex": "b984f0123ccf3b054384072d97f033fce35846ecc63f4692926d82081b954300",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
-        "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
+        "editorial/ep7/method.tex": "914654c756b71b2fe8f9e85060b4d4e058a46a66c38448088eabc68f9dec4a16",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
         "editorial/generated/ecosistema-13-14/interpretacion.tex": "8047d1526642d2aa7d8538c4a4a0aeedf3f938efabe3f2434711bcfe1e13e4db",
         "editorial/generated/evidence-r7.tex": "613c433665c62cae20246884279650e10e48f405eed209fe525d6a8f348bc939",
         "editorial/generated/identity.tex": "e16059f2d05d6efa34acf8131fee0339af358e8085a259cb60eb914a86a571a3",
-        "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51"
+        "referencias.bib": "38216efd0945580f26101f64e743b58e93f0be3d8ea3bda1f2eac0457f6fbe92"
       },
-      "htmlSha256": "37f6cb681747c8a01eaf6facbe8047ed991af278d9db91686d82a7d811b424c9",
+      "htmlSha256": "7ed220814a293880e7a44b525c1f75aa3426a9a2708348786e064cf4201ecbfc",
       "diagrams": [
         {
           "id": "articulo-01",
@@ -88,7 +88,7 @@
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
         "editorial/ep6/synthesis.tex": "b984f0123ccf3b054384072d97f033fce35846ecc63f4692926d82081b954300",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
-        "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
+        "editorial/ep7/method.tex": "914654c756b71b2fe8f9e85060b4d4e058a46a66c38448088eabc68f9dec4a16",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
         "editorial/generated/ecosistema-13-14/interpretacion.tex": "8047d1526642d2aa7d8538c4a4a0aeedf3f938efabe3f2434711bcfe1e13e4db",
         "editorial/generated/evidence-r7.tex": "613c433665c62cae20246884279650e10e48f405eed209fe525d6a8f348bc939",
@@ -106,10 +106,10 @@
         "partes/parte-viii-anexos-reproducibilidad.tex": "22494bdaa23be7f33a832fed6f4508c8f02c114428e5711f028ad2108c8380b2",
         "partes/parte-viii-manual-replica-nosql.tex": "b0e86bc58ba38efe0a0415f7be1cf4ff639a06bc0e2363de53de53678cad693a",
         "portada.tex": "439404da5c1a7e277ce48dee5555efd836219bfeec4676b137fad651eb6a895b",
-        "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
+        "referencias.bib": "38216efd0945580f26101f64e743b58e93f0be3d8ea3bda1f2eac0457f6fbe92",
         "replication/results/context-figures/contratos-ia.tex": "e0035c10add9bb5b5a6aa63c3ea28f92080895ca9a33ee66bab9595c91df48fd"
       },
-      "htmlSha256": "a4a31377eb88d380f7c070b176a0be39a6ca331a215fa0256d8d6b85a57b21a3",
+      "htmlSha256": "8ba5b49ef688ea5e551da92fd4b3f267c9361932f20339736ab66dbc983597ff",
       "diagrams": [
         {
           "id": "maestro-01",
@@ -671,7 +671,7 @@
       "id": "especificacion",
       "html": "editorial/ep9/generated/especificacion.html",
       "sourceSha256": {
-        "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
+        "referencias.bib": "38216efd0945580f26101f64e743b58e93f0be3d8ea3bda1f2eac0457f6fbe92",
         "specification/COBRIA-ECOSISTEMA-1.0.tex": "dc5d7ccddd0393b7e307a66c3f176a3f0ec8ea7ac06c304202da2ab4074344f2",
         "specification/generated/requirements-1.0.tex": "e1ae1cee72b735100cdeb27aba9474a2117bd8401afce477741357b5cd8fed53",
         "specification/generated/traceability-1.0.tex": "3fd6caa6b0d974fc3590cffe5101112cb85cb3023a1ae997c09421fc0f5d3a83"
@@ -762,15 +762,15 @@
         "editorial/ep6/evidence-table.tex": "9acb40a6711eef99f9af4a6ccb71192acebb3aa41db37943b25f9500c937a6e3",
         "editorial/ep6/synthesis.tex": "b984f0123ccf3b054384072d97f033fce35846ecc63f4692926d82081b954300",
         "editorial/ep7/comparison.tex": "f67596c3b823b1d740b4dda9291c325d81839c7ae36e59463f512f39d04122b9",
-        "editorial/ep7/method.tex": "b77d30a8dd45c31e4734a8cf420614ade3de75873020f8f3c01775dae35caa64",
+        "editorial/ep7/method.tex": "914654c756b71b2fe8f9e85060b4d4e058a46a66c38448088eabc68f9dec4a16",
         "editorial/ep8/scope.tex": "c4fa1a2d6d00242cfb169e131097d4a53df379db785d78de71f0de6dc9f0a480",
         "editorial/generated/ecosistema-13-14/interpretacion.tex": "8047d1526642d2aa7d8538c4a4a0aeedf3f938efabe3f2434711bcfe1e13e4db",
         "editorial/generated/evidence-r7.tex": "613c433665c62cae20246884279650e10e48f405eed209fe525d6a8f348bc939",
         "editorial/generated/identity.tex": "e16059f2d05d6efa34acf8131fee0339af358e8085a259cb60eb914a86a571a3",
-        "referencias.bib": "5a4715403883bd6e94835d02e72309bbd3ba27e17005af2b9a5450aa02235d51",
+        "referencias.bib": "38216efd0945580f26101f64e743b58e93f0be3d8ea3bda1f2eac0457f6fbe92",
         "review/blind-article.tex": "1b4692b19f8cbd43f2a527d173ce36f49aff1a883076782bdf28d597deb18509"
       },
-      "htmlSha256": "9d8acf7d71c83ea37e96a8d12fa1b521767c94a8101fdfafd21ccb12546c7d88",
+      "htmlSha256": "02520d4c9ecc0883f2b4ad16afc38cf5b622d2e580d7ae6182c923a59f0933fd",
       "diagrams": [
         {
           "id": "ciega-01",

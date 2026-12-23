@@ -2,7 +2,7 @@
 
 Los hallazgos de [`PLAN.md`](../../editorial/ampliacion-datos/PLAN.md) salen de comparar
 COBRIA con tres libros de ciencia de datos y estadística. Los libros se citan como
-lectura complementaria (decisión D8), no como norma.
+lectura complementaria (decisión D8) en `referencias.bib`, no como norma.
 
 | Libro | Qué se tomó | Contratos |
 |---|---|---|
