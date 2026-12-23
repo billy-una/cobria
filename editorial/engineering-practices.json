@@ -193,7 +193,7 @@
       "rule": "Cada monto es un entero en la unidad mínima con su moneda; se redondea en una sola función, el formato no cambia el valor y los movimientos se anexan a un libro. Un pago sigue una máquina de estados idempotente y se concilia contra el corte del proveedor.",
       "steps": ["Captura el monto desde texto sin adivinar separadores y guárdalo en la unidad mínima.", "Reparte y convierte con un único redondeo; el tipo de cambio declara fuente y fecha.", "Aplica cada aviso del proveedor una sola vez, sin retroceder el estado, y abre un caso por cada diferencia al conciliar."],
       "code": "const visita = desdeTexto('45.00', 'USD'); // { unidades: 4500, moneda: 'USD' }\nconst guias = repartir(multiplicar(visita, '0.85'), [2, 1, 1]);\npagos.recibirAviso(cuerpoCrudo, firma); // verifica y PAYMENT_EVENT_DUPLICATE si ya se aplicó\npagos.conciliar(corteDelProveedor); // un caso RECON_* por diferencia\nnpm test --prefix replication/examples/negocio-c11",
-      "verification": "Repartir no pierde ni inventa céntimos; un reembolso mayor que lo capturado abre PAYMENT_REFUND_EXCEEDS_CAPTURE y, en el recorrido del taller, un reembolso que el proveedor reporta por 900 céntimos frente a 1000 en el sistema abre RECON_AMOUNT_MISMATCH.",
+      "verification": "Repartir no pierde ni inventa céntimos; un reembolso mayor que lo capturado abre PAYMENT_REFUND_EXCEEDS_CAPTURE, y un monto distinto en el corte del proveedor, RECON_AMOUNT_MISMATCH.",
       "limit": "El proveedor es simulado y las cifras son didácticas; no certifica una pasarela ni es asesoría financiera, contable o fiscal. Contratos ENG-015 y ENG-016 y manual 41."
     },
     {
@@ -360,10 +360,10 @@
       "id": "OP36", "modules": ["seguridad", "operaciones"],
       "title": "Cerrar los caminos de abuso y los controles internos",
       "situation": "Alguien confirma una reserva sin pagar saltando un paso, canjea diez veces el mismo cupón a la vez, aprueba su propio pago a proveedor y el servicio de vista previa descarga una dirección interna.",
-      "rule": "Cada flujo de negocio es una máquina de estados con transiciones condicionales; el precio lo calcula el servidor; las operaciones sensibles exigen doble control con otra persona y datos congelados; la suplantación tiene motivo, plazo y acciones prohibidas; la auditoría es una cadena con clave y ancla, y las URL salientes se resuelven y se rechazan si son internas.",
+      "rule": "Cada flujo es una máquina de estados con transiciones condicionales y el precio lo calcula el servidor; lo sensible exige doble control; la suplantación tiene motivo y plazo; la auditoría es una cadena con clave, y una URL saliente interna se rechaza.",
       "steps": ["Declara el flujo y revisa que cada transición tenga prueba de salto y de repetición.", "Pon doble control y suplantación con motivo y auditoría encadenada.", "Pasa cada URL saliente por el guardián, también en cada redirección."],
       "code": "await crearMaquina(flujo).aplicar(id, 'confirmar'); // FLOW_STEP_SKIPPED\ncontrol.aprobar(solicitud, { aprobador: solicitante }); // DUAL_SAME_PERSON\nverificarAuditoria(entradas, clave, ancla); // delata cambio, borrado o corte\nawait guardian.validar('https://169.254.169.254/'); // URL_INTERNAL_ADDRESS",
-      "verification": "De diez canjes simultáneos del mismo cupón pasa uno; ejecutar con otra cuenta bancaria falla con DUAL_DATA_CHANGED; cambiar la cuenta bancaria suplantando falla con IMPERSONATION_ACTION_FORBIDDEN; 2130706433 y [::1] se rechazan también por redirección.",
+      "verification": "De diez canjes simultáneos del mismo cupón pasa uno; ejecutar con otra cuenta bancaria falla con DUAL_DATA_CHANGED; 2130706433 y [::1] se rechazan también por redirección.",
       "limit": "Mecanismos en memoria con resolutor inyectado; no reemplaza una revisión de fraude ni una prueba de penetración. Contrato ENG-031 y manual 58."
     },
     {
@@ -420,10 +420,10 @@
       "id": "OP42", "modules": ["ia", "operaciones"],
       "title": "Decidir y asignar con cuentas, no con corazonadas",
       "situation": "La reserva acepta 14 reservas para 12 cupos porque «siempre falta alguien», pide las mismas capas que la semana pasada y los turnos de guías no cierran sin que nadie sepa por qué.",
-      "rule": "Una política bajo incertidumbre declara el costo de cada error y la distribución supuesta, y se adopta solo si gana a la regla actual en una simulación con semilla e intervalo; una asignación declara restricciones y objetivo, pasa por un verificador independiente y explica por qué no hay solución cuando no la hay; cada consulta frecuente usa un índice.",
+      "rule": "Una política declara el costo de cada error y la distribución supuesta, y se adopta solo si gana a la regla actual en una simulación con semilla; una asignación pasa por un verificador independiente y explica por qué no hay solución; cada consulta frecuente usa un índice.",
       "steps": ["Calcula el costo esperado de cada política y simúlala contra la regla actual con escenarios comunes.", "Asigna con búsqueda exacta, verifica con código aparte y calcula el precio sombra de cada restricción.", "Revisa que cada consulta frecuente tenga su índice antes de salir."],
-      "code": "costoEsperadoSobreventa({ cupos: 12, limite: 13, precio: 15000, compensacion: 60000, probabilidadLlegar: 0.88 });\nadoptar(compararConRegla(nueva, actual, escenario, { semilla: 21 })); // POLICY_NOT_BETTER_THAN_CURRENT\nasignar(dia); // costo 6; ASSIGNMENT_INFEASIBLE explica el motivo\nexigirIndices(coleccion, consultasFrecuentes); // QUERY_FULL_SCAN\nnpm test --prefix replication/examples/decisiones-c13",
-      "verification": "Aceptar 13 sale entre 489 y 2097 más caro por visita y se rechaza; con 80 % de llegada y un vale de 20 000, aceptar 14 se adopta; una salida en francés explica «s2 necesita 1 guía con fr y solo hay 0»; una consulta sin índice recorre 1000 reservas.",
+      "code": "adoptar(compararConRegla(nueva, actual, escenario, { semilla: 21 })); // POLICY_NOT_BETTER_THAN_CURRENT\nasignar(dia); // costo 6; ASSIGNMENT_INFEASIBLE explica el motivo\nexigirIndices(coleccion, consultasFrecuentes); // QUERY_FULL_SCAN\nnpm test --prefix replication/examples/decisiones-c13",
+      "verification": "Aceptar 13 reservas para 12 cupos sale entre 489 y 2097 más caro por visita y se rechaza; una salida en francés explica «s2 necesita 1 guía con fr y solo hay 0».",
       "limit": "Un periodo, llegadas independientes y búsqueda exacta solo para problemas pequeños; las cifras son supuestos didácticos. Contrato ENG-036 y manual 64."
     }
   ]

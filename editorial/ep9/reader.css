@@ -13,7 +13,7 @@ pre{font: .9rem/1.6 Mono,monospace;white-space:pre-wrap;overflow-wrap:anywhere;b
 code{font-family:Mono,monospace;overflow-wrap:anywhere}
 .table-scroll{max-width:100%;overflow:auto;border:1px solid #8b9d93;padding:.25rem}
 table{border-collapse:collapse;width:100%;font-size:1rem}td,th{padding:.55rem;text-align:left;vertical-align:top;border-bottom:1px solid #8b9d93}
-th{color:#174a3a;background:#edf4ef}p,li,td,dd{overflow-wrap:anywhere}
+th{color:#174a3a;background:#edf4ef}p,li,td,dd,div,span{overflow-wrap:anywhere}
 math[display=block]{display:block;max-width:100%;overflow:auto;padding-block:.6rem}
 math[display=inline]{display:inline-block;vertical-align:middle;max-width:100%;overflow:auto}
 details{border-left:3px solid #2f7d62;padding:.6rem 1rem;margin-block:1rem}summary{cursor:pointer;font-weight:700}
