@@ -104,3 +104,14 @@ test('C8 guarda en disco sin JavaScript y marca el campo que falla',async t=>{
   assert.match(await (await fetch(`${app.url}/?guardada=1`)).text(),/Observación confirmada en disco\./);
   assert.equal((await (await app.get()).json()).datos.length,1);
 });
+test('C8 sin JavaScript muestra la tabla ante un conflicto de edición',async t=>{
+  const app=await abrir(t);
+  const enviar=campos=>fetch(`${app.url}/formulario`,{method:'POST',redirect:'manual',headers:{'content-type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({sesion:token,id:'obs-c8-conflicto',ambito:'reserva-sur',especie:'colibri',cantidad:'2',revision:'1',observadaEn:'2026-10-18T12:00:00Z',...campos}).toString()});
+  assert.equal((await enviar({clave:'form-c8-r1'})).status,303);
+  assert.equal((await enviar({clave:'form-c8-otra',revision:'2',cantidad:'4'})).status,303);
+  const r=await enviar({clave:'form-c8-mia',revision:'2',cantidad:'9'});
+  assert.equal(r.status,409);const html=await r.text();
+  assert.match(html,/<tr class="choque"><th scope="row">Cantidad observada<\/th><td>2<\/td><td>9<\/td><td>4<\/td>/);
+  assert.match(html,/id="revision" name="revision"[^>]*value="3"/);
+});

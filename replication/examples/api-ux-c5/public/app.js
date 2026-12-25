@@ -41,6 +41,37 @@ function mostrarErrores(errores) {
   if (n) resumen.focus();
 }
 
+// Conflicto de edición (409 con `comparacion`): dibuja la misma tabla que la página sin
+// JavaScript. Todo valor entra con textContent. Nada se guarda: la persona revisa y reenvía.
+const seccion = document.querySelector('#conflicto');
+const zonaTabla = seccion.querySelector('.tabla-desplazable');
+const crear = (etiqueta, texto, atributos = {}) => {
+  const e = document.createElement(etiqueta); e.textContent = String(texto ?? '');
+  for (const [k, v] of Object.entries(atributos)) e.setAttribute(k, v);
+  return e;
+};
+function limpiarConflicto() { seccion.hidden = true; zonaTabla.replaceChildren(); }
+function mostrarConflicto({ comparacion, propuesta }) {
+  const tabla = crear('table', '', { class: 'conflicto' });
+  const cabeza = document.createElement('thead'), titulos = document.createElement('tr'), cuerpo = document.createElement('tbody');
+  for (const t of ['Campo', 'Al cargar', 'Su valor', 'Valor actual', 'Estado']) titulos.append(crear('th', t, { scope: 'col' }));
+  cabeza.append(titulos);
+  for (const c of comparacion.campos) {
+    const input = form.querySelector(`[name="${CSS.escape(c.field)}"]`);
+    const etiqueta = input ? document.querySelector(`label[for="${input.id}"]`).textContent : c.field;
+    const fila = document.createElement('tr'), celda = document.createElement('td');
+    if (c.estado === 'choque') fila.className = 'choque';
+    celda.append(crear(c.estado === 'choque' ? 'strong' : 'span', c.estadoTexto));
+    fila.append(crear('th', etiqueta, { scope: 'row' }), crear('td', c.alCargar), crear('td', c.suValor), crear('td', c.valorActual), celda);
+    cuerpo.append(fila);
+    if (propuesta && input) input.value = propuesta[c.field];
+  }
+  tabla.append(crear('caption', `Cambios desde que cargó la revisión ${comparacion.revisionCargada}; la revisión actual es ${comparacion.revisionActual}`), cabeza, cuerpo);
+  zonaTabla.replaceChildren(tabla);
+  document.getElementById('revision').value = comparacion.revisionActual + 1;
+  seccion.hidden = false; seccion.focus();
+}
+
 // Un campo vacío no es cero: si no es un entero, se envía tal cual y el servidor lo marca.
 const entero = texto => (/^-?\d{1,15}$/.test(texto.trim()) ? Number(texto) : texto);
 // Un proxy puede responder un error en HTML: se informa el código, no «sin conexión».
@@ -62,9 +93,11 @@ async function ejecutar(escritura) {
     const response = await fetch(escritura ? '/api/observaciones' : `/api/observaciones?${new URLSearchParams({ambito:campo('ambito'),limite:'20'})}`, {method:escritura?'POST':'GET',headers:escritura?{...headers,'content-type':'application/json','idempotency-key':operacion.clave}:headers,body:escritura?firma:undefined,signal:AbortSignal.timeout(6000)});
     const data = await leerRespuesta(response);
     if (!response.ok) {
+      if (escritura && data.comparacion) { mostrarErrores(data.errors); estado.textContent = data.detail; mostrarConflicto(data); return; }
       if (data.errors?.length) { estado.textContent = 'Revise los campos marcados.'; mostrarErrores(data.errors); return; }
       estado.textContent = data.detail ?? 'No se pudo completar la operación.'; estado.focus(); return;
     }
+    if (escritura) limpiarConflicto();
     estado.textContent = escritura ? 'Observación guardada.' : data.datos.length ? 'Consulta completada.' : 'No hay observaciones en este ámbito.';
     resultado.textContent = JSON.stringify(data,null,2); // Nunca interpreta datos como HTML.
   } catch { estado.textContent = 'No se pudo conectar. Revise que el taller siga abierto y reintente.'; estado.focus(); }

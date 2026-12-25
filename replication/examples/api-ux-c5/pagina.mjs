@@ -2,6 +2,7 @@
 // observación: el formulario se envía a /formulario. Con JavaScript, app.js agrega la
 // consulta y muestra los resultados sin recargar.
 import { campoHtml, escapar, paginaHtml, resumenHtml } from './formulario-html.mjs';
+import { seccionConflictoHtml } from './conflicto.mjs';
 
 export const CAMPOS = Object.freeze([
   { id: 'sesion', nombre: 'sesion', etiqueta: 'Sesión DEMO temporal de la terminal', secreto: true,
@@ -25,11 +26,7 @@ export function pagina({ valores = {}, errores = [], estado = 'Listo para comenz
   const cuerpo = '<p class="eyebrow">COBRIA · Taller local</p><h1>El cuaderno de la reserva</h1>'
     + '<p>Registre una observación ficticia. El servidor decide si su sesión puede hacerlo.</p>'
     + '<aside id="privacidad">Solo aprendizaje: no escriba nombres de personas, ubicaciones sensibles ni credenciales reales. Todo se pierde al cerrar. La sesión se conserva únicamente en este campo mientras la página esté abierta.</aside>'
-    + (conflicto ? '<section id="conflicto" aria-labelledby="conflicto-titulo" tabindex="-1">'
-      + '<h2 id="conflicto-titulo">Otra persona cambió este registro mientras usted lo editaba</h2>'
-      + '<p>Nada se guardó. El formulario ya apunta a la revisión actual: corrija los campos con choque y vuelva a enviar. '
-      + 'Si reenvía sin cambiar un campo con choque, su valor reemplaza al de la otra persona.</p>'
-      + `<div class="tabla-desplazable">${conflicto}</div></section>` : '')
+    + seccionConflictoHtml(conflicto)
     + resumenHtml(errores, CAMPOS)
     + '<form id="registro" action="/formulario" method="post" aria-describedby="privacidad">'
     + `<input type="hidden" name="clave" value="${escapar(clave)}">${campos}`

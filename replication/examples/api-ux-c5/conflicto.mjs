@@ -59,7 +59,8 @@ export function reaplicar({ base, mia, actual, campos }) {
 export function problemaDeConflicto({ base, mia, actual, campos, principal }) {
   if (!principal || !Array.isArray(principal.ambitos) || !principal.ambitos.includes(actual?.ambito))
     throw error('SCOPE_FORBIDDEN', 'El ámbito del registro no está autorizado para esta sesión');
-  const { choques, revisionEsperada } = reaplicar({ base, mia, actual, campos });
+  const { propuesta, choques, revisionEsperada } = reaplicar({ base, mia, actual, campos });
+  const clases = compararVersiones({ base, mia, actual, campos });
   const cuerpo = {
     type: 'about:blank', status: 409, code: 'STALE_REVISION',
     title: 'Otra persona cambió este registro mientras usted lo editaba',
@@ -69,6 +70,11 @@ export function problemaDeConflicto({ base, mia, actual, campos, principal }) {
     revisionActual: revisionEsperada,
     errors: choques.map(field => ({ field, code: 'EDIT_CONFLICT',
       detail: `Al cargar valía «${String(base[field] ?? '')}»; usted envió «${String(mia[field] ?? '')}» y ahora vale «${String(actual[field] ?? '')}».` })),
+    // Lo mismo que la tabla HTML, como datos: el cliente con JavaScript la dibuja con textContent.
+    comparacion: { revisionCargada: base.revision, revisionActual: revisionEsperada,
+      campos: campos.map(field => ({ field, alCargar: base[field], suValor: mia[field], valorActual: actual[field], estado: clases[field], estadoTexto: ESTADO[clases[field]] })) },
+    // Solo campos editables y solo si nada choca. No está guardada: la persona la confirma.
+    propuesta: propuesta && Object.fromEntries(campos.map(field => [field, propuesta[field]])),
   };
   if (actual.actualizadoPor !== undefined) cuerpo.cambiadoPor = actual.actualizadoPor;
   if (actual.actualizadoEn !== undefined) cuerpo.cambiadoEn = actual.actualizadoEn;
@@ -91,4 +97,14 @@ export function tablaConflictoHtml({ base, mia, actual, campos, etiquetas = {} }
     + `la revisión actual es ${escapar(actual.revision)}</caption>`
     + '<thead><tr><th scope="col">Campo</th><th scope="col">Al cargar</th><th scope="col">Su valor</th>'
     + `<th scope="col">Valor actual</th><th scope="col">Estado</th></tr></thead><tbody>${filas}</tbody></table>`;
+}
+
+/** Sección de la página para el conflicto. Siempre está, oculta si no hay tabla: sin JavaScript
+ *  la llena el servidor y con JavaScript la llena app.js en el mismo lugar. */
+export function seccionConflictoHtml(tabla = '') {
+  return `<section id="conflicto" aria-labelledby="conflicto-titulo" tabindex="-1"${tabla ? '' : ' hidden'}>`
+    + '<h2 id="conflicto-titulo">Otra persona cambió este registro mientras usted lo editaba</h2>'
+    + '<p>Nada se guardó. El formulario ya apunta a la revisión actual: revise los valores y vuelva a enviar. '
+    + 'Si reenvía sin cambiar un campo con choque, su valor reemplaza al de la otra persona.</p>'
+    + `<div class="tabla-desplazable" role="region" aria-label="Comparación de versiones" tabindex="0">${tabla}</div></section>`;
 }

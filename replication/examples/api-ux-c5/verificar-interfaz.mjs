@@ -3,8 +3,8 @@ import { abrirTaller } from './server.mjs';
 import {loadBrowserRuntime} from '../../scripts/browser-runtime.mjs';
 const {chromium}=loadBrowserRuntime();
 const token = 'sesion_demo_navegador_c5_12345';
-const taller = await abrirTaller({sesiones:new Map([[token,{actorId:'demo-browser',permisos:['observaciones:leer','observaciones:escribir'],ambitos:['reserva-sur'],expiraEn:Date.now()+60000}]])});
-const browser = await chromium.launch({headless:true});
+const taller = await abrirTaller({sesiones:new Map([[token,{actorId:'demo-browser',permisos:['observaciones:leer','observaciones:escribir'],ambitos:['reserva-sur'],expiraEn:Date.now()+600000}]])});
+const browser = await chromium.launch({headless:true,...(process.env.COBRIA_BROWSER_BIN?{executablePath:process.env.COBRIA_BROWSER_BIN}:{})});
 let checks = 0;
 try {
   const page = await browser.newPage({viewport:{width:390,height:844}});
@@ -29,6 +29,37 @@ try {
   await page.getByRole('button',{name:'Guardar observación'}).click();
   assert.equal(await page.locator('#guardar').isDisabled(),true); checks++;
   await page.getByRole('status').filter({hasText:'Observación guardada.'}).waitFor(); checks++;
+  // Conflicto de edición con JavaScript: otra persona guarda la revisión 2 mientras esta edita.
+  const guardar = page.getByRole('button',{name:'Guardar observación'});
+  const otra = (revision, cantidad) => fetch(`${taller.url}/api/observaciones`,{method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json','idempotency-key':`otra-${revision}`},
+    body:JSON.stringify({id:'obs-c5-01',ambito:'reserva-sur',especie:'colibri',cantidad,revision,observadaEn:'2026-10-18T12:00:00Z'})});
+  assert.equal((await otra(2,4)).status,201);
+  await page.getByLabel('Revisión que guarda').fill('2');
+  await page.getByLabel('Cantidad observada').fill('9');
+  await page.getByLabel('Especie').fill('<img src=x>');
+  await guardar.click();
+  const tabla = page.getByRole('table',{name:/la revisión actual es 2/}); await tabla.waitFor();
+  assert.deepEqual(await tabla.locator('tr.choque > *').allTextContents(),['Cantidad observada','3','9','4','Choque']);
+  assert.equal(await tabla.locator('img').count(),0); checks++;
+  assert.equal(await page.locator('#conflicto').evaluate(el=>el===document.activeElement),true);
+  assert.equal(await page.locator('#cantidad').getAttribute('aria-invalid'),'true');
+  assert.deepEqual([await page.locator('#cantidad').inputValue(),await page.locator('#revision').inputValue()],['9','3']); checks++;
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true); checks++;
+  if (process.env.COBRIA_C5_CONFLICTO) {
+    await page.getByLabel('Sesión DEMO temporal de la terminal').fill('');
+    await page.screenshot({path:process.env.COBRIA_C5_CONFLICTO,fullPage:true});
+    await page.getByLabel('Sesión DEMO temporal de la terminal').fill(token);
+  }
+  // Sin choque: el formulario trae la propuesta y solo se guarda al reenviar; luego la tabla se oculta.
+  await page.getByLabel('Revisión que guarda').fill('2');
+  await page.getByLabel('Cantidad observada').fill('3');
+  await page.getByLabel('Especie').fill('tucan');
+  await guardar.click();
+  await page.getByRole('status').filter({hasText:'no chocan'}).waitFor();
+  assert.deepEqual([await page.locator('#especie').inputValue(),await page.locator('#cantidad').inputValue(),await page.locator('#revision').inputValue()],['tucan','4','3']);
+  await guardar.click();
+  await page.getByRole('status').filter({hasText:'Observación guardada.'}).waitFor();
+  assert.equal(await page.locator('#conflicto').isHidden(),true); checks++;
   await page.getByLabel('Ámbito autorizado').fill('reserva-norte');
   await page.getByRole('button',{name:'Consultar observaciones'}).click();
   await page.getByRole('status').filter({hasText:'No tiene permiso'}).waitFor();

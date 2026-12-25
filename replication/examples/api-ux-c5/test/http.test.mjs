@@ -166,9 +166,13 @@ test('HTTP: el 409 de edición dice qué campo choca y propone reaplicar (ENG-02
   assert.equal(p.code,'STALE_REVISION'); assert.equal(p.revisionActual,2);
   assert.deepEqual(p.errors.map(e => e.field),['cantidad']);
   assert.match(p.errors[0].detail,/«3».*«9».*«4»/);
+  // La comparación viaja como datos para que el cliente con JavaScript dibuje la tabla.
+  assert.deepEqual(p.comparacion.campos.map(c => [c.field,c.estado]),[['especie','solo-mio'],['cantidad','choque'],['observadaEn','igual']]);
+  assert.deepEqual([p.comparacion.revisionCargada,p.comparacion.revisionActual,p.propuesta],[1,2,null]);
   // Sin choque: solo cambia la especie; el 409 lo dice y no guarda nada por su cuenta.
   const q = await (await s.post({...entrada,revision:2,especie:'tangara'},{'idempotency-key':'k-mia-2'})).json();
   assert.deepEqual(q.errors,[]); assert.match(q.detail,/no chocan/);
+  assert.deepEqual(q.propuesta,{especie:'tangara',cantidad:4,observadaEn:entrada.observadaEn});
   assert.equal((await s.app.repositorio.listar('reserva-sur'))[0].cantidad,4);
 });
 test('sin JavaScript, un conflicto de edición muestra la tabla y deja decidir (ENG-028)', async t => {
