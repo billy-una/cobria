@@ -228,6 +228,7 @@ verificar-pc2:
 	node replication/scripts/freeze-pc2.mjs --check
 	node replication/scripts/check-pc2-analysis.mjs --check
 
+verificar: verificar-procedencia
 verificar-procedencia:
 	python3 replication/scripts/validate-remediation-r2.py
 
