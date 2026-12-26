@@ -16,7 +16,7 @@
   "referenceInputs": {
     "mode": "explicit-local-repositories",
     "repositories": [
-      "POSGUAPILES-1",
+      "[retirado por PC-9]",
       "CRMHOTEL_NUEVO",
       "BSHandball"
     ],
@@ -28,5 +28,11 @@
   "remoteCiVerified": false,
   "externalReplicationVerified": false,
   "humanReviewVerifiedByThisReceipt": false,
+  "redaction": {
+    "decision": "PC-9",
+    "date": "2026-12-26",
+    "note": "Se retiró el nombre del tercer sistema en referenceInputs.repositories; ningún otro dato cambió.",
+    "originalSha256": "37b9ab85b9801ad004f809eb456ba8a177dd2e70af897dba2d056edb29006c97"
+  },
   "scope": "Atestación local; el ZIP no contiene modificaciones posteriores a candidateCommit."
 }

@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 # Registros históricos sellados que PC-9 conserva por decisión de Billy (1-12-2026).
-KEEP = ('editorial/historico/', 'editorial/ep10/evidencia/', 'editorial/ep12/evidencia/', 'editorial/pc9/huellas.json',
-        'editorial/c0/frozen-inputs.json', 'review/RC2-LOCAL-2026-10-17.json')
+KEEP = ('editorial/historico/', 'editorial/ep10/evidencia/', 'editorial/ep12/evidencia/', 'editorial/pc9/huellas.json')
+# C0 y el registro RC2 se redactaron el 26-12-2026, también por decisión de Billy: ya se revisan.
 TOKEN = re.compile(r"[0-9a-záéíóúñü][0-9a-záéíóúñü._/-]*", re.I)
 
 

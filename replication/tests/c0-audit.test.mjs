@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildAudit, renderAudit } from '../../editorial/audit-c0.mjs';
-import {createBaselineReader,verifyFrozenInputs} from '../../editorial/c0-inputs.mjs';
+import {createBaselineReader,originalHashes,verifyFrozenInputs} from '../../editorial/c0-inputs.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const review = JSON.parse(fs.readFileSync(new URL('../../editorial/c0/review.json', import.meta.url)));
@@ -18,17 +18,26 @@ const baseline = buildAudit(review, read, probes);
 test('EP10 las entradas históricas permiten reconstruir C0 sin historia Git',()=>{
   const saved=JSON.parse(fs.readFileSync(new URL('../../editorial/c0/coverage.json',import.meta.url)));
   const frozen=JSON.parse(fs.readFileSync(new URL('../../editorial/c0/frozen-inputs.json',import.meta.url)));
-  const inputs=verifyFrozenInputs(review,saved,frozen);
-  assert.deepEqual(buildAudit(review,name=>inputs.get(name)??null,probes),saved);
-  frozen.files.find(x=>x.content!==null).content+=' ALTERADO';
+  const redactions=JSON.parse(fs.readFileSync(new URL('../../editorial/c0/redacciones-pc9.json',import.meta.url)));
+  const inputs=verifyFrozenInputs(review,saved,frozen,redactions);
+  const readInputs=Object.assign(name=>inputs.get(name)??null,{originalSha256:originalHashes(redactions)});
+  assert.deepEqual(buildAudit(review,readInputs,probes),saved);
+  // PC-9: sin el registro de redacciones, o con una huella original ajena, no se aceptan.
   assert.throws(()=>verifyFrozenInputs(review,saved,frozen),/BYTES_DIVERGED/);
+  const foreign=structuredClone(redactions);foreign.files[0].originalSha256='0'.repeat(64);
+  assert.throws(()=>verifyFrozenInputs(review,saved,frozen,foreign),/REDACTION_ORIGINAL_DIVERGED/);
+  // Un texto ya redactado tampoco puede cambiar después.
+  const altered=structuredClone(frozen);altered.files.find(x=>x.path===redactions.files[0].path).content+=' ';
+  assert.throws(()=>verifyFrozenInputs(review,saved,altered,redactions),/BYTES_DIVERGED/);
+  frozen.files.find(x=>x.content!==null).content+=' ALTERADO';
+  assert.throws(()=>verifyFrozenInputs(review,saved,frozen,redactions),/BYTES_DIVERGED/);
 });
 
 test('EP10 una distribución sin Git conserva rutas con corchetes literalmente',()=>{
   const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'cobria-c0-portable-'));
   try{
     const target=path.join(temporary,'editorial/c0');fs.mkdirSync(target,{recursive:true});
-    for(const file of ['review.json','coverage.json','frozen-inputs.json'])fs.copyFileSync(path.join(root,'editorial/c0',file),path.join(target,file));
+    for(const file of ['review.json','coverage.json','frozen-inputs.json','redacciones-pc9.json'])fs.copyFileSync(path.join(root,'editorial/c0',file),path.join(target,file));
     const readFrozen=createBaselineReader(temporary);
     assert.ok(readFrozen('sitio/app/aprender/[modulo]/[leccion]/page.tsx').includes('Fuentes del módulo'));
     assert.deepEqual(buildAudit(review,readFrozen,probes),baseline);

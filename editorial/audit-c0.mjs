@@ -15,6 +15,8 @@ import {createBaselineReader} from './c0-inputs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const hash = value => createHash('sha256').update(value).digest('hex');
+// Los textos redactados por PC-9 se identifican por la huella original inventariada.
+const sourceHash = (read, filename, text) => read.originalSha256?.(filename) ?? hash(text);
 
 /** Arma el informe: por área, sus fuentes, lecciones y cobertura; por hallazgo, la
  *  línea exacta donde aparece su evidencia; por laboratorio, si declara su carpeta.
@@ -36,7 +38,7 @@ export function buildAudit(review, read, probes) {
   }
   // Y deben haberse tomado sobre los mismos bytes que se auditan.
   for (const item of probes.sourceHashes) {
-    if (source(item.path) === null || hash(source(item.path)) !== item.sha256) throw new Error(`Sonda con fuente divergente: ${item.path}`);
+    if (source(item.path) === null || sourceHash(read, item.path, source(item.path)) !== item.sha256) throw new Error(`Sonda con fuente divergente: ${item.path}`);
   }
   if (curriculum.modules.length !== 17 || review.areas.length !== 17 ||
       new Set(review.areas.map(area => area.key)).size !== 17) throw new Error('C0 exige las 17 áreas distintas');
@@ -76,7 +78,7 @@ export function buildAudit(review, read, probes) {
       const text = source(item.path);
       if (text === null || (item.needle && !text.includes(item.needle))) throw new Error(`Evidencia no encontrada: ${finding.id} ${item.path}`);
       const at = item.needle ? text.indexOf(item.needle) : 0;
-      return {...item, line: text.slice(0, at).split('\n').length, sha256: hash(text)};
+      return {...item, line: text.slice(0, at).split('\n').length, sha256: sourceHash(read, item.path, text)};
     })}));
   // Un laboratorio con «npm …» y sin carpeta declarada falla si se ejecuta desde otro lugar.
   const labs = curriculum.labs.map(lab => ({id: lab.id, module: lab.module, command: lab.command,
@@ -91,7 +93,7 @@ export function buildAudit(review, read, probes) {
     'partes/parte-vii-sintesis-nosql.tex', 'partes/parte-viii-manual-replica-nosql.tex'];
   for (const filename of scienceSources) source(filename);
   const sourceInventory = [...observed].sort(([a],[b]) => a.localeCompare(b, 'en')).map(([filename, text]) => ({
-    path: filename, existsAtBaseline: text !== null, sha256: text === null ? null : hash(text)}));
+    path: filename, existsAtBaseline: text !== null, sha256: text === null ? null : sourceHash(read, filename, text)}));
   return {schemaVersion: '1.0.0', phase: 'C0', baselineCommit: review.baselineCommit, date: review.date,
     reviewer: review.reviewer, scope: review.scope, method: review.method,
     decision: 'alcance_congelado_con_brechas_abiertas',

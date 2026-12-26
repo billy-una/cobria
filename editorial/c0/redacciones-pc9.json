@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "decision": "PC-9",
+  "date": "2026-12-26",
+  "marker": "[retirado por PC-9]",
+  "note": "Copias congeladas de C0 con el nombre y el commit del tercer sistema sustituidos por la marca. originalSha256 es la huella inventariada en coverage.json; redactedSha256, la del texto que se conserva. La auditoría C0 no cambia.",
+  "files": [
+    {
+      "path": "Makefile",
+      "replacements": 1,
+      "originalSha256": "e591054a54299de9310de106854a7d2b684d6ebd588f9fa28b3b6c965997b57a",
+      "redactedSha256": "27a73ce70178b2e2dc95671560ee58ea9fa50e49eb864c91f36add61861cf61a"
+    },
+    {
+      "path": "manuales/11-estado-y-roadmap-integral.md",
+      "replacements": 8,
+      "originalSha256": "7d187923de8a6a8c818a9b9c3a9831b7d7a8b2b100fe7f35a8157b865ba403e4",
+      "redactedSha256": "5e491a1fc2bc2a21815c2eea179f2ed3957de1350a7aaf9c92644436e8dc4d56"
+    },
+    {
+      "path": "manuales/24-organizacion-y-operacion-del-proyecto.md",
+      "replacements": 2,
+      "originalSha256": "a94071b2628f286850b641eb91310916851849e51b5a1355a761aec89e638ed0",
+      "redactedSha256": "96c4d425558f004a36e7b12720287a3034a58d0e7d304c66dab71286ab0f61fc"
+    },
+    {
+      "path": "replication/scripts/build-remediation-r9.py",
+      "replacements": 1,
+      "originalSha256": "10861b052c785c96805422731aecb4e3773bb3da0bfe5651424d5e06b7d9f3e2",
+      "redactedSha256": "be98e863c0e3da1b76fe0d509f15cc0fe72ef8e2c0d282e77ad837fc5c86a0a2"
+    },
+    {
+      "path": "replication/tests/release-handoff.test.mjs",
+      "replacements": 3,
+      "originalSha256": "9b4cd0e0ee6af12a1050773a04b28e699525717025538c339474a12a8bc80e95",
+      "redactedSha256": "4b5e00b9cde03403469e5d885ae7dd7169cc7d7a54ee12d33f3cf7792b61acc2"
+    }
+  ]
+}

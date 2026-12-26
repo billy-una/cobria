@@ -88,3 +88,11 @@ alcance de la observación estructural, de tres perfiles a dos.
   EP10/EP12, porque cambiarlos rompería su verificación; `check.py` los excluye.
 - `make verificar` termina con código 0. Falta preparar rc5: reconstrucción, inspección, EP10 y
   una entrega v22 nueva.
+
+## Registros congelados C0 y RC2 (aprobado por Billy y aplicado el 26 de diciembre de 2026)
+
+La decisión 2 pedía depurar C0, pero sus copias congeladas y el registro RC2 conservaban el nombre y
+estaban exceptuados del verificador. Se sustituyó por `[retirado por PC-9]` en cinco textos de
+`editorial/c0/frozen-inputs.json` y en `review/RC2-LOCAL-2026-10-17.json`, y se retiró la excepción.
+`editorial/c0/redacciones-pc9.json` guarda la huella original y la redactada de cada texto; el
+inventario y la auditoría C0 no cambiaron. El nombre sigue en los commits anteriores ya publicados.

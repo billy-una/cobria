@@ -1,3 +1,5 @@
+// Tras PC-9 los originales contienen un nombre retirado: no vuelva a exportar sin aplicar
+// editorial/c0/redacciones-pc9.json. El archivo existente nunca se reemplaza (flag 'wx').
 // Exportación explícita desde Git; nunca sustituye bytes históricos por los actuales.
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
