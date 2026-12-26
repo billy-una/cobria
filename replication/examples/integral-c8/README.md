@@ -23,7 +23,7 @@ comprueba reapertura, restauración y reconstrucción. No es producción ni un b
 | `composition.mjs` | `componer` conecta repositorio, casos de uso y controladores; `abrirIntegral` además abre el servidor de `api-ux-c5` |
 | `demo.mjs` | Abre la aplicación con una sesión DEMO aleatoria en una carpeta temporal marcada; `--reanudar` reabre esa carpeta |
 | `pagina.mjs` | Página armada por el servidor: guardar en disco funciona sin JavaScript |
-| `public/` | Mejora con JavaScript (`app.js`: consultas y errores sin recargar) y estilos (`style.css`) |
+| `public/` | Mejora con JavaScript (`app.js`: consultas, errores y tabla de conflicto sin recargar; la tabla usa el módulo de C5) y estilos (`style.css`) |
 | `recorrido-ep4.mjs` | Recorrido unificado del proyecto conductor EP4 (`ejecutarRecorrido`) |
 | `verificar.mjs` | Guarda, cierra, reabre, respalda, restaura y reconstruye sobre disco |
 | `verificar-interfaz.mjs` | Recorrido de la interfaz con Chromium en un viewport de celular |

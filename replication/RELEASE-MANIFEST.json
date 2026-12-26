@@ -170,13 +170,13 @@
     },
     {
       "path": "examples/api-ux-c5/README.md",
-      "bytes": 3438,
-      "sha256": "be652fe62388a8755fb68ae11258171f023fb894a101a8a62e8b2b2c034ae814"
+      "bytes": 3577,
+      "sha256": "426571f4cd4f880267e110049e5217e9d674a5cb6a7afa5f73054ed59dac5948"
     },
     {
       "path": "examples/api-ux-c5/conflicto.mjs",
-      "bytes": 7811,
-      "sha256": "ece5343bb3535a2298d2cda7c348f17252f57790086d026e85017c47d5ef34d4"
+      "bytes": 7832,
+      "sha256": "bdd7522cc83665780dc6897cf220101c50a91c93a5e5489a6aa136724c91bd57"
     },
     {
       "path": "examples/api-ux-c5/demo.mjs",
@@ -190,8 +190,8 @@
     },
     {
       "path": "examples/api-ux-c5/formulario-html.mjs",
-      "bytes": 3023,
-      "sha256": "e4ab3faf3689576e2899473bc99385031b160651ce8595557d27f857afe44deb"
+      "bytes": 3031,
+      "sha256": "68412548802750de537b1bc9ea01a62ead869d73b8007e579ad593edcbfcb2bd"
     },
     {
       "path": "examples/api-ux-c5/package.json",
@@ -205,8 +205,13 @@
     },
     {
       "path": "examples/api-ux-c5/public/app.js",
-      "bytes": 6972,
-      "sha256": "0a36f5533a81f8a64a1fc9451b67994abaa5f12c61cc4f126a4a4b28bb6fc875"
+      "bytes": 5045,
+      "sha256": "57fa865ec94c09796ecd3c50ec3a2d7624443b82dcf2a91e68822058450e008d"
+    },
+    {
+      "path": "examples/api-ux-c5/public/conflicto-cliente.js",
+      "bytes": 2204,
+      "sha256": "d0af07f78129fca111b7a190410dc5ea3fc9b0853bd3345e7999dbff0e9ddb41"
     },
     {
       "path": "examples/api-ux-c5/public/style.css",
@@ -215,8 +220,8 @@
     },
     {
       "path": "examples/api-ux-c5/server.mjs",
-      "bytes": 14352,
-      "sha256": "9533b8256d9480819df06c936d048f9ffdb5e973b4911f17e6b75bee7129ae1f"
+      "bytes": 14661,
+      "sha256": "a2fea2a6ee35b9aae27d33ec4618223c7c2d22e6b452a2564005865782c33f4b"
     },
     {
       "path": "examples/api-ux-c5/test/conflicto.test.mjs",
@@ -995,8 +1000,8 @@
     },
     {
       "path": "examples/integral-c8/README.md",
-      "bytes": 2456,
-      "sha256": "152128cad109c9b59544462e7d42882ad636c471209cc28f48a30596c57970ad"
+      "bytes": 2507,
+      "sha256": "9f36eb59de839f7b107dd44b93f55cefcde31027bdf047dc6ec227a36cf1df66"
     },
     {
       "path": "examples/integral-c8/application/registrar-durable.mjs",
@@ -1030,13 +1035,13 @@
     },
     {
       "path": "examples/integral-c8/pagina.mjs",
-      "bytes": 3469,
-      "sha256": "73d5f37ae2e4ac1bafde44c0245dce49468c52f43e3fdc94e843e045ea424000"
+      "bytes": 3450,
+      "sha256": "676ca26c540513ae6a718b535e9f3ab4ea50092c3ee7e339148500e4c0b21b23"
     },
     {
       "path": "examples/integral-c8/public/app.js",
-      "bytes": 4535,
-      "sha256": "91bce8d981b6f8711573bc291f0f240c1669b09969013815524a935ba2e7192e"
+      "bytes": 4815,
+      "sha256": "d45f623554af052cbf398ec366c09a19a829a844575e10d9915c3714e0b96461"
     },
     {
       "path": "examples/integral-c8/public/style.css",
@@ -1065,8 +1070,8 @@
     },
     {
       "path": "examples/integral-c8/verificar-interfaz.mjs",
-      "bytes": 3854,
-      "sha256": "823a660d5571329dd429069c8bee6864a831751b73005a9595d845b556a7a32f"
+      "bytes": 5491,
+      "sha256": "6eb431daa4c07de8e131d0a83040d7dd34aff13c2d7fa50fbe745f6e243c01f3"
     },
     {
       "path": "examples/integral-c8/verificar.mjs",

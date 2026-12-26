@@ -100,7 +100,7 @@ export function tablaConflictoHtml({ base, mia, actual, campos, etiquetas = {} }
 }
 
 /** Sección de la página para el conflicto. Siempre está, oculta si no hay tabla: sin JavaScript
- *  la llena el servidor y con JavaScript la llena app.js en el mismo lugar. */
+ *  la llena el servidor y con JavaScript la llena public/conflicto-cliente.js en el mismo lugar. */
 export function seccionConflictoHtml(tabla = '') {
   return `<section id="conflicto" aria-labelledby="conflicto-titulo" tabindex="-1"${tabla ? '' : ' hidden'}>`
     + '<h2 id="conflicto-titulo">Otra persona cambió este registro mientras usted lo editaba</h2>'

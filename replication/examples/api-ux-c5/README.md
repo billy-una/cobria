@@ -24,6 +24,7 @@ también necesita la aplicación hermana. La guía completa está en
 | `conflicto.mjs` | Conflicto de edición: compara base, su versión y la actual, reaplica lo que no choca (sin guardar), arma el 409 con `errors[]` por campo y la tabla accesible | El servidor lo usa en el 409 de la API con las versiones que guardó en memoria. Con JavaScript o sin él, la página muestra la tabla (la API la manda como datos en `comparacion`), trae la propuesta combinada si nada choca y apunta a la revisión actual; nada se guarda hasta reenviar |
 | `evaluacion.mjs` | Objetivos de usabilidad, registro de sesiones con seudónimo y consentimiento, rechazo de resultados simulados, contraste con intervalo de Wilson, hallazgos heurísticos con gravedad, puerta de salida y protección de acciones | Conducir sesiones: valida registros, no los produce; los ejemplos se marcan como ejercicio |
 | `public/app.js` | Mejora progresiva: estados, consulta, reintento, errores por campo sin recargar y presentación como texto | Persistir sesión o documento |
+| `public/conflicto-cliente.js` | Dibujar la tabla del conflicto con JavaScript; lo comparten C5 y C8 | Guardar o decidir por la persona |
 | `public/style.css` | Contraste, foco y adaptación móvil | Crear controles de autorización |
 | `test/http.test.mjs` | Aceptación y rechazo sobre sockets locales | Demostrar producción o concurrencia atómica |
 | `verificar-interfaz.mjs` | Recorrido automatizado con Playwright | Sustituir revisión con lector de pantalla |

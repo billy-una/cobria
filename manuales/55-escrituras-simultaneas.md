@@ -126,5 +126,4 @@ real. La conformidad de los adaptadores usa dobles fieles, no un MongoDB ni un C
 ejecución. El servidor de C5 explica el conflicto con las versiones que guardó en memoria
 desde que arrancó; un servidor real las leería del historial del almacén. La página
 muestra la tabla comparativa y apunta el formulario a la revisión actual, con JavaScript y
-sin él. En C8 la tabla aparece solo sin JavaScript; con él, el 409 se muestra como errores
-por campo. Ningún lector de pantalla se ha probado con esta tabla.
+sin él, en C5 y en C8. Ningún lector de pantalla se ha probado con esta tabla.

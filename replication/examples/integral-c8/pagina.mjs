@@ -23,7 +23,7 @@ export function pagina({ valores = {}, errores = [], estado = 'Listo para comenz
   const cuerpo = '<p class="eyebrow">COBRIA · Aplicación integral local</p><h1>El cuaderno que permanece</h1>'
     + '<p>Interfaz → HTTP → caso de uso → PouchDB en disco. La proyección y el registro de operación se confirman junto al hecho.</p>'
     + '<aside id="privacidad">Solo datos ficticios. No introduzca personas, ubicaciones sensibles ni credenciales reales. Los documentos quedan en disco al cerrar; la sesión DEMO temporal no se conserva en el navegador.</aside>'
-    + (conflicto ? seccionConflictoHtml(conflicto) : '')
+    + seccionConflictoHtml(conflicto)
     + resumenHtml(errores, CAMPOS)
     + '<form id="registro" action="/formulario" method="post" aria-describedby="privacidad">'
     + `<input type="hidden" name="clave" value="${escapar(clave)}">${campos}`

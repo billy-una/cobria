@@ -1,10 +1,12 @@
 // Mejora progresiva: sin este archivo, «Guardar en disco» se envía a /formulario y funciona.
 // Con él aparecen las consultas y los errores se muestran junto al campo sin recargar.
+import {vistaConflicto} from '/conflicto-cliente.js';
 const form=document.querySelector('#registro'),estado=document.querySelector('#estado'),resultado=document.querySelector('#resultado'),resumen=document.querySelector('#errores');
 const valor=id=>document.getElementById(id).value;
 const botones=[...document.querySelectorAll('button')];
 document.querySelector('#consultas').hidden=false;
 let operacion;
+const conflicto=vistaConflicto(form);
 function limpiarErrores(){
   resumen.hidden=true;resumen.querySelector('ul').replaceChildren();
   for(const input of form.querySelectorAll('[aria-invalid]')){
@@ -41,9 +43,11 @@ async function ejecutar(accion){
     else {const endpoint={listar:'observaciones',resumen:'resumen',evidencia:'evidencia',respaldo:'respaldo'}[accion];const query=new URLSearchParams({ambito:valor('ambito')});if(accion==='evidencia')query.set('consulta',valor('consulta'));url=`/api/${endpoint}?${query}`;}
     const r=await fetch(url,options),data=await leerRespuesta(r);
     if(!r.ok){
+      if(accion==='guardar' && data.comparacion){mostrarErrores(data.errors);estado.textContent=data.detail;conflicto.mostrar(data);return;}
       if(data.errors?.length){estado.textContent='Revise los campos marcados.';mostrarErrores(data.errors);return;}
       estado.textContent=data.detail ?? 'No se completó la operación.';estado.focus();return;
     }
+    if(accion==='guardar')conflicto.limpiar();
     estado.textContent=accion==='guardar'?'Observación confirmada en disco.':accion==='evidencia' && data.estado==='abstencion'?'No hay evidencia suficiente.':'Operación completada.';
     resultado.textContent=JSON.stringify(data,null,2);
   }catch{estado.textContent='No se pudo conectar. Conserve la misma entrada y reintente.';estado.focus();}

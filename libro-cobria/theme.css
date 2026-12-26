@@ -269,3 +269,4 @@ pre, code, .contract { font-family: 'COBRIA Mono', monospace !important; font-va
 .symptom-index-page table { margin: 2mm 0; font-size: 7.8pt; line-height: 1.25; }
 .symptom-index-page th, .symptom-index-page td { padding: 1.3mm 2mm; vertical-align: top; }
 .before-after-page .ba-plain { margin: 0 0 1mm; padding: 0.8mm 3mm; border-left: 3px solid var(--jade); background: #edf4ef; font-size: 8pt; line-height: 1.25; }
+.case-failures th:first-child{width:45%}

@@ -41,6 +41,6 @@ export function paginaHtml({ titulo, cuerpo, hayErrores = false }) {
   return '<!doctype html><html lang="es"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1">'
     + `<title>${hayErrores ? 'Error: ' : ''}${escapar(titulo)}</title>`
-    + '<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>'
+    + '<link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>'
     + `<body><main>${cuerpo}</main></body></html>`;
 }

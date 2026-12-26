@@ -142,6 +142,9 @@ export async function abrirTaller({sesiones = new Map(), app = crearAplicacion()
         }
         return html(r.estado, {valores, errores:r.cuerpo.errors ?? [], clave:randomUUID(), estado:r.cuerpo.errors?.length ? 'Revise los campos marcados.' : r.cuerpo.detail});
       }
+      // El módulo de conflicto es de C5 aunque otro taller traiga su propia carpeta pública.
+      if (url.pathname === '/conflicto-cliente.js' && req.method === 'GET')
+        return enviar(200, await readFile(new URL('./public/conflicto-cliente.js', import.meta.url)), 'text/javascript; charset=utf-8');
       if (archivos[url.pathname] && req.method === 'GET') {
         const [archivo,tipo] = archivos[url.pathname];
         return enviar(200, await readFile(new URL(archivo, directorioPublico)), tipo);
