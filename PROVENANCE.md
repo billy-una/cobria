@@ -21,7 +21,7 @@ huellas SHA-256.
 | Datos experimentales | Cargas sintéticas y resultados producidos por los protocolos declarados | CC-BY-4.0 |
 | Dependencias | Paquetes declarados por lockfile y SBOM | Licencia original de cada dependencia |
 | Tipografías del libro y web | Inter y Roboto Mono locales, obtenidas de google/fonts en revisión fijada; fuentes y avisos íntegros en ambos productos; registro `editorial/fonts.json` | SIL Open Font License 1.1; no se atribuyen a COBRIA |
-| Proyectos observados | CRMHotel y BSHandball en commits congelados; un tercer sistema, de terceros, se retiró por PC-9 | Solo observación y referencia; no se copia ni relicencia su código |
+| Proyectos observados | Dos sistemas propios del autor, de operación hotelera y de eventos y multimedia, en commits congelados; un tercer sistema, de terceros, se retiró por PC-9 | Solo observación y referencia; no se copia ni relicencia su código |
 | Artefactos históricos | Construcciones anteriores conservadas en `archivo/artefactos/` | No canónicos; mantienen el régimen aplicable a sus fuentes |
 
 ## Ilustraciones
@@ -36,12 +36,14 @@ COBRIA estudia estructura, responsabilidades y tensiones de ingeniería en dos r
 propios del autor. Un tercer sistema, de terceros, formó parte del estudio y se retiró el 1 de
 diciembre de 2026 (PC-9); ya no se menciona ni se enlaza. Los commits se congelan para reproducibilidad. La ausencia
 de una licencia raíz en el commit observado se registra como `sin licencia pública
-declarada`; por ello COBRIA no presume permiso de copia y conserva únicamente enlaces,
-huellas, rutas y observaciones analíticas.
+declarada`; por ello COBRIA no presume permiso de copia y conserva únicamente
+huellas, rutas y observaciones analíticas. Los dos repositorios son privados: aquí se designan
+por su dominio y sin enlace, porque el lector no puede abrirlos. La dirección de cada uno queda
+en los manifiestos de `specification/phase-23/`, que las verificaciones necesitan.
 
-- CRMHotel: <https://github.com/billy-una/CRMHOTEL>, commit
+- Operación hotelera: commit
   `b7b0f8e83871df1220865931f53424d8dd39772c`.
-- BSHandball: <https://github.com/billy-una/BSHandball>, commit
+- Eventos y multimedia: commit
   `10f497384f5a7ea2456aee32623194ea02924186`.
 
 Los archivos `fontawesome-free/LICENSE.txt` encontrados dentro de dos repositorios

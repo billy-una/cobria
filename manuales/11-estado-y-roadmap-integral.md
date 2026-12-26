@@ -41,8 +41,8 @@ Se distinguen tres estados:
 
 ### Fase 0 — Inventario, procedencia y alcance
 
-Congelar qué se observó y con qué límites. Inventariar COBRIA, BSHandball, CRMHotel,
-un sistema de terceros (retirado por PC-9) y BIOSVA con URL, commit, archivo, licencia,
+Congelar qué se observó y con qué límites. Inventariar COBRIA, los sistemas de eventos y multimedia y de operación hotelera,
+un sistema de terceros (retirado por PC-9) y un cuarto sistema del autor con URL, commit, archivo, licencia,
 patrón y grado de generalización.
 
 **Entregables:** inventario, mapa de evidencia, declaración de originalidad y material
@@ -245,7 +245,7 @@ localmente; revisión semántica y transferencia a un segundo proyecto siguen pe
 
 ### Fase 23 — Comparación de transferencia entre proyectos
 
-Aplicar exactamente el mismo motor a CRMHotel y BSHandball (el tercer sistema se retiró por
+Aplicar exactamente el mismo motor a los sistemas de operación hotelera y de eventos y multimedia (el tercer sistema se retiró por
 PC-9) mediante sus
 manifiestos y commits congelados. **Entregables:** informes individuales, matriz por
 contrato, comparación JSON, pruebas y gate reproducible. **Resultado:** 8/8, 5/8 y 4/8
@@ -268,7 +268,7 @@ permiten como fixtures de software y nunca como evidencia científica.
 
 Transformar el desacuerdo de ENG-007 en una regla verificable. La evidencia se separa en
 tres dimensiones obligatorias: frontera explícita, control automático contra crecimiento y
-ruta de retiro. **Resultado:** CRMHotel 2/3 y BSHandball 3/3 sobre sus
+ruta de retiro. **Resultado:** operación hotelera 2/3 y eventos y multimedia 3/3 sobre sus
 commits congelados. **Estado:** implementado como evaluación estructural de la propuesta;
 no constituye certificación, conformidad oficial ni validación operacional.
 
@@ -282,8 +282,8 @@ cero certificación oficial.
 
 ### Fase 27 — Expediente dimensional comparativo
 
-Cruzar la rúbrica general con la evidencia candidata de CRMHotel y
-BSHandball sin convertir coincidencias estructurales en cumplimiento. **Entregables:**
+Cruzar la rúbrica general con la evidencia candidata de los sistemas de
+operación hotelera y de eventos y multimedia sin convertir coincidencias estructurales en cumplimiento. **Entregables:**
 matriz reproducible de 2 proyectos, 16 contratos observados y 48 decisiones dimensionales,
 con commit, ruta, huella y términos encontrados. **Gate:** todas las decisiones permanecen
 `pending-semantic-review`, no existen rankings y las afirmaciones de certificación y

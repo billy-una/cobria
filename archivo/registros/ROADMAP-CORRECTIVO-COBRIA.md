@@ -301,8 +301,8 @@ abrir evolución normativa, no editar retroactivamente Core 1.0.
 Los proyectos de origen se inspeccionan como referencias contextuales, no se
 redistribuyen ni validan una implementación por sí solos:
 
-- https://github.com/billy-una/BSHandball
-- https://github.com/billy-una/CRMHOTEL
+- sistema de eventos y multimedia, repositorio privado del autor;
+- sistema de operación hotelera, repositorio privado del autor.
 
 Registrar SHA y licencia de cualquier referencia efectivamente utilizada. El lector
 del manual debe poder practicar con ejemplos neutrales sin acceso a esos repositorios.

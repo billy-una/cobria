@@ -4,8 +4,8 @@ Esta fase aplica el motor genérico de la fase 22 a dos repositorios distintos d
 
 | Proyecto | Evidencia estructural | Validación operacional |
 |---|---:|---:|
-| CRMHotel | 5/8 | 0 |
-| BSHandball | 4/8 | 0 |
+| Operación hotelera | 5/8 | 0 |
+| Eventos y multimedia | 4/8 | 0 |
 
 El resultado **no es una clasificación de calidad**. Una brecha indica que las rutas y términos declarados no aportaron evidencia completa. Puede representar una ausencia real, otra forma de implementación o una limitación del manifiesto.
 

@@ -1,6 +1,6 @@
 # Matriz comparativa Engineering
 
-| Contrato | CRMHotel | BSHandball | Cobertura |
+| Contrato | Operación hotelera | Eventos y multimedia | Cobertura |
 |---|---:|---:|---:|
 | ENG-001 Estado operativo explícito | Sí | Sí | 2/2 |
 | ENG-002 Autoridad transaccional | Sí | Sí | 2/2 |
