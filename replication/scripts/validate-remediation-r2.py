@@ -132,7 +132,8 @@ for package in ("sitio/package.json", "libro-cobria/package.json", "replication/
         fail(f"paquete sin licencia Apache-2.0: {package}")
 
 refs = inventory.get("referenceRepositories", [])
-if len(refs) != 3 or any(
+# Dos repositorios propios del autor; el tercero, de terceros, se retiró por PC-9.
+if len(refs) != 2 or any(
     item.get("use") != "read-only-observation-no-code-copied" for item in refs
 ):
     fail("repositorios de referencia sin límite de uso explícito")
