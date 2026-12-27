@@ -66,6 +66,12 @@ def verify_archive(archive,expected_sha,source_commit,source_tree):
         return manifest
 
 
+# Fecha de las auditorías npm, tomada del nombre de su carpeta (auditorias-AAAAMMDD).
+def audit_date(policy):
+    day=policy.get('auditDirectory','auditorias-20261029').removeprefix('auditorias-')
+    return f'{day[:4]}-{day[4:6]}-{day[6:]}'
+
+
 # Cierre técnico completo: recibo + paquete. technicalGatePassed solo es verdadero si
 # ambos pasan; EP11 lo exige antes de preparar la ronda de revisión.
 def verify(root,policy,archive=None):
@@ -107,7 +113,7 @@ def verify(root,policy,archive=None):
         if any(product.get(k) for k in ['personalPathInText','secretPatternInText','personalPathInMetadata','localFileLinks','embeddedFiles']):raise ValueError('Revisión de privacidad PDF fallida.')
         name='pdf/'+Path(products[product['id']]['pdf']).name
         if members[name]['sha256']!=product['sha256']:raise ValueError('Privacidad de otros bytes.')
-    return {'phase':'EP10','policyVersion':policy['policyVersion'],'date':policy['date'],'status':'cierre-tecnico-local-verificado-para-candidata-documental','candidateCommit':policy['candidateCommit'],'candidateTree':tree,'technicalGatePassed':True,'githubActionsUsed':False,'remoteCiRequired':False,'remoteCiPassed':None,'cleanBuildsPassed':2,'pdfProductsCompared':7,'pdfPagesCompared':sum(policy['pdfPages'].values()),'rasterScale':650,'dependencyAuditDate':'2026-10-29','knownVulnerabilitiesReported':0,'documentPackage':receipt['documentPackage'],'fullSourceDistributionApproved':False,'humanReviewsComplete':False,'externalReplication':False,'publicationAuthorized':False,'deploymentAuthorized':False,'currentWorkingTreeCertified':False,'nextPhase':'EP11','pending':['Revisiones humanas y con tecnología de apoyo, según EP9/EP11.','Privacidad y derechos antes de distribuir un archivo completo de fuentes e históricos.','Autorización y comprobación pública de EP12.'],'limits':policy['limits']}
+    return {'phase':'EP10','policyVersion':policy['policyVersion'],'date':policy['date'],'status':'cierre-tecnico-local-verificado-para-candidata-documental','candidateCommit':policy['candidateCommit'],'candidateTree':tree,'technicalGatePassed':True,'githubActionsUsed':False,'remoteCiRequired':False,'remoteCiPassed':None,'cleanBuildsPassed':2,'pdfProductsCompared':7,'pdfPagesCompared':sum(policy['pdfPages'].values()),'rasterScale':650,'dependencyAuditDate':audit_date(policy),'knownVulnerabilitiesReported':0,'documentPackage':receipt['documentPackage'],'fullSourceDistributionApproved':False,'humanReviewsComplete':False,'externalReplication':False,'publicationAuthorized':False,'deploymentAuthorized':False,'currentWorkingTreeCertified':False,'nextPhase':'EP11','pending':['Revisiones humanas y con tecnología de apoyo, según EP9/EP11.','Privacidad y derechos antes de distribuir un archivo completo de fuentes e históricos.','Autorización y comprobación pública de EP12.'],'limits':policy['limits']}
 
 
 def main():
