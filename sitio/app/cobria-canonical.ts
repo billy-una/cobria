@@ -3,7 +3,7 @@ export const cobria = {
   "schemaVersion": "1.0.0",
   "identity": {
     "name": "COBRIA",
-    "ecosystemVersion": "1.0.0-rc12",
+    "ecosystemVersion": "1.0.0-rc13",
     "coreVersion": "1.0",
     "author": "Billy Jak Cordero Porras",
     "place": "Coto Brus, Costa Rica",
@@ -12,11 +12,11 @@ export const cobria = {
     "language": "es"
   },
   "release": {
-    "tag": "ecosistema-1.0.0-rc12",
-    "candidateDate": "2026-12-07",
+    "tag": "ecosistema-1.0.0-rc13",
+    "candidateDate": "2026-12-27",
     "stableTarget": "ecosistema-1.0.0",
     "status": "candidate-non-stable",
-    "label": "Candidata pública RC12",
+    "label": "Candidata pública RC13",
     "proposalIndependent": true,
     "officialCertification": false,
     "stablePublished": false

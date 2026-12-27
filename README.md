@@ -9,7 +9,7 @@ COBRIA no inventa las capas, los repositorios, CQRS ni los índices que usa: los
 organiza en un método explícito, trazable y comprobable. Los principios están en el
 [manifiesto](MANIFESTO.md).
 
-> **Estado:** candidata pública `1.0.0-rc12`. Es una propuesta independiente, educativa
+> **Estado:** candidata pública `1.0.0-rc13`. Es una propuesta independiente, educativa
 > y no estable. Las revisiones humanas independientes siguen pendientes; publicar no
 > equivale a validar.
 

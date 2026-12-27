@@ -3,6 +3,40 @@
 Los cambios relevantes del Ecosistema COBRIA se registran aquí. El proyecto usa versionado
 semántico y distingue candidatas de versiones estables.
 
+## 1.0.0-rc13 — 2026-12-27
+
+### Añadido
+
+- Fase 37, capacidad y alcance (ENG-009 a ENG-014, manuales 36 a 40): modelo de carga, límites
+  del almacén, usuarios en todo el mundo, seguridad web, rendimiento del cliente y roadmap.
+- Fase 38, operación de negocio (ENG-015 a ENG-022, manuales 41 a 48): dinero y pagos, migración
+  de datos, proveedores externos, trabajo en segundo plano, salida a producción, notificaciones,
+  costo por cliente y git en equipo.
+- Fase 39, medir, experimentar y predecir (ENG-023 a ENG-027, manuales 49 a 53).
+- Fase 40, lecciones de la biblioteca de informática (ENG-028 a ENG-036, manuales 54 a 64):
+  escrituras simultáneas, identidad y sesiones, criptografía aplicada, abuso y controles
+  internos, caché HTTP, pruebas con personas, buscador evaluado, presupuesto de un modelo y
+  decisiones de asignación; además, algoritmos desde cero y unidades 12 a 16 del taller inicial.
+- Ejemplos ejecutables `escala-c10`, `negocio-c11`, `datos-c12` y `decisiones-c13`, con sus
+  prácticas en libro y sitio.
+- Tabla del conflicto de edición en C5 y C8, con y sin JavaScript.
+
+Las cuatro fases están implementadas y probadas solo en local; no tienen validación operativa.
+
+### Corregido
+
+- Actualización perdida en el adaptador de MongoDB y formularios de C5 y C8.
+- Sitio: política de contenido con nonce, fuentes WOFF2 y JavaScript por ruta.
+- Maquetación de los PDF.
+- El validador de procedencia R2 espera los dos repositorios vigentes y forma parte de
+  `make verificar`.
+
+### Cambiado
+
+- Los documentos designan por dominio los sistemas observados y no enlazan repositorios privados.
+- C0 y el registro RC2 llevan la marca «[retirado por PC-9]» y conservan la huella original.
+- Raíz del repositorio ordenada, portada reescrita y código documentado en español.
+
 ## 1.0.0-rc12 — 2026-12-07
 
 ### Cambiado
