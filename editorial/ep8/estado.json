@@ -69,14 +69,15 @@
     "editorial/ep8/preflight-2026-10-23.json": "b96ef297eb395f9b4e9acd70fdc3f49b423c14ad1c36cd73fa6e31c8ef8d1fcb"
   },
   "protectedSources": {
+    "replication/protocol/pc2-enmienda-01.json": "5ca65fe66984dbdca51ee731e3e2c30c4c3c6dd78c5e709eacad9af6dc2adabb",
     "replication/protocol/pc2-freeze-v1.json": "17fa51bd39287b17fc59602ba8235083bf5b5c6f4e15a8069e8cdbf3463e63b8",
     "replication/protocol/pc2-contracts-v1.json": "3a898a445acdee250e58d3c09ce0ea544dd47bd335539ac4087943c529f7fca6",
     "replication/protocol/PC2-CONTRATOS-V1.md": "35fed81ae44e786ddaf1a1840554db228de8d861fd09dedb3db1fbce30646f38",
     "replication/src/pc2/contracts.mjs": "fa90660584a86836a2a2e93ace3b7efecb98086d9a445b27509f41ce1e2b1aeb",
     "replication/tests/pc2-contracts.test.mjs": "1ae098a3af9b94cbef873be6f654284f2ff06b3399abdd4ea9da6e2932af966e",
     "replication/tests/pc2-freeze.test.mjs": "5276bd8ccc4abae883a0fc1d3e13d812f162457461d4e0face9f0751af2a54b2",
-    "replication/scripts/freeze-pc2.mjs": "58283d0007f583588af4fe8bf980983f690c1e5dd4b754694f897ce12b9c4495",
-    "replication/package-lock.json": "a49e63b177cbbcc6269d033fec07b04253221b674d4065aa585b8f288a671e72",
+    "replication/scripts/freeze-pc2.mjs": "79406d3eaaa435cc39956f6e4ced30ea0cd21f656d619ef201640b6e0bb47bf8",
+    "replication/package-lock.json": "808ef06f70049b1e43111438b1d74e1ba1e2b4d535747eb4bdcb62f474d28ac5",
     "specification/COBRIA-CORE-1.0.md": "9db3b0fffdee83ddf6c7ec8ede7e8f5d675d1e152e0614cadecba884eae1c179",
     "replication/protocol/pc2-analysis-freeze-01.json": "99224766fb70dc0625d696d1a23c6f85763f7a95aacd01d47206d0c47b5d771b",
     "replication/protocol/pc2-analysis-01.json": "bdf1267ce74f21dedbe6e008682fe377b3cfb931e15215374895785105fd9c91",

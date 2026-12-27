@@ -1,0 +1,37 @@
+{
+  "id": "COBRIA-PC2-enmienda-01",
+  "protocol": "COBRIA-PC2-contratos-v1",
+  "date": "2026-12-27",
+  "approvedBy": "Billy Jak Cordero Porras, autor",
+  "scope": "dependencias-y-comprobador-antes-de-PC3",
+  "reason": "mongodb 7.6.0 tiene vulnerabilidades publicadas (GHSA-qmhq-mh7j-xr7c crítica, GHSA-77w5-j825-v4qm alta y GHSA-c5cf-gf4q-92vj moderada). Se actualiza a 7.9.0, sin cambio de versión mayor.",
+  "unchanged": [
+    "hipótesis",
+    "contratos",
+    "métricas",
+    "criterios de exclusión",
+    "análisis",
+    "motores y sus versiones",
+    "Core 1.0"
+  ],
+  "pc3ExecutedBeforeAmendment": false,
+  "historicalResultsRepeated": false,
+  "limits": [
+    "La versión 7.9.0 se probó solo con pruebas locales, sin un servidor de MongoDB.",
+    "R7 y los resultados anteriores se obtuvieron con la versión previa y no se repiten.",
+    "El registro original pc2-freeze-v1.json no se modifica.",
+    "No es revisión independiente ni registro externo."
+  ],
+  "files": {
+    "replication/package-lock.json": {
+      "change": "mongodb 7.6.0 → 7.9.0",
+      "originalSha256": "a49e63b177cbbcc6269d033fec07b04253221b674d4065aa585b8f288a671e72",
+      "amendedSha256": "808ef06f70049b1e43111438b1d74e1ba1e2b4d535747eb4bdcb62f474d28ac5"
+    },
+    "replication/scripts/freeze-pc2.mjs": {
+      "change": "reconoce esta enmienda",
+      "originalSha256": "58283d0007f583588af4fe8bf980983f690c1e5dd4b754694f897ce12b9c4495",
+      "amendedSha256": "79406d3eaaa435cc39956f6e4ced30ea0cd21f656d619ef201640b6e0bb47bf8"
+    }
+  }
+}

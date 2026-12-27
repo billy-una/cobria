@@ -94,7 +94,7 @@ Su huella SHA-256 está registrada fuera del manifiesto de release, así que añ
 comentario rompería un congelamiento o una línea base:
 
 - congelados por PC2 (`protocol/pc2-freeze-v1.json`, `pc2-analysis-freeze-01.json`):
-  `src/pc2/*`, `scripts/freeze-pc2.mjs`, `scripts/check-pc2-analysis.mjs` y sus pruebas;
+  `src/pc2/*`, `scripts/freeze-pc2.mjs`, `scripts/check-pc2-analysis.mjs` y sus pruebas (enmienda aprobada: `protocol/pc2-enmienda-01.json`);
 - registrados en la línea base C0 (`editorial/c0/coverage.json`): `src/core/cobria.mjs`,
   `src/auditor.mjs`, `src/conformance.mjs`, `scripts/run-r7-confirmatory.mjs` y varias pruebas;
 - trazados por EP6 (`editorial/ep6/traceability.json`): `analysis/statistics_r7.py`.

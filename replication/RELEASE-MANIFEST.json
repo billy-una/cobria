@@ -45,13 +45,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 6249,
-      "sha256": "7bc314caede0e912c287d97ffb02ca04c450b99667e5f2e57a816ee9c3f9ba70"
+      "bytes": 6302,
+      "sha256": "091a120455097231fa424e4dc976dda34ed925c2545bd5859b0e4f343ae68318"
     },
     {
       "path": "SBOM.cdx.json",
-      "bytes": 11758,
-      "sha256": "eaaa6bfdc2f19018b49a7e7c594667e32a450f27f030dd067d91dc4866a2251f"
+      "bytes": 12173,
+      "sha256": "00d7185ff16f05ef0a4a690cbe2227e521b5efa458526289cbbcc8a281d9bad0"
     },
     {
       "path": "SYSTEMATIC-REVIEW-PROTOCOL-1.2.md",
@@ -1645,13 +1645,13 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 36618,
-      "sha256": "a49e63b177cbbcc6269d033fec07b04253221b674d4065aa585b8f288a671e72"
+      "bytes": 36617,
+      "sha256": "808ef06f70049b1e43111438b1d74e1ba1e2b4d535747eb4bdcb62f474d28ac5"
     },
     {
       "path": "package.json",
       "bytes": 2615,
-      "sha256": "d5335192367c2f329a3967dd514a11f0877952bcc7d61a52221613a4fd187668"
+      "sha256": "a8ce80ead7ec8046bff5461878f5d4d268d58a58d80a4566b2e4229f0b3ab6f2"
     },
     {
       "path": "protocol/AMENDMENT-001.md",
@@ -1697,6 +1697,11 @@
       "path": "protocol/pc2-contracts-v1.json",
       "bytes": 5004,
       "sha256": "3a898a445acdee250e58d3c09ce0ea544dd47bd335539ac4087943c529f7fca6"
+    },
+    {
+      "path": "protocol/pc2-enmienda-01.json",
+      "bytes": 1539,
+      "sha256": "5ca65fe66984dbdca51ee731e3e2c30c4c3c6dd78c5e709eacad9af6dc2adabb"
     },
     {
       "path": "protocol/pc2-freeze-v1.json",
@@ -2425,8 +2430,8 @@
     },
     {
       "path": "scripts/freeze-pc2.mjs",
-      "bytes": 2177,
-      "sha256": "58283d0007f583588af4fe8bf980983f690c1e5dd4b754694f897ce12b9c4495"
+      "bytes": 3020,
+      "sha256": "79406d3eaaa435cc39956f6e4ced30ea0cd21f656d619ef201640b6e0bb47bf8"
     },
     {
       "path": "scripts/frozen_project.py",
@@ -2540,8 +2545,8 @@
     },
     {
       "path": "scripts/package-ecosystem-evidence.py",
-      "bytes": 5288,
-      "sha256": "41585a638411fb97bf42036c8ba7d3965cd9cb0fa12c86c1de352a0ebe4e1594"
+      "bytes": 5333,
+      "sha256": "3d31be12628cc36e8bbd75c6281ce325a6a771e1460eeffa07ef8da43686bed4"
     },
     {
       "path": "scripts/pedagogy_checks.py",
@@ -3432,6 +3437,11 @@
       "path": "tests/pc2-contracts.test.mjs",
       "bytes": 13343,
       "sha256": "1ae098a3af9b94cbef873be6f654284f2ff06b3399abdd4ea9da6e2932af966e"
+    },
+    {
+      "path": "tests/pc2-enmienda.test.mjs",
+      "bytes": 3305,
+      "sha256": "11ee5d660c87ee7add8b47ad2c550ca1d7f183c1ac8027d369c859d063a7fbbd"
     },
     {
       "path": "tests/pc2-freeze.test.mjs",

@@ -52,7 +52,7 @@
   },
   "dependencies": {
     "lokijs": "1.5.12",
-    "mongodb": "7.6.0",
+    "mongodb": "7.9.0",
     "pouchdb": "9.0.0"
   },
   "overrides": {

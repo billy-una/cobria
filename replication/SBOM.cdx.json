@@ -19,6 +19,12 @@
     },
     {
       "type": "library",
+      "name": "@types/node",
+      "version": "22.19.19",
+      "purl": "pkg:npm/@types/node@22.19.19"
+    },
+    {
+      "type": "library",
       "name": "@types/webidl-conversions",
       "version": "7.0.3",
       "purl": "pkg:npm/@types/webidl-conversions@7.0.3"
@@ -266,8 +272,8 @@
     {
       "type": "library",
       "name": "mongodb",
-      "version": "7.6.0",
-      "purl": "pkg:npm/mongodb@7.6.0"
+      "version": "7.9.0",
+      "purl": "pkg:npm/mongodb@7.9.0"
     },
     {
       "type": "library",
@@ -421,6 +427,18 @@
     },
     {
       "type": "library",
+      "name": "typescript",
+      "version": "5.9.3",
+      "purl": "pkg:npm/typescript@5.9.3"
+    },
+    {
+      "type": "library",
+      "name": "undici-types",
+      "version": "6.21.0",
+      "purl": "pkg:npm/undici-types@6.21.0"
+    },
+    {
+      "type": "library",
       "name": "universalify",
       "version": "0.2.0",
       "purl": "pkg:npm/universalify@0.2.0"
@@ -440,8 +458,8 @@
     {
       "type": "library",
       "name": "uuid",
-      "version": "8.3.2",
-      "purl": "pkg:npm/uuid@8.3.2"
+      "version": "11.1.1",
+      "purl": "pkg:npm/uuid@11.1.1"
     },
     {
       "type": "library",

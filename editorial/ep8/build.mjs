@@ -23,7 +23,9 @@ export function buildEp8({check=false}={}){
   const d=JSON.parse(read('editorial/ep8/decision.json'));const basis=JSON.parse(read(d.basis));validateDecision(d,basis);
   const freezes=['replication/protocol/pc2-freeze-v1.json','replication/protocol/pc2-analysis-freeze-01.json'];
   const protectedSources={};
-  for(const p of freezes){protectedSources[p]=sha(p);for(const [file,expected]of Object.entries(JSON.parse(read(p)).files)){if(sha(file)!==expected)throw Error('Congelamiento alterado: '+file);protectedSources[file]=expected;}}
+  // Enmienda aprobada: sustituye la huella de los archivos que nombra, si parte de la congelada.
+  const amendmentPath='replication/protocol/pc2-enmienda-01.json',amendment=JSON.parse(read(amendmentPath));protectedSources[amendmentPath]=sha(amendmentPath);
+  for(const p of freezes){protectedSources[p]=sha(p);for(const [file,frozen]of Object.entries(JSON.parse(read(p)).files)){const change=amendment.files[file];if(change&&change.originalSha256!==frozen)throw Error('Enmienda de otra base: '+file);const expected=change?.amendedSha256??frozen;if(sha(file)!==expected)throw Error('Congelamiento alterado: '+file);protectedSources[file]=expected;}}
   const inventory=JSON.parse(read('editorial/ep6/traceability.json'));
   for(const file of Object.keys(inventory.sourceSha256).filter(x=>x.startsWith('replication/results/')||x==='replication/protocol/r7-confirmatory.json')){if(sha(file)!==inventory.sourceSha256[file])throw Error('Histórico R7 divergente: '+file);protectedSources[file]=sha(file);}
   const preflight=JSON.parse(read(d.preflight));

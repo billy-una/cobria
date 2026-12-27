@@ -35,6 +35,8 @@ Las cuatro fases están implementadas y probadas solo en local; no tienen valida
 
 - Herramientas del sitio: `vite` pasa de 8.3.5 a 8.3.7 y `semver` a 6.3.2 y 7.8.6; corrigen una
   vulnerabilidad crítica y una moderada publicadas después de rc12.
+- `mongodb` pasa de 7.6.0 a 7.9.0 en `replication`, con la enmienda 01 del protocolo PC2. El
+  registro congelado original se conserva y los resultados anteriores no se repitieron.
 
 ### Cambiado
 

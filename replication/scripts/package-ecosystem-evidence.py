@@ -13,7 +13,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 folder = ROOT / 'output/review/ecosistema-13-14' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
 folder.mkdir(parents=True, exist_ok=False)
-selected = {'replication/protocol/pc2-freeze-v1.json', 'replication/protocol/pc2-analysis-freeze-01.json',
+selected = {'replication/protocol/pc2-freeze-v1.json', 'replication/protocol/pc2-enmienda-01.json', 'replication/protocol/pc2-analysis-freeze-01.json',
             'replication/package.json', 'LICENSE', 'LICENSES.md', 'replication/LICENSE',
             'replication/src/pc3/analysis.mjs', 'replication/tests/pc3-analysis.test.mjs'}
 for name in ['pc2-freeze-v1.json', 'pc2-analysis-freeze-01.json']:
