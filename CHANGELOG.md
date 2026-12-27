@@ -31,6 +31,11 @@ Las cuatro fases están implementadas y probadas solo en local; no tienen valida
 - El validador de procedencia R2 espera los dos repositorios vigentes y forma parte de
   `make verificar`.
 
+### Seguridad
+
+- Herramientas del sitio: `vite` pasa de 8.3.5 a 8.3.7 y `semver` a 6.3.2 y 7.8.6; corrigen una
+  vulnerabilidad crítica y una moderada publicadas después de rc12.
+
 ### Cambiado
 
 - Los documentos designan por dominio los sistemas observados y no enlazan repositorios privados.
