@@ -1,5 +1,7 @@
 # Sesiones con lectores sobre rc8 — borrador para decisión
 
+> **Sustituido el 1 de enero de 2027** por [BORRADOR-RC13.md](BORRADOR-RC13.md). Se conserva como antecedente.
+
 **Estado:** borrador del 5 de diciembre de 2026, sin aprobar. No hay participantes, sesiones ni
 resultados. Nada de este archivo sustituye el acta privada ni rellena `aprobacion-plan-plantilla.json`.
 

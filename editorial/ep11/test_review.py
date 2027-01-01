@@ -1,5 +1,7 @@
 """Datos ficticios aislados: probar aceptación no acredita participantes reales."""
 import copy
+import csv
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -7,6 +9,7 @@ import unittest
 import shutil
 import subprocess
 import sys
+from prepare import screening_sheet
 from review import ROOT,load,sha,evaluate,summarize
 
 class ReviewFlow(unittest.TestCase):
@@ -112,5 +115,20 @@ class ReviewFlow(unittest.TestCase):
         original=self.folder/'respuesta.json';before=original.read_bytes()
         run=subprocess.run([sys.executable,str(ROOT/'editorial/ep11/review.py'),'recibir','--submission',str(self.folder),'--output',str(original)],capture_output=True)
         self.assertNotEqual(run.returncode,0);self.assertEqual(original.read_bytes(),before)
+
+
+# Hoja de cribado: una fila por referencia, sin decisiones rellenadas.
+class ScreeningSheetTests(unittest.TestCase):
+    def test_lists_every_reference_without_decisions(self):
+        text=(ROOT/'referencias.bib').read_text();rows=list(csv.DictReader(io.StringIO(screening_sheet(text).decode('utf-8-sig'))))
+        self.assertEqual(len(rows),sum(line.startswith('@') for line in text.splitlines()))
+        self.assertTrue(all(r['titulo'] and r['enlace'].startswith('http') and not r['decision'] and not r['reason'] for r in rows))
+
+    def test_rejects_repeated_or_unlinked_reference(self):
+        entry='@book{a,\n title = {Un {SQL} anidado},\n url = {https://example.org}\n}\n'
+        self.assertIn('Un SQL anidado',screening_sheet(entry).decode())
+        with self.assertRaises(ValueError):screening_sheet(entry+entry)
+        with self.assertRaises(ValueError):screening_sheet('@book{a,\n title = {Sin enlace}\n}\n')
+
 
 if __name__=='__main__':unittest.main()

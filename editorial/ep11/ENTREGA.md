@@ -1,5 +1,26 @@
 # EP11: preparación de revisión humana y externa
 
+## Ronda vigente: EP11-620ab62-20270101
+
+Preparada el 1 de enero de 2027 sobre rc13 (`620ab62`), sin participantes, revisiones ni mensajes
+enviados. Sustituye a la ronda de rc2, conservada en
+[historico](historico/EP11-10a1601-20261102/LEEME.md). Identidad y huellas en `protocolo.json` y
+`paquete.json`.
+
+Qué cambia para quien revisa:
+
+- Las [tarjetas](TAREAS.md) explican cada tarea paso a paso. Antes no decían qué era C2, qué
+  referencias cribar ni qué órdenes ejecutar.
+- El paquete añade `CRIBADO-REFERENCIAS.csv`, derivado de `referencias.bib` del mismo commit, y la
+  rúbrica de revisión técnica.
+- Las órdenes del nivel 1 de réplica se probaron en un clon limpio de rc13 en este equipo: 56 y 122
+  pruebas superadas. No es una réplica externa.
+- [Hoja de decisión](HOJA-DE-DECISION.md) e [invitaciones](INVITACIONES.md) para la coordinación;
+  no van dentro del ZIP.
+
+Todo lo que sigue describe la primera preparación, del 2 de noviembre de 2026 sobre rc2. Su flujo
+de aceptación sigue vigente; sus huellas y rutas son históricas.
+
 Fecha: 2 de noviembre de 2026. Estado: preparada, sin participantes ni revisiones
 recibidas en esta ronda. Propuesta independiente; no es aceptación de publicación.
 

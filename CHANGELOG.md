@@ -5,6 +5,11 @@ semántico y distingue candidatas de versiones estables.
 
 ## Sin publicar
 
+### Añadido
+
+- Ronda de revisión humana sobre rc13: tarjetas paso a paso, hoja de cribado bibliográfico, hoja de
+  decisión e invitaciones. No hay participantes ni revisiones recibidas.
+
 ### Cambiado
 
 - Sitio: componentes propios con aspecto de libreta de campo (botones en forma de etiqueta,

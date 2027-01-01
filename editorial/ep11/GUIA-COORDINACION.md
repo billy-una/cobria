@@ -1,5 +1,8 @@
 # Coordinación y aceptación de EP11
 
+Empiece por la [hoja de decisión](HOJA-DE-DECISION.md): reúne lo que falta resolver. Los
+mensajes están en [invitaciones](INVITACIONES.md).
+
 El responsable humano conserva consentimientos, comprobantes y originales fuera
 de Git. No publique identificadores reales ni reciba secretos como evidencia.
 Las plantillas tienen campos vacíos: no son aprobaciones ni participantes.
@@ -109,7 +112,8 @@ una ruta de salida elegida por error reemplace un original del envío.
 
 ## Complemento preparado para libro y web
 
-[ELW21-P1](../evaluacion-libro-web/LEEME.md) concreta tareas, rúbrica, medidas
-y materiales para la evaluación editorial y de accesibilidad. Está vinculado al
-libro publicado y la versión 21 de Sites. No cambia el estado de EP11 ni aprueba
-una muestra: primero se requiere coordinación humana y un plan efectivo.
+[ELW21-P2](../evaluacion-libro-web/LEEME.md) concreta tareas, rúbrica, medidas
+y materiales para la evaluación editorial y de accesibilidad, pero está vinculado a rc2 y a la
+versión 21 de Sites. El [borrador para rc13](../evaluacion-libro-web/BORRADOR-RC13.md) propone su
+reemplazo, ELW21-P3. No cambia el estado de EP11 ni aprueba una muestra: primero se requiere
+coordinación humana y un plan efectivo.

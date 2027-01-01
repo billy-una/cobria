@@ -1,0 +1,15 @@
+{
+  "phase": "EP11",
+  "roundId": "EP11-10a1601-20261102",
+  "candidateCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "candidateDigest": "7a7f93b29b727bca669ad3905cb7beb0e3792da416c36709d25ace5e35138c65",
+  "packet": "output/review/ep11/EP11-10a1601-20261102-v2/COBRIA-EP11-paquete-revisores.zip",
+  "packetSha256": "1ce81d9980c2461b5bfd56e0bb606e2c90b8c337c24f0ce73c92983e751abdb7",
+  "packetInventoryDigest": "2aebba8fd63d996c343675efefca821002e88b6337821d3bfb2d0591f2080e62",
+  "memberCount": 12,
+  "status": "prepared-awaiting-preregistration-and-human-evidence",
+  "participantsCommitted": 0,
+  "published": false,
+  "messagesSent": false,
+  "githubActionsUsed": false
+}

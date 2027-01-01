@@ -7,6 +7,12 @@ Este archivo no forma parte de ningún ZIP y no aprueba nada.
 **Actualización del 5 de diciembre de 2026:** Billy decidió que las sesiones usen el material
 de rc8. Ver [BORRADOR-RC8.md](BORRADOR-RC8.md), que propone tareas nuevas y redacciones para estos puntos.
 
+**Actualización del 1 de enero de 2027:** el material propuesto pasa a rc13, en
+[BORRADOR-RC13.md](BORRADOR-RC13.md), y los puntos de abajo se responden en la
+[hoja de decisión](../ep11/HOJA-DE-DECISION.md). Los ZIP de P1 y P2 ya no existen en este equipo:
+la orden del paso 3 que extrae el libro de P2 no funciona y `make verificar-paquetes-evaluacion`
+falla por esa causa. Para P3 el libro sale del ZIP de EP10, como explica el borrador.
+
 ## Decisiones pendientes de Billy
 
 Todos los puntos están **pendientes**. Los valores reales y las actas se guardan fuera de Git;

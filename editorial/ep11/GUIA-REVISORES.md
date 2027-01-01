@@ -1,9 +1,9 @@
 # Revisión de la candidata COBRIA
 
-Ronda: EP11-10a1601-20261102. Propuesta independiente, no estable ni certificada.
+Ronda: EP11-620ab62-20270101. Propuesta independiente, no estable ni certificada.
 
 El ZIP documental interior es exactamente la candidata revisada técnicamente en
-EP10. Su SHA-256 es `7a7f93b29b727bca669ad3905cb7beb0e3792da416c36709d25ace5e35138c65`.
+EP10. Su SHA-256 es `7fd1645a275ffa67164649b439b1457eb7d0b0d9ec58a74b1aee181833fb116d`.
 No contiene fuentes completas ni promete instalar un proyecto con `make verificar`.
 Para consultar código o repetir la construcción, use el repositorio y el SHA fijado
 que figuran en la tarjeta de tareas. GitHub Actions no se usa.

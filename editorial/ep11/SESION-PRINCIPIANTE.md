@@ -7,9 +7,10 @@ participantes, resultados ni aprobaciones.
 
 ## Candidata
 
-`1.0.0-rc13` (`620ab62`). Si la sesión usa el sitio público, anotar qué versión servía
-ese día (el 7 de diciembre de 2026 el sitio público aún mostraba rc2 y no tenía
-`/comenzar/preparar`). Si la v22 no está publicada, usar el repositorio y el sitio local de rc13.
+Libro y código de `1.0.0-rc13` (`620ab62`). El sitio se usa en local, con el diseño del commit
+`4d400c9`, posterior a rc13: la web pública sigue en rc2 y no se actualiza (decisión D21). Para
+abrirlo, ver [Sitio local de la sesión](../evaluacion-libro-web/BORRADOR-RC13.md#sitio-local-de-la-sesión).
+La persona usa ese equipo; para el paso 2, el ZIP del código puede entregarse ya descargado.
 
 ## Antes de la sesión (coordinación)
 

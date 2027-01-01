@@ -1,0 +1,57 @@
+{
+  "phase": "EP11",
+  "roundId": "EP11-10a1601-20261102",
+  "candidateCommit": "10a16014bc4972a560f3ff54479fb74d992975ea",
+  "candidateDigest": "7a7f93b29b727bca669ad3905cb7beb0e3792da416c36709d25ace5e35138c65",
+  "status": "prepared-awaiting-human-evidence",
+  "submissionsReceived": 0,
+  "acceptedByCoordinator": 0,
+  "preregistrationApproved": false,
+  "gateAcceptanceComplete": false,
+  "humanIdentityAuthenticatedBySoftware": false,
+  "publicationAuthorized": false,
+  "matrix": {
+    "accesibilidad": {
+      "received": 0,
+      "acceptedByCoordinator": 0,
+      "assisted": 0,
+      "status": "pending-human-evaluation"
+    },
+    "doble-cribado": {
+      "received": 0,
+      "acceptedByCoordinator": 0,
+      "assisted": 0,
+      "status": "pending-human-evaluation"
+    },
+    "replica-externa": {
+      "received": 0,
+      "acceptedByCoordinator": 0,
+      "assisted": 0,
+      "status": "pending-human-evaluation"
+    },
+    "revision-editorial": {
+      "received": 0,
+      "acceptedByCoordinator": 0,
+      "assisted": 0,
+      "status": "pending-human-evaluation"
+    },
+    "revision-tecnica": {
+      "received": 0,
+      "acceptedByCoordinator": 0,
+      "assisted": 0,
+      "status": "pending-human-evaluation"
+    },
+    "transferencia-c2": {
+      "received": 0,
+      "acceptedByCoordinator": 0,
+      "assisted": 0,
+      "status": "pending-human-evaluation"
+    }
+  },
+  "submissions": [],
+  "pending": [
+    "Definir y aprobar humanamente tamaño, perfiles, tareas, tiempos, custodia y retiro antes de estudiar participantes.",
+    "Recibir originales y decisiones humanas vinculadas a sus huellas.",
+    "Resolver hallazgos, retests, desacuerdos y criterios de cada puerta; recibir una respuesta no completa el estudio."
+  ]
+}

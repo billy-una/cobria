@@ -120,6 +120,12 @@ formulario no es aprobar: la aprobación es el acta humana.
 Ninguna de estas tareas puede completarla el autor por sí solo. Nadie ha sido
 contactado. Los perfiles son los propuestos en [TAREAS](../ep11/TAREAS.md).
 
+**Preparado el 1 de enero de 2027, sin contactar a nadie:** ronda `EP11-620ab62-20270101` sobre
+rc13, con tarjetas paso a paso, hoja de cribado, [hoja de decisión](../ep11/HOJA-DE-DECISION.md) e
+[invitaciones](../ep11/INVITACIONES.md). Para T1 y T2 hay un
+[borrador sobre rc13](../evaluacion-libro-web/BORRADOR-RC13.md); ELW21-P3 se genera cuando Billy
+resuelva la hoja. T1 a T7 siguen pendientes.
+
 | ID | Tarea | Quién | Depende de | Evidencia de cierre (original privado, huella en EP11) |
 |---|---|---|---|---|
 | T1 | Sesiones de libro y web ELW | Adultos voluntarios; coordinación de Billy | D1–D9, C1 | Conteos n/N, ayuda H0–H3, abandonos, retests; aporta a editorial y accesibilidad |
