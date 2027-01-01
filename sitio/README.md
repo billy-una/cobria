@@ -82,6 +82,7 @@ Cada carpeta con `page.tsx` es una ruta (App Router de Next.js, ejecutado por Vi
 | `reading-formats.tsx`, `shared-glossary.tsx`, `topic-references.tsx` | Lecturas HTML, glosario y bibliografía por área. |
 | `cobria-canonical.ts`, `evidence-r7.ts` | **Generados** por `editorial/sync-editorial.mjs`: no se editan a mano. |
 | `globals.css`, `manual.css` | Estilos; cada bloque indica a qué componente pertenece. |
+| `cuaderno.css` | Aspecto de «libreta de campo»: botones, índices, portada, senda y barra de desplazamiento. Se carga al final. |
 
 ### `scripts/`: construcción
 

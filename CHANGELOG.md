@@ -3,6 +3,18 @@
 Los cambios relevantes del Ecosistema COBRIA se registran aquí. El proyecto usa versionado
 semántico y distingue candidatas de versiones estables.
 
+## Sin publicar
+
+### Cambiado
+
+- Sitio: componentes propios con aspecto de libreta de campo (botones en forma de etiqueta,
+  índices en renglones, senda de las partes y barra de desplazamiento en forma de regla), también
+  en las fichas HTML. En celular, el índice del manual es una tira que se desliza.
+
+### Corregido
+
+- Sitio: botones sin margen interior fuera de la portada y listas ordenadas sin sus números.
+
 ## 1.0.0-rc13 — 2026-12-27
 
 ### Añadido

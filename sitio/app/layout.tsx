@@ -9,6 +9,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./manual.css";
+// Última hoja: los componentes «Libreta de campo» (botones, fichas, índices y scroll).
+import "./cuaderno.css";
 import { cobria } from "./cobria-canonical";
 import curriculum from "../../editorial/curriculum.json";
 

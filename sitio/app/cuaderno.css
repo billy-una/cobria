@@ -1,0 +1,221 @@
+/* ── Libreta de campo ────────────────────────────────────────────────────────
+   Componentes propios de COBRIA (1-1-2027). Salen del proyecto que enseña el curso,
+   el registro de colibríes de una reserva:
+   · los botones son etiquetas de muestra, con punta y agujero para el cordel;
+   · el «antes» se tacha y el código lleva − y +, como una corrección a mano;
+   · los listados son renglones de un índice, no tarjetas iguales;
+   · el recorrido es una senda que se traza al bajar;
+   · la barra de desplazamiento es una regla de medir.
+   Se carga al final: aquí manda sobre globals.css y manual.css. */
+:root{--renglon:#c3cfc3;--nota:#e9efe4;--tinta-suave:#465249;--tacha:#c4432b;--barra:76px}
+html{scroll-padding-top:calc(var(--barra) + 20px)}
+
+/* ── Botones: etiqueta de muestra ──
+   Color de fondo y de texto: --etiqueta y --etiqueta-tinta. La forma va en ::before para que el foco se dibuje alrededor del enlace completo.
+   El margen interno vive aquí y no en cada contenedor: así ningún botón queda sin él. */
+:is(.primary,.secondary,.inicio-boton-ambar,.resource-card a,.module-project.desde-cero a,.module-project.preparar-aviso a){position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:50px;width:fit-content;max-width:100%;margin-top:0;padding:12px 24px 12px 42px!important;border:0;border-radius:0;background:none!important;color:var(--etiqueta-tinta,#fff)!important;font-weight:750;line-height:1.25;transform-origin:18px 50%;transition:transform .18s}
+:is(.primary,.secondary,.inicio-boton-ambar,.resource-card a,.module-project.desde-cero a,.module-project.preparar-aviso a)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--etiqueta,var(--forest));clip-path:polygon(17px 0,100% 0,100% 100%,17px 100%,0 calc(100% - 15px),0 15px);-webkit-mask:radial-gradient(circle at 21px 50%,transparent 5px,#000 5.6px);mask:radial-gradient(circle at 21px 50%,transparent 5px,#000 5.6px);transition:background .18s}
+:is(.primary,.secondary,.inicio-boton-ambar,.resource-card a,.module-project.desde-cero a,.module-project.preparar-aviso a):hover{transform:rotate(-1.6deg)}
+.primary:hover{--etiqueta:var(--leaf)}
+.secondary{--etiqueta:#d5e0cf;--etiqueta-tinta:var(--deep)}
+.secondary:hover{--etiqueta:#c3d3bb}
+:is(.inicio-boton-ambar,.resource-card.featured a,.module-project.desde-cero a){--etiqueta:var(--ambar);--etiqueta-tinta:var(--deep)}
+:is(.pattern-return,.inicio-boton-ambar,.module-project.desde-cero a,.module-project.preparar-aviso a,.resource-card a,.preparar-opciones .primary){margin-top:22px}
+/* Botones de acción dentro de la página (copiar, buscar, marcar): rectos y compactos. */
+:is(.manual-code button,.search-controls>button,.search-topics button,.learning-progress button,.inicio-acciones-ejemplo button){border-radius:3px!important}
+.inicio-acciones-ejemplo button{min-height:44px;padding:8px 14px;border:1px solid #8a998c;background:transparent;color:var(--tinta-suave);font:650 .95rem/1.2 var(--font-geist-sans),sans-serif;cursor:pointer}
+.inicio-acciones-ejemplo button:hover{border-color:var(--forest);color:var(--forest)}
+
+/* ── Rótulos ── */
+.eyebrow,.lesson-label,.manual-shell>aside>p{font-size:1rem!important;font-weight:700;letter-spacing:0!important;text-transform:none!important;color:var(--coral)}
+.pie-titulo{font-size:1rem;letter-spacing:0;text-transform:none}
+.page-shell>header h1,.pattern-detail>article>header h1,.lesson-page>article>header h1{margin-top:10px!important}
+
+/* ── Notas dentro del texto ── */
+:is(.pattern-plain,.symptom-question,.inicio-simple,.lesson-situation,.lesson-proof,.preparar-espera,.execution-setup,.pattern-analogy,.practice-limit){padding:16px 20px!important;border:0!important;border-radius:3px;background:var(--nota)!important}
+:is(.pattern-result,.warning-box){padding:16px 20px!important;border:0!important;border-radius:3px;background:#fae6df!important}
+.pattern-detail article>.pattern-analogy{padding:28px 32px!important}
+
+/* ── Renglones: índice en vez de tarjetas ── */
+.renglones{list-style:none;margin:0;padding:0;border-top:2px solid var(--forest)}
+.renglones li{border-bottom:1px solid var(--renglon)}
+.renglones a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 28px;align-items:baseline;padding:20px 0;transition:background .15s,padding .18s}
+.renglones strong{font:700 1.3rem/1.2 var(--font-titulos),sans-serif;letter-spacing:-.015em;color:var(--forest)}
+.renglones span{color:var(--tinta-suave);line-height:1.55}
+.renglones a:hover{padding-left:14px;background:var(--nota)}
+
+/* ── Portada ── */
+.inicio-portada{background:var(--paper)}
+/* Lo que se rompía en silencio queda tachado con un trazo que se dibuja al entrar. */
+.inicio-tachada{position:relative;white-space:nowrap;width:fit-content;color:var(--leaf)}
+.inicio-tachada::after{content:"";position:absolute;left:-.06em;right:-.06em;top:56%;height:.055em;background:var(--tacha);transform:rotate(-.7deg);transform-origin:left;animation:tachar .55s .35s cubic-bezier(.6,0,.2,1) backwards}
+.inicio-tachada:nth-child(2)::after{transform:rotate(.5deg);animation-delay:.8s}
+@keyframes tachar{from{transform:scaleX(0)}}
+.inicio-maneras,.entry-points{padding:96px clamp(16px,6vw,92px)}
+.inicio-maneras h2,.entry-points h2,.recorrido h2{max-width:20ch;margin:0 0 40px;font-size:clamp(34px,4.4vw,62px);line-height:1.02;color:var(--deep)}
+.entry-points{padding-top:0;background:transparent}
+.entry-points h2{max-width:24ch}
+.entradas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(28px,5vw,80px);align-items:start}
+.entry-points h3{margin:0 0 14px;font-size:1.15rem;color:var(--coral)}
+.entradas .renglones a{grid-template-columns:1fr;padding:16px 0}
+.entradas .renglones a:hover{padding-left:14px}
+.entradas .renglones strong{font-size:1.15rem}
+.entry-points>p{margin-top:36px}.entry-points>p a{color:var(--forest);font-weight:700}
+
+/* Ejemplo vivo: hoja de código corregida a mano. */
+.inicio-panel{margin:0;border-radius:3px;overflow:hidden;background:#0f2a1e;color:#e6f0e8}
+.inicio-panel figcaption{display:flex;align-items:baseline;gap:18px;padding:16px 20px 12px;font:750 1.7rem/1 var(--font-titulos),sans-serif;letter-spacing:-.02em;color:#f4efe2}
+.inicio-rotulo-antes{position:relative}
+.inicio-rotulo-antes::after{content:"";position:absolute;left:-3px;right:-3px;top:54%;height:3px;background:#f0745c;transform:scaleX(var(--tachado,0));transform-origin:left}
+.inicio-panel[data-fase=despues] .inicio-rotulo-antes{color:#9fb3a3}
+.inicio-rotulo-despues{color:var(--ambar)}
+.inicio-rotulo-angosto{display:none}
+.inicio-codigo{padding:6px 20px 18px 0!important}
+.inicio-linea{position:relative;padding-left:calc(44px + 2ch)}
+.inicio-linea::before{position:absolute;left:20px;text-indent:0;font-weight:700}
+.inicio-codigo-antes .inicio-linea::before{content:"−";content:"−" / "";color:#f0745c}
+.inicio-codigo-despues .inicio-linea::before{content:"+";content:"+" / "";color:var(--helecho)}
+.inicio-codigo-antes .inicio-linea{text-decoration-line:line-through;text-decoration-color:rgba(240,116,92,var(--tachado,0));text-decoration-thickness:2px;opacity:calc(1 - var(--tachado,0) * .4)}
+.inicio-resultado{padding:14px 20px}
+
+/* Una verdad, y las cifras dichas en una frase. */
+.inicio-oscuro{padding:112px clamp(16px,6vw,92px);background:var(--forest);color:#eef4ea}
+.inicio-cifras{display:flex;flex-wrap:wrap;gap:6px 30px;margin:72px 0 0;padding:22px 0 0;list-style:none;border-top:1px solid #3c6a54;color:#d3dfd0;font-size:1.15rem}
+.inicio-cifras strong{color:var(--ambar);font-weight:800}
+
+/* ── Senda: las partes del curso ── */
+.recorrido{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);padding:112px clamp(16px,6vw,92px);background:var(--crema-bosque)}
+.recorrido-cabeza{position:sticky;top:calc(var(--barra) + 40px);align-self:start}
+.recorrido h2{max-width:11ch;margin-bottom:20px}
+.recorrido-cabeza p{max-width:34ch;line-height:1.6;color:var(--tinta-suave)}
+.senda{position:relative;list-style:none;margin:0;padding:0}
+.senda::before,.senda::after{content:"";position:absolute;left:22px;top:30px;bottom:60px;width:3px}
+.senda::before{background:repeating-linear-gradient(#a9b8a6 0 7px,transparent 7px 14px)}
+.senda::after{background:var(--leaf);transform-origin:top;transform:scaleY(0)}
+@supports (animation-timeline:view()){
+  .senda{view-timeline:--senda block}
+  .senda::after{animation:trazar linear both;animation-timeline:--senda;animation-range:cover 30% cover 72%}
+}
+@keyframes trazar{to{transform:scaleY(1)}}
+.senda a{position:relative;z-index:1;display:grid;grid-template-columns:47px minmax(0,1fr);gap:4px 24px;padding:16px 0 20px}
+.senda-numero{grid-row:span 2;align-self:start;display:grid;place-items:center;height:38px;background:var(--crema-bosque);color:var(--coral);font:700 1.15rem/1 var(--font-geist-mono),monospace}
+.senda strong{align-self:center;font:700 1.4rem/1.15 var(--font-titulos),sans-serif;letter-spacing:-.02em;color:var(--forest);transition:color .15s}
+.senda-texto{line-height:1.55;color:var(--tinta-suave)}
+.senda a:hover strong{color:var(--coral)}
+.inicio-cierre{background:var(--paper)}
+
+/* ── Fichas ── */
+:is(.search-card,.resource-card,.relation-card,.lab-card,.symptom-card,.module-project,.learning-progress,.reader-tracks>section,.preparar-pasos>li){border:1px solid var(--renglon)!important;border-radius:3px!important;background:#fff!important;box-shadow:none!important}
+.search-card:hover{border-color:var(--forest)!important}
+.symptom-card{margin-top:20px;padding:28px 32px!important}
+.symptom-index{padding:24px 28px 24px 48px!important;border-radius:3px;background:var(--crema-bosque)}
+.resource-card.featured,.module-project.desde-cero{border-color:var(--forest)!important;background:var(--forest)!important}
+:is(.lesson-index,.module-review,.manual-next,.privacidad-resumen){border:0!important;border-radius:3px!important;background:var(--crema-bosque)!important}
+.manual-shell article>section.module-project,.manual-shell .reader-tracks>section{border-top:1px solid var(--renglon)!important}
+.resource-meta dt{font-size:.9rem;font-weight:700;text-transform:none}
+/* Las listas ordenadas muestran su número: el reinicio de Tailwind lo quitaba y se perdía el orden de los pasos. */
+#contenido ol:not([class]){list-style:decimal;padding-left:1.6rem}
+#contenido ol:not([class])>li::marker{color:var(--coral);font-weight:700}
+/* Registro de patrones: una fila por patrón. */
+.patrones-indice .patrones-tarjetas{list-style:none;margin-top:18px;padding:0;border-top:2px solid var(--forest)}
+.patrones-indice .patrones-tarjetas>li{margin:0;padding:0;border-bottom:1px solid var(--renglon)}
+.patrones-tarjetas>li::before{display:none!important}
+.patrones-tarjetas .patron-tarjeta{display:grid;grid-template:"numero nombre frase" auto "numero tipo frase" auto / 44px minmax(0,4fr) minmax(0,6fr);gap:4px 20px;align-items:baseline;padding:18px 0;border:0!important;background:none!important;font-weight:400;transition:padding .18s}
+.patrones-tarjetas .patron-tarjeta:hover{padding-left:14px;background:var(--nota)!important}
+.patron-numero{grid-area:numero;color:var(--coral);font:700 1rem/1.3 var(--font-geist-mono),monospace}
+.patron-tarjeta strong{grid-area:nombre;font:700 1.25rem/1.2 var(--font-titulos),sans-serif;letter-spacing:-.015em;color:var(--forest)}
+.patron-tipo{grid-area:tipo;color:var(--tinta-suave);font-size:.9rem}
+.patron-frase{grid-area:frase;line-height:1.55;color:var(--tinta-suave)}
+.patrones-familias a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--renglon);border-radius:3px;color:var(--forest);font-weight:650}
+.patrones-familias a span{color:var(--coral);font:700 .9rem/1 var(--font-geist-mono),monospace}
+.patrones-familias a:hover{border-color:var(--forest);background:var(--nota)}
+.lesson-progreso span{padding:6px 12px;border-radius:3px;background:#fffdf7;color:var(--forest);font-size:.95rem;font-weight:650}
+
+/* ── Manual ── */
+.manual-shell>aside{padding:0 18px 0 0}
+.manual-shell>aside>b{display:block;width:auto;height:auto;border-radius:0;background:none;color:var(--forest);font:800 3.4rem/1 var(--font-titulos),sans-serif}
+.manual-shell>aside nav{border-top:2px solid var(--forest)!important;gap:0!important}
+.manual-shell>aside nav a{padding:10px 8px!important;border-bottom:1px solid var(--renglon);border-left:0!important;color:#33413a}
+.manual-shell>aside nav a:hover{background:#fffdf7}
+.manual-shell>aside nav a[aria-current=page]{background:var(--forest)!important;color:#fff!important}
+.outcomes{display:block;margin:28px 0 48px;padding:0}
+.outcomes span{display:block;padding:10px 0 10px 30px;border-radius:0;border-bottom:1px solid var(--renglon);background:none!important;color:var(--deep);font-size:1rem;font-weight:600;position:relative}
+.outcomes span::before{content:"";position:absolute;left:4px;top:1.05em;width:13px;height:7px;border:solid var(--leaf);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.lesson-grid>div{border-radius:3px;border-color:var(--renglon);background:#fff}
+.manual-code{border-radius:3px;overflow:hidden}
+
+/* ── Prepara tu equipo ── */
+.preparar-pasos>li{counter-increment:paso;position:relative;margin-top:24px;padding:30px 32px 32px 92px}
+.preparar-pasos>li::before{content:counter(paso);position:absolute;left:32px;top:32px;color:var(--coral);font:800 2.6rem/1 var(--font-titulos),sans-serif}
+.preparar-opciones>div{padding:22px 24px;border-radius:3px;background:var(--crema-bosque)}
+.preparar-problemas dl>div{padding:16px 0;border-bottom:1px solid var(--renglon)}
+
+/* ── Desplazamiento ──
+   La barra es una regla: marcas cada 10 px y una más larga cada 50. Donde el navegador
+   no permite dibujarla (Firefox), toma al menos los colores del sitio. */
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:var(--forest) #e9efe4}}
+html::-webkit-scrollbar{width:20px;height:20px}
+html::-webkit-scrollbar-track{background:repeating-linear-gradient(#5f7566 0 1px,transparent 1px 50px) 100% 0/12px 100% no-repeat,repeating-linear-gradient(#9fb0a2 0 1px,transparent 1px 10px) 100% 0/6px 100% no-repeat,#f1f5ec;border-left:1px solid var(--renglon)}
+/* El cursor de la regla: verde con una línea ámbar que marca por dónde vas. */
+html::-webkit-scrollbar-thumb{min-height:72px;background:linear-gradient(var(--ambar),var(--ambar)) 50% 50%/100% 4px no-repeat,var(--forest);border:solid transparent;border-width:0 0 0 1px;background-clip:padding-box}
+html::-webkit-scrollbar-thumb:hover{background-color:var(--leaf)}
+/* Zonas internas: la misma idea, más fina. */
+:is(pre,nav,.table-scroll,.privacidad-tabla,.selector-lista)::-webkit-scrollbar{width:10px;height:10px}
+:is(nav,.table-scroll,.privacidad-tabla,.selector-lista)::-webkit-scrollbar-track{background:#dde6d9}
+:is(nav,.table-scroll,.privacidad-tabla,.selector-lista)::-webkit-scrollbar-thumb{background:var(--leaf)}
+pre::-webkit-scrollbar-track{background:#16382b}
+pre::-webkit-scrollbar-thumb{background:var(--helecho)}
+/* En pantallas táctiles no hay barra visible: el avance se ve bajo el menú. */
+@media (pointer:coarse){
+  @supports (animation-timeline:scroll()){
+    .nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ambar);transform-origin:left;animation:avance linear both;animation-timeline:scroll(root)}
+  }
+}
+@keyframes avance{from{transform:scaleX(0)}}
+
+/* ── Pantallas medianas y angostas ── */
+@media (max-width:900px){
+  /* La marca se va al bajar y solo queda fijo el menú: antes la barra tapaba dos filas. */
+  :root{--barra:62px}
+  .nav{top:-52px;gap:0;padding-block:8px 0}
+  .brand{min-height:44px!important}
+  .nav nav{scrollbar-width:none;padding-bottom:8px}
+  .nav nav::-webkit-scrollbar{display:none}
+  /* El índice de partes pasa a una tira que se desliza, para que la lección quede a la vista. */
+  .manual-shell{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:32px}
+  .manual-shell>aside{position:static;padding:0}
+  .manual-shell>aside>b{display:none}
+  .manual-shell>aside nav{display:flex;flex-direction:row;margin-top:10px;overflow-x:auto;max-height:none}
+  .manual-shell>aside nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:8px 14px!important;border-bottom:0;border-right:1px solid var(--renglon);font-size:.95rem}
+  /* La tira arranca en la parte que se lee; donde no exista la propiedad, arranca en la primera. */
+  .manual-shell>aside nav a[aria-current=page]{scroll-initial-target:nearest}
+  .recorrido{grid-template-columns:minmax(0,1fr)}
+  .recorrido-cabeza{position:static}
+}
+@media (max-width:860px){
+  /* Cada línea del titular cabe entera: el tachado depende de que no se parta. */
+  .inicio-frase{font-size:min(12.2vw,84px)!important}
+  .inicio-rotulo-despues{display:none}
+  .inicio-rotulo-antes{color:#f4efe2!important}
+  .inicio-rotulo-antes::after{display:none}
+  .inicio-codigo-antes .inicio-linea{text-decoration:none;opacity:1}
+  .inicio-rotulo-angosto{display:block;margin:0;padding:20px 20px 12px;border-top:1px solid #3d6b55;color:var(--ambar);font:750 1.7rem/1 var(--font-titulos),sans-serif;letter-spacing:-.02em}
+  .inicio-panel .inicio-codigo-despues{border-top:0}
+  .entradas{grid-template-columns:minmax(0,1fr)}
+  .inicio-maneras,.recorrido,.inicio-oscuro{padding-block:72px}
+}
+@media (max-width:620px){
+  .renglones a{grid-template-columns:minmax(0,1fr)}
+  .patrones-tarjetas .patron-tarjeta{grid-template:"numero nombre" auto "numero tipo" auto "numero frase" auto / 36px minmax(0,1fr)}
+  .preparar-pasos>li{padding:84px 20px 24px}
+  .preparar-pasos>li::before{left:20px;top:24px}
+  .symptom-card{padding:22px 20px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .inicio-tachada::after,.senda::after{animation:none}
+  .senda::after{transform:none}
+  :is(.primary,.secondary,.inicio-boton-ambar,.resource-card a,.module-project a):hover{transform:none}
+}
+@media (forced-colors:active){
+  :is(.primary,.secondary,.inicio-boton-ambar,.resource-card a,.module-project.desde-cero a,.module-project.preparar-aviso a){border:1px solid LinkText}
+}

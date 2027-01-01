@@ -1,3 +1,4 @@
+import { PiePagina } from "../pie-pagina";
 import Link from "next/link";
 import { evidenceR7 } from "../evidence-r7";
 import pedagogy from "../../../editorial/curriculum.json";
@@ -33,6 +34,6 @@ export default function Evidencia() {
         <section id="limites"><h2>Qué todavía no demuestra</h2><p>Las pruebas internas no certifican seguridad exhaustiva, productividad humana, rendimiento universal, topologías multinodo ni servicios administrados. Continúan pendientes: {evidenceR7.humanPending.join(", ")}. La microcomparación de {evidenceR7.alternatives.observations} observaciones ocurre en un único proceso y no demuestra superioridad distribuida.</p></section>
       </article>
     </div>
-    <footer><b>COBRIA</b><span>Resultados con alcance y versión</span><nav aria-label="Enlaces editoriales"><Link href="/historia">Historia</Link><Link href="/privacidad">Privacidad y uso</Link><Link href="/recursos">Recursos</Link></nav></footer>
+    <PiePagina/>
   </main>;
 }

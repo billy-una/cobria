@@ -58,8 +58,11 @@ export function AntesDespuesVivo({ ejemplo }: { ejemplo: Ejemplo }) {
         <p className="inicio-acciones-ejemplo"><Link href={ejemplo.href}>Ver la ficha completa</Link>{!reducido && <button type="button" onClick={() => setPausado(p => !p)} aria-pressed={pausado}>{pausado ? "Reanudar movimiento" : "Pausar movimiento"}</button>}</p>
       </div>
       <figure ref={panel} className="inicio-panel" data-fase={fase}>
-        <figcaption><span className="inicio-punto" aria-hidden="true" />{fase === "despues" ? "Después" : "Antes"}</figcaption>
+        {/* La palabra «Antes» queda tachada, como en una libreta, cuando aparece «Después».
+            Cada rótulo acompaña a su código; en pantallas angostas se ven los dos. */}
+        <figcaption><span className="inicio-rotulo-antes">Antes</span>{fase === "despues" && <span className="inicio-rotulo-despues">Después</span>}</figcaption>
         <pre className="inicio-codigo inicio-codigo-antes" aria-label="Código antes">{ejemplo.antes.map((l, i) => <span key={i} className="inicio-linea">{l || " "}</span>)}</pre>
+        <p className="inicio-rotulo-angosto" aria-hidden="true">Después</p>
         <pre className="inicio-codigo inicio-codigo-despues" aria-label="Código después">{ejemplo.despues.map((l, i) => <span key={i} className={`inicio-linea${i < visible.mostradas ? " visible" : ""}`}>{l || " "}</span>)}</pre>
         <p className="inicio-resultado">Resultado: {ejemplo.resultadoAntes}</p>
       </figure>
