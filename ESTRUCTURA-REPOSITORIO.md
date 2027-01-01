@@ -33,16 +33,17 @@ Los artefactos generados se escriben en `output/` y `build/` y no se versionan.
 - `main.tex` y `articulo-cobria.tex` consumen evidencia, pero no son su fuente.
 - `libro-cobria/` enseña mediante casos y código neutral.
 - `manuales/` describe el ecosistema general más allá de Core.
-- `sitio/` publica una adaptación interactiva; no debe mantener cifras o requisitos
-  contradictorios con las fuentes canónicas.
+- `sitio/` contiene una adaptación interactiva que se usa en local. No se publican
+  versiones nuevas (decisión D21); no debe mantener cifras o requisitos contradictorios
+  con las fuentes canónicas.
 - Los artefactos generados deben poder reconstruirse desde fuentes versionadas.
 
 ## Repositorio anterior del sitio
 
-La carpeta externa `COBRIA-atlas` se conserva temporalmente como respaldo. Su `.git`
-no fue copiado; por ello `sitio/` pertenece al repositorio COBRIA y no es un submódulo
-ni un repositorio anidado. Cuando la versión unificada haya sido confirmada y publicada,
-el respaldo podrá archivarse mediante una decisión explícita.
+La carpeta externa `COBRIA-atlas` es el repositorio anterior del sitio y se conserva como
+respaldo. No se trabaja en ella: el sitio vigente es `sitio/`, que pertenece a este
+repositorio y no es un submódulo ni un repositorio anidado. El respaldo guarda commits y
+archivos que no están en ningún remoto; no se borra sin una decisión explícita del autor.
 
 ## Construcciones independientes
 
@@ -75,4 +76,4 @@ npm test
 ```
 
 Mantener comandos separados evita que el sitio afecte la reproducción científica y
-permite que CI informe con precisión qué producto falló.
+permite saber con precisión qué producto falló.
